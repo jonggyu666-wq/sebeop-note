@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>세법학개론 암기노트 · 국제조세조정법</title>
+<meta name="claude:search" content="세무사 1차 세법학개론 국제조세조정법 암기노트 e북. 2017~2026 10년 기출 빈도로 고른 이전가격, 과소자본, CFC 쟁점의 숫자표와 요건, 조문 링크. 흰 바탕 두 쪽 보기로 넘겨 읽는다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
+  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
+  --fs:17px; --lh:1.75;
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]){
+    --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; color-scheme: dark;
+  }
+}
+html.day{
+  --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
+  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
+}
+html.night{
+  --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:var(--fs); line-height:var(--lh);
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;
+}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+.bar{
+  display:flex;align-items:center;gap:6px;
+  padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-bottom:1px solid var(--rule);font-size:15px;line-height:1.3;
+}
+.bar .ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-weight:700}
+.btn{
+  appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:14px;line-height:1;padding:9px 11px;border-radius:8px;cursor:pointer;min-width:40px;
+}
+.btn:active{transform:translateY(1px)}
+.mid{position:relative;overflow:hidden;background:var(--paper)}
+
+/* home */
+#home{height:100%;overflow-y:auto;padding:28px max(18px,env(safe-area-inset-left)) 40px}
+#home .in{max-width:720px;margin:0 auto}
+#home h1{font-size:1.55em;line-height:1.35;margin:0 0 4px}
+#home .lede{color:var(--ink2);margin:0 0 20px;font-size:.95em}
+#resume{display:none;margin:0 0 18px}
+#resume.on{display:block}
+#resume a{display:block;padding:12px 14px;border:1px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:680px){.toc{grid-template-columns:1fr 1fr}}
+.toc a{
+  display:grid;grid-template-columns:2em 1fr;grid-template-areas:"no tt" "no sb" "no cnt";
+  padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);
+  color:var(--ink);text-decoration:none;line-height:1.45;
+}
+.toc .no{grid-area:no;color:var(--mute);font-weight:700;font-size:1.1em}
+.toc .tt{grid-area:tt;font-weight:700}
+.toc .sb{grid-area:sb;color:var(--ink2);font-size:.85em}
+.toc .cnt{grid-area:cnt;color:var(--mute);font-size:.8em;margin-top:2px}
+.howto{margin-top:22px;color:var(--mute);font-size:.85em}
+
+/* reader */
+#reader{position:absolute;inset:0;padding:18px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}
+#flow{
+  height:100%;overflow:hidden;position:relative;
+  column-fill:auto;column-gap:48px;column-rule:1px solid var(--rule);
+}
+#flow .chap h1.ct{font-size:1.5em;line-height:1.3;margin:0 0 .6em;color:var(--ink)}
+#flow h2{font-size:1.12em;line-height:1.45;margin:1.3em 0 .5em;padding-top:.4em;border-top:2px solid var(--rule);break-after:avoid}
+#flow h2:first-of-type{margin-top:.6em}
+#flow p{margin:.45em 0}
+#flow ul,#flow ol{margin:.35em 0;padding-left:1.25em}
+#flow li{margin:.2em 0}
+#flow li>ul,#flow li>ol{margin:.15em 0}
+#flow strong{color:var(--ink);font-weight:700}
+#flow a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.yrs{font-weight:400;font-size:.72em;color:var(--mute);white-space:nowrap;letter-spacing:.02em}
+.star{color:var(--star)}
+.tag{display:inline-block;font-size:.72em;line-height:1.4;padding:0 .45em;border-radius:4px;font-weight:700;vertical-align:.1em;border:1px solid currentColor}
+.tag.kai{color:var(--kai)}
+.tag.y27{color:var(--y27)}
+blockquote{margin:.7em 0;padding:.55em .8em;background:var(--box);border-left:3px solid var(--mute);border-radius:0 6px 6px 0;break-inside:avoid;font-size:.95em}
+blockquote p{margin:.2em 0}
+blockquote.pair{border-left-color:var(--ink2)}
+blockquote.why{border-left-color:var(--ink2)}
+.tw{margin:.6em 0;break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.5;table-layout:auto}
+th,td{border-bottom:1px solid var(--rule);padding:.35em .4em;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:700;border-bottom:2px solid var(--rule)}
+p.law{font-size:.78em;color:var(--mute);line-height:1.6;margin-top:.6em}
+p.law a{border-bottom:none}
+
+/* toc sheet */
+#sheet{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:none;z-index:5;overflow-y:auto;padding:20px max(20px,env(safe-area-inset-left))}
+#sheet.on{display:block}
+#sheet .in{max-width:640px;margin:0 auto}
+#sheet h3{margin:0 0 10px;font-size:1em;color:var(--ink2)}
+#sheet ol{list-style:none;margin:0;padding:0}
+#sheet li a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;line-height:1.4}
+#sheet li a .pg{color:var(--mute);font-size:.85em;white-space:nowrap}
+
+/* footer */
+.foot{
+  display:flex;align-items:center;gap:10px;
+  padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-top:1px solid var(--rule);font-size:13px;line-height:1.2;color:var(--ink2)
+}
+.foot .track{flex:1;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.foot .fill{height:100%;width:0;background:var(--ink)}
+.foot .pn{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.app.home .foot{visibility:hidden}
+.app.home .rd{display:none}
+#bHome{display:none}
+</style>
+</head>
+<body>
+<div class="app home" id="app">
+  <header class="bar">
+    <button class="btn rd" id="bHome" aria-label="처음 화면">목차</button>
+    <button class="btn rd" id="bSec" aria-label="이 장의 쟁점 목록">쟁점</button>
+    <div class="ttl" id="ttl">세법학개론 암기노트</div>
+    <button class="btn" id="bMinus" aria-label="글자 작게">가−</button>
+    <button class="btn" id="bPlus" aria-label="글자 크게">가+</button>
+    <button class="btn" id="bNight" aria-label="밤 모드">밤</button>
+  </header>
+  <div class="mid">
+    <main id="home">
+      <div class="in">
+        <h1>세법학개론 세목별 암기노트</h1>
+        <p class="lede">2017~2026년 세무사 1차 기출 400문항을 세목별로 세어 자주 나온 쟁점만 모았습니다. 2026년 12월 15일 법령 기준입니다.</p>
+        <div id="resume"><a href="#" id="resumeA">이어 읽기</a></div>
+        <ol class="toc">
+
+        </ol>
+        <p class="howto">화면 오른쪽을 누르거나 왼쪽으로 밀면 다음 쪽, 왼쪽을 누르거나 오른쪽으로 밀면 앞쪽입니다. 장 끝에서 넘기면 다음 세목으로 이어집니다. 위의 "쟁점"을 누르면 그 장의 쟁점 목록이 나옵니다.</p>
+      </div>
+    </main>
+    <div id="reader" hidden>
+      <div id="flow">
+<section class="chap" id="c-gukjo" data-slug="gukjo" data-title="국제조세조정법" hidden><h1 class="ct">국제조세조정법</h1><h2><span class="star">★</span> 이전가격과 정상가격 <span class="yrs">18·19·20·22·24·26</span></h2>
+<p><strong>정상가격 산출방법</strong></p>
+<ol>
+<li>비교가능 제3자 가격방법</li>
+<li>재판매가격방법</li>
+<li>원가가산방법</li>
+<li>거래순이익률방법</li>
+<li>이익분할방법</li>
+<li>
+<p>그 밖에 합리적이라고 인정되는 방법</p>
+</li>
+<li>
+<p>1~5: 순위 없음, <strong>가장 합리적인 방법</strong> 선택</p>
+</li>
+<li>6: 1~5로 산출할 수 없을 때만</li>
+</ol>
+<p><strong>국외특수관계인</strong></p>
+<ul>
+<li>한쪽이 다른 쪽 의결권 주식 <strong>50% 이상</strong> 직접·간접 소유</li>
+<li>사업방침을 실질적으로 결정하는 관계</li>
+</ul>
+<p><strong>정상가격 조정</strong></p>
+<ul>
+<li>거래가격 ≠ 정상가격: 정상가격으로 과세표준 결정·경정</li>
+<li>상업적으로 비합리적인 거래: 없는 것으로 보거나 <strong>재구성</strong></li>
+<li>국제거래: 법인세법 부당행위계산 부인 <strong>적용 안 함</strong></li>
+<li>예외 적용: 자산의 증여 등 시행령이 정한 거래</li>
+</ul>
+<p><strong>소득처분</strong></p>
+<ul>
+<li>익금산입액이 국외특수관계인에게서 반환 안 됨: <strong>배당</strong> 처분 또는 <strong>출자</strong> 조정</li>
+<li>임시유보 처분 통지서 받은 날부터 <strong>90일</strong> 내 반환 + 확인서 제출: 처분 안 함</li>
+</ul>
+<p><strong>사전승인(APA)</strong></p>
+<ul>
+<li>신청: 적용 첫 과세연도 개시일 <strong>전날까지</strong> 국세청장에게</li>
+<li>원칙: 상대국과 <strong>상호합의</strong> 절차</li>
+<li>예외: 상호합의 없는 <strong>일방적</strong> 사전승인</li>
+<li>소급: <strong>부과제척기간</strong> 내 과세연도</li>
+<li>일방적 사전승인 소급: <strong>경정청구기한(5년)</strong> 내</li>
+<li>연례보고서: 사업연도 종료일이 속한 달 말일부터 <strong>12개월</strong> 내</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제4조">국조법 제4조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제7조">제7조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제8조">제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제13조">제13조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제14조">제14조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제22조">시행령 제22조</a></p>
+<h2>자료제출·해외금융계좌·정보교환 <span class="yrs">17·18·21·24</span></h2>
+<p><strong>국제거래 자료 제출</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>자료</th>
+<th>대상</th>
+<th>기한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>국제거래명세서 · 요약손익계산서 · 정상가격 산출방법 신고서</td>
+<td>국외특수관계인과 국제거래하는 납세의무자</td>
+<td><strong>6개월</strong></td>
+</tr>
+<tr>
+<td>통합기업보고서 · 개별기업보고서</td>
+<td>매출액 <strong>1천억원</strong> 초과 + 국외특수관계인 거래 <strong>500억원</strong> 초과</td>
+<td><strong>12개월</strong></td>
+</tr>
+<tr>
+<td>국가별보고서</td>
+<td>직전 연도 연결매출액 <strong>1조원</strong> 초과 그룹의 국내 최종모회사 등</td>
+<td><strong>12개월</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>기한 기산: 사업연도 종료일이 속한 달의 <strong>말일</strong>부터</li>
+<li>부득이한 사유: <strong>1년</strong> 범위 연장</li>
+<li>과세당국 자료 요구: <strong>60일</strong> 내 제출</li>
+<li>요구 자료 연장: <strong>60일</strong> 범위 <strong>1회</strong></li>
+<li>미제출·거짓 제출 과태료: <strong>1억원</strong> 이하</li>
+<li>이행기간 <strong>30일</strong> 내 미제출: <strong>2억원</strong> 이하 추가</li>
+<li><span class="tag y27">2027</span> 중대한 누락·오류에도 과태료(제87조)</li>
+</ul>
+<p><strong>해외금융계좌 신고</strong></p>
+<ul>
+<li>요건: 해당 연도 <strong>매월 말일</strong> 중 어느 하루 잔액 합계 <strong>5억원</strong> 초과</li>
+<li>신고: 다음 해 <strong>6월 1일~30일</strong></li>
+<li>가상자산 계좌 포함</li>
+<li>미신고·과소신고 과태료: 그 금액의 <strong>20%</strong> 이하</li>
+<li>출처 소명 요구: <strong>90일</strong> 내 소명</li>
+<li>미소명·거짓 소명 과태료: 그 금액의 <strong>20%</strong></li>
+<li>조세범 처벌법 처벌·통고처분 이행: 미신고 과태료 없음</li>
+</ul>
+<p><strong>조세정보 교환</strong></p>
+<ul>
+<li>조세조약 상대국 요청: 금융실명법에도 불구하고 금융정보 요구·제공</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제16조">국조법 제16조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제36조">제36조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제53조">제53조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제56조">제56조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제87조">제87조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제90조">제90조</a></p>
+<h2>과소자본과 국외지배주주 이자 <span class="yrs">20·23·25</span></h2>
+<p><strong>과소자본세제</strong></p>
+<ul>
+<li>대상: 내국법인, 외국법인 국내사업장</li>
+<li>기준: 국외지배주주 관련 차입금 &gt; 출자금액의 <strong>2배</strong>(금융업 <strong>6배</strong>)</li>
+<li>효과: 초과분 이자 <strong>손금불산입</strong></li>
+<li>처분: <strong>배당</strong> 또는 <strong>기타사외유출</strong></li>
+<li>배제: 통상적인 차입 조건임을 증명</li>
+</ul>
+<p><strong>대상 차입금</strong></p>
+<ul>
+<li>국외지배주주에게서 차입</li>
+<li>국외지배주주의 특수관계인에게서 차입</li>
+<li>국외지배주주의 <strong>지급보증</strong>으로 제3자에게서 차입</li>
+</ul>
+<p><strong>산식: 과소자본</strong></p>
+<ul>
+<li>초과차입금적수 = 국외지배주주등 차입금 적수 − 출자금액 적수 × 배수</li>
+<li>손금불산입액 = 초과차입금적수 × 각 차입금 이자율</li>
+<li>출자금액 = 자본금 + 주식발행초과금·감자차익 − 주식할인발행차금·감자차손</li>
+<li>포함 순서: <strong>높은 이자율</strong> 차입금부터</li>
+<li>이자율 같음: <strong>차입시기 늦은</strong> 것부터</li>
+</ul>
+<p><strong>소득 대비 과다이자</strong></p>
+<ul>
+<li>대상: 국외특수관계인 차입금의 순이자비용</li>
+<li>기준: 조정소득금액의 <strong>30%</strong> 초과분 손금불산입</li>
+<li>처분: <strong>기타사외유출</strong></li>
+<li>배제: 금융업 등</li>
+</ul>
+<p><strong>산식: 과다이자</strong></p>
+<ul>
+<li>손금불산입액 = 순이자비용 − 조정소득금액 × <strong>30%</strong></li>
+<li>순이자비용 = 국외특수관계인 지급이자 − 국외특수관계인 수취이자</li>
+<li>조정소득금액 = <strong>감가상각비</strong>와 <strong>순이자비용</strong>을 빼기 전 소득금액</li>
+</ul>
+<p><strong>둘 다 해당</strong></p>
+<ul>
+<li>손금불산입액 <strong>큰 쪽 하나만</strong> 적용</li>
+<li>같으면 <strong>과소자본세제</strong></li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제22조">국조법 제22조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제24조">제24조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제26조">제26조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제48조">시행령 제48조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제50조">시행령 제50조</a></p>
+<h2>상호합의 <span class="yrs">19·23</span></h2>
+<p><strong>신청</strong></p>
+<ul>
+<li>조세조약의 적용·해석 협의: <strong>재정경제부장관</strong></li>
+<li>조약에 맞지 않는 과세처분(우려 포함): <strong>국세청장</strong></li>
+<li>조세조정이 필요한 경우: <strong>국세청장</strong></li>
+<li>과세 사실을 안 날부터 <strong>3년</strong> 지나 신청: 개시 요청 안 함</li>
+<li>확정판결 있는 경우: 원칙적으로 개시 요청 안 함</li>
+</ul>
+<p><strong>종료일</strong></p>
+<ul>
+<li>문서로 합의한 날</li>
+<li>합의 불성립: 개시일 다음 날부터 <strong>5년</strong> 되는 날</li>
+<li>계속 진행 합의: <strong>8년</strong>까지</li>
+<li>진행 중 확정판결: 그 <strong>판결일</strong></li>
+</ul>
+<p><strong>특례</strong></p>
+<ul>
+<li>납부기한 연장, 압류·매각 유예 가능</li>
+<li>조건: <strong>상대국도</strong> 허용하는 경우</li>
+<li>부과제척기간: 종료일 다음 날부터 <strong>1년</strong>과 원래 제척기간 중 <strong>늦은 날</strong></li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제42조">국조법 제42조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제46조">제46조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제49조">제49조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제51조">제51조</a></p>
+<h2>특정외국법인 유보소득 배당간주(CFC) <span class="yrs">17·26</span></h2>
+<p><strong>특정외국법인</strong></p>
+<ul>
+<li>실제부담세액 ≤ 실제발생소득 × <strong>법인세 최고세율의 70%</strong></li>
+<li>2026년: 25% × 70% = <strong>17.5%</strong></li>
+<li>출자한 내국인과 <strong>특수관계</strong>인 외국법인</li>
+<li><span class="tag y27">2027</span> 2027.1.1 이후 개시 사업연도: 실효세율 <strong>15% 미만</strong>(시행령)</li>
+</ul>
+<p><strong>적용 대상 내국인</strong></p>
+<ul>
+<li>사업연도 말 지분 <strong>10% 이상</strong> 직접·간접 보유</li>
+<li>판정: 특수관계인 <strong>직접 보유분</strong> 합산</li>
+</ul>
+<p><strong>산식: 배당간주금액</strong></p>
+<ul>
+<li>배당간주금액 = 배당 가능한 유보소득 × 내국인의 주식보유비율</li>
+<li>수동소득에만 적용 시: 위 금액 × (수동소득 합계 − 시행령이 정한 금액)/총수입금액</li>
+<li>익금 귀속: 특정외국법인 사업연도 종료일 다음 날부터 <strong>60일</strong> 되는 날이 속한 과세연도</li>
+</ul>
+<p><strong>적용 배제</strong></p>
+<ul>
+<li>실제발생소득 <strong>2억원</strong> 이하</li>
+<li>현지 <strong>고정된 시설</strong> + 스스로 관리 + 주로 그곳에서 사업</li>
+<li>요건 갖춘 <strong>해외지주회사</strong> (자회사 주식 배당기준일 현재 <strong>6개월</strong> 이상 보유 등)</li>
+</ul>
+<p><strong>배제의 예외(다시 적용)</strong></p>
+<ul>
+<li>업종: 도매 · 금융보험 · 부동산 · 전문과학기술서비스 · 사업시설관리·임대서비스(일정 요건)</li>
+<li>주된 사업: 주식·채권 보유</li>
+<li>주된 사업: 지식재산권 제공</li>
+<li>주된 사업: 선박·항공기·장비 임대</li>
+<li>주된 사업: 투자신탁 투자</li>
+<li>수동소득이 일정 기준 초과: <strong>그 소득에만</strong> 적용</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제27조">국조법 제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제28조">제28조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제29조">제29조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제30조">제30조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제31조">제31조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제64조">시행령 제64조</a></p>
+<h2>글로벌 최저한세 <span class="yrs">25</span></h2>
+<p><strong>대상</strong></p>
+<ul>
+<li>직전 <strong>4개</strong> 사업연도 중 <strong>2개</strong> 이상 연결매출액 각 <strong>7억 5천만 유로</strong> 이상</li>
+<li>그 다국적기업그룹의 구성기업</li>
+<li>제외기업: 정부기업 · 국제기구 · 비영리기구 · 연금펀드</li>
+<li>제외기업: 최종모기업인 투자펀드 등</li>
+<li>최저한세율: <strong>15%</strong></li>
+</ul>
+<p><strong>산식: 추가세액(국가별)</strong></p>
+<ul>
+<li>실효세율 = 조정대상조세 합계 ÷ 순글로벌최저한세소득금액</li>
+<li>추가세액비율 = <strong>15%</strong> − 실효세율 (음수면 0)</li>
+<li>초과이익 = 순글로벌최저한세소득금액 − 실질기반제외소득금액</li>
+<li>실질기반제외소득금액 = <strong>인건비</strong> 관련 + <strong>유형자산 장부가액</strong> 관련 제외금액</li>
+<li>추가세액 = 추가세액비율 × 초과이익 + 당기추가세액가산액 − 적격소재국추가세액</li>
+<li>구성기업 추가세액 = 국가 추가세액 × 그 기업 소득/그 국가 구성기업 소득 합계</li>
+<li>모기업 배분액 = 저율과세구성기업 추가세액 × 모기업 귀속 비율</li>
+</ul>
+<p><strong>과세 규칙</strong></p>
+<ul>
+<li>소득산입규칙(IIR): <strong>모기업</strong>이 저율과세구성기업 추가세액 납부</li>
+<li>소득산입보완규칙(UTPR): IIR로 못 걷은 추가세액을 다른 구성기업에 배분</li>
+<li>내국추가세액: 국내 실효세율 <strong>15%</strong> 미달분을 우리나라가 먼저 과세 <span class="tag kai">개정</span> 2025년 12월</li>
+<li>내국추가세액 = 내국추가세액비율 × 국내 초과이익 + 당기내국추가세액가산액</li>
+</ul>
+<p><strong>신고</strong></p>
+<ul>
+<li>글로벌최저한세정보신고서: 사업연도 종료일부터 <strong>15개월</strong> 내</li>
+<li>최초적용연도: <strong>18개월</strong> 내</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제62조">국조법 제62조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제69조">제69조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제70조">제70조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제72조">제72조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제73조">제73조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제73조의7">제73조의7</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제83조">제83조</a></p></section>
+      </div>
+    </div>
+    <div id="sheet"><div class="in"><h3 id="sheetH">쟁점</h3><ol id="sheetL"></ol></div></div>
+  </div>
+  <footer class="foot">
+    <button class="btn" id="bPrev" aria-label="앞쪽">‹</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="pn" id="pn">1 / 1</span>
+    <button class="btn" id="bNext" aria-label="다음 쪽">›</button>
+  </footer>
+</div>
+<script>
+{
+  const ORDER = ["gukjo"];
+  const KEY = "sbgn-ebook-v1-gukjo";
+  const GAP = 48;
+  const $ = (id) => document.getElementById(id);
+  const app = $("app"), home = $("home"), reader = $("reader"), flow = $("flow");
+  const sheet = $("sheet");
+  let st = {slug:null, frac:0, fs:null, mode:null};
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+
+  let cur = null, page = 0, pages = 1, step = 1;
+
+  // font size
+  const defFs = () => (window.innerWidth >= 680 ? 16 : 17);
+  const applyFs = () => document.documentElement.style.setProperty("--fs", (st.fs || defFs()) + "px");
+  applyFs();
+  // night mode
+  const applyMode = () => {
+    const h = document.documentElement;
+    h.classList.remove("day","night");
+    if (st.mode) h.classList.add(st.mode);
+  };
+  applyMode();
+  const isDark = () => getComputedStyle(document.documentElement).colorScheme.indexOf("dark") >= 0;
+
+  function layout(keepFrac) {
+    if (!cur) return;
+    const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
+    const W = flow.clientWidth;
+    const n = W >= 640 ? 2 : 1;
+    const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.columnWidth = colW + "px";
+    flow.style.columnGap = GAP + "px";
+    flow.style.columnRule = n > 1 ? "" : "none";
+    step = W + GAP;
+    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    // guard against trailing empty screen
+    while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
+    go(Math.round(frac * (pages - 1)), true);
+  }
+
+  function go(p, quiet) {
+    page = Math.max(0, Math.min(pages - 1, p));
+    flow.scrollLeft = page * step;
+    $("pn").textContent = (page + 1) + " / " + pages;
+    $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
+    st.frac = pages > 1 ? page / (pages - 1) : 0;
+    save();
+  }
+
+  function next() {
+    if (page < pages - 1) return go(page + 1);
+    const i = ORDER.indexOf(cur);
+    if (i >= 0 && i < ORDER.length - 1) { pendingFrac = 0; location.hash = ORDER[i + 1]; }
+  }
+  function prev() {
+    if (page > 0) return go(page - 1);
+    const i = ORDER.indexOf(cur);
+    if (i > 0) { pendingFrac = 1; location.hash = ORDER[i - 1]; }
+  }
+
+  let pendingFrac = null;
+  function openChapter(slug) {
+    const sec = document.getElementById("c-" + slug);
+    if (!sec) return showHome();
+    document.querySelectorAll("#flow .chap").forEach((s) => { s.hidden = s !== sec; });
+    const same = st.slug === slug;
+    cur = slug; st.slug = slug;
+    app.classList.remove("home");
+    home.hidden = true; reader.hidden = false; sheet.classList.remove("on");
+    $("ttl").textContent = sec.dataset.title;
+    let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
+    pendingFrac = null;
+    pages = 1; page = 0;
+    requestAnimationFrame(() => layout(f));
+  }
+  function showHome() {
+    cur = null;
+    app.classList.add("home");
+    reader.hidden = true; home.hidden = false; sheet.classList.remove("on");
+    $("ttl").textContent = "세법학개론 암기노트";
+    const r = $("resume");
+    if (st.slug && document.getElementById("c-" + st.slug)) {
+      const t = document.getElementById("c-" + st.slug).dataset.title;
+      $("resumeA").textContent = "이어 읽기 · " + t + " " + Math.round((st.frac || 0) * 100) + "%";
+      $("resumeA").setAttribute("href", "#" + st.slug);
+      r.classList.add("on");
+    } else r.classList.remove("on");
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    openChapter(ORDER[0]);
+  }
+  window.addEventListener("hashchange", route);
+
+  // section sheet
+  function openSheet() {
+    if (!cur) return;
+    const sec = document.getElementById("c-" + cur);
+    const L = $("sheetL"); L.textContent = "";
+    $("sheetH").textContent = sec.dataset.title + " 쟁점";
+    const base = flow.getBoundingClientRect().left;
+    sec.querySelectorAll("h2").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      const p = Math.max(0, Math.floor((x + 2) / step));
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + cur;
+      const t = document.createElement("span"); t.textContent = h.textContent;
+      const g = document.createElement("span"); g.className = "pg"; g.textContent = (p + 1) + "쪽";
+      a.append(t, g);
+      a.addEventListener("click", (e) => { e.preventDefault(); sheet.classList.remove("on"); go(p); });
+      li.append(a); L.append(li);
+    });
+    sheet.classList.add("on");
+  }
+  $("bSec").addEventListener("click", () => sheet.classList.contains("on") ? sheet.classList.remove("on") : openSheet());
+  $("bHome").addEventListener("click", () => { location.hash = "home"; });
+  $("bPrev").addEventListener("click", prev);
+  $("bNext").addEventListener("click", next);
+  $("bPlus").addEventListener("click", () => { st.fs = Math.min(26, (st.fs || defFs()) + 1); applyFs(); save(); layout(); });
+  $("bMinus").addEventListener("click", () => { st.fs = Math.max(12, (st.fs || defFs()) - 1); applyFs(); save(); layout(); });
+  $("bNight").addEventListener("click", () => {
+    st.mode = isDark() ? "day" : "night"; applyMode(); save();
+    $("bNight").textContent = isDark() ? "낮" : "밤";
+  });
+  $("bNight").textContent = isDark() ? "낮" : "밤";
+
+  // taps
+  reader.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    if (suppressClick) { suppressClick = false; return; }
+    const r = reader.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    if (x > 0.62) next(); else if (x < 0.38) prev();
+  });
+  // swipe
+  let sx = 0, sy = 0, tracking = false, suppressClick = false;
+  reader.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  reader.addEventListener("touchend", (e) => {
+    if (!tracking) return; tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 400);
+      if (dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+  // wheel
+  let wt = 0;
+  reader.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = Date.now(); if (now - wt < 350) return; wt = now;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (d > 0) next(); else if (d < 0) prev();
+  }, {passive:false});
+  // keys
+  document.addEventListener("keydown", (e) => {
+    if (!cur) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Escape") sheet.classList.remove("on");
+  });
+  // resize (fold / unfold / rotate)
+  let rt = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(st.frac));
+
+  route();
+}
+</script>
+</body>
+</html>

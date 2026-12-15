@@ -1,0 +1,92 @@
+#!/bin/bash
+set -e
+AJ=/usr/lib/android-sdk/platforms/android-23/android.jar
+declare -A NAME=([gukgi]="국세기본법" [gukjing]="국세징수법" [jocheo]="조세범처벌법" [sodeuk]="소득세법" [beobin]="법인세법" [bugase]="부가가치세법" [gukjo]="국제조세조정법")
+declare -A COL=([gukgi]="#111111" [gukjing]="#1d4ed8" [jocheo]="#dc2626" [sodeuk]="#059669" [beobin]="#6d28d9" [bugase]="#0284c7" [gukjo]="#db2777")
+L="gukgi gukjing jocheo sodeuk beobin bugase gukjo"
+W=work/one; rm -rf $W; mkdir -p $W/src/kr/sebeop/note $W/res/mipmap-xxxhdpi $W/res/mipmap-anydpi-v26 $W/res/values $W/assets $W/obj $W/dex
+ACT=""; STR=""
+for s in $L; do
+  grep -v "fonts.googleapis.com\|fonts.gstatic.com" ../vol/$s.html > $W/assets/$s.html; mkdir -p ../app; cp $W/assets/$s.html ../app/$s.html
+  cp ic_${s}_legacy.png $W/res/mipmap-xxxhdpi/ic_$s.png
+  cp ic_${s}_fg.png $W/res/mipmap-xxxhdpi/fg_$s.png
+  echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\"><background android:drawable=\"@color/bg_$s\"/><foreground android:drawable=\"@mipmap/fg_$s\"/></adaptive-icon>" > $W/res/mipmap-anydpi-v26/ic_$s.xml
+  STR="$STR<string name=\"n_$s\">${NAME[$s]}</string><color name=\"bg_$s\">${COL[$s]}</color>"
+  C="A_$s"
+  ACT="$ACT<activity android:name=\".$C\" android:label=\"@string/n_$s\" android:icon=\"@mipmap/ic_$s\" android:taskAffinity=\"kr.sebeop.note.$s\" android:exported=\"true\" android:configChanges=\"orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity>"
+  echo "package kr.sebeop.note; public class $C extends Base { String page(){ return \"$s\"; } }" > $W/src/kr/sebeop/note/$C.java
+done
+echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"app\">세법 암기노트</string>$STR</resources>" > $W/res/values/v.xml
+cat > $W/AndroidManifest.xml <<X
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="3" android:versionName="2026.12.15c">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<application android:label="@string/app" android:icon="@mipmap/ic_gukgi" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="true">$ACT</application></manifest>
+X
+cat > $W/src/kr/sebeop/note/Base.java <<'X'
+package kr.sebeop.note;
+import android.app.Activity; import android.content.Intent; import android.net.Uri; import android.os.Bundle;
+import android.webkit.WebView; import android.webkit.WebViewClient;
+import java.io.*; import java.net.HttpURLConnection; import java.net.URL; import java.util.Arrays;
+public abstract class Base extends Activity {
+  static final String SRC = "https://raw.githubusercontent.com/jonggyu666-wq/sebeop-note/main/app/";
+  abstract String page();
+  WebView w; volatile boolean alive = true;
+  File local() { return new File(getFilesDir(), page() + ".html"); }
+  static byte[] read(InputStream in) throws IOException {
+    ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; int n;
+    while ((n = in.read(b)) > 0) o.write(b, 0, n);
+    in.close(); return o.toByteArray();
+  }
+  void show() {
+    File f = local();
+    if (f.exists() && f.length() > 10000) w.loadUrl("file://" + f.getAbsolutePath());
+    else w.loadUrl("file:///android_asset/" + page() + ".html");
+  }
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    w = new WebView(this);
+    w.getSettings().setJavaScriptEnabled(true);
+    w.getSettings().setDomStorageEnabled(true);
+    w.getSettings().setAllowFileAccess(true);
+    w.setWebViewClient(new WebViewClient() {
+      public boolean shouldOverrideUrlLoading(WebView v, String url) {
+        if (url.startsWith("file:")) return false;
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) {}
+        return true;
+      }
+    });
+    setContentView(w);
+    show();
+    new Thread(new Runnable() { public void run() { update(); } }).start();
+  }
+  protected void onDestroy() { alive = false; super.onDestroy(); }
+  void update() {
+    try {
+      HttpURLConnection c = (HttpURLConnection) new URL(SRC + page() + ".html").openConnection();
+      c.setConnectTimeout(8000); c.setReadTimeout(15000); c.setUseCaches(false);
+      if (c.getResponseCode() != 200) return;
+      byte[] neu = read(c.getInputStream());
+      String tail = new String(neu, Math.max(0, neu.length - 200), Math.min(200, neu.length), "UTF-8");
+      if (neu.length < 10000 || !tail.contains("</html>")) return;
+      File f = local();
+      byte[] old = (f.exists() && f.length() > 10000) ? read(new FileInputStream(f)) : read(getAssets().open(page() + ".html"));
+      if (Arrays.equals(old, neu)) return;
+      File t = new File(getFilesDir(), page() + ".tmp");
+      FileOutputStream o = new FileOutputStream(t); o.write(neu); o.close();
+      if (!t.renameTo(f)) return;
+      runOnUiThread(new Runnable() { public void run() { if (alive) show(); } });
+    } catch (Exception e) {}
+  }
+}
+X
+aapt package -f -m -J $W/src -M $W/AndroidManifest.xml -S $W/res -I $AJ
+javac -nowarn --release 8 -cp $AJ -d $W/obj $(find $W/src -name '*.java') 2>&1 | grep -v "Picked up\|warning\|^$" || true
+dalvik-exchange --dex --output=$W/dex/classes.dex $W/obj 2>&1 | grep -v "Picked up" || true
+aapt package -f -M $W/AndroidManifest.xml -S $W/res -A $W/assets -I $AJ -F $W/u.apk
+(cd $W/dex && aapt add ../u.apk classes.dex >/dev/null)
+zipalign -f 4 $W/u.apk $W/a.apk
+apksigner sign --ks key.jks --ks-pass pass:sebeop1234 --min-sdk-version 26 --out out/sebeop-note.apk $W/a.apk 2>&1 | grep -v "Picked up" || true
+apksigner verify --min-sdk-version 26 -v out/sebeop-note.apk 2>&1 | grep -E "^Verifies|v2"
+aapt dump badging out/sebeop-note.apk | grep -c "launchable-activity"; aapt dump xmltree out/sebeop-note.apk AndroidManifest.xml | grep -c "category.LAUNCHER"; ls -la out/sebeop-note.apk | awk '{print $5}'

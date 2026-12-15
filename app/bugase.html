@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>세법학개론 암기노트 · 부가가치세법</title>
+<meta name="claude:search" content="세무사 1차 세법학개론 부가가치세법 암기노트 e북. 2017~2026 10년 기출 빈도로 고른 공급의제, 과세표준, 영세율·면세 쟁점의 숫자표와 요건, 조문 링크. 흰 바탕 두 쪽 보기로 넘겨 읽는다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
+  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
+  --fs:17px; --lh:1.75;
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]){
+    --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; color-scheme: dark;
+  }
+}
+html.day{
+  --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
+  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
+}
+html.night{
+  --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:var(--fs); line-height:var(--lh);
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;
+}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+.bar{
+  display:flex;align-items:center;gap:6px;
+  padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-bottom:1px solid var(--rule);font-size:15px;line-height:1.3;
+}
+.bar .ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-weight:700}
+.btn{
+  appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:14px;line-height:1;padding:9px 11px;border-radius:8px;cursor:pointer;min-width:40px;
+}
+.btn:active{transform:translateY(1px)}
+.mid{position:relative;overflow:hidden;background:var(--paper)}
+
+/* home */
+#home{height:100%;overflow-y:auto;padding:28px max(18px,env(safe-area-inset-left)) 40px}
+#home .in{max-width:720px;margin:0 auto}
+#home h1{font-size:1.55em;line-height:1.35;margin:0 0 4px}
+#home .lede{color:var(--ink2);margin:0 0 20px;font-size:.95em}
+#resume{display:none;margin:0 0 18px}
+#resume.on{display:block}
+#resume a{display:block;padding:12px 14px;border:1px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:680px){.toc{grid-template-columns:1fr 1fr}}
+.toc a{
+  display:grid;grid-template-columns:2em 1fr;grid-template-areas:"no tt" "no sb" "no cnt";
+  padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);
+  color:var(--ink);text-decoration:none;line-height:1.45;
+}
+.toc .no{grid-area:no;color:var(--mute);font-weight:700;font-size:1.1em}
+.toc .tt{grid-area:tt;font-weight:700}
+.toc .sb{grid-area:sb;color:var(--ink2);font-size:.85em}
+.toc .cnt{grid-area:cnt;color:var(--mute);font-size:.8em;margin-top:2px}
+.howto{margin-top:22px;color:var(--mute);font-size:.85em}
+
+/* reader */
+#reader{position:absolute;inset:0;padding:18px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}
+#flow{
+  height:100%;overflow:hidden;position:relative;
+  column-fill:auto;column-gap:48px;column-rule:1px solid var(--rule);
+}
+#flow .chap h1.ct{font-size:1.5em;line-height:1.3;margin:0 0 .6em;color:var(--ink)}
+#flow h2{font-size:1.12em;line-height:1.45;margin:1.3em 0 .5em;padding-top:.4em;border-top:2px solid var(--rule);break-after:avoid}
+#flow h2:first-of-type{margin-top:.6em}
+#flow p{margin:.45em 0}
+#flow ul,#flow ol{margin:.35em 0;padding-left:1.25em}
+#flow li{margin:.2em 0}
+#flow li>ul,#flow li>ol{margin:.15em 0}
+#flow strong{color:var(--ink);font-weight:700}
+#flow a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.yrs{font-weight:400;font-size:.72em;color:var(--mute);white-space:nowrap;letter-spacing:.02em}
+.star{color:var(--star)}
+.tag{display:inline-block;font-size:.72em;line-height:1.4;padding:0 .45em;border-radius:4px;font-weight:700;vertical-align:.1em;border:1px solid currentColor}
+.tag.kai{color:var(--kai)}
+.tag.y27{color:var(--y27)}
+blockquote{margin:.7em 0;padding:.55em .8em;background:var(--box);border-left:3px solid var(--mute);border-radius:0 6px 6px 0;break-inside:avoid;font-size:.95em}
+blockquote p{margin:.2em 0}
+blockquote.pair{border-left-color:var(--ink2)}
+blockquote.why{border-left-color:var(--ink2)}
+.tw{margin:.6em 0;break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.5;table-layout:auto}
+th,td{border-bottom:1px solid var(--rule);padding:.35em .4em;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:700;border-bottom:2px solid var(--rule)}
+p.law{font-size:.78em;color:var(--mute);line-height:1.6;margin-top:.6em}
+p.law a{border-bottom:none}
+
+/* toc sheet */
+#sheet{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:none;z-index:5;overflow-y:auto;padding:20px max(20px,env(safe-area-inset-left))}
+#sheet.on{display:block}
+#sheet .in{max-width:640px;margin:0 auto}
+#sheet h3{margin:0 0 10px;font-size:1em;color:var(--ink2)}
+#sheet ol{list-style:none;margin:0;padding:0}
+#sheet li a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;line-height:1.4}
+#sheet li a .pg{color:var(--mute);font-size:.85em;white-space:nowrap}
+
+/* footer */
+.foot{
+  display:flex;align-items:center;gap:10px;
+  padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-top:1px solid var(--rule);font-size:13px;line-height:1.2;color:var(--ink2)
+}
+.foot .track{flex:1;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.foot .fill{height:100%;width:0;background:var(--ink)}
+.foot .pn{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.app.home .foot{visibility:hidden}
+.app.home .rd{display:none}
+#bHome{display:none}
+</style>
+</head>
+<body>
+<div class="app home" id="app">
+  <header class="bar">
+    <button class="btn rd" id="bHome" aria-label="처음 화면">목차</button>
+    <button class="btn rd" id="bSec" aria-label="이 장의 쟁점 목록">쟁점</button>
+    <div class="ttl" id="ttl">세법학개론 암기노트</div>
+    <button class="btn" id="bMinus" aria-label="글자 작게">가−</button>
+    <button class="btn" id="bPlus" aria-label="글자 크게">가+</button>
+    <button class="btn" id="bNight" aria-label="밤 모드">밤</button>
+  </header>
+  <div class="mid">
+    <main id="home">
+      <div class="in">
+        <h1>세법학개론 세목별 암기노트</h1>
+        <p class="lede">2017~2026년 세무사 1차 기출 400문항을 세목별로 세어 자주 나온 쟁점만 모았습니다. 2026년 12월 15일 법령 기준입니다.</p>
+        <div id="resume"><a href="#" id="resumeA">이어 읽기</a></div>
+        <ol class="toc">
+
+        </ol>
+        <p class="howto">화면 오른쪽을 누르거나 왼쪽으로 밀면 다음 쪽, 왼쪽을 누르거나 오른쪽으로 밀면 앞쪽입니다. 장 끝에서 넘기면 다음 세목으로 이어집니다. 위의 "쟁점"을 누르면 그 장의 쟁점 목록이 나옵니다.</p>
+      </div>
+    </main>
+    <div id="reader" hidden>
+      <div id="flow">
+<section class="chap" id="c-bugase" data-slug="bugase" data-title="부가가치세법" hidden><h1 class="ct">부가가치세법</h1><h2><span class="star">★</span> 과세대상과 공급의제 (10년 전부)</h2>
+<p><strong>과세대상</strong></p>
+<ul>
+<li>재화의 공급 · 용역의 공급 · 재화의 수입</li>
+</ul>
+<p><strong>재화의 공급 아닌 것</strong></p>
+<ul>
+<li>담보 제공</li>
+<li>사업의 포괄양도 (양수인 대리납부 시 공급)</li>
+<li>조세 물납</li>
+<li>국세징수법 <strong>공매</strong>(수의계약 포함) · 민사집행법 <strong>경매</strong></li>
+<li>수용 절차에서 소유자가 대가 받고 인도</li>
+<li>신탁재산의 위탁자↔수탁자 이전</li>
+<li>손해배상금 · 지체상금 · 위약금</li>
+</ul>
+<p><strong>공급의제 6가지</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>면세사업 전용</td>
+<td>과세사업용 재화 → 면세사업</td>
+</tr>
+<tr>
+<td>승용차 전용</td>
+<td>불공제 승용차·그 유지에 사용</td>
+</tr>
+<tr>
+<td>판매목적 반출</td>
+<td>자기의 다른 사업장으로 반출</td>
+</tr>
+<tr>
+<td>개인적 공급</td>
+<td>사업자·사용인의 개인 용도</td>
+</tr>
+<tr>
+<td>사업상 증여</td>
+<td>고객·불특정 다수에게 증여</td>
+</tr>
+<tr>
+<td>폐업 시 잔존재화</td>
+<td>폐업 때 남은 재화</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>매입세액 <strong>불공제</strong> 재화: 공급의제 없음</li>
+<li>판매목적 반출만 공제 여부와 <strong>무관</strong>하게 공급</li>
+<li>판매목적 반출 제외: <strong>사업자단위과세</strong> · <strong>주사업장 총괄납부</strong></li>
+<li>총괄납부 사업자가 세금계산서 발급·신고 시: 공급</li>
+</ul>
+<p><strong>개인적 공급 제외</strong></p>
+<ul>
+<li>작업복 · 작업모 · 작업화</li>
+<li>직장 연예 · 직장 문화 관련 재화</li>
+<li>① 경조사 ② 설날·추석 ③ 창립기념일·생일</li>
+<li>묶음별 사용인 1명당 연 <strong>10만원</strong> 이하</li>
+<li><strong>10만원</strong> 초과 시 <strong>초과분만</strong> 공급</li>
+</ul>
+<p><strong>사업상 증여 제외</strong></p>
+<ul>
+<li>견본품</li>
+<li>특별재난지역 공급 물품</li>
+<li><strong>자기적립마일리지</strong>로만 전부 결제받은 재화</li>
+<li>주된 거래 대가에 포함된 증정품</li>
+</ul>
+<p><strong>용역</strong></p>
+<ul>
+<li>용역의 자가공급: 과세 안 함</li>
+<li>용역의 무상공급: 과세 안 함</li>
+<li>예외 과세: <strong>특수관계인</strong>에게 <strong>사업용 부동산 무상 임대</strong></li>
+<li>고용관계에 따른 근로 제공: 용역의 공급 아님</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제10조">부가세법 제9조~제12조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제18조">시행령 제18조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제19조의2">시행령 제19조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제20조">시행령 제20조</a></p>
+<h2><span class="star">★</span> 과세표준 <span class="yrs">17·18·19·20·21·22·23·24·26</span></h2>
+<p><strong>기본</strong></p>
+<ul>
+<li>금전 대가: 그 대가</li>
+<li>금전 외 대가: <strong>자기가 공급한</strong> 재화·용역의 시가</li>
+<li>부가세 포함 여부 불분명: 받은 금액 × <strong>100/110</strong></li>
+</ul>
+<p><strong>시가로 계산</strong></p>
+<ul>
+<li>특수관계인에게 재화를 <strong>저가</strong> 또는 <strong>무상</strong> 공급</li>
+<li>특수관계인에게 용역을 <strong>저가</strong> 공급</li>
+<li>특수관계인에게 사업용 부동산 <strong>무상 임대</strong></li>
+<li>공급의제 (판매목적 반출은 <strong>취득가액</strong>)</li>
+</ul>
+<p><strong>과세표준에 포함</strong></p>
+<ul>
+<li>할부·연불 이자</li>
+<li>운송비 · 포장비 · 보험료</li>
+<li>개별소비세 · 주세 · 교통·에너지·환경세 상당액</li>
+</ul>
+<p><strong>과세표준에 불포함</strong></p>
+<ul>
+<li>매출에누리 · 매출환입 · 매출할인</li>
+<li>도달 전 파손·훼손·멸실된 재화 가액</li>
+<li>공급과 직접 관련 없는 국고보조금·공공보조금</li>
+<li>대가 지급 지연 <strong>연체이자</strong></li>
+<li>반환 조건부 용기대금·포장비용</li>
+</ul>
+<p><strong>과세표준에서 공제 안 함</strong></p>
+<ul>
+<li>대손금 · 판매장려금 지급액 · 하자보증금</li>
+<li>판매장려금을 물품으로 지급: 사업상 증여</li>
+</ul>
+<p><strong>외화 환산</strong></p>
+<ul>
+<li>공급시기 <strong>전</strong> 환가: 환가한 금액</li>
+<li>공급시기 <strong>이후</strong> 수령·외화 보유: 공급시기의 기준환율·재정환율</li>
+</ul>
+<p><strong>산식: 공급의제(감가상각자산)</strong></p>
+<ul>
+<li>건물·구축물: 취득가액 × (1 − <strong>5%</strong> × 경과 과세기간 수)</li>
+<li>그 밖: 취득가액 × (1 − <strong>25%</strong> × 경과 과세기간 수)</li>
+<li>면세사업 일부 전용: 위 금액 × 면세공급가액/총공급가액</li>
+<li>일부 전용 비율: 전용한 날이 속한 과세기간 기준</li>
+<li>비상각자산: 시가</li>
+</ul>
+<p><strong>산식: 간주임대료</strong></p>
+<ul>
+<li>보증금 × 정기예금이자율 × 과세대상기간 일수/<strong>365</strong>(윤년 <strong>366</strong>)</li>
+<li>이자율: 계약기간 1년 정기예금이자율(기간 종료일 현재)</li>
+</ul>
+<p><strong>토지·건물 일괄공급</strong></p>
+<ul>
+<li>원칙: 실지거래가액</li>
+<li>안분 사유: 구분 불분명, 또는 안분액과 <strong>30% 이상</strong> 차이</li>
+<li>안분 순서: <strong>감정평가가액</strong> → <strong>기준시가</strong> 비율</li>
+<li><strong>30%</strong> 차이여도 실지거래가액: 다른 법령에 따라 구분</li>
+<li><strong>30%</strong> 차이여도 실지거래가액: 건물 철거 후 토지만 사용</li>
+</ul>
+<p><strong>산식: 공통사용재화 공급(겸영)</strong></p>
+<ul>
+<li>공급가액 × <strong>직전</strong> 과세기간 과세공급가액/총공급가액</li>
+<li>면적 기준 안분했던 재화: 직전 과세기간 과세사용면적/총사용면적</li>
+</ul>
+<p><strong>안분 생략(전액 과세표준)</strong></p>
+<ul>
+<li>직전 과세기간 면세공급가액 비율 <strong>5% 미만</strong></li>
+<li>단, 그 재화 공급가액 <strong>5천만원 이상</strong>이면 안분</li>
+<li>재화의 공급가액 <strong>50만원 미만</strong></li>
+<li>신규 사업으로 직전 과세기간 없음</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제29조">부가세법 제29조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제59조">시행령 제59조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제64조">시행령 제61조~제66조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제63조">시행령 제63조</a></p>
+<h2><span class="star">★</span> 영세율과 면세 (10년 중 9번)</h2>
+<p><strong>영세율 대상</strong></p>
+<ul>
+<li>수출하는 재화 (내국신용장·구매확인서 공급 포함)</li>
+<li>금지금: 내국신용장 공급이어도 제외</li>
+<li>국외에서 공급하는 용역</li>
+<li>선박·항공기 외국항행용역</li>
+<li>외화 획득 재화·용역 (외교공관 공급 등)</li>
+<li>내국신용장·구매확인서: 과세기간 종료 후 <strong>25일</strong> 내 개설·발급</li>
+<li>비거주자·외국법인 사업자: <strong>상호주의</strong></li>
+<li>영세율 사업자 = 과세사업자: 등록·신고 의무, 매입세액 공제</li>
+</ul>
+<p><strong>면세 대상</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>면세</th>
+<th>과세되는 예외</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미가공 식료품(국산·외국산)</td>
+<td></td>
+</tr>
+<tr>
+<td>비식용 미가공 농축수임산물</td>
+<td>외국산</td>
+</tr>
+<tr>
+<td>수돗물 · 연탄·무연탄</td>
+<td></td>
+</tr>
+<tr>
+<td>여성용 생리 위생용품</td>
+<td></td>
+</tr>
+<tr>
+<td>여객운송</td>
+<td>항공기·고속버스·전세버스·택시·고속철도·유람선</td>
+</tr>
+<tr>
+<td>주택·부수토지 임대</td>
+<td></td>
+</tr>
+<tr>
+<td>의료보건</td>
+<td>미용 목적 성형</td>
+</tr>
+<tr>
+<td>교육</td>
+<td>무도학원·자동차운전학원</td>
+</tr>
+<tr>
+<td>도서·신문·잡지</td>
+<td>광고</td>
+</tr>
+<tr>
+<td>금융·보험 · 토지의 공급</td>
+<td></td>
+</tr>
+<tr>
+<td>저술가·작곡가 인적용역</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>국가·지자체가 공급하는 재화·용역: 면세</li>
+<li>국가·지자체·공익단체에 <strong>무상</strong> 공급: 면세</li>
+<li>주택 부수토지 한도 <span class="tag kai">개정</span> 2024년</li>
+<li>한도: 주택 연면적과 정착면적 <strong>5배</strong> 중 넓은 면적</li>
+<li>도시지역 밖: 정착면적 <strong>10배</strong></li>
+</ul>
+<p><strong>면세 포기</strong></p>
+<ul>
+<li>대상: 영세율 적용 대상, 학술연구단체 등 공급분</li>
+<li>포기 신고일부터 <strong>3년간</strong> 면세 불가</li>
+<li><strong>3년</strong> 뒤 면세적용신고서 미제출: 계속 포기</li>
+</ul>
+<p><strong>영세율과 면세</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>영세율</th>
+<th>면세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>매출세액</td>
+<td>0</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>매입세액</td>
+<td>공제·환급</td>
+<td>불공제</td>
+</tr>
+<tr>
+<td>성격</td>
+<td>완전면세</td>
+<td>부분면세</td>
+</tr>
+</tbody>
+</table></div>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제26조">부가세법 제21조~제26조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제28조">제28조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제41조">시행령 제41조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행규칙/제21조">시행규칙 제21조</a></p>
+<h2><span class="star">★</span> 매입세액 공제와 불공제 <span class="yrs">17·18·19·20·22·23·24·25</span></h2>
+<p><strong>불공제 매입세액 8가지</strong></p>
+<ol>
+<li>세금계산서 미수취, 필요적 기재사항 누락·사실과 다름</li>
+<li>매입처별 세금계산서합계표 미제출·사실과 다름</li>
+<li>사업과 직접 관련 없는 지출</li>
+<li>개별소비세 과세 승용차 구입·임차·유지 (영업용 제외)</li>
+<li>기업업무추진비 관련</li>
+<li>면세사업 관련 (투자 포함)</li>
+<li>토지 관련</li>
+<li>사업자등록 신청 전 매입세액</li>
+</ol>
+<p><strong>토지 관련 매입세액</strong></p>
+<ul>
+<li>토지 조성</li>
+<li>토지의 자본적 지출</li>
+<li>건물 있는 토지 취득 후 철거 비용</li>
+</ul>
+<p><strong>공제되는 예외</strong></p>
+<ul>
+<li>등록 전: 과세기간 종료 후 <strong>20일</strong> 내 등록 신청</li>
+<li>효과: 그 과세기간 <strong>기산일</strong>까지 소급 공제</li>
+<li>기재사항 착오: 나머지 기재로 거래사실 확인되면 공제</li>
+<li>지연수취: 그 과세기간 <strong>확정신고기한</strong>까지 수취</li>
+<li>지연수취: 확정신고기한 다음 날부터 <strong>1년</strong> 내 수취 + 수정신고·경정청구·경정</li>
+<li>선수취: 발급일부터 <strong>6개월</strong> 내 공급시기 도래 + 경정</li>
+</ul>
+<p><strong>신용카드매출전표 등</strong></p>
+<ul>
+<li>요건: 부가세액 구분 기재 + 수령명세서 제출</li>
+<li>불가: 영수증 발급 대상 간이과세자에게 받은 것</li>
+</ul>
+<p><strong>산식: 대손세액공제</strong></p>
+<ul>
+<li>대손세액 = 대손금액(부가세 포함) × <strong>10/110</strong></li>
+<li>기한: 공급일부터 <strong>10년</strong> 지난 날이 속한 과세기간 확정신고기한까지 확정된 대손</li>
+<li>공급자: 대손 확정된 과세기간 <strong>확정신고</strong> 때 매출세액에서 차감</li>
+<li>공급받은 자: 공제받은 매입세액에서 차감</li>
+<li>회수 시: 회수한 과세기간 매출세액에 가산</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제38조">부가세법 제38조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제39조">제39조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제45조">제45조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제46조">제46조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제75조">시행령 제75조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제87조">시행령 제87조</a></p>
+<h2><span class="star">★</span> 공통매입세액 안분과 재계산 <span class="yrs">17·18·20·21·22·23·24</span></h2>
+<p><strong>산식: 안분</strong></p>
+<ul>
+<li>불공제분 = 공통매입세액 × <strong>해당</strong> 과세기간 면세공급가액/총공급가액</li>
+<li>예정신고: 예정신고기간 비율로 안분</li>
+<li>확정신고: 과세기간 전체 비율로 <strong>정산</strong></li>
+</ul>
+<p><strong>안분 생략(전액 공제)</strong></p>
+<ul>
+<li>면세공급가액 비율 <strong>5% 미만</strong></li>
+<li>단, 공통매입세액 <strong>5백만원 이상</strong>이면 안분</li>
+<li>공통매입세액 <strong>5만원 미만</strong></li>
+<li>신규 사업자가 그 과세기간에 공급한 공통사용재화</li>
+</ul>
+<p><strong>공급가액 없을 때 안분 순서</strong></p>
+<ol>
+<li>매입가액 비율</li>
+<li>예정공급가액 비율</li>
+<li>
+<p>예정사용면적 비율</p>
+</li>
+<li>
+<p>건물·구축물로 예정면적 구분 가능: <strong>예정사용면적 비율</strong> 우선</p>
+</li>
+</ol>
+<p><strong>산식: 정산(공급가액·면적 확정 시)</strong></p>
+<ul>
+<li>가산·공제 세액 = 총공통매입세액 × (1 − 확정 과세기간 면세비율) − 이미 공제한 세액</li>
+<li>면세비율: 면세공급가액/총공급가액 또는 면세사용면적/총사용면적</li>
+</ul>
+<p><strong>재계산</strong></p>
+<ul>
+<li>대상: <strong>감가상각자산</strong></li>
+<li>요건: 면세비율이 취득(직전 재계산) 과세기간과 <strong>5%p 이상</strong> 차이</li>
+<li>시기: <strong>확정신고</strong> 때만</li>
+</ul>
+<p><strong>산식: 재계산</strong></p>
+<ul>
+<li>건물·구축물: 매입세액 × (1 − <strong>5%</strong> × 경과 과세기간 수) × 증감된 면세비율</li>
+<li>그 밖: 매입세액 × (1 − <strong>25%</strong> × 경과 과세기간 수) × 증감된 면세비율</li>
+<li>면세비율 증가: 납부세액에 <strong>가산</strong></li>
+<li>면세비율 감소: 납부세액에서 <strong>공제</strong></li>
+</ul>
+<p><strong>산식: 면세→과세 전환 매입세액</strong></p>
+<ul>
+<li>전부 전환: 불공제 매입세액 × (1 − 감가율 × 경과 과세기간 수)</li>
+<li>일부 전환: 위 금액 × 과세공급가액/총공급가액</li>
+<li>감가율: 건물·구축물 <strong>5%</strong>, 그 밖 <strong>25%</strong></li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제40조">부가세법 제40조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제41조">제41조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제43조">제43조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제81조">시행령 제81조~제83조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제85조">시행령 제85조</a></p>
+<h2><span class="star">★</span> 세금계산서 <span class="yrs">17·19·20·21·22·23·26</span></h2>
+<p><strong>전자세금계산서</strong></p>
+<ul>
+<li>의무: <strong>법인</strong>사업자</li>
+<li>의무: 직전 연도 사업장별 공급가액(면세 포함) <strong>8천만원</strong> 이상 개인</li>
+<li>개인 발급 시작: 다음 해 <strong>7월 1일</strong></li>
+<li>전송: 발급일의 <strong>다음 날</strong>까지</li>
+</ul>
+<p><strong>발급 시기</strong></p>
+<ul>
+<li>원칙: 공급시기</li>
+<li>월합계: 공급일이 속한 달의 다음 달 <strong>10일</strong>까지</li>
+<li><strong>10일</strong>이 토요일·공휴일: 다음 영업일</li>
+</ul>
+<p><strong>선발급 특례(발급한 때 = 공급시기)</strong></p>
+<ul>
+<li>대가 전부·일부를 받고 그 금액에 대해 발급</li>
+<li>발급일부터 <strong>7일</strong> 내 대가 수령</li>
+<li><strong>7일</strong> 경과: 계약서에 청구시기·지급시기 기재 + 그 사이 <strong>30일</strong> 이내</li>
+<li><strong>7일</strong> 경과: 발급일이 속한 <strong>과세기간</strong> 내 공급시기 도래</li>
+</ul>
+<p><strong>매입자발행세금계산서</strong></p>
+<ul>
+<li>사유: 공급자 미발급</li>
+<li>신청: 과세기간 종료일부터 <strong>1년</strong> 내 거래사실 확인 신청</li>
+<li>금액: 거래 건당 공급대가 <strong>5만원</strong> 이상</li>
+</ul>
+<p><strong>발급의무 면제</strong></p>
+<ul>
+<li>택시 · 노점 · 행상</li>
+<li>소매업 (상대방이 요구하지 않을 때)</li>
+<li>미용 · 욕탕</li>
+<li>공급의제 (판매목적 반출은 <strong>발급</strong>)</li>
+<li>수출 재화 (내국신용장·구매확인서 거래는 <strong>발급</strong>)</li>
+<li>부동산 간주임대료</li>
+</ul>
+<p><strong>가산세(공급가액 기준)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>위반</th>
+<th>가산세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미등록·등록 지연</td>
+<td><strong>1%</strong></td>
+</tr>
+<tr>
+<td>미발급</td>
+<td><strong>2%</strong></td>
+</tr>
+<tr>
+<td>지연발급(확정신고기한까지)</td>
+<td><strong>1%</strong></td>
+</tr>
+<tr>
+<td>전자 의무자가 종이 발급</td>
+<td><strong>1%</strong></td>
+</tr>
+<tr>
+<td>다른 사업장 명의 발급</td>
+<td><strong>1%</strong></td>
+</tr>
+<tr>
+<td>가공 발급·수취</td>
+<td><strong>4%</strong> <span class="tag kai">개정</span></td>
+</tr>
+<tr>
+<td>위장(타인 명의) 발급·수취</td>
+<td><strong>2%</strong></td>
+</tr>
+<tr>
+<td>과다기재 발급·수취</td>
+<td>과다분 <strong>2%</strong></td>
+</tr>
+<tr>
+<td>전자 지연전송</td>
+<td><strong>0.3%</strong></td>
+</tr>
+<tr>
+<td>전자 미전송</td>
+<td><strong>0.5%</strong></td>
+</tr>
+<tr>
+<td>매출처별 합계표 미제출</td>
+<td><strong>0.5%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제17조">부가세법 제17조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제34조의2">제32조~제34조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제60조">제60조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제68조">시행령 제68조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제71조의2">시행령 제71조의2</a></p>
+<h2>간이과세 <span class="yrs">18·19·23·24·25·26</span></h2>
+<p><strong>기준</strong></p>
+<ul>
+<li>직전 연도 공급대가 <strong>1억 400만원</strong> 미만 개인 <span class="tag kai">개정</span> 2024년 7월</li>
+<li>부동산임대업·과세유흥장소: <strong>4,800만원</strong> 미만</li>
+<li>과세기간: <strong>1월 1일~12월 31일</strong></li>
+</ul>
+<p><strong>산식: 납부세액</strong></p>
+<ul>
+<li>납부세액 = <strong>공급대가</strong> × 업종별 부가가치율 × <strong>10%</strong></li>
+<li>수취 세액공제 = 세금계산서 등 매입 <strong>공급대가</strong> × <strong>0.5%</strong></li>
+<li>겸영 시 수취 공제: 위 금액 × 과세공급대가/총공급대가</li>
+<li>공제 합계 &gt; 납부세액: 초과분 <strong>환급 없음</strong></li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>업종</th>
+<th>부가가치율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>소매 · 재생용 재료 수집·판매 · 음식점</td>
+<td><strong>15%</strong></td>
+</tr>
+<tr>
+<td>제조 · 농임어업 · 소화물 전문 운송</td>
+<td><strong>20%</strong></td>
+</tr>
+<tr>
+<td>숙박</td>
+<td><strong>25%</strong></td>
+</tr>
+<tr>
+<td>건설 · 운수창고 · 정보통신 · 그 밖의 서비스</td>
+<td><strong>30%</strong></td>
+</tr>
+<tr>
+<td>금융보험 서비스 · 전문과학기술 · 사업시설관리·지원·임대 · 부동산 서비스 · 부동산임대</td>
+<td><strong>40%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>그 밖</strong></p>
+<ul>
+<li>납부의무 면제: 해당 과세기간 공급대가 <strong>4,800만원</strong> 미만</li>
+<li>세금계산서: 발급 원칙</li>
+<li>영수증 발급: 직전 연도 공급대가 <strong>4,800만원</strong> 미만, 신규 사업자</li>
+<li>예정부과: 직전 과세기간 납부세액의 <strong>50%</strong>, <strong>7월 25일</strong>까지</li>
+<li>예정부과 <strong>50만원</strong> 미만: 징수 안 함</li>
+<li>의제매입세액공제: 불가</li>
+</ul>
+<p><strong>배제</strong></p>
+<ul>
+<li>광업 · 제조업 (과자점 등 최종소비자 상대 업종 제외)</li>
+<li>도매업 · 상품중개업 · 부동산매매업</li>
+<li>변호사·세무사 등 전문직</li>
+<li>전기·가스·수도업 · 건설업(일부 제외)</li>
+<li>일정 규모 이상 부동산임대업</li>
+<li>간이과세 배제 사업장을 따로 보유</li>
+</ul>
+<p><strong>포기</strong></p>
+<ul>
+<li>신고: 일반과세 적용받으려는 달의 <strong>전달 말일</strong>까지</li>
+<li>제한: 그 달 1일부터 <strong>3년</strong> 되는 날이 속한 과세기간까지</li>
+<li><span class="tag kai">개정</span> 2024년: 직전 연도 공급대가 <strong>4,800만원 이상 1억 400만원 미만</strong>이면 <strong>3년</strong> 전 재적용 가능</li>
+</ul>
+<p><strong>산식: 재고매입세액(간이 → 일반)</strong></p>
+<ul>
+<li>재고품: 재고금액 × <strong>10/110</strong> × (1 − 0.5% × 110/10)</li>
+<li>감가상각자산: 취득가액 × (1 − 감가율 × 경과 과세기간 수) × <strong>10/110</strong> × (1 − 0.5% × 110/10)</li>
+<li>감가율: 건물·구축물 <strong>10%</strong>, 그 밖 <strong>50%</strong></li>
+</ul>
+<p><strong>산식: 재고납부세액(일반 → 간이)</strong></p>
+<ul>
+<li>재고품: 재고금액 × <strong>10/100</strong> × (1 − 0.5% × 110/10)</li>
+<li>감가상각자산: 취득가액 × (1 − 감가율 × 경과 과세기간 수) × <strong>10/100</strong> × (1 − 0.5% × 110/10)</li>
+<li>감가율: 건물·구축물 <strong>5%</strong>, 그 밖 <strong>25%</strong></li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제63조">부가세법 제61조~제70조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제36조">제36조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제44조">제44조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제86조">시행령 제86조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제109조">시행령 제109조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제111조">시행령 제111조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제112조">시행령 제112조</a></p>
+<h2>사업장과 사업자등록 <span class="yrs">18·19·21·22·24</span></h2>
+<p><strong>업종별 사업장</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>업종</th>
+<th>사업장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>광업</td>
+<td>광업사무소 소재지</td>
+</tr>
+<tr>
+<td>제조업</td>
+<td>최종제품 완성 장소</td>
+</tr>
+<tr>
+<td>건설·운수·부동산매매(법인)</td>
+<td>등기부상 소재지</td>
+</tr>
+<tr>
+<td>건설·운수·부동산매매(개인)</td>
+<td>업무 총괄 장소</td>
+</tr>
+<tr>
+<td>부동산임대업</td>
+<td>부동산 등기부상 소재지</td>
+</tr>
+<tr>
+<td>무인자동판매기</td>
+<td>업무 총괄 장소</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>사업장 없음: 사업자의 <strong>주소·거소</strong></li>
+<li><strong>직매장</strong>: 사업장</li>
+<li><strong>하치장</strong> · <strong>임시사업장</strong>: 사업장 아님</li>
+<li>하치장 신고: 둔 날부터 <strong>10일</strong> 내</li>
+<li>임시사업장 신고: 사업 개시일부터 <strong>10일</strong> 내</li>
+</ul>
+<p><strong>사업자등록</strong></p>
+<ul>
+<li>신청: 사업 개시일부터 <strong>20일</strong> 내</li>
+<li>개시 전 신청 가능</li>
+<li>사업자단위과세 전환: 과세기간 개시 <strong>20일 전</strong>까지 변경등록 신청</li>
+</ul>
+<p><strong>총괄납부와 사업자단위과세</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>주사업장 총괄납부</th>
+<th>사업자단위과세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>묶는 것</td>
+<td><strong>납부·환급</strong>만</td>
+<td>등록·세금계산서·신고·납부</td>
+</tr>
+<tr>
+<td>판매목적 반출</td>
+<td>공급 아님</td>
+<td>공급 아님</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>총괄납부: 신고는 <strong>사업장별</strong></li>
+<li>총괄납부 사업자가 세금계산서 발급·신고: 공급</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제6조">부가세법 제6조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제8조">제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제51조">제51조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제8조">시행령 제8조~제10조</a></p>
+<h2>신고·환급 <span class="yrs">18·19·21·25</span></h2>
+<p><strong>산식: 납부세액</strong></p>
+<ul>
+<li>납부(환급)세액 = 매출세액 − 매입세액</li>
+<li>차가감 납부세액 = 납부세액 − 공제세액 + 가산세</li>
+</ul>
+<p><strong>신고</strong></p>
+<ul>
+<li>예정신고: 예정신고기간 종료 후 <strong>25일</strong> 내 (4월 25일, 10월 25일)</li>
+<li>확정신고: 과세기간 종료 후 <strong>25일</strong> 내 (7월 25일, 1월 25일)</li>
+<li>폐업: 폐업일이 속한 달의 다음 달 <strong>25일</strong></li>
+</ul>
+<p><strong>예정고지</strong></p>
+<ul>
+<li>대상: 개인사업자</li>
+<li>대상: 직전 과세기간 공급가액 <strong>1억 5천만원</strong> 미만 법인</li>
+<li>금액: 직전 과세기간 납부세액의 <strong>50%</strong></li>
+<li><strong>50만원</strong> 미만: 징수 안 함</li>
+</ul>
+<p><strong>환급</strong></p>
+<ul>
+<li>일반환급: 확정신고기한 지난 후 <strong>30일</strong> 내</li>
+<li>조기환급: 신고기한 지난 후 <strong>15일</strong> 내</li>
+<li>조기환급 사유: 영세율 적용</li>
+<li>조기환급 사유: 사업설비 신설·취득·확장·증축</li>
+<li>조기환급 사유: 재무구조개선계획 이행 중</li>
+<li>조기환급 단위: 예정·확정, <strong>매월</strong> 또는 <strong>2개월</strong></li>
+<li>매월·2개월 단위 신고: 기간 종료일부터 <strong>25일</strong> 내</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제37조">부가세법 제37조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제48조">제48조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제49조">제49조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제59조">제59조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제107조">시행령 제107조</a></p>
+<h2>의제매입세액공제 <span class="yrs">20·24·26</span></h2>
+<p><strong>산식</strong></p>
+<ul>
+<li>의제매입세액 = 면세농산물 등 매입가액 × 공제율</li>
+<li>매입가액 한도 = 과세표준 × 한도율</li>
+<li>대상: 면세 농·축·수·임산물을 원재료로 과세 재화·용역 공급</li>
+<li>불가: 간이과세자, 면세포기로 영세율 적용받는 경우</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>사업자</th>
+<th>공제율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>과세유흥장소</td>
+<td><strong>2/102</strong></td>
+</tr>
+<tr>
+<td>음식점 개인</td>
+<td><strong>8/108</strong></td>
+</tr>
+<tr>
+<td>음식점 개인(과세표준 2억원 이하)</td>
+<td><strong>9/109</strong> (2026.12.31까지)</td>
+</tr>
+<tr>
+<td>음식점 법인</td>
+<td><strong>6/106</strong></td>
+</tr>
+<tr>
+<td>과자점·도정·제분·떡방앗간 개인</td>
+<td><strong>6/106</strong></td>
+</tr>
+<tr>
+<td>그 밖의 제조업 중 중소기업·개인</td>
+<td><strong>4/104</strong></td>
+</tr>
+<tr>
+<td>그 밖</td>
+<td><strong>2/102</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>한도율(2027.12.31까지)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>사업자</th>
+<th>과세표준</th>
+<th>한도율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>법인</td>
+<td>전부</td>
+<td><strong>50%</strong></td>
+</tr>
+<tr>
+<td>음식점 개인</td>
+<td>1억원 이하</td>
+<td><strong>75%</strong></td>
+</tr>
+<tr>
+<td>음식점 개인</td>
+<td>1억 초과 2억 이하</td>
+<td><strong>70%</strong></td>
+</tr>
+<tr>
+<td>음식점 개인</td>
+<td>2억원 초과</td>
+<td><strong>60%</strong></td>
+</tr>
+<tr>
+<td>그 밖의 개인</td>
+<td>2억원 이하</td>
+<td><strong>65%</strong></td>
+</tr>
+<tr>
+<td>그 밖의 개인</td>
+<td>2억원 초과</td>
+<td><strong>55%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>본칙 한도율: 법인 <strong>30%</strong>, 개인 <strong>50%</strong>(2억원 초과 <strong>40%</strong>)</li>
+</ul>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제42조">부가세법 제42조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제84조">시행령 제84조</a></p>
+<h2>한두 번 나온 것</h2>
+<p><strong>대리납부</strong> (20·25)</p>
+<ul>
+<li>공급자: 국내사업장 없는 비거주자·외국법인</li>
+<li>대상: 국내에서 공급받은 <strong>용역·권리</strong></li>
+<li>요건: 과세사업 <strong>외</strong> 용도(면세사업, 매입세액 불공제 용도)에 사용</li>
+<li>시기: <strong>대가를 지급하는 때</strong> 징수</li>
+<li>산식: 대리납부세액 = 지급 대가 × <strong>10%</strong></li>
+<li>산식(겸영·구분 불가): 총대가 × 지급일이 속한 과세기간 면세공급가액/총공급가액 × <strong>10%</strong></li>
+<li>사업양수인: 대가 지급한 달의 다음 달 <strong>25일</strong>까지 대리납부 가능</li>
+<li><span class="tag y27">2027</span> 시행령 제95조 보완 개정 예정</li>
+</ul>
+<p><strong>신용카드 매출세액공제</strong></p>
+<ul>
+<li>대상: 소매·음식·숙박업 등 개인사업자</li>
+<li>요건: 직전 연도 사업장 공급가액 <strong>10억원</strong> 이하</li>
+<li>대상: 영수증 발급 대상 간이과세자</li>
+<li><strong>법인</strong> 제외</li>
+<li>산식: 발급금액 × <strong>1.3%</strong>, 연 <strong>1,000만원</strong> 한도 (2026.12.31까지)</li>
+<li>본칙: <strong>1%</strong>, 연 <strong>500만원</strong></li>
+<li><span class="tag y27">2027</span> 우대 공제율 1년 연장(2026년 12월 개정)</li>
+</ul>
+<p><strong>공급시기</strong> (25)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>거래</th>
+<th>공급시기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>현금·외상·할부판매</td>
+<td>인도·이용 가능한 때</td>
+</tr>
+<tr>
+<td>장기할부·중간지급조건부·완성도기준</td>
+<td>대가의 각 부분을 받기로 한 때</td>
+</tr>
+<tr>
+<td>반환조건부·동의조건부</td>
+<td>조건 성취로 판매 확정되는 때</td>
+</tr>
+<tr>
+<td>무인판매기</td>
+<td>현금을 꺼내는 때</td>
+</tr>
+<tr>
+<td>수출</td>
+<td>선적일·기적일</td>
+</tr>
+<tr>
+<td>폐업 시 잔존재화</td>
+<td>폐업일</td>
+</tr>
+</tbody>
+</table></div>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제15조">부가세법 제15조~제17조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제46조">제46조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제52조">제52조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제28조">시행령 제28조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법시행령/제95조">시행령 제95조</a></p></section>
+      </div>
+    </div>
+    <div id="sheet"><div class="in"><h3 id="sheetH">쟁점</h3><ol id="sheetL"></ol></div></div>
+  </div>
+  <footer class="foot">
+    <button class="btn" id="bPrev" aria-label="앞쪽">‹</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="pn" id="pn">1 / 1</span>
+    <button class="btn" id="bNext" aria-label="다음 쪽">›</button>
+  </footer>
+</div>
+<script>
+{
+  const ORDER = ["bugase"];
+  const KEY = "sbgn-ebook-v1-bugase";
+  const GAP = 48;
+  const $ = (id) => document.getElementById(id);
+  const app = $("app"), home = $("home"), reader = $("reader"), flow = $("flow");
+  const sheet = $("sheet");
+  let st = {slug:null, frac:0, fs:null, mode:null};
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+
+  let cur = null, page = 0, pages = 1, step = 1;
+
+  // font size
+  const defFs = () => (window.innerWidth >= 680 ? 16 : 17);
+  const applyFs = () => document.documentElement.style.setProperty("--fs", (st.fs || defFs()) + "px");
+  applyFs();
+  // night mode
+  const applyMode = () => {
+    const h = document.documentElement;
+    h.classList.remove("day","night");
+    if (st.mode) h.classList.add(st.mode);
+  };
+  applyMode();
+  const isDark = () => getComputedStyle(document.documentElement).colorScheme.indexOf("dark") >= 0;
+
+  function layout(keepFrac) {
+    if (!cur) return;
+    const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
+    const W = flow.clientWidth;
+    const n = W >= 640 ? 2 : 1;
+    const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.columnWidth = colW + "px";
+    flow.style.columnGap = GAP + "px";
+    flow.style.columnRule = n > 1 ? "" : "none";
+    step = W + GAP;
+    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    // guard against trailing empty screen
+    while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
+    go(Math.round(frac * (pages - 1)), true);
+  }
+
+  function go(p, quiet) {
+    page = Math.max(0, Math.min(pages - 1, p));
+    flow.scrollLeft = page * step;
+    $("pn").textContent = (page + 1) + " / " + pages;
+    $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
+    st.frac = pages > 1 ? page / (pages - 1) : 0;
+    save();
+  }
+
+  function next() {
+    if (page < pages - 1) return go(page + 1);
+    const i = ORDER.indexOf(cur);
+    if (i >= 0 && i < ORDER.length - 1) { pendingFrac = 0; location.hash = ORDER[i + 1]; }
+  }
+  function prev() {
+    if (page > 0) return go(page - 1);
+    const i = ORDER.indexOf(cur);
+    if (i > 0) { pendingFrac = 1; location.hash = ORDER[i - 1]; }
+  }
+
+  let pendingFrac = null;
+  function openChapter(slug) {
+    const sec = document.getElementById("c-" + slug);
+    if (!sec) return showHome();
+    document.querySelectorAll("#flow .chap").forEach((s) => { s.hidden = s !== sec; });
+    const same = st.slug === slug;
+    cur = slug; st.slug = slug;
+    app.classList.remove("home");
+    home.hidden = true; reader.hidden = false; sheet.classList.remove("on");
+    $("ttl").textContent = sec.dataset.title;
+    let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
+    pendingFrac = null;
+    pages = 1; page = 0;
+    requestAnimationFrame(() => layout(f));
+  }
+  function showHome() {
+    cur = null;
+    app.classList.add("home");
+    reader.hidden = true; home.hidden = false; sheet.classList.remove("on");
+    $("ttl").textContent = "세법학개론 암기노트";
+    const r = $("resume");
+    if (st.slug && document.getElementById("c-" + st.slug)) {
+      const t = document.getElementById("c-" + st.slug).dataset.title;
+      $("resumeA").textContent = "이어 읽기 · " + t + " " + Math.round((st.frac || 0) * 100) + "%";
+      $("resumeA").setAttribute("href", "#" + st.slug);
+      r.classList.add("on");
+    } else r.classList.remove("on");
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    openChapter(ORDER[0]);
+  }
+  window.addEventListener("hashchange", route);
+
+  // section sheet
+  function openSheet() {
+    if (!cur) return;
+    const sec = document.getElementById("c-" + cur);
+    const L = $("sheetL"); L.textContent = "";
+    $("sheetH").textContent = sec.dataset.title + " 쟁점";
+    const base = flow.getBoundingClientRect().left;
+    sec.querySelectorAll("h2").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      const p = Math.max(0, Math.floor((x + 2) / step));
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + cur;
+      const t = document.createElement("span"); t.textContent = h.textContent;
+      const g = document.createElement("span"); g.className = "pg"; g.textContent = (p + 1) + "쪽";
+      a.append(t, g);
+      a.addEventListener("click", (e) => { e.preventDefault(); sheet.classList.remove("on"); go(p); });
+      li.append(a); L.append(li);
+    });
+    sheet.classList.add("on");
+  }
+  $("bSec").addEventListener("click", () => sheet.classList.contains("on") ? sheet.classList.remove("on") : openSheet());
+  $("bHome").addEventListener("click", () => { location.hash = "home"; });
+  $("bPrev").addEventListener("click", prev);
+  $("bNext").addEventListener("click", next);
+  $("bPlus").addEventListener("click", () => { st.fs = Math.min(26, (st.fs || defFs()) + 1); applyFs(); save(); layout(); });
+  $("bMinus").addEventListener("click", () => { st.fs = Math.max(12, (st.fs || defFs()) - 1); applyFs(); save(); layout(); });
+  $("bNight").addEventListener("click", () => {
+    st.mode = isDark() ? "day" : "night"; applyMode(); save();
+    $("bNight").textContent = isDark() ? "낮" : "밤";
+  });
+  $("bNight").textContent = isDark() ? "낮" : "밤";
+
+  // taps
+  reader.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    if (suppressClick) { suppressClick = false; return; }
+    const r = reader.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    if (x > 0.62) next(); else if (x < 0.38) prev();
+  });
+  // swipe
+  let sx = 0, sy = 0, tracking = false, suppressClick = false;
+  reader.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  reader.addEventListener("touchend", (e) => {
+    if (!tracking) return; tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 400);
+      if (dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+  // wheel
+  let wt = 0;
+  reader.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = Date.now(); if (now - wt < 350) return; wt = now;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (d > 0) next(); else if (d < 0) prev();
+  }, {passive:false});
+  // keys
+  document.addEventListener("keydown", (e) => {
+    if (!cur) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Escape") sheet.classList.remove("on");
+  });
+  // resize (fold / unfold / rotate)
+  let rt = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(st.frac));
+
+  route();
+}
+</script>
+</body>
+</html>
