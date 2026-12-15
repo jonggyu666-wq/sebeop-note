@@ -87,6 +87,6 @@ dalvik-exchange --dex --output=$W/dex/classes.dex $W/obj 2>&1 | grep -v "Picked 
 aapt package -f -M $W/AndroidManifest.xml -S $W/res -A $W/assets -I $AJ -F $W/u.apk
 (cd $W/dex && aapt add ../u.apk classes.dex >/dev/null)
 zipalign -f 4 $W/u.apk $W/a.apk
-apksigner sign --ks key.jks --ks-pass pass:sebeop1234 --min-sdk-version 26 --out out/sebeop-note.apk $W/a.apk 2>&1 | grep -v "Picked up" || true
+apksigner sign --ks key.jks --ks-pass env:KS_PASS --min-sdk-version 26 --out out/sebeop-note.apk $W/a.apk 2>&1 | grep -v "Picked up" || true
 apksigner verify --min-sdk-version 26 -v out/sebeop-note.apk 2>&1 | grep -E "^Verifies|v2"
 aapt dump badging out/sebeop-note.apk | grep -c "launchable-activity"; aapt dump xmltree out/sebeop-note.apk AndroidManifest.xml | grep -c "category.LAUNCHER"; ls -la out/sebeop-note.apk | awk '{print $5}'
