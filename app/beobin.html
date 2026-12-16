@@ -1448,6 +1448,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     run++; const my = run;
     if (NB) {
       applyVoice();
+      if (NB.bg) { const sc = document.getElementById("c-" + cur); NB.bg(true, "세법 암기노트 · " + (sc ? sc.dataset.title : "")); }
       for (let k = i; k < segs.length; k++) NB.speak(segs[k].text, my + ":" + k, k === i);
     } else if (WS) {
       WS.cancel();
@@ -1465,6 +1466,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   window.__tts = (kind, id) => {
     if (kind === "r") { loadVoices(); msg(""); return; }
+    if (kind === "q") { if (reading) stopRead(); return; }
     if (kind === "x") { msg("폰에 음성 엔진이 없습니다. 설정 → 일반 → 글자 읽어주기에서 확인하세요."); return; }
     const p = String(id).split(":"); if (+p[0] !== run || !reading) return;
     if (kind === "s") mark(+p[1]);
@@ -1481,7 +1483,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   function stopRead() {
     run++; reading = false;
-    if (NB) NB.stop(); else if (WS) WS.cancel();
+    if (NB) { NB.stop(); if (NB.bg) NB.bg(false, ""); } else if (WS) WS.cancel();
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
     $("tPlay").textContent = "▶ 이어 읽기"; $("bRead").textContent = "읽기";
   }

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-AJ=/usr/lib/android-sdk/platforms/android-23/android.jar
+AJ=${AJ:-$(pwd)/android-34.jar}  # https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar
 declare -A NAME=([gukgi]="국세기본법" [gukjing]="국세징수법" [jocheo]="조세범처벌법" [sodeuk]="소득세법" [beobin]="법인세법" [bugase]="부가가치세법" [gukjo]="국제조세조정법")
 declare -A COL=([gukgi]="#111111" [gukjing]="#1d4ed8" [jocheo]="#dc2626" [sodeuk]="#059669" [beobin]="#6d28d9" [bugase]="#0284c7" [gukjo]="#db2777")
 L="gukgi gukjing jocheo sodeuk beobin bugase gukjo"
@@ -19,11 +19,41 @@ done
 echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"app\">세법 암기노트</string>$STR</resources>" > $W/res/values/v.xml
 cat > $W/AndroidManifest.xml <<X
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="4" android:versionName="2026.12.16">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="5" android:versionName="2026.12.16b">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
 <uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
-<application android:label="@string/app" android:icon="@mipmap/ic_gukgi" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="true">$ACT</application></manifest>
+<application android:label="@string/app" android:icon="@mipmap/ic_gukgi" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="true">$ACT<service android:name=".PlayService" android:foregroundServiceType="mediaPlayback" android:exported="false"/></application></manifest>
+X
+cat > $W/src/kr/sebeop/note/PlayService.java <<'X'
+package kr.sebeop.note;
+import android.app.Notification; import android.app.NotificationChannel; import android.app.NotificationManager; import android.app.PendingIntent; import android.app.Service;
+import android.content.Intent; import android.os.Build; import android.os.IBinder; import android.os.PowerManager;
+public class PlayService extends Service {
+  PowerManager.WakeLock wl;
+  public IBinder onBind(Intent i) { return null; }
+  public int onStartCommand(Intent in, int f, int id) {
+    if (in != null && "stop".equals(in.getAction())) { Base.stopAll(); stopForeground(true); stopSelf(); return START_NOT_STICKY; }
+    try {
+      NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+      nm.createNotificationChannel(new NotificationChannel("read", "읽어 주기", NotificationManager.IMPORTANCE_LOW));
+      PendingIntent stop = PendingIntent.getService(this, 1, new Intent(this, PlayService.class).setAction("stop"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      String t = in != null && in.getStringExtra("t") != null ? in.getStringExtra("t") : "세법 암기노트";
+      Notification n = new Notification.Builder(this, "read").setSmallIcon(android.R.drawable.ic_media_play)
+        .setContentTitle(t).setContentText("읽어 주는 중").setOngoing(true)
+        .addAction(new Notification.Action.Builder(null, "멈춤", stop).build()).build();
+      if (Build.VERSION.SDK_INT >= 29) startForeground(7, n, 2); else startForeground(7, n);
+      if (wl == null) { wl = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sebeop:read"); wl.setReferenceCounted(false); }
+      wl.acquire(4 * 60 * 60 * 1000L);
+    } catch (Exception e) {}
+    return START_NOT_STICKY;
+  }
+  public void onDestroy() { try { if (wl != null && wl.isHeld()) wl.release(); } catch (Exception e) {} super.onDestroy(); }
+}
 X
 cat > $W/src/kr/sebeop/note/Base.java <<'X'
 package kr.sebeop.note;
@@ -58,7 +88,21 @@ public abstract class Base extends Activity {
     } };
     tts = (pkg == null || pkg.length() == 0) ? new TextToSpeech(this, l) : new TextToSpeech(this, l, pkg);
   }
+  static volatile Base reader;
+  static void stopAll() { Base b = reader; if (b != null) { try { b.tts.stop(); } catch (Exception e) {} b.js("q", ""); } }
   class Bridge {
+    @JavascriptInterface public void bg(final boolean on, final String title) {
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          Intent i = new Intent(Base.this, PlayService.class);
+          if (on) {
+            reader = Base.this;
+            if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+            i.putExtra("t", title); startForegroundService(i);
+          } else stopService(i);
+        } catch (Exception e) {}
+      } });
+    }
     @JavascriptInterface public boolean ready() { return ttsReady; }
     @JavascriptInterface public String engine() { return engine; }
     @JavascriptInterface public String engines() {
@@ -116,7 +160,7 @@ public abstract class Base extends Activity {
     show();
     new Thread(new Runnable() { public void run() { update(); } }).start();
   }
-  protected void onDestroy() { alive = false; try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception e) {} super.onDestroy(); }
+  protected void onDestroy() { alive = false; if (reader == this) { reader = null; try { stopService(new Intent(this, PlayService.class)); } catch (Exception e) {} } try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception e) {} super.onDestroy(); }
   void update() {
     try {
       HttpURLConnection c = (HttpURLConnection) new URL(SRC + page() + ".html").openConnection();
