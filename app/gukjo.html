@@ -212,7 +212,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   </header>
   <div id="tbar">
     <button class="btn" id="tPlay">■ 멈춤</button>
-    <span class="tg"><button class="btn" id="tR-">−</button><b id="tRv">속도 1.0</b><button class="btn" id="tR+">+</button></span>
+    <span class="tg"><button class="btn" id="tR-">−</button><b id="tRv">속도 1.0</b><button class="btn" id="tR+">+</button><button class="btn" id="tX">1.5배</button></span>
     <span class="tg"><button class="btn" id="tP-">−</button><b id="tPv">음높이 0.8</b><button class="btn" id="tP+">+</button></span>
     <button class="btn" id="tVoice">목소리</button>
     <button class="btn" id="tEng">엔진</button>
@@ -808,6 +808,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   function label() {
     $("tRv").textContent = "속도 " + ts.rate.toFixed(1);
+    $("tX").textContent = ts.rate === 1.5 ? "1배" : "1.5배";
     $("tPv").textContent = "음높이 " + ts.pitch.toFixed(2);
     const i = kvoices.indexOf(ts.voice);
     $("tVoice").textContent = "목소리 " + (kvoices.length ? (i + 1) + "/" + kvoices.length : "기본");
@@ -859,6 +860,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   $("tPlay").addEventListener("click", () => { if (reading) stopRead(); else startRead(); });
   $("tR-").addEventListener("click", () => { ts.rate = Math.max(0.6, +(ts.rate - 0.1).toFixed(1)); restart(); });
   $("tR+").addEventListener("click", () => { ts.rate = Math.min(2.5, +(ts.rate + 0.1).toFixed(1)); restart(); });
+  $("tX").addEventListener("click", () => { ts.rate = ts.rate === 1.5 ? 1 : 1.5; restart(); });
   $("tP-").addEventListener("click", () => { ts.pitch = Math.max(0.5, +(ts.pitch - 0.05).toFixed(2)); restart(); });
   $("tP+").addEventListener("click", () => { ts.pitch = Math.min(1.5, +(ts.pitch + 0.05).toFixed(2)); restart(); });
   $("tVoice").addEventListener("click", () => {
