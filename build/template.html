@@ -164,6 +164,19 @@ th{font-family:var(--sans);font-size:.92em;background:var(--band);color:var(--in
 p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
 p.law a{border-bottom:none;color:var(--mute)}
 
+/* read aloud */
+#tbar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:9;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-top:1px solid var(--rule);font-size:13px;line-height:1.2;color:var(--ink2)}
+.app.tts #tbar{display:flex}
+.app.tts .foot{display:none}
+#tbar .tg{display:inline-flex;align-items:center;gap:4px}
+#tbar .tg b{font-weight:500;min-width:5.6em;text-align:center}
+#tbar .btn{padding:8px 10px;min-width:34px}
+#tMsg{flex:1 1 100%;font-size:12px;color:var(--mute);min-height:1em}
+#flow .rdg{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+.app.tts #reader{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
 /* toc sheet */
 #sheet{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:none;z-index:5;overflow-y:auto;padding:calc(70px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left))}
 #sheet.on{display:block}
@@ -194,10 +207,19 @@ p.law a{border-bottom:none;color:var(--mute)}
     <button class="btn rd" id="bHome" aria-label="처음 화면">목차</button>
     <button class="btn rd" id="bSec" aria-label="이 장의 쟁점 목록">쟁점</button>
     <div class="ttl" id="ttl">세법학개론 암기노트</div>
+    <button class="btn rd" id="bRead" aria-label="읽어 주기">읽기</button>
     <button class="btn" id="bMinus" aria-label="글자 작게">가−</button>
     <button class="btn" id="bPlus" aria-label="글자 크게">가+</button>
     <button class="btn" id="bNight" aria-label="밤 모드">밤</button>
   </header>
+  <div id="tbar">
+    <button class="btn" id="tPlay">■ 멈춤</button>
+    <span class="tg"><button class="btn" id="tR-">−</button><b id="tRv">속도 1.0</b><button class="btn" id="tR+">+</button></span>
+    <span class="tg"><button class="btn" id="tP-">−</button><b id="tPv">음높이 0.8</b><button class="btn" id="tP+">+</button></span>
+    <button class="btn" id="tVoice">목소리</button>
+    <button class="btn" id="tEng">엔진</button>
+    <span id="tMsg"></span>
+  </div>
   <div class="mid">
     <main id="home">
       <div class="in">
@@ -471,6 +493,133 @@ p.law a{border-bottom:none;color:var(--mute)}
     rt = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(st.frac));
+
+  // ---------- read aloud
+  const TK = "sbgn-tts";
+  let ts = {rate:1, pitch:0.8, voice:"", engine:""};
+  try { ts = Object.assign(ts, JSON.parse(localStorage.getItem(TK) || "{}")); } catch(e) {}
+  const tsave = () => { try { localStorage.setItem(TK, JSON.stringify(ts)); } catch(e) {} };
+  const NB = window.NoteTTS || null, WS = window.speechSynthesis || null;
+  let segs = [], reading = false, curSeg = -1, run = 0, kvoices = [];
+  const msg = (s) => { $("tMsg").textContent = s || ""; };
+  const clean = (s, fx) => {
+    s = s.replace(/\s+/g, " ").replace(/[〔〕\[\]]/g, " ").replace(/(\d)\s*~\s*(제?\d)/g, "$1부터 $2").replace(/→/g, ", 다음, ").replace(/·/g, ", ");
+    if (fx) s = s.replace(/=/g, " 은 ").replace(/×/g, " 곱하기 ").replace(/÷|\//g, " 나누기 ").replace(/[−–-]/g, " 빼기 ").replace(/\+/g, " 더하기 ");
+    else s = s.replace(/×/g, " 곱하기 ").replace(/−/g, " 빼기 ");
+    return s.trim();
+  };
+  const own = (el) => { const c = el.cloneNode(true); c.querySelectorAll("ul,ol,.art,.yrs,.sn i").forEach((x) => x.remove()); return c.textContent; };
+  function collect() {
+    segs = [];
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const base = flow.getBoundingClientRect().left;
+    const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
+    sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
+      if (el.matches("p.law")) return;
+      if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
+      if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
+      if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, "섹션 " + parseInt(n ? n.lastChild.textContent : "0", 10) + ". " + clean(el.querySelector(".st").textContent)); }
+      if (el.matches("tr")) return add(el, clean([...el.children].map((c) => c.textContent.trim()).filter(Boolean).join(", ")));
+      if (el.matches("li")) { const par = el.parentElement, i = [...par.children].indexOf(el) + 1; return add(el, (par.tagName === "OL" && !par.closest("li") ? i + "호. " : "") + clean(own(el))); }
+      if (el.matches(".fx>div")) return add(el, clean(el.textContent, true));
+      add(el, clean(own(el)));
+    });
+  }
+  function mark(i) {
+    document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
+    curSeg = i; const s = segs[i]; if (!s) return;
+    s.el.classList.add("rdg");
+    if (s.pg !== page) go(s.pg);
+  }
+  function applyVoice() {
+    if (NB) { NB.rate(ts.rate); NB.pitch(ts.pitch); if (ts.voice) NB.voice(ts.voice); }
+  }
+  function loadVoices() {
+    kvoices = [];
+    if (NB) { try { kvoices = JSON.parse(NB.voices()).map((v) => v.n).sort(); } catch(e) {} }
+    else if (WS) kvoices = WS.getVoices().filter((v) => /^ko/i.test(v.lang)).map((v) => v.name);
+    if (!ts.voice || kvoices.indexOf(ts.voice) < 0) {
+      const male = kvoices.filter((n) => /koc|kod|male|남성|\bm\d|injoon|minsu/i.test(n) && !/female|여성/i.test(n));
+      const loc = male.filter((n) => !/network/i.test(n));
+      ts.voice = loc[0] || male[0] || ts.voice || "";
+    }
+    label();
+  }
+  function label() {
+    $("tRv").textContent = "속도 " + ts.rate.toFixed(1);
+    $("tPv").textContent = "음높이 " + ts.pitch.toFixed(2);
+    const i = kvoices.indexOf(ts.voice);
+    $("tVoice").textContent = "목소리 " + (kvoices.length ? (i + 1) + "/" + kvoices.length : "기본");
+  }
+  function speakFrom(i) {
+    run++; const my = run;
+    if (NB) {
+      applyVoice();
+      for (let k = i; k < segs.length; k++) NB.speak(segs[k].text, my + ":" + k, k === i);
+    } else if (WS) {
+      WS.cancel();
+      const v = WS.getVoices().find((x) => x.name === ts.voice);
+      const one = (k) => {
+        if (my !== run || k >= segs.length) { if (my === run) stopRead(); return; }
+        const u = new SpeechSynthesisUtterance(segs[k].text);
+        u.lang = "ko-KR"; u.rate = ts.rate; u.pitch = ts.pitch; if (v) u.voice = v;
+        u.onstart = () => { if (my === run) mark(k); };
+        u.onend = () => one(k + 1);
+        WS.speak(u);
+      };
+      one(i);
+    }
+  }
+  window.__tts = (kind, id) => {
+    if (kind === "r") { loadVoices(); msg(""); return; }
+    if (kind === "x") { msg("폰에 음성 엔진이 없습니다. 설정 → 일반 → 글자 읽어주기에서 확인하세요."); return; }
+    const p = String(id).split(":"); if (+p[0] !== run || !reading) return;
+    if (kind === "s") mark(+p[1]);
+    else if (kind === "d" && +p[1] === segs.length - 1) stopRead();
+  };
+  function startRead() {
+    if (!NB && !WS) { app.classList.add("tts", "ui"); msg("이 앱 버전에는 읽어 주기가 없습니다. 새 설치 파일을 한 번 설치해야 합니다."); return; }
+    collect(); if (!segs.length) return;
+    loadVoices();
+    let i = segs.findIndex((s) => s.pg >= page); if (i < 0) i = 0;
+    reading = true; app.classList.add("tts"); app.classList.remove("ui");
+    $("tPlay").textContent = "■ 멈춤"; $("bRead").textContent = "멈춤";
+    requestAnimationFrame(() => { layout(st.frac); collect(); let j = segs.findIndex((s) => s.pg >= page); speakFrom(j < 0 ? 0 : j); });
+  }
+  function stopRead() {
+    run++; reading = false;
+    if (NB) NB.stop(); else if (WS) WS.cancel();
+    document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
+    $("tPlay").textContent = "▶ 이어 읽기"; $("bRead").textContent = "읽기";
+  }
+  function closeRead() { stopRead(); app.classList.remove("tts"); requestAnimationFrame(() => layout(st.frac)); }
+  const restart = () => { tsave(); label(); if (reading) { const k = Math.max(0, curSeg); speakFrom(k); } };
+  $("bRead").addEventListener("click", () => { if (reading || app.classList.contains("tts")) closeRead(); else startRead(); });
+  $("tPlay").addEventListener("click", () => { if (reading) stopRead(); else startRead(); });
+  $("tR-").addEventListener("click", () => { ts.rate = Math.max(0.6, +(ts.rate - 0.1).toFixed(1)); restart(); });
+  $("tR+").addEventListener("click", () => { ts.rate = Math.min(2.5, +(ts.rate + 0.1).toFixed(1)); restart(); });
+  $("tP-").addEventListener("click", () => { ts.pitch = Math.max(0.5, +(ts.pitch - 0.05).toFixed(2)); restart(); });
+  $("tP+").addEventListener("click", () => { ts.pitch = Math.min(1.5, +(ts.pitch + 0.05).toFixed(2)); restart(); });
+  $("tVoice").addEventListener("click", () => {
+    loadVoices(); if (!kvoices.length) { msg("고를 수 있는 한국어 목소리가 없습니다."); return; }
+    ts.voice = kvoices[(kvoices.indexOf(ts.voice) + 1) % kvoices.length]; msg(ts.voice); restart();
+  });
+  $("tEng").addEventListener("click", () => {
+    if (!NB) { msg("엔진 바꾸기는 앱에서만 됩니다."); return; }
+    let es = []; try { es = JSON.parse(NB.engines()); } catch(e) {}
+    if (es.length < 2) { msg("설치된 음성 엔진이 하나뿐입니다."); return; }
+    const now = ts.engine || NB.engine(); const i = es.findIndex((e) => e.n === now);
+    const nx = es[(i + 1) % es.length]; ts.engine = nx.n; ts.voice = ""; tsave(); stopRead(); msg("엔진: " + nx.l); NB.setEngine(nx.n);
+  });
+  if (!NB) $("tEng").style.display = "none";
+  if (NB && ts.engine && ts.engine !== NB.engine()) NB.setEngine(ts.engine);
+  if (WS && !NB) WS.onvoiceschanged = loadVoices;
+  // tapping a paragraph while reading jumps there
+  flow.addEventListener("click", (e) => {
+    if (!reading) return;
+    const i = segs.findIndex((s) => s.el === e.target.closest("h2,h3,h4,h5,p,li,tr,.fx>div"));
+    if (i >= 0) { e.stopPropagation(); speakFrom(i); }
+  }, true);
 
   route();
   if (!st.seen) { app.classList.add("ui"); st.seen = 1; save(); }

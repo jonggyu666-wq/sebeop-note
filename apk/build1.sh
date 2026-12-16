@@ -19,20 +19,73 @@ done
 echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"app\">세법 암기노트</string>$STR</resources>" > $W/res/values/v.xml
 cat > $W/AndroidManifest.xml <<X
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="3" android:versionName="2026.12.15c">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="4" android:versionName="2026.12.16">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
 <uses-permission android:name="android.permission.INTERNET"/>
+<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
 <application android:label="@string/app" android:icon="@mipmap/ic_gukgi" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="true">$ACT</application></manifest>
 X
 cat > $W/src/kr/sebeop/note/Base.java <<'X'
 package kr.sebeop.note;
 import android.app.Activity; import android.content.Intent; import android.net.Uri; import android.os.Bundle;
-import android.webkit.WebView; import android.webkit.WebViewClient;
+import android.webkit.WebView; import android.webkit.WebViewClient; import android.webkit.JavascriptInterface;
+import android.speech.tts.TextToSpeech; import android.speech.tts.UtteranceProgressListener; import android.speech.tts.Voice;
+import java.util.Locale; import java.util.Set;
 import java.io.*; import java.net.HttpURLConnection; import java.net.URL; import java.util.Arrays;
 public abstract class Base extends Activity {
   static final String SRC = "https://raw.githubusercontent.com/jonggyu666-wq/sebeop-note/main/app/";
   abstract String page();
   WebView w; volatile boolean alive = true;
+  TextToSpeech tts; volatile boolean ttsReady; volatile String engine = "";
+  void js(final String kind, final String id) {
+    w.post(new Runnable() { public void run() { if (alive) w.evaluateJavascript("window.__tts&&window.__tts('" + kind + "','" + id + "')", null); } });
+  }
+  static String esc(String s) { return s == null ? "" : s.replace("\\", "").replace("\"", "").replace("'", ""); }
+  void initTts(final String pkg) {
+    ttsReady = false;
+    try { if (tts != null) tts.shutdown(); } catch (Exception e) {}
+    TextToSpeech.OnInitListener l = new TextToSpeech.OnInitListener() { public void onInit(int st) {
+      if (st != TextToSpeech.SUCCESS) { js("x", ""); return; }
+      try { tts.setLanguage(Locale.KOREA); } catch (Exception e) {}
+      tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+        public void onStart(String id) { js("s", id); }
+        public void onDone(String id) { js("d", id); }
+        public void onError(String id) { js("e", id); }
+      });
+      try { engine = tts.getDefaultEngine(); } catch (Exception e) {}
+      if (pkg != null && pkg.length() > 0) engine = pkg;
+      ttsReady = true; js("r", "");
+    } };
+    tts = (pkg == null || pkg.length() == 0) ? new TextToSpeech(this, l) : new TextToSpeech(this, l, pkg);
+  }
+  class Bridge {
+    @JavascriptInterface public boolean ready() { return ttsReady; }
+    @JavascriptInterface public String engine() { return engine; }
+    @JavascriptInterface public String engines() {
+      StringBuilder sb = new StringBuilder("[");
+      try { for (TextToSpeech.EngineInfo e : tts.getEngines()) { if (sb.length() > 1) sb.append(","); sb.append("{\"n\":\"").append(esc(e.name)).append("\",\"l\":\"").append(esc(e.label)).append("\"}"); } } catch (Exception e) {}
+      return sb.append("]").toString();
+    }
+    @JavascriptInterface public void setEngine(final String pkg) { runOnUiThread(new Runnable() { public void run() { initTts(pkg); } }); }
+    @JavascriptInterface public String voices() {
+      StringBuilder sb = new StringBuilder("[");
+      try { Set<Voice> vs = tts.getVoices(); if (vs != null) for (Voice v : vs) {
+        Locale lc = v.getLocale(); if (lc == null || !"ko".equals(lc.getLanguage())) continue;
+        if (sb.length() > 1) sb.append(",");
+        sb.append("{\"n\":\"").append(esc(v.getName())).append("\",\"net\":").append(v.isNetworkConnectionRequired()).append(",\"f\":\"").append(esc(String.valueOf(v.getFeatures()))).append("\"}");
+      } } catch (Exception e) {}
+      return sb.append("]").toString();
+    }
+    @JavascriptInterface public void voice(String name) {
+      try { for (Voice v : tts.getVoices()) if (v.getName().equals(name)) { tts.setVoice(v); return; } } catch (Exception e) {}
+    }
+    @JavascriptInterface public void rate(double r) { try { tts.setSpeechRate((float) r); } catch (Exception e) {} }
+    @JavascriptInterface public void pitch(double p) { try { tts.setPitch((float) p); } catch (Exception e) {} }
+    @JavascriptInterface public void speak(String text, String id, boolean flush) {
+      try { tts.speak(text, flush ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, id); } catch (Exception e) {}
+    }
+    @JavascriptInterface public void stop() { try { tts.stop(); } catch (Exception e) {} }
+  }
   File local() { return new File(getFilesDir(), page() + ".html"); }
   static byte[] read(InputStream in) throws IOException {
     ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; int n;
@@ -57,11 +110,13 @@ public abstract class Base extends Activity {
         return true;
       }
     });
+    w.addJavascriptInterface(new Bridge(), "NoteTTS");
+    initTts(null);
     setContentView(w);
     show();
     new Thread(new Runnable() { public void run() { update(); } }).start();
   }
-  protected void onDestroy() { alive = false; super.onDestroy(); }
+  protected void onDestroy() { alive = false; try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception e) {} super.onDestroy(); }
   void update() {
     try {
       HttpURLConnection c = (HttpURLConnection) new URL(SRC + page() + ".html").openConnection();
