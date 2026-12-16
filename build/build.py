@@ -28,28 +28,50 @@ def pre(text):
         if (LIST.match(line) and prev.strip() and not LIST.match(prev)
                 and not prev.startswith((">", "|", " ", "\t"))):
             out.append("")
+        if re.match(r"^>\s*\(\d+\)", line) and prev.startswith(">") and prev.strip() != ">":
+            out.append(">")
         out.append(line)
         prev = line
     return "\n".join(out)
 
 
+def _h2(m, n=[0]):
+    n[0] += 1
+    body = m.group(1).strip()
+    star = ""
+    if body.startswith("★"):
+        star = '<span class="star">★</span>'; body = body[1:].strip()
+    yrs = ""
+    y = re.search(r"\s*\(([^()]*)\)$", body)
+    if y:
+        body = body[:y.start()]
+        v = y.group(1)
+        yrs = f'<span class="yrs">({v} 기출)</span>' if re.fullmatch(r"(?:\d\d[·・])*\d\d", v) else f'<span class="yrs">({v})</span>'
+    return f'<h2><span class="sn"><i>SECTION</i>{n[0]:02d}</span><span class="st">{body}</span>{star}{yrs}</h2>'
+
+
+def _fx(m):
+    rows = [re.sub(r"^산식:\s*", "", r).strip() for r in m.group(1).split("\n") if r.strip()]
+    return '<div class="fx">' + "".join(f"<div>{r}</div>" for r in rows) + "</div>"
+
+
 def post(h):
     h = re.sub(r"<h1>.*?</h1>\s*", "", h, count=1)
-    # year lists in headings
-    h = re.sub(r"(<h2>)(.*?)(\s*)\(((?:\d\d[·・])*\d\d)\)(.*?)(</h2>)",
-               lambda m: f'{m.group(1)}{m.group(2)}{m.group(5)} <span class="yrs">{m.group(4)}</span>{m.group(6)}', h)
+    _h2.__defaults__[0][0] = 0
+    h = re.sub(r"<h2>(.*?)</h2>", _h2, h)
+    h = re.sub(r"(<h[345]>.*?)\s*\(((?:\d\d[·・])*\d\d)\)(.*?</h[345]>)",
+               r'\1 <span class="yrs">(\2 기출)</span>\3', h)
     h = h.replace("〔개정〕", '<span class="tag kai">개정</span>')
     h = h.replace("〔2027〕", '<span class="tag y27">2027</span>')
     h = h.replace("〔2026 개정〕", '<span class="tag kai">2026 개정</span>')
     h = h.replace("〔2024 개정〕", '<span class="tag kai">2024 개정</span>')
-    h = re.sub(r"<h2>★\s*", '<h2><span class="star">★</span> ', h)
     h = re.sub(r"<p>근거: ", '<p class="law">근거 ', h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(헷갈리는 짝)</strong>",
-               r'<blockquote class="pair"><p><strong>\1</strong>', h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(왜[^<]*)</strong>",
-               r'<blockquote class="why"><p><strong>\1</strong>', h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(입법취지|특가법 가중)</strong>",
-               r'<blockquote class="why"><p><strong>\1</strong>', h)
+    h = re.sub(r"<p>(산식:.*?)</p>", _fx, h, flags=re.S)
+    h = re.sub(r"</div>\s*<div class=\"fx\">", "", h)
+    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고)</strong>\s*</p>",
+               r'<blockquote class="case"><div class="lb">\1</div>', h)
+    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고)</strong>\s*",
+               r'<blockquote class="case"><div class="lb">\1</div><p>', h)
     h = h.replace("<blockquote>", '<blockquote class="why">')
     h = h.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
     h = re.sub(r"<table>", '<div class="tw"><table>', h)

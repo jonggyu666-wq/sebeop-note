@@ -11,31 +11,31 @@
 <style>
 :root{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
   --fs:17px; --lh:1.8; --gut:rgba(0,0,0,.09);
   color-scheme: light;
 }
 html[data-theme="dark"]{
   --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
-  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
   --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
 }
 @media (prefers-color-scheme: dark){
   html:not([data-theme]){
     --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
-  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
   --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
   }
 }
 html.day{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
 }
 html.night{
   --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
-  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
   --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
 }
 *{box-sizing:border-box}
@@ -89,7 +89,7 @@ body{
   padding:calc(40px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 #rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--mute);letter-spacing:.04em;white-space:nowrap;pointer-events:none}
-#rh{top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 24px}
+#rh{padding-left:max(24px,env(safe-area-inset-left)) !important;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:left;font-style:italic;border-bottom:0;overflow:hidden;text-overflow:ellipsis;padding:0 24px}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:6em;margin-left:-3em;text-align:center;font-variant-numeric:tabular-nums}
 #foL{left:50%}#foR{display:none}
 #reader.two #foL{left:25%}#reader.two #foR{display:block;left:75%}
@@ -100,32 +100,53 @@ body{
   height:100%;overflow:hidden;position:relative;
   column-fill:auto;column-gap:56px;
 }
-#flow .chap h1.ct{font-size:1.5em;line-height:1.3;margin:0 0 .6em;color:var(--ink)}
-#flow h2{font-size:1.12em;line-height:1.45;margin:1.5em 0 .6em;padding-top:.5em;border-top:1px solid var(--ink);break-after:avoid;word-break:keep-all}
-#flow h2:first-of-type{margin-top:.6em}
-#flow p{margin:.45em 0}
+@counter-style circ{system:fixed;symbols:"①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳";suffix:" "}
+@counter-style hcirc{system:fixed;symbols:"㉠" "㉡" "㉢" "㉣" "㉤" "㉥" "㉦" "㉧" "㉨" "㉩" "㉪" "㉫" "㉬" "㉭";suffix:" "}
+#flow{--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#flow .chap h1.ct{font-family:var(--sans);margin:0 0 1em;padding:1.1em .9em .9em;background:var(--band);border-bottom:3px solid var(--accent);
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:var(--ink);word-break:keep-all}
+#flow h1.ct .pt{font-size:.8em;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+#flow h1.ct .cn{font-size:1.45em;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:.1em}
+#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.7em 0 .8em;padding:0;background:var(--band);border-bottom:1px solid var(--line);
+  display:flex;align-items:stretch;gap:.6em;break-after:avoid;word-break:keep-all}
+#flow h2:first-of-type{margin-top:.4em}
+#flow h2 .sn{flex:none;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1em;font-weight:700;font-variant-numeric:tabular-nums}
+#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.42em;letter-spacing:.08em;font-weight:700;opacity:.9}
+#flow h2 .st{flex:1;min-width:0;padding:.35em 0;font-weight:700;color:var(--ink)}
+#flow h2 .star{align-self:center;color:var(--accent)}
+#flow h2 .yrs{align-self:center;padding-right:.6em}
+#flow h3{font-family:var(--sans);font-size:1.02em;line-height:1.45;margin:1.3em 0 .45em;color:var(--accent);font-weight:700;break-after:avoid;word-break:keep-all}
+#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .5em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h5{font-family:var(--sans);font-size:.95em;line-height:1.45;margin:.8em 0 .3em 1em;color:var(--ink);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow p{margin:.4em 0;text-indent:1em}
 #flow p,#flow li{text-align:justify;word-break:normal;line-break:strict}
-#flow p.law{text-align:left;word-break:keep-all}
-#flow ul,#flow ol{margin:.35em 0;padding-left:1.25em}
-#flow li{margin:.2em 0}
-#flow li>ul,#flow li>ol{margin:.15em 0}
-#flow strong{color:var(--ink);font-weight:700}
+#flow p.law{text-align:left;word-break:keep-all;text-indent:0}
+#flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
+#flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
+#flow ol ul{list-style:hcirc;margin:.15em 0;padding-left:1.5em}
+#flow ul{margin:.4em 0;padding-left:1.3em}
+#flow li{margin:.22em 0;line-height:1.7}
+#flow li p{text-indent:0;margin:.15em 0}
+#flow strong{color:var(--accent);font-weight:inherit}
+#flow h3 strong,#flow h4 strong,#flow h5 strong{font-weight:inherit}
 #flow a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
-.yrs{font-weight:400;font-size:.72em;color:var(--mute);white-space:nowrap;letter-spacing:.02em}
+.yrs{font-family:var(--sans);font-weight:400;font-size:.68em;color:var(--ink2);white-space:nowrap}
 .star{color:var(--star)}
-.tag{display:inline-block;font-size:.72em;line-height:1.4;padding:0 .45em;border-radius:4px;font-weight:700;vertical-align:.1em;border:1px solid currentColor}
+.tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-blockquote{margin:.7em 0;padding:.55em .8em;background:var(--box);border-left:3px solid var(--mute);border-radius:0 6px 6px 0;break-inside:avoid;font-size:.95em}
-blockquote p{margin:.2em 0}
-blockquote.pair{border-left-color:var(--ink2)}
-blockquote.why{border-left-color:var(--ink2)}
-.tw{margin:.6em 0;break-inside:avoid}
-table{font-family:"Noto Sans KR",sans-serif;width:100%;border-collapse:collapse;font-size:.86em;line-height:1.5;table-layout:auto}
-th,td{border-bottom:1px solid var(--rule);padding:.35em .4em;text-align:left;vertical-align:top}
-th{color:var(--ink2);font-weight:700;border-bottom:2px solid var(--rule)}
-p.law{font-size:.78em;color:var(--mute);line-height:1.6;margin-top:.6em}
-p.law a{border-bottom:none}
+.fx{font-family:var(--sans);font-size:.88em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx strong{color:var(--accent)}
+blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
+blockquote p{margin:.35em 0}
+blockquote .lb{position:absolute;top:-.75em;left:0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+.tw{margin:.7em 0 .9em;break-inside:avoid}
+table{font-family:var(--sans);width:100%;border-collapse:collapse;font-size:.84em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
+th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
+td+td,th+th{border-left:1px solid var(--line)}
+th{background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
+p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
+p.law a{border-bottom:none;color:var(--mute)}
 
 /* toc sheet */
 #sheet{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:none;z-index:5;overflow-y:auto;padding:calc(70px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left))}
@@ -238,7 +259,7 @@ p.law a{border-bottom:none}
     page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, quiet);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
-    $("foL").textContent = a; $("foR").textContent = b > a ? b : "";
+    $("foL").textContent = "– " + a + " –"; $("foR").textContent = b > a ? "– " + b + " –" : "";
     $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
     $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
     st.frac = pages > 1 ? page / (pages - 1) : 0;
@@ -319,7 +340,7 @@ p.law a{border-bottom:none}
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + cur;
-      const t = document.createElement("span"); t.textContent = h.textContent;
+      const t = document.createElement("span"); t.textContent = (h.querySelector(".sn") ? h.querySelector(".sn").lastChild.textContent + "  " : "") + (h.querySelector(".st") || h).textContent;
       const g = document.createElement("span"); g.className = "pg"; g.textContent = (c + 1) + "쪽";
       a.append(t, g);
       a.addEventListener("click", (e) => { e.preventDefault(); sheet.classList.remove("on"); app.classList.remove("ui"); go(p, true); });

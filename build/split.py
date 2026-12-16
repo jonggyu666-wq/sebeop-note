@@ -44,8 +44,8 @@ tpl = (ROOT / "build" / "template.html").read_text(encoding="utf-8")
 for f in sorted((ROOT / "src").glob("0[1-7]-*.md")):
     title, slug, sub = META[f.stem]
     body = post(markdown.markdown(pre(strip(f.read_text(encoding="utf-8"))), extensions=["tables"]))
-    sec = (f'<section class="chap" id="c-{slug}" data-slug="{slug}" data-title="{html.escape(title)}" hidden>'
-           f'<h1 class="ct">{html.escape(title)}</h1>{body}</section>')
+    sec = (f'<section class="chap" id="c-{slug}" data-slug="{slug}" data-title="Part {int(f.stem[:2])} {html.escape(title)}" hidden>'
+           f'<h1 class="ct"><span class="pt">Part {int(f.stem[:2])}</span><span class="cn">{html.escape(title)}</span></h1>{body}</section>')
     full = f"세법학개론 암기노트 · {title}"
     out = tpl.replace("%%TOC%%", "").replace("%%SECTIONS%%", sec).replace("%%ORDER%%", json.dumps([slug]))
     out = out.replace("<title>세법학개론 암기노트</title>", f"<title>{full}</title>")

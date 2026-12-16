@@ -8,31 +8,31 @@
 <style>
 :root{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
   --fs:17px; --lh:1.8; --gut:rgba(0,0,0,.09);
   color-scheme: light;
 }
 html[data-theme="dark"]{
   --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
-  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
   --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
 }
 @media (prefers-color-scheme: dark){
   html:not([data-theme]){
     --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
-  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
   --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
   }
 }
 html.day{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#f3f3f3; --accent:#1e40af; --star:#111111;
+  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
 }
 html.night{
   --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
-  --rule:#2a2a2a; --box:#1a1a1a; --accent:#93b4ff; --star:#ededed;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
   --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
 }
 *{box-sizing:border-box}
@@ -86,7 +86,7 @@ body{
   padding:calc(40px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 #rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--mute);letter-spacing:.04em;white-space:nowrap;pointer-events:none}
-#rh{top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 24px}
+#rh{padding-left:max(24px,env(safe-area-inset-left)) !important;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:left;font-style:italic;border-bottom:0;overflow:hidden;text-overflow:ellipsis;padding:0 24px}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:6em;margin-left:-3em;text-align:center;font-variant-numeric:tabular-nums}
 #foL{left:50%}#foR{display:none}
 #reader.two #foL{left:25%}#reader.two #foR{display:block;left:75%}
@@ -97,32 +97,53 @@ body{
   height:100%;overflow:hidden;position:relative;
   column-fill:auto;column-gap:56px;
 }
-#flow .chap h1.ct{font-size:1.5em;line-height:1.3;margin:0 0 .6em;color:var(--ink)}
-#flow h2{font-size:1.12em;line-height:1.45;margin:1.5em 0 .6em;padding-top:.5em;border-top:1px solid var(--ink);break-after:avoid;word-break:keep-all}
-#flow h2:first-of-type{margin-top:.6em}
-#flow p{margin:.45em 0}
+@counter-style circ{system:fixed;symbols:"①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳";suffix:" "}
+@counter-style hcirc{system:fixed;symbols:"㉠" "㉡" "㉢" "㉣" "㉤" "㉥" "㉦" "㉧" "㉨" "㉩" "㉪" "㉫" "㉬" "㉭";suffix:" "}
+#flow{--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#flow .chap h1.ct{font-family:var(--sans);margin:0 0 1em;padding:1.1em .9em .9em;background:var(--band);border-bottom:3px solid var(--accent);
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:var(--ink);word-break:keep-all}
+#flow h1.ct .pt{font-size:.8em;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+#flow h1.ct .cn{font-size:1.45em;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:.1em}
+#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.7em 0 .8em;padding:0;background:var(--band);border-bottom:1px solid var(--line);
+  display:flex;align-items:stretch;gap:.6em;break-after:avoid;word-break:keep-all}
+#flow h2:first-of-type{margin-top:.4em}
+#flow h2 .sn{flex:none;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1em;font-weight:700;font-variant-numeric:tabular-nums}
+#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.42em;letter-spacing:.08em;font-weight:700;opacity:.9}
+#flow h2 .st{flex:1;min-width:0;padding:.35em 0;font-weight:700;color:var(--ink)}
+#flow h2 .star{align-self:center;color:var(--accent)}
+#flow h2 .yrs{align-self:center;padding-right:.6em}
+#flow h3{font-family:var(--sans);font-size:1.02em;line-height:1.45;margin:1.3em 0 .45em;color:var(--accent);font-weight:700;break-after:avoid;word-break:keep-all}
+#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .5em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h5{font-family:var(--sans);font-size:.95em;line-height:1.45;margin:.8em 0 .3em 1em;color:var(--ink);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow p{margin:.4em 0;text-indent:1em}
 #flow p,#flow li{text-align:justify;word-break:normal;line-break:strict}
-#flow p.law{text-align:left;word-break:keep-all}
-#flow ul,#flow ol{margin:.35em 0;padding-left:1.25em}
-#flow li{margin:.2em 0}
-#flow li>ul,#flow li>ol{margin:.15em 0}
-#flow strong{color:var(--ink);font-weight:700}
+#flow p.law{text-align:left;word-break:keep-all;text-indent:0}
+#flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
+#flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
+#flow ol ul{list-style:hcirc;margin:.15em 0;padding-left:1.5em}
+#flow ul{margin:.4em 0;padding-left:1.3em}
+#flow li{margin:.22em 0;line-height:1.7}
+#flow li p{text-indent:0;margin:.15em 0}
+#flow strong{color:var(--accent);font-weight:inherit}
+#flow h3 strong,#flow h4 strong,#flow h5 strong{font-weight:inherit}
 #flow a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
-.yrs{font-weight:400;font-size:.72em;color:var(--mute);white-space:nowrap;letter-spacing:.02em}
+.yrs{font-family:var(--sans);font-weight:400;font-size:.68em;color:var(--ink2);white-space:nowrap}
 .star{color:var(--star)}
-.tag{display:inline-block;font-size:.72em;line-height:1.4;padding:0 .45em;border-radius:4px;font-weight:700;vertical-align:.1em;border:1px solid currentColor}
+.tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-blockquote{margin:.7em 0;padding:.55em .8em;background:var(--box);border-left:3px solid var(--mute);border-radius:0 6px 6px 0;break-inside:avoid;font-size:.95em}
-blockquote p{margin:.2em 0}
-blockquote.pair{border-left-color:var(--ink2)}
-blockquote.why{border-left-color:var(--ink2)}
-.tw{margin:.6em 0;break-inside:avoid}
-table{font-family:"Noto Sans KR",sans-serif;width:100%;border-collapse:collapse;font-size:.86em;line-height:1.5;table-layout:auto}
-th,td{border-bottom:1px solid var(--rule);padding:.35em .4em;text-align:left;vertical-align:top}
-th{color:var(--ink2);font-weight:700;border-bottom:2px solid var(--rule)}
-p.law{font-size:.78em;color:var(--mute);line-height:1.6;margin-top:.6em}
-p.law a{border-bottom:none}
+.fx{font-family:var(--sans);font-size:.88em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx strong{color:var(--accent)}
+blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
+blockquote p{margin:.35em 0}
+blockquote .lb{position:absolute;top:-.75em;left:0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+.tw{margin:.7em 0 .9em;break-inside:avoid}
+table{font-family:var(--sans);width:100%;border-collapse:collapse;font-size:.84em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
+th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
+td+td,th+th{border-left:1px solid var(--line)}
+th{background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
+p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
+p.law a{border-bottom:none;color:var(--mute)}
 
 /* toc sheet */
 #sheet{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:none;z-index:5;overflow-y:auto;padding:calc(70px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left))}
@@ -174,66 +195,66 @@ p.law a{border-bottom:none}
     <div id="reader" hidden>
       <div id="rh"></div><div id="gut"></div><div class="fo" id="foL"></div><div class="fo" id="foR"></div>
       <div id="flow">
-<section class="chap" id="c-gukjo" data-slug="gukjo" data-title="국제조세조정법" hidden><h1 class="ct">국제조세조정법</h1><h2><span class="star">★</span> 제2조 국외특수관계인 <span class="yrs">18·19·20·22·24·26</span></h2>
-<ul>
-<li>국외특수관계인은 거주자·내국법인 또는 국내사업장과 특수관계에 있는 비거주자·외국법인을 말한다.</li>
-<li>거래 당사자 중 어느 한쪽이 다른 쪽의 의결권 있는 주식의 <strong>50퍼센트 이상</strong>을 직접 또는 간접으로 소유하고 있는 경우 그 거래 당사자 간의 관계는 특수관계로 한다.</li>
-<li>거래 당사자 간에 자본의 출자관계, 재화·용역의 거래관계, 금전의 대차관계 등에 따라 소득을 조정할 만한 공통의 이해관계가 있고 거래 당사자 중 어느 한쪽이 다른 쪽의 사업 방침을 실질적으로 결정할 수 있는 경우 그 거래 당사자 간의 관계는 특수관계로 한다.</li>
-</ul>
-<h2><span class="star">★</span> 제4조 부당행위계산 부인과의 관계 <span class="yrs">18·19·20·22·24·26</span></h2>
-<ul>
-<li>이 법은 국세와 지방세에 관하여 규정하는 다른 법률보다 우선하여 적용한다.</li>
-<li>국제거래에 대해서는 소득세법 제41조와 법인세법 제52조(부당행위계산의 부인)를 <strong>적용하지 아니한다</strong>.</li>
-<li>다만 시행령으로 정하는 자산의 증여 등에 대해서는 부당행위계산의 부인을 적용한다.</li>
-</ul>
+<section class="chap" id="c-gukjo" data-slug="gukjo" data-title="Part 7 국제조세조정법" hidden><h1 class="ct"><span class="pt">Part 7</span><span class="cn">국제조세조정법</span></h1><h2><span class="sn"><i>SECTION</i>01</span><span class="st">제2조 국외특수관계인</span><span class="star">★</span><span class="yrs">(18·19·20·22·24·26 기출)</span></h2>
+<h3>1. 국외특수관계인</h3>
+<p>국외특수관계인은 거주자·내국법인 또는 국내사업장과 특수관계에 있는 비거주자·외국법인을 말한다.</p>
+<h3>2. 특수관계</h3>
+<p>거래 당사자 간의 관계가 다음의 어느 하나에 해당하는 경우 그 관계는 특수관계로 한다.</p>
+<ol>
+<li>거래 당사자 중 어느 한쪽이 다른 쪽의 의결권 있는 주식의 <strong>50퍼센트 이상</strong>을 직접 또는 간접으로 소유하고 있는 경우</li>
+<li>거래 당사자 간에 자본의 출자관계, 재화·용역의 거래관계, 금전의 대차관계 등에 따라 소득을 조정할 만한 공통의 이해관계가 있고 거래 당사자 중 어느 한쪽이 다른 쪽의 사업 방침을 실질적으로 결정할 수 있는 경우</li>
+</ol>
+<h2><span class="sn"><i>SECTION</i>02</span><span class="st">제4조 부당행위계산 부인과의 관계</span><span class="star">★</span><span class="yrs">(18·19·20·22·24·26 기출)</span></h2>
+<h3>1. 다른 법률과의 관계</h3>
+<p>이 법은 국세와 지방세에 관하여 규정하는 다른 법률보다 우선하여 적용한다.</p>
+<h3>2. 부당행위계산 부인의 적용 배제</h3>
+<p>국제거래에 대해서는 소득세법 제41조와 법인세법 제52조(부당행위계산의 부인)를 <strong>적용하지 아니한다</strong>.</p>
+<p>다만 시행령으로 정하는 자산의 증여 등에 대해서는 부당행위계산의 부인을 적용한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제4조">국조법 제4조</a></p>
-<h2><span class="star">★</span> 제7~8조 이전가격과 정상가격 <span class="yrs">18·19·20·22·24·26</span></h2>
-<p><strong>정상가격에 의한 결정 및 경정</strong></p>
-<ul>
-<li>과세당국은 거주자와 국외특수관계인 간의 국제거래에서 그 거래가격이 정상가격보다 낮거나 높은 경우에는 정상가격을 기준으로 거주자의 과세표준 및 세액을 결정하거나 경정할 수 있다.</li>
-<li>과세당국은 국제거래가 상업적으로 합리적인 거래가 아닌 것으로 판단하고 그 거래에 기초하여 정상가격을 산출하는 것이 현저히 곤란한 경우에는 그 거래를 없는 것으로 보거나 합리적인 방법에 따라 새로운 거래로 <strong>재구성</strong>하여 정상가격을 산출할 수 있다.</li>
-</ul>
-<p><strong>정상가격 산출방법</strong></p>
-<ul>
-<li>
+<h2><span class="sn"><i>SECTION</i>03</span><span class="st">제7~8조 이전가격과 정상가격</span><span class="star">★</span><span class="yrs">(18·19·20·22·24·26 기출)</span></h2>
+<h3>1. 정상가격에 의한 결정 및 경정</h3>
+<p>과세당국은 거주자와 국외특수관계인 간의 국제거래에서 그 거래가격이 정상가격보다 낮거나 높은 경우에는 정상가격을 기준으로 거주자의 과세표준 및 세액을 결정하거나 경정할 수 있다.</p>
+<p>과세당국은 국제거래가 상업적으로 합리적인 거래가 아닌 것으로 판단하고 그 거래에 기초하여 정상가격을 산출하는 것이 현저히 곤란한 경우에는 그 거래를 없는 것으로 보거나 합리적인 방법에 따라 새로운 거래로 <strong>재구성</strong>하여 정상가격을 산출할 수 있다.</p>
+<h3>2. 정상가격 산출방법</h3>
 <p>정상가격은 국외특수관계인이 아닌 자와의 통상적인 거래에서 적용되거나 적용될 것으로 판단되는 거래조건을 고려하여 다음 방법 중 <strong>가장 합리적인 방법</strong>으로 계산한 가격으로 한다.</p>
-</li>
-<li>
-<p>비교가능 제3자 가격방법: 유사한 거래 상황에서 특수관계가 없는 독립된 사업자 간의 거래가격을 정상가격으로 보는 방법</p>
-</li>
+<ol>
+<li>비교가능 제3자 가격방법: 유사한 거래 상황에서 특수관계가 없는 독립된 사업자 간의 거래가격을 정상가격으로 보는 방법</li>
 <li>재판매가격방법: 구매자가 특수관계가 없는 자에게 판매하는 가격에서 그 구매자가 판매자로서 얻는 통상의 이윤을 뺀 가격을 정상가격으로 보는 방법</li>
 <li>원가가산방법: 자산의 제조·판매나 용역의 제공 과정에서 발생한 원가에 통상의 이윤을 더한 가격을 정상가격으로 보는 방법</li>
 <li>거래순이익률방법: 특수관계가 없는 자 간의 거래에서 실현된 통상의 거래순이익률을 기초로 산출한 거래가격을 정상가격으로 보는 방법</li>
 <li>이익분할방법: 거래 당사자 양쪽이 함께 실현한 거래순이익을 상대적 공헌도에 따라 배부하고 그 배부된 이익을 기초로 산출한 거래가격을 정상가격으로 보는 방법</li>
-<li>
-<p>그 밖에 합리적이라고 인정되는 방법</p>
-</li>
-<li>
-<p>제1호부터 제5호까지의 방법 사이에는 우선순위가 없다.</p>
-</li>
-<li>제6호의 방법은 제1호부터 제5호까지의 방법으로 정상가격을 산출할 수 없는 경우에만 적용한다.</li>
-</ul>
+<li>그 밖에 합리적이라고 인정되는 방법</li>
+</ol>
+<p>제6호의 방법은 제1호부터 제5호까지의 방법으로 정상가격을 산출할 수 없는 경우에만 적용한다.</p>
+<blockquote class="case"><div class="lb">참고</div>
+<p>(1) 제1호부터 제5호까지의 방법 사이에는 우선순위가 없다.</p>
+</blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제7조">국조법 제7조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제8조">제8조</a></p>
-<h2><span class="star">★</span> 제13조 소득처분 <span class="yrs">18·19·20·22·24·26</span></h2>
-<ul>
-<li>정상가격에 의한 과세조정에 따라 내국법인의 익금에 산입된 금액이 국외특수관계인으로부터 내국법인에 반환된 것임이 확인되지 아니하는 경우에는 그 금액은 국외특수관계인에 대한 <strong>배당</strong>으로 처분하거나 <strong>출자</strong>로 조정한다.</li>
-<li>반환 여부는 이전소득금액 반환 확인서를 다음 날부터 <strong>90일</strong> 이내에 과세당국에 제출하였는지로 확인한다.</li>
-<li>① 내국법인이 과세표준 및 세액을 신고한 경우: 신고한 날</li>
-<li>② 과세당국이 과세표준 및 세액을 결정하거나 경정한 경우: 임시유보 처분 통지서를 받은 날</li>
-<li>국외특수관계인이 내국법인이 출자한 법인이면 그 국외특수관계인에 대한 <strong>출자</strong>의 증가로 조정하고 그 밖의 경우에는 그 국외특수관계인에게 귀속되는 <strong>배당</strong>으로 처분한다.</li>
-</ul>
+<h2><span class="sn"><i>SECTION</i>04</span><span class="st">제13조 소득처분</span><span class="star">★</span><span class="yrs">(18·19·20·22·24·26 기출)</span></h2>
+<h3>1. 반환이 확인되지 아니한 금액의 처분</h3>
+<p>정상가격에 의한 과세조정에 따라 내국법인의 익금에 산입된 금액이 국외특수관계인으로부터 내국법인에 반환된 것임이 확인되지 아니하는 경우에는 그 금액은 국외특수관계인에 대한 <strong>배당</strong>으로 처분하거나 <strong>출자</strong>로 조정한다.</p>
+<p>국외특수관계인이 내국법인이 출자한 법인이면 그 국외특수관계인에 대한 <strong>출자</strong>의 증가로 조정하고 그 밖의 경우에는 그 국외특수관계인에게 귀속되는 <strong>배당</strong>으로 처분한다.</p>
+<h3>2. 반환 확인</h3>
+<p>반환 여부는 이전소득금액 반환 확인서를 다음 날부터 <strong>90일</strong> 이내에 과세당국에 제출하였는지로 확인한다.</p>
+<ol>
+<li>내국법인이 과세표준 및 세액을 신고한 경우: 신고한 날</li>
+<li>과세당국이 과세표준 및 세액을 결정하거나 경정한 경우: 임시유보 처분 통지서를 받은 날</li>
+</ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제13조">국조법 제13조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제22조">시행령 제22조</a></p>
-<h2><span class="star">★</span> 제14조 사전승인(APA) <span class="yrs">18·19·20·22·24·26</span></h2>
-<ul>
-<li>거주자는 일정 기간의 과세연도에 대하여 일정한 정상가격 산출방법을 적용하려는 경우에는 그 기간의 과세연도 중 최초의 과세연도 개시일의 <strong>전날까지</strong> 국세청장에게 사전승인을 신청할 수 있다.</li>
-<li>국세청장은 체약상대국의 권한 있는 당국과의 <strong>상호합의절차</strong>를 거쳐 합의하였을 때에는 정상가격 산출방법을 사전승인할 수 있다.</li>
-<li>다만 시행령으로 정하는 경우에는 상호합의절차를 거치지 아니하고 사전승인(<strong>일방적 사전승인</strong>)할 수 있다.</li>
-<li>국세청장은 거주자가 승인신청 대상 기간 전의 과세연도에 대하여 소급하여 적용해 줄 것을 사전승인 신청과 동시에 신청하는 경우 <strong>국세부과의 제척기간</strong>이 지나지 아니한 범위에서 소급하여 적용하도록 승인할 수 있다.</li>
-<li>일방적 사전승인의 경우에는 <strong>경정청구기한(5년)</strong>이 지나지 아니한 범위에서 소급하여 적용하도록 승인할 수 있다.</li>
-<li>거주자는 정상가격 산출방법이 승인된 경우 산출된 정상가격 및 그 산출 과정 등이 포함된 보고서를 매년 과세기간 또는 사업연도 종료일이 속하는 달의 말일부터 <strong>12개월</strong> 이내에 국세청장에게 제출하여야 한다.</li>
-</ul>
+<h2><span class="sn"><i>SECTION</i>05</span><span class="st">제14조 사전승인(APA)</span><span class="star">★</span><span class="yrs">(18·19·20·22·24·26 기출)</span></h2>
+<h3>1. 신청</h3>
+<p>거주자는 일정 기간의 과세연도에 대하여 일정한 정상가격 산출방법을 적용하려는 경우에는 그 기간의 과세연도 중 최초의 과세연도 개시일의 <strong>전날까지</strong> 국세청장에게 사전승인을 신청할 수 있다.</p>
+<h3>2. 승인</h3>
+<p>국세청장은 체약상대국의 권한 있는 당국과의 <strong>상호합의절차</strong>를 거쳐 합의하였을 때에는 정상가격 산출방법을 사전승인할 수 있다.</p>
+<p>다만 시행령으로 정하는 경우에는 상호합의절차를 거치지 아니하고 사전승인(<strong>일방적 사전승인</strong>)할 수 있다.</p>
+<h3>3. 소급 적용</h3>
+<p>국세청장은 거주자가 승인신청 대상 기간 전의 과세연도에 대하여 소급하여 적용해 줄 것을 사전승인 신청과 동시에 신청하는 경우 <strong>국세부과의 제척기간</strong>이 지나지 아니한 범위에서 소급하여 적용하도록 승인할 수 있다.</p>
+<p>일방적 사전승인의 경우에는 <strong>경정청구기한(5년)</strong>이 지나지 아니한 범위에서 소급하여 적용하도록 승인할 수 있다.</p>
+<h3>4. 보고서 제출</h3>
+<p>거주자는 정상가격 산출방법이 승인된 경우 산출된 정상가격 및 그 산출 과정 등이 포함된 보고서를 매년 과세기간 또는 사업연도 종료일이 속하는 달의 말일부터 <strong>12개월</strong> 이내에 국세청장에게 제출하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제14조">국조법 제14조</a></p>
-<h2>제16조 국제거래 자료 제출 <span class="yrs">17·18·21·24</span></h2>
+<h2><span class="sn"><i>SECTION</i>06</span><span class="st">제16조 국제거래 자료 제출</span><span class="yrs">(17·18·21·24 기출)</span></h2>
+<h3>1. 제출 자료와 기한</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -260,185 +281,151 @@ p.law a{border-bottom:none}
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li>제출기한은 과세기간 또는 사업연도 종료일이 속하는 달의 <strong>말일</strong>부터 계산한다.</li>
-<li>관할 세무서장은 납세의무자가 부득이한 사유로 기한까지 제출할 수 없는 경우로서 신청을 받은 경우에는 <strong>1년</strong>의 범위에서 그 제출기한의 연장을 승인할 수 있다.</li>
-<li>과세당국은 정상가격을 적용하기 위하여 필요한 거래가격 산정방법 등의 관련 자료를 제출할 것을 납세의무자에게 요구할 수 있다.</li>
-<li>자료 제출을 요구받은 납세의무자는 그 요구를 받은 날부터 <strong>60일</strong> 이내에 해당 자료를 제출하여야 한다.</li>
-<li>다만 부득이한 사유로 제출기한의 연장을 신청하는 경우에는 과세당국은 <strong>60일</strong>의 범위에서 <strong>한 차례만</strong> 그 제출기한의 연장을 승인할 수 있다.</li>
-</ul>
+<p>제출기한은 과세기간 또는 사업연도 종료일이 속하는 달의 <strong>말일</strong>부터 계산한다.</p>
+<p>관할 세무서장은 납세의무자가 부득이한 사유로 기한까지 제출할 수 없는 경우로서 신청을 받은 경우에는 <strong>1년</strong>의 범위에서 그 제출기한의 연장을 승인할 수 있다.</p>
+<h3>2. 과세당국의 자료 제출 요구</h3>
+<p>과세당국은 정상가격을 적용하기 위하여 필요한 거래가격 산정방법 등의 관련 자료를 제출할 것을 납세의무자에게 요구할 수 있다.</p>
+<p>자료 제출을 요구받은 납세의무자는 그 요구를 받은 날부터 <strong>60일</strong> 이내에 해당 자료를 제출하여야 한다.</p>
+<p>다만 부득이한 사유로 제출기한의 연장을 신청하는 경우에는 과세당국은 <strong>60일</strong>의 범위에서 <strong>한 차례만</strong> 그 제출기한의 연장을 승인할 수 있다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제16조">국조법 제16조</a></p>
-<h2>제22조 과소자본세제 <span class="yrs">20·23·25</span></h2>
-<ul>
-<li>내국법인(외국법인의 국내사업장을 포함한다)의 차입금 중 국외지배주주 관련 차입금을 합한 금액이 그 국외지배주주가 출자한 출자금액의 <strong>2배</strong>(금융업 <strong>6배</strong>)를 초과하는 경우에는 그 초과분에 대한 지급이자 및 할인료는 그 내국법인의 <strong>손금에 산입하지 아니한다</strong>.</li>
-<li>손금에 산입하지 아니한 금액은 <strong>배당</strong> 또는 <strong>기타사외유출</strong>로 처분된 것으로 본다.</li>
-<li>내국법인이 차입한 금액의 규모 및 차입 조건이 특수관계가 없는 자 간의 통상적인 차입 규모 및 차입 조건과 같거나 유사한 것임을 증명하는 경우 그 차입금에 대한 이자등에 대해서는 적용하지 아니한다.</li>
-</ul>
-<p><strong>대상 차입금</strong></p>
-<ul>
+<h2><span class="sn"><i>SECTION</i>07</span><span class="st">제22조 과소자본세제</span><span class="yrs">(20·23·25 기출)</span></h2>
+<h3>1. 손금불산입</h3>
+<p>내국법인(외국법인의 국내사업장을 포함한다)의 차입금 중 국외지배주주 관련 차입금을 합한 금액이 그 국외지배주주가 출자한 출자금액의 <strong>2배</strong>(금융업 <strong>6배</strong>)를 초과하는 경우에는 그 초과분에 대한 지급이자 및 할인료는 그 내국법인의 <strong>손금에 산입하지 아니한다</strong>.</p>
+<p>손금에 산입하지 아니한 금액은 <strong>배당</strong> 또는 <strong>기타사외유출</strong>로 처분된 것으로 본다.</p>
+<p>내국법인이 차입한 금액의 규모 및 차입 조건이 특수관계가 없는 자 간의 통상적인 차입 규모 및 차입 조건과 같거나 유사한 것임을 증명하는 경우 그 차입금에 대한 이자등에 대해서는 적용하지 아니한다.</p>
+<h3>2. 대상 차입금</h3>
+<p>국외지배주주 관련 차입금은 다음의 금액을 합한 금액으로 한다.</p>
+<ol>
 <li>국외지배주주로부터 차입한 금액</li>
 <li>국외지배주주의 특수관계인으로부터 차입한 금액</li>
 <li>국외지배주주의 <strong>지급보증</strong>(담보의 제공 등 실질적으로 지급을 보증하는 경우를 포함한다)에 의하여 제3자로부터 차입한 금액</li>
-</ul>
-<p><strong>산식: 과소자본</strong></p>
-<ul>
-<li>초과차입금 적수 = 국외지배주주등 차입금 적수 − 출자금액 적수 × 배수</li>
-<li>손금불산입액 = 초과차입금 적수 × 각 차입금의 이자율</li>
-<li>출자금액 = Max(자산의 합계 − 부채의 합계, 납입자본금) × 국외지배주주의 납입자본금비율</li>
-<li>납입자본금 = 자본금 + 주식발행액면초과액·감자차익 − 주식할인발행차금·감자차손</li>
-<li>서로 다른 이자율이 적용되는 이자등이 함께 있는 경우에는 <strong>높은 이자율</strong>이 적용되는 것부터 먼저 손금에 산입하지 아니한다.</li>
-<li>이자율이 같은 경우에는 <strong>차입시기가 늦은</strong> 차입금의 이자등부터 먼저 손금에 산입하지 아니한다.</li>
-</ul>
+</ol>
+<h3>3. 손금불산입액의 계산</h3>
+<div class="fx"><div>초과차입금 적수 = 국외지배주주등 차입금 적수 − 출자금액 적수 × 배수</div><div>손금불산입액 = 초과차입금 적수 × 각 차입금의 이자율</div><div>출자금액 = Max(자산의 합계 − 부채의 합계, 납입자본금) × 국외지배주주의 납입자본금비율</div><div>납입자본금 = 자본금 + 주식발행액면초과액·감자차익 − 주식할인발행차금·감자차손</div></div>
+<p>서로 다른 이자율이 적용되는 이자등이 함께 있는 경우에는 <strong>높은 이자율</strong>이 적용되는 것부터 먼저 손금에 산입하지 아니한다.</p>
+<p>이자율이 같은 경우에는 <strong>차입시기가 늦은</strong> 차입금의 이자등부터 먼저 손금에 산입하지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제22조">국조법 제22조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제48조">시행령 제48조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제50조">시행령 제50조</a></p>
-<h2>제24·26조 소득 대비 과다이자 <span class="yrs">20·23·25</span></h2>
-<ul>
-<li>내국법인이 국외특수관계인으로부터 차입한 금액에 대한 순이자비용이 조정소득금액의 <strong>30퍼센트</strong>를 초과하는 경우에는 그 초과하는 금액은 손금에 산입하지 아니한다.</li>
-<li>손금에 산입하지 아니한 금액은 <strong>기타사외유출</strong>로 처분된 것으로 본다.</li>
-<li>금융업 및 이와 유사한 업종을 하는 내국법인에는 적용하지 아니한다.</li>
-</ul>
-<p><strong>산식: 과다이자</strong></p>
-<ul>
-<li>손금불산입액 = 순이자비용 − 조정소득금액 × <strong>30%</strong></li>
-<li>순이자비용 = 국외특수관계인에게 지급한 이자등 − 국외특수관계인으로부터 받은 이자수익</li>
-<li>조정소득금액 = <strong>감가상각비</strong>와 <strong>순이자비용</strong>을 빼기 전 소득금액</li>
-</ul>
-<p><strong>적용 순서</strong></p>
-<ul>
-<li>과소자본세제(제22조)와 소득 대비 과다이자(제24조)가 동시에 적용되는 경우에는 그 중 손금에 산입하지 아니하는 금액이 <strong>크게 계산되는 것 하나만</strong> 적용한다.</li>
-<li>그 금액이 같은 경우에는 <strong>제22조(과소자본세제)</strong>를 적용한다.</li>
-</ul>
+<h2><span class="sn"><i>SECTION</i>08</span><span class="st">제24·26조 소득 대비 과다이자</span><span class="yrs">(20·23·25 기출)</span></h2>
+<h3>1. 손금불산입</h3>
+<p>내국법인이 국외특수관계인으로부터 차입한 금액에 대한 순이자비용이 조정소득금액의 <strong>30퍼센트</strong>를 초과하는 경우에는 그 초과하는 금액은 손금에 산입하지 아니한다.</p>
+<p>손금에 산입하지 아니한 금액은 <strong>기타사외유출</strong>로 처분된 것으로 본다.</p>
+<p>금융업 및 이와 유사한 업종을 하는 내국법인에는 적용하지 아니한다.</p>
+<h3>2. 손금불산입액의 계산</h3>
+<div class="fx"><div>손금불산입액 = 순이자비용 − 조정소득금액 × <strong>30%</strong></div><div>순이자비용 = 국외특수관계인에게 지급한 이자등 − 국외특수관계인으로부터 받은 이자수익</div><div>조정소득금액 = <strong>감가상각비</strong>와 <strong>순이자비용</strong>을 빼기 전 소득금액</div></div>
+<h3>3. 적용 순서</h3>
+<p>과소자본세제(제22조)와 소득 대비 과다이자(제24조)가 동시에 적용되는 경우에는 그 중 손금에 산입하지 아니하는 금액이 <strong>크게 계산되는 것 하나만</strong> 적용한다.</p>
+<p>그 금액이 같은 경우에는 <strong>제22조(과소자본세제)</strong>를 적용한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제24조">국조법 제24조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제26조">제26조</a></p>
-<h2>제27~31조 특정외국법인 유보소득 배당간주(CFC) <span class="yrs">17·26</span></h2>
-<ul>
-<li>특정외국법인에 대하여 내국인이 출자한 경우에는 특정외국법인의 각 사업연도 말 현재 배당 가능한 유보소득 중 내국인에게 귀속될 금액은 내국인이 배당받은 것으로 본다.</li>
-</ul>
-<p><strong>특정외국법인(다음 요건을 모두 충족하는 외국법인)</strong></p>
-<ul>
+<h2><span class="sn"><i>SECTION</i>09</span><span class="st">제27~31조 특정외국법인 유보소득 배당간주(CFC)</span><span class="yrs">(17·26 기출)</span></h2>
+<h3>1. 배당간주</h3>
+<p>특정외국법인에 대하여 내국인이 출자한 경우에는 특정외국법인의 각 사업연도 말 현재 배당 가능한 유보소득 중 내국인에게 귀속될 금액은 내국인이 배당받은 것으로 본다.</p>
+<h3>2. 특정외국법인</h3>
+<p>특정외국법인은 다음 요건을 모두 충족하는 외국법인으로 한다.</p>
+<ol>
 <li>본점, 주사무소 또는 실질적 관리장소를 둔 국가 또는 지역에서의 실제부담세액이 실제발생소득에 <strong>법인세 최고세율의 70퍼센트</strong>를 곱한 금액 이하일 것</li>
-<li>2026년: 25% × 70% = <strong>17.5%</strong></li>
 <li>해당 법인에 출자한 내국인과 <strong>특수관계</strong>에 있을 것</li>
-<li><span class="tag y27">2027</span> 2027.1.1 이후 개시 사업연도: 실효세율 <strong>15% 미만</strong>(시행령)</li>
-</ul>
-<p><strong>적용받는 내국인</strong></p>
-<ul>
-<li>특정외국법인의 각 사업연도 말 현재 발행주식의 총수 또는 출자총액의 <strong>10퍼센트 이상</strong>을 직접 또는 간접으로 보유한 자로 한다.</li>
-<li>10퍼센트를 판단하는 경우에는 내국인의 특수관계인이 <strong>직접 보유하는</strong> 발행주식 또는 출자지분을 포함한다.</li>
-</ul>
-<p><strong>적용 배제</strong></p>
-<ul>
+</ol>
+<div class="fx"><div>2026년: 25% × 70% = <strong>17.5%</strong></div></div>
+<p><span class="tag y27">2027</span> 2027.1.1 이후 개시 사업연도: 실효세율 <strong>15% 미만</strong>(시행령)</p>
+<h3>3. 적용받는 내국인</h3>
+<p>적용받는 내국인은 특정외국법인의 각 사업연도 말 현재 발행주식의 총수 또는 출자총액의 <strong>10퍼센트 이상</strong>을 직접 또는 간접으로 보유한 자로 한다.</p>
+<p>10퍼센트를 판단하는 경우에는 내국인의 특수관계인이 <strong>직접 보유하는</strong> 발행주식 또는 출자지분을 포함한다.</p>
+<h3>4. 적용 배제</h3>
+<h4>(1) 적용하지 아니하는 경우</h4>
+<p>다음의 어느 하나에 해당하는 경우에는 배당간주를 적용하지 아니한다.</p>
+<ol>
 <li>특정외국법인의 각 사업연도 말 현재 실제발생소득이 <strong>2억원</strong> 이하인 경우</li>
 <li>특정외국법인이 소재한 국가 또는 지역에 사업을 위하여 필요한 사무소, 점포, 공장 등의 <strong>고정된 시설</strong>을 가지고 있고 그 법인이 스스로 사업을 관리하거나 지배 또는 운영을 하며 그 국가 또는 지역에서 주로 사업을 하는 경우</li>
 <li>주식의 보유를 주된 사업으로 하는 <strong>해외지주회사</strong>가 모든 자회사의 주식을 그 자회사의 배당기준일 현재 <strong>6개월</strong> 이상 계속하여 보유하는 등의 요건을 갖춘 경우</li>
-</ul>
-<p><strong>배제의 예외(다시 적용하는 경우)</strong></p>
-<ul>
-<li>고정된 시설 요건으로 적용받지 아니하는 특정외국법인의 경우에도 다음 중 하나에 해당하면 배당간주를 적용한다.</li>
+</ol>
+<h4>(2) 배제의 예외(다시 적용하는 경우)</h4>
+<p>고정된 시설 요건으로 적용받지 아니하는 특정외국법인의 경우에도 다음 중 하나에 해당하면 배당간주를 적용한다.</p>
+<ol>
 <li>도매업 · 금융 및 보험업 · 부동산업 · 전문, 과학 및 기술 서비스업 · 사업시설관리, 사업지원 및 임대서비스업을 하는 특정외국법인으로서 시행령으로 정하는 요건에 해당하는 법인</li>
 <li>주식 또는 채권의 보유를 주된 사업으로 하는 법인</li>
 <li>지식재산권의 제공을 주된 사업으로 하는 법인</li>
 <li>선박·항공기·장비의 임대를 주된 사업으로 하는 법인</li>
 <li>투자신탁 또는 기금에 대한 투자를 주된 사업으로 하는 법인</li>
-<li>위 행위에서 발생하는 소득(수동소득)이 시행령으로 정하는 기준을 갖춘 경우에는 <strong>해당 소득에 대하여</strong> 배당간주를 적용한다.</li>
-</ul>
-<p><strong>산식: 배당간주금액</strong></p>
-<ul>
-<li>배당간주금액 = 배당 가능한 유보소득 × 해당 내국인의 특정외국법인 주식 보유비율</li>
-<li>수동소득에 대하여만 적용하는 경우: 위 금액 × (수동소득 합계 − 시행령으로 정하는 금액)/총수입금액</li>
-<li>배당간주금액은 특정외국법인의 해당 사업연도 종료일의 다음 날부터 <strong>60일</strong>이 되는 날이 속하는 내국인의 과세연도의 익금 또는 배당소득에 산입한다.</li>
-</ul>
+</ol>
+<p>위 행위에서 발생하는 소득(수동소득)이 시행령으로 정하는 기준을 갖춘 경우에는 <strong>해당 소득에 대하여</strong> 배당간주를 적용한다.</p>
+<h3>5. 배당간주금액</h3>
+<div class="fx"><div>배당간주금액 = 배당 가능한 유보소득 × 해당 내국인의 특정외국법인 주식 보유비율</div><div>수동소득에 대하여만 적용하는 경우: 위 금액 × (수동소득 합계 − 시행령으로 정하는 금액)/총수입금액</div></div>
+<p>배당간주금액은 특정외국법인의 해당 사업연도 종료일의 다음 날부터 <strong>60일</strong>이 되는 날이 속하는 내국인의 과세연도의 익금 또는 배당소득에 산입한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제27조">국조법 제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제28조">제28조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제29조">제29조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제30조">제30조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제31조">제31조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률시행령/제64조">시행령 제64조</a></p>
-<h2>제36조 조세정보 교환 <span class="yrs">17·18·21·24</span></h2>
-<ul>
-<li>우리나라의 권한 있는 당국은 조세의 부과와 징수, 조세 불복에 대한 심리 및 형사 소추 등을 위하여 필요한 조세정보를 다른 법률에 어긋나지 아니하는 범위에서 획득하여 체약상대국과 교환할 수 있다.</li>
-<li>우리나라의 권한 있는 당국은 체약상대국의 권한 있는 당국이 조세조약에 따라 금융정보를 요청하는 경우 금융실명법 제4조에도 불구하고 금융정보의 제공을 금융회사등의 특정 점포에 요구할 수 있다.</li>
-<li>이 경우 그 금융회사등에 종사하는 사람은 요구받은 금융정보를 제공하여야 한다.</li>
-</ul>
+<h2><span class="sn"><i>SECTION</i>10</span><span class="st">제36조 조세정보 교환</span><span class="yrs">(17·18·21·24 기출)</span></h2>
+<h3>1. 조세정보의 교환</h3>
+<p>우리나라의 권한 있는 당국은 조세의 부과와 징수, 조세 불복에 대한 심리 및 형사 소추 등을 위하여 필요한 조세정보를 다른 법률에 어긋나지 아니하는 범위에서 획득하여 체약상대국과 교환할 수 있다.</p>
+<h3>2. 금융정보의 제공 요구</h3>
+<p>우리나라의 권한 있는 당국은 체약상대국의 권한 있는 당국이 조세조약에 따라 금융정보를 요청하는 경우 금융실명법 제4조에도 불구하고 금융정보의 제공을 금융회사등의 특정 점포에 요구할 수 있다.</p>
+<p>이 경우 그 금융회사등에 종사하는 사람은 요구받은 금융정보를 제공하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제36조">국조법 제36조</a></p>
-<h2>제42~51조 상호합의 <span class="yrs">19·23</span></h2>
-<p><strong>개시 신청</strong></p>
-<ul>
+<h2><span class="sn"><i>SECTION</i>11</span><span class="st">제42~51조 상호합의</span><span class="yrs">(19·23 기출)</span></h2>
+<h3>1. 개시 신청</h3>
+<p>거주자 또는 내국법인 등은 다음의 구분에 따라 상호합의절차의 개시를 신청할 수 있다.</p>
+<ol>
 <li>조세조약의 적용 및 해석에 관하여 체약상대국과 협의할 필요성이 있는 경우에는 <strong>재정경제부장관</strong>에게 상호합의절차의 개시를 신청할 수 있다.</li>
 <li>체약상대국의 과세당국으로부터 조세조약의 규정에 부합하지 아니하는 과세처분을 받았거나 받을 우려가 있는 경우에는 <strong>국세청장</strong>에게 신청할 수 있다.</li>
 <li>조세조약에 따라 우리나라와 체약상대국 간에 조세조정이 필요한 경우에는 <strong>국세청장</strong>에게 신청할 수 있다.</li>
-<li>재정경제부장관이나 국세청장은 신청을 받으면 체약상대국의 권한 있는 당국에 상호합의절차 개시를 요청하여야 한다. 다만 다음의 경우는 제외한다.</li>
-<li>① 국내 또는 국외에서 법원의 확정판결이 있는 경우</li>
-<li>② 조세조약상 신청 자격이 없는 자가 신청한 경우</li>
-<li>③ 납세자가 조세 회피를 목적으로 상호합의절차를 이용하려고 하는 사실이 인정되는 경우</li>
-<li>④ 과세 사실을 안 날부터 <strong>3년</strong>이 지나 신청한 경우</li>
-</ul>
-<p><strong>종료일</strong></p>
-<ul>
-<li>상호합의절차의 종료일은 우리나라와 체약상대국의 권한 있는 당국 간에 문서로 합의가 이루어진 날로 한다.</li>
-<li>상호합의가 이루어지지 아니한 경우에는 개시일의 다음 날부터 <strong>5년</strong>이 되는 날을 종료일로 한다.</li>
-<li>상호합의절차를 계속 진행하기로 합의하는 경우에도 종료일은 개시일의 다음 날부터 <strong>8년</strong>을 초과할 수 없다.</li>
-<li>상호합의절차 진행 중 법원의 확정판결이 있는 경우에는 그 <strong>확정판결일</strong>을 종료일로 한다.</li>
-</ul>
-<p><strong>특례</strong></p>
-<ul>
-<li>관할 세무서장은 납부의 고지 또는 독촉을 받은 후 상호합의절차가 개시된 경우에는 개시일부터 종료일까지 납부기한등의 연장 또는 압류·매각의 유예를 할 수 있다.</li>
-<li>이 특례는 <strong>체약상대국이</strong> 상호합의절차의 진행 중에 납부기한등의 연장 또는 압류·매각의 유예를 허용하는 경우에만 적용한다.</li>
-<li>상호합의절차가 개시된 경우에는 상호합의절차 종료일의 다음 날부터 <strong>1년</strong>의 기간과 국세기본법에 따른 부과제척기간 중 <strong>나중에 도래하는 기간</strong>의 만료일 후에는 국세를 부과할 수 없다.</li>
-</ul>
+</ol>
+<p>재정경제부장관이나 국세청장은 신청을 받으면 체약상대국의 권한 있는 당국에 상호합의절차 개시를 요청하여야 한다. 다만 다음의 경우는 제외한다.</p>
+<ol>
+<li>국내 또는 국외에서 법원의 확정판결이 있는 경우</li>
+<li>조세조약상 신청 자격이 없는 자가 신청한 경우</li>
+<li>납세자가 조세 회피를 목적으로 상호합의절차를 이용하려고 하는 사실이 인정되는 경우</li>
+<li>과세 사실을 안 날부터 <strong>3년</strong>이 지나 신청한 경우</li>
+</ol>
+<h3>2. 종료일</h3>
+<p>상호합의절차의 종료일은 우리나라와 체약상대국의 권한 있는 당국 간에 문서로 합의가 이루어진 날로 한다.</p>
+<p>상호합의가 이루어지지 아니한 경우에는 개시일의 다음 날부터 <strong>5년</strong>이 되는 날을 종료일로 한다.</p>
+<p>상호합의절차를 계속 진행하기로 합의하는 경우에도 종료일은 개시일의 다음 날부터 <strong>8년</strong>을 초과할 수 없다.</p>
+<p>상호합의절차 진행 중 법원의 확정판결이 있는 경우에는 그 <strong>확정판결일</strong>을 종료일로 한다.</p>
+<h3>3. 특례</h3>
+<h4>(1) 납부기한등의 연장과 압류·매각의 유예</h4>
+<p>관할 세무서장은 납부의 고지 또는 독촉을 받은 후 상호합의절차가 개시된 경우에는 개시일부터 종료일까지 납부기한등의 연장 또는 압류·매각의 유예를 할 수 있다.</p>
+<p>이 특례는 <strong>체약상대국이</strong> 상호합의절차의 진행 중에 납부기한등의 연장 또는 압류·매각의 유예를 허용하는 경우에만 적용한다.</p>
+<h4>(2) 부과제척기간</h4>
+<p>상호합의절차가 개시된 경우에는 상호합의절차 종료일의 다음 날부터 <strong>1년</strong>의 기간과 국세기본법에 따른 부과제척기간 중 <strong>나중에 도래하는 기간</strong>의 만료일 후에는 국세를 부과할 수 없다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제42조">국조법 제42조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제46조">제46조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제49조">제49조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제51조">제51조</a></p>
-<h2>제53·56조 해외금융계좌 신고 <span class="yrs">17·18·21·24</span></h2>
-<ul>
-<li>해외금융계좌를 보유한 거주자 및 내국법인 중에서 해당 연도의 <strong>매월 말일</strong> 중 어느 하루의 해외금융계좌 잔액(계좌가 여러 개인 경우에는 각 계좌 잔액을 합산한 금액)이 <strong>5억원</strong>을 초과하는 자는 해외금융계좌정보를 다음 연도 <strong>6월 1일부터 30일까지</strong> 납세지 관할 세무서장에게 신고하여야 한다.</li>
-<li>
+<h2><span class="sn"><i>SECTION</i>12</span><span class="st">제53·56조 해외금융계좌 신고</span><span class="yrs">(17·18·21·24 기출)</span></h2>
+<h3>1. 신고의무</h3>
+<p>해외금융계좌를 보유한 거주자 및 내국법인 중에서 해당 연도의 <strong>매월 말일</strong> 중 어느 하루의 해외금융계좌 잔액(계좌가 여러 개인 경우에는 각 계좌 잔액을 합산한 금액)이 <strong>5억원</strong>을 초과하는 자는 해외금융계좌정보를 다음 연도 <strong>6월 1일부터 30일까지</strong> 납세지 관할 세무서장에게 신고하여야 한다.</p>
 <p>해외금융계좌에는 가상자산의 거래를 위하여 해외에 개설한 계좌를 포함한다.</p>
-</li>
-<li>
+<h3>2. 신고의무 위반금액의 출처 소명</h3>
 <p>과세당국은 계좌신고의무자가 신고기한까지 신고하지 아니하거나 과소 신고한 경우에는 신고의무 위반금액의 출처에 대하여 소명을 요구할 수 있다.</p>
-</li>
-<li>소명을 요구받은 계좌신고의무자는 그 요구를 받은 날부터 <strong>90일</strong> 이내에 소명을 하여야 한다.</li>
-</ul>
+<p>소명을 요구받은 계좌신고의무자는 그 요구를 받은 날부터 <strong>90일</strong> 이내에 소명을 하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제53조">국조법 제53조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제56조">제56조</a></p>
-<h2>제62~83조 글로벌 최저한세 <span class="yrs">25</span></h2>
-<p><strong>적용 대상</strong></p>
-<ul>
-<li>직전 <strong>4개</strong> 사업연도 중 <strong>2개</strong> 이상 사업연도의 다국적기업그룹 최종모기업 연결재무제표상 매출액이 각각 <strong>7억 5천만 유로</strong> 이상인 다국적기업그룹의 구성기업에 대하여 적용한다.</li>
-<li>정부기업 · 국제기구 · 비영리기구 · 연금펀드는 제외기업으로 보아 적용하지 아니한다.</li>
-<li>최종모기업인 투자펀드 또는 부동산투자기구도 제외기업으로 보아 적용하지 아니한다.</li>
-<li>최저한세율은 <strong>15퍼센트</strong>로 한다.</li>
-</ul>
-<p><strong>산식: 추가세액(국가별)</strong></p>
-<ul>
-<li>실효세율 = 조정대상조세의 합계액 ÷ 순글로벌최저한세소득금액</li>
-<li>추가세액비율 = <strong>15%</strong> − 실효세율 (음수이면 0)</li>
-<li>초과이익 = 순글로벌최저한세소득금액 − 실질기반제외소득금액</li>
-<li>실질기반제외소득금액 = <strong>인건비</strong> 관련 제외금액 + <strong>유형자산 장부가액</strong> 관련 제외금액</li>
-<li>추가세액 = 추가세액비율 × 초과이익 + 당기추가세액가산액 − 적격소재국추가세액</li>
-<li>구성기업의 추가세액 = 국가별 추가세액 × 그 구성기업의 글로벌최저한세소득/그 국가 구성기업의 글로벌최저한세소득 합계</li>
-<li>모기업의 추가세액배분액 = 저율과세구성기업의 추가세액 × 모기업의 소득산입비율</li>
-</ul>
-<p><strong>과세 규칙</strong></p>
-<ul>
-<li>소득산입규칙(IIR): 저율과세구성기업의 추가세액에 대해서는 추가세액배분액을 <strong>모기업</strong>에 과세하는 소득산입규칙을 우선 적용한다.</li>
-<li>소득산입보완규칙(UTPR): 저율과세구성기업의 추가세액 중 적격소득산입규칙이 적용되지 아니하는 금액에 대해서는 추가세액배분액을 다국적기업그룹의 <strong>구성기업들</strong>에 과세하는 소득산입보완규칙을 적용한다.</li>
-<li><span class="tag kai">개정</span> 2025년 12월 내국추가세액: 국내 저율과세구성기업은 내국추가세액을 해당 국내구성기업에 배분한 후의 금액(내국추가세액배분액)을 납부하여야 한다.</li>
-<li>내국추가세액 = 내국추가세액비율 × 국내 초과이익 + 당기내국추가세액가산액</li>
-</ul>
-<p><strong>신고</strong></p>
-<ul>
-<li>국내구성기업은 각 사업연도의 글로벌최저한세정보신고서를 해당 사업연도 종료일부터 <strong>15개월</strong>(최초적용연도의 경우에는 <strong>18개월</strong>)이 되는 날과 <strong>2026년 6월 30일</strong> 중 늦은 날까지 납세지 관할 세무서장에게 제출하여야 한다.</li>
-</ul>
+<h2><span class="sn"><i>SECTION</i>13</span><span class="st">제62~83조 글로벌 최저한세</span><span class="yrs">(25 기출)</span></h2>
+<h3>1. 적용 대상</h3>
+<p>직전 <strong>4개</strong> 사업연도 중 <strong>2개</strong> 이상 사업연도의 다국적기업그룹 최종모기업 연결재무제표상 매출액이 각각 <strong>7억 5천만 유로</strong> 이상인 다국적기업그룹의 구성기업에 대하여 적용한다.</p>
+<p>정부기업 · 국제기구 · 비영리기구 · 연금펀드는 제외기업으로 보아 적용하지 아니한다.</p>
+<p>최종모기업인 투자펀드 또는 부동산투자기구도 제외기업으로 보아 적용하지 아니한다.</p>
+<p>최저한세율은 <strong>15퍼센트</strong>로 한다.</p>
+<h3>2. 추가세액(국가별)</h3>
+<div class="fx"><div>실효세율 = 조정대상조세의 합계액 ÷ 순글로벌최저한세소득금액</div><div>추가세액비율 = <strong>15%</strong> − 실효세율 (음수이면 0)</div><div>초과이익 = 순글로벌최저한세소득금액 − 실질기반제외소득금액</div><div>실질기반제외소득금액 = <strong>인건비</strong> 관련 제외금액 + <strong>유형자산 장부가액</strong> 관련 제외금액</div><div>추가세액 = 추가세액비율 × 초과이익 + 당기추가세액가산액 − 적격소재국추가세액</div><div>구성기업의 추가세액 = 국가별 추가세액 × 그 구성기업의 글로벌최저한세소득/그 국가 구성기업의 글로벌최저한세소득 합계</div><div>모기업의 추가세액배분액 = 저율과세구성기업의 추가세액 × 모기업의 소득산입비율</div></div>
+<h3>3. 과세 규칙</h3>
+<h4>(1) 소득산입규칙(IIR)</h4>
+<p>저율과세구성기업의 추가세액에 대해서는 추가세액배분액을 <strong>모기업</strong>에 과세하는 소득산입규칙을 우선 적용한다.</p>
+<h4>(2) 소득산입보완규칙(UTPR)</h4>
+<p>저율과세구성기업의 추가세액 중 적격소득산입규칙이 적용되지 아니하는 금액에 대해서는 추가세액배분액을 다국적기업그룹의 <strong>구성기업들</strong>에 과세하는 소득산입보완규칙을 적용한다.</p>
+<h4>(3) 내국추가세액 <span class="tag kai">개정</span></h4>
+<p>2025년 12월 내국추가세액: 국내 저율과세구성기업은 내국추가세액을 해당 국내구성기업에 배분한 후의 금액(내국추가세액배분액)을 납부하여야 한다.</p>
+<div class="fx"><div>내국추가세액 = 내국추가세액비율 × 국내 초과이익 + 당기내국추가세액가산액</div></div>
+<h3>4. 신고</h3>
+<p>국내구성기업은 각 사업연도의 글로벌최저한세정보신고서를 해당 사업연도 종료일부터 <strong>15개월</strong>(최초적용연도의 경우에는 <strong>18개월</strong>)이 되는 날과 <strong>2026년 6월 30일</strong> 중 늦은 날까지 납세지 관할 세무서장에게 제출하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제62조">국조법 제62조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제69조">제69조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제70조">제70조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제72조">제72조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제73조">제73조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제73조의7">제73조의7</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제83조">제83조</a></p>
-<h2>제87조 국제거래 자료 제출 과태료 <span class="yrs">17·18·21·24</span></h2>
-<ul>
-<li>국제거래정보통합보고서 또는 국제거래명세서를 제출할 의무가 있는 자나 자료 제출을 요구받은 자가 부득이한 사유 없이 자료를 기한까지 제출하지 아니하거나 거짓의 자료를 제출하는 경우에는 <strong>1억원</strong> 이하의 과태료를 부과한다.</li>
-<li>과세당국은 과태료를 부과받은 자에게 <strong>30일</strong>의 이행기간을 정하여 자료의 제출 또는 거짓 자료의 시정을 요구할 수 있다. 그 기간 내에 이행하지 아니하는 경우에는 지연기간에 따라 <strong>2억원</strong> 이하의 과태료를 추가로 부과할 수 있다.</li>
-<li><span class="tag y27">2027</span> 중대한 누락·오류에도 과태료(제87조)</li>
-</ul>
+<h2><span class="sn"><i>SECTION</i>14</span><span class="st">제87조 국제거래 자료 제출 과태료</span><span class="yrs">(17·18·21·24 기출)</span></h2>
+<h3>1. 미제출·거짓 제출에 대한 과태료</h3>
+<p>국제거래정보통합보고서 또는 국제거래명세서를 제출할 의무가 있는 자나 자료 제출을 요구받은 자가 부득이한 사유 없이 자료를 기한까지 제출하지 아니하거나 거짓의 자료를 제출하는 경우에는 <strong>1억원</strong> 이하의 과태료를 부과한다.</p>
+<h3>2. 시정 요구와 추가 과태료</h3>
+<p>과세당국은 과태료를 부과받은 자에게 <strong>30일</strong>의 이행기간을 정하여 자료의 제출 또는 거짓 자료의 시정을 요구할 수 있다. 그 기간 내에 이행하지 아니하는 경우에는 지연기간에 따라 <strong>2억원</strong> 이하의 과태료를 추가로 부과할 수 있다.</p>
+<p><span class="tag y27">2027</span> 중대한 누락·오류에도 과태료(제87조)</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제87조">국조법 제87조</a></p>
-<h2>제90조 해외금융계좌 과태료 <span class="yrs">17·18·21·24</span></h2>
-<ul>
-<li>
+<h2><span class="sn"><i>SECTION</i>15</span><span class="st">제90조 해외금융계좌 과태료</span><span class="yrs">(17·18·21·24 기출)</span></h2>
+<h3>1. 미신고·과소신고 과태료</h3>
 <p>계좌신고의무자가 신고기한까지 해외금융계좌정보를 신고하지 아니하거나 과소 신고한 경우에는 미신고 금액 또는 과소 신고한 금액의 <strong>20퍼센트</strong> 이하에 상당하는 과태료를 부과한다.</p>
-</li>
-<li>
+<p>조세범 처벌법 제16조에 따라 처벌되거나 통고처분을 받고 그 통고대로 이행한 경우에는 미신고·과소신고 과태료를 부과하지 아니한다.</p>
+<h3>2. 미소명·거짓 소명 과태료</h3>
 <p>계좌신고의무자가 신고의무 위반금액의 출처에 대하여 소명하지 아니하거나 거짓으로 소명한 경우에는 그 금액의 <strong>20퍼센트</strong>에 상당하는 과태료를 부과한다.</p>
-</li>
-<li>조세범 처벌법 제16조에 따라 처벌되거나 통고처분을 받고 그 통고대로 이행한 경우에는 미신고·과소신고 과태료를 부과하지 아니한다.</li>
-</ul>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국제조세조정에관한법률/제90조">국조법 제90조</a></p></section>
       </div>
     </div>
@@ -501,7 +488,7 @@ p.law a{border-bottom:none}
     page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, quiet);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
-    $("foL").textContent = a; $("foR").textContent = b > a ? b : "";
+    $("foL").textContent = "– " + a + " –"; $("foR").textContent = b > a ? "– " + b + " –" : "";
     $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
     $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
     st.frac = pages > 1 ? page / (pages - 1) : 0;
@@ -582,7 +569,7 @@ p.law a{border-bottom:none}
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + cur;
-      const t = document.createElement("span"); t.textContent = h.textContent;
+      const t = document.createElement("span"); t.textContent = (h.querySelector(".sn") ? h.querySelector(".sn").lastChild.textContent + "  " : "") + (h.querySelector(".st") || h).textContent;
       const g = document.createElement("span"); g.className = "pg"; g.textContent = (c + 1) + "쪽";
       a.append(t, g);
       a.addEventListener("click", (e) => { e.preventDefault(); sheet.classList.remove("on"); app.classList.remove("ui"); go(p, true); });
