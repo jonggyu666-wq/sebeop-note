@@ -41,11 +41,14 @@ def strip(text):
 
 tpl = (ROOT / "build" / "template.html").read_text(encoding="utf-8")
 (ROOT / "vol").mkdir(exist_ok=True)
+SHORT = {"gukgi": "국기", "gukjing": "국징", "jocheo": "조처", "sodeuk": "소득", "beobin": "법인", "bugase": "부가", "gukjo": "국조"}
 for f in sorted((ROOT / "src").glob("0[1-7]-*.md")):
     title, slug, sub = META[f.stem]
+    tabs = "".join(f'<i class="on">{v}</i>' if k == slug else f"<i>{v}</i>" for k, v in SHORT.items())
     body = post(markdown.markdown(pre(strip(f.read_text(encoding="utf-8"))), extensions=["tables"]))
-    sec = (f'<section class="chap" id="c-{slug}" data-slug="{slug}" data-title="Part {int(f.stem[:2])} {html.escape(title)}" hidden>'
-           f'<h1 class="ct"><span class="pt">Part {int(f.stem[:2])}</span><span class="cn">{html.escape(title)}</span></h1>{body}</section>')
+    part = int(f.stem[:2])
+    sec = (f'<section class="chap" id="c-{slug}" data-slug="{slug}" data-title="{html.escape(title)}" data-part="{part}" data-short="{SHORT[slug]}" hidden>'
+           f'<h1 class="ct"><span class="tabs">{tabs}</span><span class="pt">Part <b>{part:02d}</b></span><span class="cn">{html.escape(title)}</span></h1>{body}</section>')
     full = f"세법학개론 암기노트 · {title}"
     out = tpl.replace("%%TOC%%", "").replace("%%SECTIONS%%", sec).replace("%%ORDER%%", json.dumps([slug]))
     out = out.replace("<title>세법학개론 암기노트</title>", f"<title>{full}</title>")

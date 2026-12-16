@@ -61,6 +61,8 @@ def post(h):
     h = re.sub(r"<h2>(.*?)</h2>", _h2, h)
     h = re.sub(r"(<h[345]>.*?)\s*\(((?:\d\d[·・])*\d\d)\)(.*?</h[345]>)",
                r'\1 <span class="yrs">(\2 기출)</span>\3', h)
+    h = re.sub(r"(<h[345]>)(.*?)(</h[345]>)",
+               lambda m: m.group(1) + re.sub(r"\s*\[([^\]<]+)\]", r' <span class="art">\1</span>', m.group(2)) + m.group(3), h)
     h = h.replace("〔개정〕", '<span class="tag kai">개정</span>')
     h = h.replace("〔2027〕", '<span class="tag y27">2027</span>')
     h = h.replace("〔2026 개정〕", '<span class="tag kai">2026 개정</span>')
@@ -69,11 +71,20 @@ def post(h):
     h = re.sub(r"<p>(산식:.*?)</p>", _fx, h, flags=re.S)
     h = re.sub(r"</div>\s*<div class=\"fx\">", "", h)
     h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고)</strong>\s*</p>",
-               r'<blockquote class="case"><div class="lb">\1</div>', h)
+               r'<blockquote class="case"><div class="lb"><i></i>\1</div>', h)
     h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고)</strong>\s*",
-               r'<blockquote class="case"><div class="lb">\1</div><p>', h)
+               r'<blockquote class="case"><div class="lb"><i></i>\1</div><p>', h)
     h = h.replace("<blockquote>", '<blockquote class="why">')
     h = h.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
+    def _row(m):
+        cells = re.findall(r"<td>(.*?)</td>", m.group(0), flags=re.S)
+        out = m.group(0)
+        for i, c in enumerate(cells):
+            plain = re.sub(r"<[^>]+>", "", c).strip()
+            if i and len(plain) <= 12:
+                out = out.replace(f"<td>{c}</td>", f'<td class="c">{c}</td>', 1)
+        return out
+    h = re.sub(r"<tr>\s*<td>.*?</tr>", _row, h, flags=re.S)
     h = re.sub(r"<table>", '<div class="tw"><table>', h)
     h = re.sub(r"</table>", "</table></div>", h)
     return h

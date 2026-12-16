@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
+  --rule:#e2e2e2; --box:#dedede; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
   --fs:17px; --lh:1.8; --gut:rgba(0,0,0,.09);
   color-scheme: light;
@@ -30,7 +30,7 @@ html[data-theme="dark"]{
 }
 html.day{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
+  --rule:#e2e2e2; --box:#dedede; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
 }
 html.night{
@@ -88,11 +88,16 @@ body{
 #reader{position:absolute;inset:0;touch-action:pan-y;
   padding:calc(40px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
-#rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--mute);letter-spacing:.04em;white-space:nowrap;pointer-events:none}
-#rh{padding-left:max(24px,env(safe-area-inset-left)) !important;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:left;font-style:italic;border-bottom:0;overflow:hidden;text-overflow:ellipsis;padding:0 24px}
-.fo{bottom:calc(15px + env(safe-area-inset-bottom));width:6em;margin-left:-3em;text-align:center;font-variant-numeric:tabular-nums}
-#foL{left:50%}#foR{display:none}
-#reader.two #foL{left:25%}#reader.two #foR{display:block;left:75%}
+.rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+.rh{top:calc(17px + env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));font-style:italic}
+.rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+#rhL{text-align:left}#rhR{text-align:right}
+#rhL b{margin-right:.7em}#rhR b{margin-left:.7em}
+#reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
+.fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+#foL{left:50%}#reader.two #foL{left:25%}
+#tab{position:absolute;right:0;top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+  padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
 #gut{display:none;position:absolute;top:0;bottom:0;left:50%;width:56px;margin-left:-28px;pointer-events:none;
   background:linear-gradient(to right,transparent,var(--gut) 50%,transparent)}
 #reader.two #gut{display:block}
@@ -103,21 +108,29 @@ body{
 @counter-style circ{system:fixed;symbols:"①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳";suffix:" "}
 @counter-style hcirc{system:fixed;symbols:"㉠" "㉡" "㉢" "㉣" "㉤" "㉥" "㉦" "㉧" "㉨" "㉩" "㉪" "㉫" "㉬" "㉭";suffix:" "}
 #flow{--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-#flow .chap h1.ct{font-family:var(--sans);margin:0 0 1em;padding:1.1em .9em .9em;background:var(--band);border-bottom:3px solid var(--accent);
-  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:var(--ink);word-break:keep-all}
-#flow h1.ct .pt{font-size:.8em;font-weight:700;letter-spacing:.06em;color:var(--accent)}
-#flow h1.ct .cn{font-size:1.45em;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:.1em}
-#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.7em 0 .8em;padding:0;background:var(--band);border-bottom:1px solid var(--line);
+#flow .chap h1.ct{font-family:var(--sans);font-size:1.25em;margin:0 0 1.3em;padding:.5em .9em 1.5em;position:relative;
+  background:linear-gradient(180deg,#b9c8ee 0,#c9d5f3 55%,#d6dff6 100%);
+  border-radius:0 0 46% 62% / 0 0 26px 18px;box-shadow:0 5px 0 -1px #8ea4e0;
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:#111;word-break:keep-all}
+#flow h1.ct .tabs{align-self:flex-start;display:flex;gap:3px;margin:-.4em 0 1.2em -.3em}
+#flow h1.ct .tabs i{font-style:normal;font-size:.5em;font-weight:500;line-height:1;padding:.45em .6em;background:rgba(255,255,255,.55);color:#44548c;border-radius:0 0 5px 5px}
+#flow h1.ct .tabs i.on{background:#2743a8;color:#fff;font-weight:700}
+#flow h1.ct .pt{font-size:.95em;font-weight:700;letter-spacing:.03em;color:#111}
+#flow h1.ct .pt b{font-size:1.5em;font-weight:700;margin-left:.15em}
+#flow h1.ct .cn{font-size:1.5em;font-weight:700;border-bottom:2px solid #111;padding-bottom:.08em;margin-top:.1em}
+#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.8em 0 .9em;padding:0;
+  background:linear-gradient(-65deg,transparent 15px,var(--band) 15.5px);border-bottom:2px solid var(--line);border-radius:6px 0 0 0;
   display:flex;align-items:stretch;gap:.6em;break-after:avoid;word-break:keep-all}
 #flow h2:first-of-type{margin-top:.4em}
-#flow h2 .sn{flex:none;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1em;font-weight:700;font-variant-numeric:tabular-nums}
-#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.42em;letter-spacing:.08em;font-weight:700;opacity:.9}
-#flow h2 .st{flex:1;min-width:0;padding:.35em 0;font-weight:700;color:var(--ink)}
+#flow h2 .sn{flex:none;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1.05em;font-weight:700;font-variant-numeric:tabular-nums;border-radius:6px 0 0 0}
+#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.4em;letter-spacing:.08em;font-weight:700;opacity:.9}
+#flow h2 .st{flex:1 1 auto;min-width:55%;padding:.38em 0;font-weight:700;color:var(--ink)}
 #flow h2 .star{align-self:center;color:var(--accent)}
-#flow h2 .yrs{align-self:center;padding-right:.6em}
+#flow h2 .yrs{align-self:center;padding-right:1.6em;flex:0 1 auto;max-width:40%;white-space:normal;text-align:right;line-height:1.35}
+#flow .art{font-family:var(--sans);font-weight:400;font-size:.68em;color:var(--mute);white-space:nowrap;margin-left:.2em}
 #flow h3{font-family:var(--sans);font-size:1.02em;line-height:1.45;margin:1.3em 0 .45em;color:var(--accent);font-weight:700;break-after:avoid;word-break:keep-all}
-#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .5em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
-#flow h5{font-family:var(--sans);font-size:.95em;line-height:1.45;margin:.8em 0 .3em 1em;color:var(--ink);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
 #flow p{margin:.4em 0;text-indent:1em}
 #flow p,#flow li{text-align:justify;word-break:normal;line-break:strict}
 #flow p.law{text-align:left;word-break:keep-all;text-indent:0}
@@ -135,16 +148,18 @@ body{
 .tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-.fx{font-family:var(--sans);font-size:.88em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
 blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
-blockquote .lb{position:absolute;top:-.75em;left:0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb{display:flex;align-items:center;gap:.35em;position:absolute;top:-.8em;left:0;border-radius:3px 3px 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
 .tw{margin:.7em 0 .9em;break-inside:avoid}
-table{font-family:var(--sans);width:100%;border-collapse:collapse;font-size:.84em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
 th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
 td+td,th+th{border-left:1px solid var(--line)}
-th{background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
+td.c{text-align:center;word-break:keep-all}
+th{font-family:var(--sans);font-size:.92em;background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
 p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
 p.law a{border-bottom:none;color:var(--mute)}
 
@@ -195,7 +210,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       </div>
     </main>
     <div id="reader" hidden>
-      <div id="rh"></div><div id="gut"></div><div class="fo" id="foL"></div><div class="fo" id="foR"></div>
+      <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div>
       <div id="flow">
 %%SECTIONS%%
       </div>
@@ -252,6 +267,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     // guard against trailing empty screen
     while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    measure();
     go(Math.round(frac * (pages - 1)), true);
   }
 
@@ -259,11 +275,40 @@ p.law a{border-bottom:none;color:var(--mute)}
     page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, quiet);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
-    $("foL").textContent = "– " + a + " –"; $("foR").textContent = b > a ? "– " + b + " –" : "";
+    heads(a, b);
     $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
     $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
     st.frac = pages > 1 ? page / (pages - 1) : 0;
     save();
+  }
+
+  let secCols = [];
+  function measure() {
+    secCols = [];
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const base = flow.getBoundingClientRect().left;
+    sec.querySelectorAll("h2").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      const sn = h.querySelector(".sn"), stt = h.querySelector(".st");
+      secCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: sn ? sn.lastChild.textContent : "", t: stt ? stt.textContent : h.textContent});
+    });
+  }
+  function secAt(col) { let r = null; for (const s of secCols) { if (s.c <= col) r = s; else break; } return r; }
+  function heads(a, b) {
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const pt = sec.dataset.part || "", nm = sec.dataset.title || "";
+    const lt = (c) => "<b>" + pt + "-" + c + "</b>Part " + pt + " " + nm;
+    const rt = (c) => { const s = secAt(c); return (s ? "Section " + s.no + " " + s.t : nm) + "<b>" + pt + "-" + c + "</b>"; };
+    const L = $("rhL"), Rr = $("rhR"), F = $("foL");
+    L.innerHTML = ""; Rr.innerHTML = ""; F.textContent = "";
+    if (ncol > 1) {
+      if (a === 1) F.textContent = "– " + pt + "-1 –"; else L.innerHTML = lt(a);
+      if (b > a) Rr.innerHTML = rt(b);
+    } else if (a === 1) F.textContent = "– " + pt + "-1 –";
+    else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
+    const s = secAt(b), T = $("tab");
+    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    else T.hidden = true;
   }
 
   function slideTo(x, quiet) {
@@ -301,7 +346,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     cur = slug; st.slug = slug;
     app.classList.remove("home");
     home.hidden = true; reader.hidden = false; sheet.classList.remove("on");
-    $("ttl").textContent = sec.dataset.title; $("rh").textContent = sec.dataset.title;
+    $("ttl").textContent = sec.dataset.title;
     let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
     pendingFrac = null;
     pages = 1; page = 0;

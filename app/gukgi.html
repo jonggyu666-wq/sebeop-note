@@ -8,7 +8,7 @@
 <style>
 :root{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
+  --rule:#e2e2e2; --box:#dedede; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
   --fs:17px; --lh:1.8; --gut:rgba(0,0,0,.09);
   color-scheme: light;
@@ -27,7 +27,7 @@ html[data-theme="dark"]{
 }
 html.day{
   --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
-  --rule:#e2e2e2; --box:#e9e9ea; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
+  --rule:#e2e2e2; --box:#dedede; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
   --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
 }
 html.night{
@@ -85,11 +85,16 @@ body{
 #reader{position:absolute;inset:0;touch-action:pan-y;
   padding:calc(40px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
-#rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--mute);letter-spacing:.04em;white-space:nowrap;pointer-events:none}
-#rh{padding-left:max(24px,env(safe-area-inset-left)) !important;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:left;font-style:italic;border-bottom:0;overflow:hidden;text-overflow:ellipsis;padding:0 24px}
-.fo{bottom:calc(15px + env(safe-area-inset-bottom));width:6em;margin-left:-3em;text-align:center;font-variant-numeric:tabular-nums}
-#foL{left:50%}#foR{display:none}
-#reader.two #foL{left:25%}#reader.two #foR{display:block;left:75%}
+.rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+.rh{top:calc(17px + env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));font-style:italic}
+.rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+#rhL{text-align:left}#rhR{text-align:right}
+#rhL b{margin-right:.7em}#rhR b{margin-left:.7em}
+#reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
+.fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+#foL{left:50%}#reader.two #foL{left:25%}
+#tab{position:absolute;right:0;top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+  padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
 #gut{display:none;position:absolute;top:0;bottom:0;left:50%;width:56px;margin-left:-28px;pointer-events:none;
   background:linear-gradient(to right,transparent,var(--gut) 50%,transparent)}
 #reader.two #gut{display:block}
@@ -100,21 +105,29 @@ body{
 @counter-style circ{system:fixed;symbols:"①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳";suffix:" "}
 @counter-style hcirc{system:fixed;symbols:"㉠" "㉡" "㉢" "㉣" "㉤" "㉥" "㉦" "㉧" "㉨" "㉩" "㉪" "㉫" "㉬" "㉭";suffix:" "}
 #flow{--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-#flow .chap h1.ct{font-family:var(--sans);margin:0 0 1em;padding:1.1em .9em .9em;background:var(--band);border-bottom:3px solid var(--accent);
-  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:var(--ink);word-break:keep-all}
-#flow h1.ct .pt{font-size:.8em;font-weight:700;letter-spacing:.06em;color:var(--accent)}
-#flow h1.ct .cn{font-size:1.45em;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:.1em}
-#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.7em 0 .8em;padding:0;background:var(--band);border-bottom:1px solid var(--line);
+#flow .chap h1.ct{font-family:var(--sans);font-size:1.25em;margin:0 0 1.3em;padding:.5em .9em 1.5em;position:relative;
+  background:linear-gradient(180deg,#b9c8ee 0,#c9d5f3 55%,#d6dff6 100%);
+  border-radius:0 0 46% 62% / 0 0 26px 18px;box-shadow:0 5px 0 -1px #8ea4e0;
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:#111;word-break:keep-all}
+#flow h1.ct .tabs{align-self:flex-start;display:flex;gap:3px;margin:-.4em 0 1.2em -.3em}
+#flow h1.ct .tabs i{font-style:normal;font-size:.5em;font-weight:500;line-height:1;padding:.45em .6em;background:rgba(255,255,255,.55);color:#44548c;border-radius:0 0 5px 5px}
+#flow h1.ct .tabs i.on{background:#2743a8;color:#fff;font-weight:700}
+#flow h1.ct .pt{font-size:.95em;font-weight:700;letter-spacing:.03em;color:#111}
+#flow h1.ct .pt b{font-size:1.5em;font-weight:700;margin-left:.15em}
+#flow h1.ct .cn{font-size:1.5em;font-weight:700;border-bottom:2px solid #111;padding-bottom:.08em;margin-top:.1em}
+#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.8em 0 .9em;padding:0;
+  background:linear-gradient(-65deg,transparent 15px,var(--band) 15.5px);border-bottom:2px solid var(--line);border-radius:6px 0 0 0;
   display:flex;align-items:stretch;gap:.6em;break-after:avoid;word-break:keep-all}
 #flow h2:first-of-type{margin-top:.4em}
-#flow h2 .sn{flex:none;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1em;font-weight:700;font-variant-numeric:tabular-nums}
-#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.42em;letter-spacing:.08em;font-weight:700;opacity:.9}
-#flow h2 .st{flex:1;min-width:0;padding:.35em 0;font-weight:700;color:var(--ink)}
+#flow h2 .sn{flex:none;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1.05em;font-weight:700;font-variant-numeric:tabular-nums;border-radius:6px 0 0 0}
+#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.4em;letter-spacing:.08em;font-weight:700;opacity:.9}
+#flow h2 .st{flex:1 1 auto;min-width:55%;padding:.38em 0;font-weight:700;color:var(--ink)}
 #flow h2 .star{align-self:center;color:var(--accent)}
-#flow h2 .yrs{align-self:center;padding-right:.6em}
+#flow h2 .yrs{align-self:center;padding-right:1.6em;flex:0 1 auto;max-width:40%;white-space:normal;text-align:right;line-height:1.35}
+#flow .art{font-family:var(--sans);font-weight:400;font-size:.68em;color:var(--mute);white-space:nowrap;margin-left:.2em}
 #flow h3{font-family:var(--sans);font-size:1.02em;line-height:1.45;margin:1.3em 0 .45em;color:var(--accent);font-weight:700;break-after:avoid;word-break:keep-all}
-#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .5em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
-#flow h5{font-family:var(--sans);font-size:.95em;line-height:1.45;margin:.8em 0 .3em 1em;color:var(--ink);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
 #flow p{margin:.4em 0;text-indent:1em}
 #flow p,#flow li{text-align:justify;word-break:normal;line-break:strict}
 #flow p.law{text-align:left;word-break:keep-all;text-indent:0}
@@ -132,16 +145,18 @@ body{
 .tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-.fx{font-family:var(--sans);font-size:.88em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
 blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
-blockquote .lb{position:absolute;top:-.75em;left:0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb{display:flex;align-items:center;gap:.35em;position:absolute;top:-.8em;left:0;border-radius:3px 3px 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
 .tw{margin:.7em 0 .9em;break-inside:avoid}
-table{font-family:var(--sans);width:100%;border-collapse:collapse;font-size:.84em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
 th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
 td+td,th+th{border-left:1px solid var(--line)}
-th{background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
+td.c{text-align:center;word-break:keep-all}
+th{font-family:var(--sans);font-size:.92em;background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
 p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
 p.law a{border-bottom:none;color:var(--mute)}
 
@@ -193,58 +208,71 @@ p.law a{border-bottom:none;color:var(--mute)}
       </div>
     </main>
     <div id="reader" hidden>
-      <div id="rh"></div><div id="gut"></div><div class="fo" id="foL"></div><div class="fo" id="foR"></div>
+      <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div>
       <div id="flow">
-<section class="chap" id="c-gukgi" data-slug="gukgi" data-title="Part 1 국세기본법" hidden><h1 class="ct"><span class="pt">Part 1</span><span class="cn">국세기본법</span></h1><h2><span class="sn"><i>SECTION</i>01</span><span class="st">제3조 세법과의 관계</span><span class="yrs">(19 기출)</span></h2>
+<section class="chap" id="c-gukgi" data-slug="gukgi" data-title="국세기본법" data-part="1" data-short="국기" hidden><h1 class="ct"><span class="tabs"><i class="on">국기</i><i>국징</i><i>조처</i><i>소득</i><i>법인</i><i>부가</i><i>국조</i></span><span class="pt">Part <b>01</b></span><span class="cn">국세기본법</span></h1><h2><span class="sn"><i>SECTION</i>01</span><span class="st">제3조 세법과의 관계</span><span class="yrs">(19 기출)</span></h2>
+<h3>1. 세법 등과의 관계 <span class="art">법 제3조</span></h3>
 <p>국세에 관하여 <strong>세법에 별도의 규정</strong>이 있는 경우를 제외하고는 국세기본법에서 정하는 바에 따른다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제3조">국기법 제3조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">제8조~제12조 서류 송달</span><span class="yrs">(21·25 기출)</span></h2>
-<h3>1. 송달 장소와 명의인</h3>
+<h3>1. 서류의 송달 <span class="art">법 제8조</span></h3>
+<h4>(1) 송달 장소 <span class="art">제1항</span></h4>
 <p>서류는 그 명의인의 주소, 거소, 영업소 또는 사무소에 송달한다.</p>
+<h4>(2) 연대납세의무자에 대한 송달 <span class="art">제2항</span></h4>
 <p>연대납세의무자에게 서류를 송달할 때에는 그 <strong>대표자</strong>를 명의인으로 한다. 대표자가 없을 때에는 연대납세의무자 중 국세를 징수하기에 유리한 자를 명의인으로 한다.</p>
 <p>다만 납부의 고지와 독촉에 관한 서류는 연대납세의무자 <strong>모두에게 각각</strong> 송달하여야 한다.</p>
-<h3>2. 송달 방법</h3>
+<h3>2. 서류 송달의 방법 <span class="art">법 제10조</span></h3>
+<h4>(1) 송달 방법 <span class="art">제1항</span></h4>
 <p>서류 송달은 교부, 우편 또는 전자송달의 방법으로 한다.</p>
+<h4>(2) 등기우편 <span class="art">제2항</span></h4>
 <p>납부의 고지, 독촉, 강제징수 또는 세법에 따른 정부의 명령과 관계되는 서류를 우편으로 송달할 때에는 <strong>등기우편</strong>으로 하여야 한다.</p>
+<h4>(3) 보충송달과 유치송달 <span class="art">제4항</span></h4>
 <p>송달할 장소에서 서류를 송달받아야 할 자를 만나지 못하였을 때에는 그 사용인이나 그 밖의 종업원 또는 동거인으로서 <strong>사리를 판별할 수 있는 사람</strong>에게 서류를 송달할 수 있다.</p>
 <p>서류를 송달받아야 할 자 또는 위의 사람이 정당한 사유 없이 서류 <strong>수령을 거부</strong>할 때에는 송달할 장소에 서류를 둘 수 있다.</p>
-<h3>3. 전자송달</h3>
+<h4>(4) 전자송달 <span class="art">제8항</span></h4>
 <p>전자송달은 서류를 송달받아야 할 자가 <strong>신청한 경우에만</strong> 한다.</p>
+<h4>(5) 전자송달 신청의 철회 간주 <span class="art">제9항</span></h4>
 <p>납세자가 <strong>3회 연속</strong>하여 국세정보통신망에 전자송달된 서류를 열람하지 아니하는 경우에는 전자송달의 신청을 철회한 것으로 본다.</p>
-<h3>4. 공시송달 사유</h3>
+<h3>3. 공시송달 <span class="art">법 제11조</span></h3>
+<h4>(1) 공시송달 사유 <span class="art">제1항</span></h4>
 <p>서류를 송달받아야 할 자가 다음의 어느 하나에 해당하는 경우에는 서류의 주요 내용을 공고한 날부터 <strong>14일</strong>이 지나면 서류 송달이 된 것으로 본다.</p>
 <ol>
 <li>주소 또는 영업소가 <strong>국외</strong>에 있고 송달하기 곤란한 경우</li>
 <li>주소 또는 영업소가 <strong>분명하지 아니한</strong> 경우</li>
+</ol>
+<h4>(2) 대통령령으로 정하는 경우 <span class="art">영 제7조의2</span></h4>
+<ol>
 <li>서류를 등기우편으로 송달하였으나 수취인이 부재중인 것으로 확인되어 <strong>반송</strong>됨으로써 납부기한 내에 송달이 곤란하다고 인정되는 경우</li>
 <li>세무공무원이 <strong>2회 이상</strong> 납세자를 방문해 서류를 교부하려고 하였으나 수취인이 부재중인 것으로 확인되어 납부기한까지 송달이 곤란하다고 인정되는 경우</li>
 </ol>
 <p>이때 처음 방문한 날과 마지막 방문한 날 사이의 기간이 <strong>3일</strong> 이상이어야 한다.</p>
-<h3>5. 효력 발생</h3>
+<h3>4. 송달의 효력 발생 <span class="art">법 제12조</span></h3>
 <p>송달하는 서류는 송달받아야 할 자에게 <strong>도달한 때</strong>부터 효력이 발생한다.</p>
 <p>다만 전자송달의 경우에는 송달받을 자가 지정한 전자우편주소에 <strong>입력된 때</strong>에 도달한 것으로 본다.</p>
 <p>국세정보통신망에 저장하는 경우에는 <strong>저장된 때</strong>에 도달한 것으로 본다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제8조">국기법 제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제10조">제10조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제11조">제11조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제12조">제12조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제7조의2">시행령 제7조의2</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">제13조 법인으로 보는 단체</span><span class="yrs">(20 기출)</span></h2>
-<h3>1. 당연히 법인으로 보는 단체</h3>
+<h3>1. 법인으로 보는 단체 등 <span class="art">법 제13조</span></h3>
+<h4>(1) 당연히 법인으로 보는 단체 <span class="art">제1항</span></h4>
 <p>법인 아닌 단체 중 다음의 어느 하나에 해당하는 것으로서 <strong>수익을 구성원에게 분배하지 아니하는</strong> 것은 법인으로 본다.</p>
 <ol>
 <li>주무관청의 <strong>허가 또는 인가</strong>를 받아 설립되거나 법령에 따라 주무관청에 <strong>등록</strong>한 사단, 재단, 그 밖의 단체로서 등기되지 아니한 것</li>
 <li>공익을 목적으로 출연된 기본재산이 있는 <strong>재단으로서 등기되지 아니한</strong> 것</li>
 </ol>
-<h3>2. 승인을 받아 법인으로 보는 단체</h3>
+<h4>(2) 승인을 받아 법인으로 보는 단체 <span class="art">제2항</span></h4>
 <p>그 밖의 법인 아닌 단체 중 다음 요건을 모두 갖춘 것으로서 대표자나 관리인이 관할 <strong>세무서장</strong>에게 신청하여 승인을 받은 것도 법인으로 본다.</p>
 <ol>
 <li>단체의 조직과 운영에 관한 규정을 가지고 대표자나 관리인을 선임하고 있을 것</li>
 <li>단체 자신의 계산과 명의로 수익과 재산을 독립적으로 소유·관리할 것</li>
 <li>단체의 수익을 구성원에게 분배하지 아니할 것</li>
 </ol>
+<h4>(3) 거주자·비거주자로의 변경 제한 <span class="art">제3항</span></h4>
 <p>승인을 받은 단체는 승인을 받은 날이 속하는 과세기간과 그 과세기간이 끝난 날부터 <strong>3년</strong>이 되는 날이 속하는 과세기간까지는 거주자 또는 비거주자로 변경할 수 없다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제13조">국기법 제13조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">제15조 신의성실 원칙</span><span class="yrs">(17 기출)</span></h2>
-<h3>1. 신의성실 원칙</h3>
+<h3>1. 신의·성실 <span class="art">법 제15조</span></h3>
 <p>납세자가 그 의무를 이행할 때에는 신의에 따라 성실하게 하여야 한다. <strong>세무공무원</strong>이 직무를 수행할 때에도 또한 같다.</p>
-<blockquote class="case"><div class="lb">관련판례</div>
+<blockquote class="case"><div class="lb"><i></i>관련판례</div>
 <p>판례는 과세관청에 신의성실 원칙을 적용하려면 다음 요건을 모두 갖추어야 한다고 본다.</p>
 <p>(1) 과세관청이 납세자에게 신뢰의 대상이 되는 공적인 견해를 표명하였을 것</p>
 <p>(2) 납세자가 그 견해 표명이 정당하다고 신뢰한 데에 귀책사유가 없을 것</p>
@@ -254,7 +282,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제15조">국기법 제15조</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">제21조·제22조 납세의무의 성립과 확정</span><span class="star">★</span><span class="yrs">(17·18·19·23·24 기출)</span></h2>
-<h3>1. 성립 시기</h3>
+<h3>1. 납세의무의 성립시기 <span class="art">법 제21조</span></h3>
+<h4>(1) 국세의 성립시기 <span class="art">제2항·제3항</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -265,35 +294,35 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>소득세·법인세·부가세</td>
-<td><strong>과세기간 종료</strong></td>
+<td class="c"><strong>과세기간 종료</strong></td>
 </tr>
 <tr>
 <td>청산소득 법인세</td>
-<td><strong>해산</strong></td>
+<td class="c"><strong>해산</strong></td>
 </tr>
 <tr>
 <td>수입재화 부가세</td>
-<td><strong>수입신고</strong></td>
+<td class="c"><strong>수입신고</strong></td>
 </tr>
 <tr>
 <td>상속세</td>
-<td><strong>상속 개시</strong></td>
+<td class="c"><strong>상속 개시</strong></td>
 </tr>
 <tr>
 <td>증여세</td>
-<td><strong>증여재산 취득</strong></td>
+<td class="c"><strong>증여재산 취득</strong></td>
 </tr>
 <tr>
 <td>원천징수 소득·법인세</td>
-<td>소득 <strong>지급</strong></td>
+<td class="c">소득 <strong>지급</strong></td>
 </tr>
 <tr>
 <td>중간예납 소득·법인세</td>
-<td><strong>중간예납기간 종료</strong></td>
+<td class="c"><strong>중간예납기간 종료</strong></td>
 </tr>
 <tr>
 <td>예정신고·예정부과 부가세</td>
-<td><strong>예정기간 종료</strong></td>
+<td class="c"><strong>예정기간 종료</strong></td>
 </tr>
 <tr>
 <td>납세조합 징수·예정신고납부 소득세</td>
@@ -301,11 +330,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>수시부과</td>
-<td><strong>수시부과 사유 발생</strong></td>
+<td class="c"><strong>수시부과 사유 발생</strong></td>
 </tr>
 <tr>
 <td>종합부동산세</td>
-<td><strong>과세기준일</strong>(6월 1일)</td>
+<td class="c"><strong>과세기준일</strong>(6월 1일)</td>
 </tr>
 <tr>
 <td>개별소비세·주세</td>
@@ -313,15 +342,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>인지세</td>
-<td>과세문서 <strong>작성</strong></td>
+<td class="c">과세문서 <strong>작성</strong></td>
 </tr>
 <tr>
 <td>증권거래세</td>
-<td>매매거래 <strong>확정</strong></td>
+<td class="c">매매거래 <strong>확정</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 가산세 성립 시기</h3>
+<h4>(2) 가산세의 성립시기 <span class="art">제2항 제11호</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -332,7 +361,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>무신고·과소신고</td>
-<td><strong>법정신고기한</strong> 경과</td>
+<td class="c"><strong>법정신고기한</strong> 경과</td>
 </tr>
 <tr>
 <td>납부지연(일수분)</td>
@@ -344,11 +373,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>납부지연 <strong>3%</strong>분</td>
-<td><strong>지정납부기한</strong> 경과</td>
+<td class="c"><strong>지정납부기한</strong> 경과</td>
 </tr>
 <tr>
 <td>원천징수 등 납부지연 <strong>3%</strong>분</td>
-<td><strong>법정납부기한</strong> 경과</td>
+<td class="c"><strong>법정납부기한</strong> 경과</td>
 </tr>
 <tr>
 <td>그 밖의 가산세</td>
@@ -356,7 +385,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<h3>3. 확정 방식 <span class="yrs">(23 기출)</span></h3>
+<h3>2. 납세의무의 확정 <span class="art">법 제22조</span> <span class="yrs">(23 기출)</span></h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -367,15 +396,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td><strong>자동확정</strong></td>
-<td>인지세</td>
+<td class="c">인지세</td>
 </tr>
 <tr>
 <td></td>
-<td>원천징수 소득·법인세</td>
+<td class="c">원천징수 소득·법인세</td>
 </tr>
 <tr>
 <td></td>
-<td>납세조합 징수 소득세</td>
+<td class="c">납세조합 징수 소득세</td>
 </tr>
 <tr>
 <td></td>
@@ -403,34 +432,42 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td><strong>부과확정</strong></td>
-<td>상속세 · 증여세</td>
+<td class="c">상속세 · 증여세</td>
 </tr>
 <tr>
 <td></td>
-<td>종합부동산세(원칙)</td>
+<td class="c">종합부동산세(원칙)</td>
 </tr>
 </tbody>
 </table></div>
 <p>신고로 확정되는 국세라도 납세의무자가 신고를 하지 아니하거나 신고한 과세표준과 세액이 세법과 맞지 아니한 경우에는 정부가 <strong>결정하거나 경정하는 때</strong>에 확정된다.</p>
-<blockquote class="case"><div class="lb">참고</div>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
 <p>(1) 중간예납하는 <strong>소득세</strong>는 자동확정되는 국세가 아니고 정부가 고지한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제21조">국기법 제21조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제22조">제22조</a></p>
 <h2><span class="sn"><i>SECTION</i>06</span><span class="st">제23조~제25조 승계·연대납세의무</span><span class="yrs">(20·23·26 기출)</span></h2>
-<h3>1. 승계</h3>
+<h3>1. 법인의 합병으로 인한 납세의무의 승계 <span class="art">법 제23조</span></h3>
 <p>법인이 합병한 경우 합병 후 존속하는 법인 또는 합병으로 설립된 법인은 합병으로 소멸된 법인에 부과되거나 그 법인이 납부할 국세 및 강제징수비를 납부할 의무를 진다. <strong>한도는 없다.</strong></p>
+<h3>2. 상속으로 인한 납세의무의 승계 <span class="art">법 제24조</span></h3>
+<h4>(1) 상속인의 승계 <span class="art">제1항</span></h4>
 <p>상속이 개시된 때에 그 상속인은 피상속인에게 부과되거나 피상속인이 납부할 국세 및 강제징수비를 <strong>상속으로 받은 재산의 한도</strong>에서 납부할 의무를 진다.</p>
+<h4>(2) 보험금의 상속재산 의제 <span class="art">제2항</span></h4>
 <p>납세의무 승계를 피하면서 재산을 상속받기 위하여 피상속인이 상속인을 수익자로 하는 보험계약을 체결하고 상속을 <strong>한정승인 또는 포기</strong>한 상속인이 피상속인의 사망으로 보험금을 받은 경우에는 그 보험금 전액을 <strong>상속받은 재산</strong>으로 보고 상속을 포기한 사람도 상속인으로 본다.</p>
-<h3>2. 연대납세의무</h3>
+<h3>3. 연대납세의무 <span class="art">법 제25조</span></h3>
+<h4>(1) 공유물·공동사업 <span class="art">제1항</span></h4>
 <p>공유물, 공동사업 또는 그 공동사업에 속하는 재산과 관계되는 국세 및 강제징수비는 공유자 또는 공동사업자가 <strong>연대하여</strong> 납부할 의무를 진다.</p>
 <p>다만 공동사업에서 발생한 <strong>소득세</strong>는 연대납세의무가 없고 공동사업자가 각자의 지분에 해당하는 소득에 대하여 납세의무를 진다.(23)</p>
+<h4>(2) 분할법인이 존속하는 경우 <span class="art">제2항</span></h4>
 <p>법인이 분할되거나 분할합병된 후 분할법인이 존속하는 경우 다음의 법인은 <strong>분할등기일 이전</strong>에 분할법인에 부과되거나 납세의무가 성립한 국세 및 강제징수비를 연대하여 납부할 의무가 있다.</p>
-<p>이 연대납세의무는 분할로 <strong>승계된 재산가액</strong>을 한도로 한다.</p>
 <p>연대하여 납부할 법인은 분할법인, 분할신설법인, 분할합병의 상대방 법인이다.</p>
-<p>납부의 고지와 독촉에 관한 서류는 연대납세의무자 모두에게 <strong>각각</strong> 송달하여야 한다.</p>
+<p>이 연대납세의무는 분할로 <strong>승계된 재산가액</strong>을 한도로 한다.</p>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 납부의 고지와 독촉에 관한 서류는 연대납세의무자 모두에게 <strong>각각</strong> 송달하여야 한다.</p>
+</blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제25조">국기법 제23조~제25조</a></p>
 <h2><span class="sn"><i>SECTION</i>07</span><span class="st">제26조의2 부과제척기간</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 기출)</span></h2>
-<h3>1. 부과제척기간</h3>
+<h3>1. 국세의 부과제척기간 <span class="art">법 제26조의2</span></h3>
+<h4>(1) 부과제척기간 <span class="art">제1항·제2항·제4항</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -442,47 +479,48 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>기본</td>
-<td><strong>5년</strong></td>
-<td><strong>7년</strong></td>
+<td class="c"><strong>5년</strong></td>
+<td class="c"><strong>7년</strong></td>
 </tr>
 <tr>
 <td>무신고</td>
-<td><strong>7년</strong></td>
-<td><strong>10년</strong></td>
+<td class="c"><strong>7년</strong></td>
+<td class="c"><strong>10년</strong></td>
 </tr>
 <tr>
 <td>부정행위</td>
-<td><strong>10년</strong></td>
-<td><strong>15년</strong></td>
+<td class="c"><strong>10년</strong></td>
+<td class="c"><strong>15년</strong></td>
 </tr>
 <tr>
 <td>상속·증여세 기본</td>
-<td><strong>10년</strong></td>
-<td></td>
+<td class="c"><strong>10년</strong></td>
+<td class="c"></td>
 </tr>
 <tr>
 <td>상속·증여세 무신고·부정·거짓·누락</td>
-<td><strong>15년</strong></td>
-<td></td>
+<td class="c"><strong>15년</strong></td>
+<td class="c"></td>
 </tr>
 </tbody>
 </table></div>
 <p>부정행위로 포탈한 국세가 법인세이면 이와 관련하여 <strong>소득처분</strong>된 금액에 대한 소득세 또는 법인세의 부과제척기간도 <strong>10년</strong>(역외거래 <strong>15년</strong>)으로 한다.</p>
 <p>납세자가 부정행위를 하여 세금계산서·계산서 관련 가산세 부과대상이 되는 경우에는 해당 가산세를 부과할 수 있는 날부터 <strong>10년</strong>으로 한다.</p>
-<p>제척기간이 끝난 뒤의 과세기간에 이월결손금을 공제하는 경우 그 결손금이 발생한 과세기간의 부과제척기간은 이월결손금을 공제한 과세기간의 법정신고기한으로부터 <strong>1년</strong>으로 한다.</p>
-<blockquote class="case"><div class="lb">참고</div>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
 <p>(1) 부과제척기간에는 소멸시효와 달리 중단과 정지가 <strong>없다.</strong></p>
 </blockquote>
-<h3>2. 상속·증여세 특례(안 날부터 1년)</h3>
+<h4>(2) 이월결손금 공제 <span class="art">제3항</span></h4>
+<p>제척기간이 끝난 뒤의 과세기간에 이월결손금을 공제하는 경우 그 결손금이 발생한 과세기간의 부과제척기간은 이월결손금을 공제한 과세기간의 법정신고기한으로부터 <strong>1년</strong>으로 한다.</p>
+<h4>(3) 상속세·증여세의 특례(안 날부터 1년) <span class="art">제5항</span></h4>
 <p>납세자가 <strong>부정행위</strong>로 상속세·증여세를 포탈하는 경우로서 다음의 어느 하나에 해당하는 경우 과세관청은 해당 재산의 상속 또는 증여가 있음을 <strong>안 날부터 1년</strong> 이내에 상속세 및 증여세를 부과할 수 있다.</p>
 <ol>
 <li>제3자의 명의로 되어 있는 피상속인 또는 증여자의 재산을 상속인이나 수증자가 취득한 경우</li>
 <li>국외에 있는 상속재산이나 증여재산을 상속인이나 수증자가 취득한 경우</li>
-<li>명의신탁재산의 증여의제에 해당하는 경우</li>
 <li>등기·등록 또는 명의개서가 필요하지 아니한 유가증권, 서화, 골동품 등을 상속인이나 수증자가 취득한 경우</li>
+<li>명의신탁재산의 증여의제에 해당하는 경우</li>
 </ol>
 <p>다만 상속인이나 증여자 및 수증자가 <strong>사망</strong>한 경우와 포탈세액 산출의 기준이 되는 재산가액이 <strong>50억원 이하</strong>인 경우에는 그러하지 아니하다.</p>
-<h3>3. 제척기간 특례 <span class="yrs">(25 기출)</span></h3>
+<h4>(4) 제척기간 특례 <span class="art">제6항·제7항</span> <span class="yrs">(25 기출)</span></h4>
 <p>다음의 경우 지방국세청장 또는 세무서장은 부과제척기간이 지났더라도 아래 기간이 지나기 전까지 경정이나 그 밖에 필요한 처분을 할 수 있다.</p>
 <div class="tw"><table>
 <thead>
@@ -494,11 +532,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>불복 결정·판결 확정</td>
-<td>확정일부터 <strong>1년</strong></td>
+<td class="c">확정일부터 <strong>1년</strong></td>
 </tr>
 <tr>
 <td>위 결정·판결에 연동된 다른 세목·과세기간</td>
-<td><strong>1년</strong></td>
+<td class="c"><strong>1년</strong></td>
 </tr>
 <tr>
 <td>경정청구 · 조정권고</td>
@@ -506,23 +544,23 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>상호합의 절차 종료</td>
-<td>종료일부터 <strong>1년</strong></td>
+<td class="c">종료일부터 <strong>1년</strong></td>
 </tr>
 <tr>
 <td>거래에 관한 소송 판결로 거래 변경</td>
-<td>판결 확정일부터 <strong>1년</strong></td>
+<td class="c">판결 확정일부터 <strong>1년</strong></td>
 </tr>
 <tr>
 <td>역외거래 조세정보 수령</td>
-<td>받은 날부터 <strong>1년</strong></td>
+<td class="c">받은 날부터 <strong>1년</strong></td>
 </tr>
 <tr>
 <td>명의대여·실질귀속자 확인</td>
-<td>확정일부터 <strong>1년</strong></td>
+<td class="c">확정일부터 <strong>1년</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>4. 기산일</h3>
+<h4>(5) 기산일 <span class="art">영 제12조의3</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -537,30 +575,33 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>종합부동산세·인지세</td>
-<td><strong>납세의무 성립일</strong></td>
+<td class="c"><strong>납세의무 성립일</strong></td>
 </tr>
 <tr>
 <td>원천징수분</td>
-<td><strong>법정납부기한의 다음 날</strong></td>
+<td class="c"><strong>법정납부기한의 다음 날</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>중간예납·예정신고기한과 수정신고기한은 과세표준신고기한에 포함되지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제26조의2">국기법 제26조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제12조의3">시행령 제12조의3</a></p>
 <h2><span class="sn"><i>SECTION</i>08</span><span class="st">제27조·제28조 징수권 소멸시효</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 기출)</span></h2>
-<h3>1. 징수권 소멸시효</h3>
+<h3>1. 국세징수권의 소멸시효 <span class="art">법 제27조</span></h3>
+<h4>(1) 소멸시효 기간 <span class="art">제1항</span></h4>
 <p>국세징수권은 이를 행사할 수 있는 때부터 다음의 구분에 따른 기간 동안 행사하지 아니하면 소멸시효가 완성된다.</p>
 <ol>
 <li><strong>5억원 이상</strong>의 국세는 <strong>10년</strong>으로 한다.</li>
 <li>그 밖의 국세는 <strong>5년</strong>으로 한다.</li>
 </ol>
 <p>이 경우 국세의 금액은 <strong>가산세를 제외한</strong> 금액으로 한다.</p>
+<h4>(2) 기산일 <span class="art">제3항</span></h4>
 <p>신고에 의하여 납세의무가 확정되는 국세의 경우 신고한 세액에 대해서는 그 법정 신고납부기한의 <strong>다음 날</strong>부터 행사할 수 있다.</p>
 <p>정부가 결정, 경정 또는 수시부과결정하는 경우 납부고지한 세액에 대해서는 그 고지에 따른 납부기한의 <strong>다음 날</strong>부터 행사할 수 있다.</p>
-<h3>2. 중단 사유(4)</h3>
+<h3>2. 소멸시효의 중단과 정지 <span class="art">법 제28조</span></h3>
+<h4>(1) 중단 사유(4) <span class="art">제1항</span></h4>
 <p>소멸시효는 <strong>납부고지</strong>, <strong>독촉</strong>, <strong>교부청구</strong>, <strong>압류</strong>로 중단된다.</p>
 <p>다만 압류금지 재산 또는 제3자의 재산을 압류하여 압류를 즉시 해제하는 경우는 제외한다.</p>
-<h3>3. 정지 사유(6)</h3>
+<h4>(2) 정지 사유(6) <span class="art">제3항</span></h4>
 <p>소멸시효는 다음의 어느 하나에 해당하는 기간에는 진행되지 아니한다.</p>
 <ol>
 <li>세법에 따른 <strong>분납</strong>기간</li>
@@ -570,19 +611,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 <li>세무공무원이 <strong>사해행위 취소소송</strong>이나 <strong>채권자대위 소송</strong>을 제기하여 그 소송이 진행 중인 기간</li>
 <li>체납자가 국외에 <strong>6개월 이상</strong> 계속 체류하는 경우 해당 국외 체류 기간</li>
 </ol>
+<h4>(3) 소송이 각하·기각·취하된 경우 <span class="art">제4항</span></h4>
 <p>사해행위 취소소송 또는 채권자대위 소송의 제기로 인한 시효정지의 효력은 소송이 각하·기각 또는 취하된 경우에는 효력이 없다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제27조">국기법 제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제28조">제28조</a></p>
 <h2><span class="sn"><i>SECTION</i>09</span><span class="st">제35조~제37조 국세의 우선권과 법정기일</span><span class="yrs">(18·19·21 기출)</span></h2>
-<h3>1. 국세의 우선과 그 예외</h3>
+<h3>1. 국세의 우선 <span class="art">법 제35조</span></h3>
+<h4>(1) 국세의 우선과 그 예외 <span class="art">제1항</span></h4>
 <p>국세 및 강제징수비는 다른 공과금이나 그 밖의 채권에 <strong>우선하여</strong> 징수한다. 다만 다음의 어느 하나에 해당하는 공과금이나 그 밖의 채권에 대해서는 그러하지 아니하다.</p>
 <ol>
-<li>지방세나 공과금의 체납처분 또는 강제징수 금액 중에서 국세를 징수하는 경우의 그 체납처분비 또는 강제징수비. 강제집행·경매 또는 파산 절차에 따라 재산을 매각할 때 그 절차에 든 비용</li>
-<li><strong>법정기일 전</strong>에 전세권, 질권 또는 저당권이 설정된 재산을 매각하여 그 매각금액에서 국세를 징수하는 경우 그 권리에 의하여 담보된 채권</li>
-<li>법정기일 전에 <strong>대항요건과 확정일자</strong>를 갖춘 임차권의 임대차보증금반환채권, 법정기일 전에 가등기를 마친 가등기 담보권에 의하여 담보된 채권</li>
+<li>지방세나 공과금의 체납처분 또는 강제징수 금액 중에서 국세를 징수하는 경우의 그 체납처분비 또는 강제징수비</li>
+<li>강제집행·경매 또는 파산 절차에 따라 재산을 매각할 때 그 절차에 든 비용</li>
+<li><strong>법정기일 전</strong>에 다음의 어느 하나에 해당하는 권리가 설정된 재산을 매각하여 그 매각금액에서 국세를 징수하는 경우 그 권리에 의하여 담보된 채권<ul>
+<li>전세권, 질권 또는 저당권</li>
+<li><strong>대항요건과 확정일자</strong>를 갖춘 임차권(임대차보증금반환채권)</li>
+<li>가등기를 마친 가등기 담보권</li>
+</ul>
+</li>
 <li>주택 또는 상가건물을 매각할 때 임대차에 관한 보증금 중 임차인이 <strong>우선하여 변제받을 수 있는 금액</strong>에 관한 채권(소액임차보증금)</li>
 <li>사용자의 재산을 매각하거나 추심할 때 국세에 우선하여 변제되는 임금, 퇴직금, 재해보상금. 최종 <strong>3개월</strong>분 임금과 최종 <strong>3년</strong>간의 퇴직금, 재해보상금이 이에 해당한다.</li>
 </ol>
-<h3>2. 법정기일</h3>
+<h4>(2) 법정기일 <span class="art">제2항</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -593,46 +641,48 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>신고확정 국세</td>
-<td><strong>신고일</strong></td>
+<td class="c"><strong>신고일</strong></td>
 </tr>
 <tr>
 <td>중간예납 법인세·예정신고 부가세</td>
-<td><strong>신고일</strong></td>
+<td class="c"><strong>신고일</strong></td>
 </tr>
 <tr>
 <td>정부 결정·경정·수시부과 고지세액</td>
-<td><strong>납부고지서 발송일</strong></td>
+<td class="c"><strong>납부고지서 발송일</strong></td>
 </tr>
 <tr>
 <td>인지세·원천징수·납세조합 징수</td>
-<td><strong>납세의무 확정일</strong></td>
+<td class="c"><strong>납세의무 확정일</strong></td>
 </tr>
 <tr>
 <td>제2차 납세의무자·보증인</td>
-<td><strong>납부고지서 발송일</strong></td>
+<td class="c"><strong>납부고지서 발송일</strong></td>
 </tr>
 <tr>
 <td>양도담보재산·신탁재산</td>
-<td><strong>납부고지서 발송일</strong></td>
+<td class="c"><strong>납부고지서 발송일</strong></td>
 </tr>
 <tr>
 <td>확정 전 보전압류</td>
-<td><strong>압류 등기일·등록일</strong></td>
+<td class="c"><strong>압류 등기일·등록일</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>3. 당해세</h3>
+<h4>(3) 당해세 <span class="art">제3항·제7항</span></h4>
 <p>해당 재산에 대하여 부과된 <strong>상속세, 증여세 및 종합부동산세</strong>는 법정기일 전에 설정된 전세권·질권·저당권으로 담보된 채권이나 임대차보증금반환채권보다 <strong>우선한다.</strong></p>
 <p><span class="tag kai">개정</span> 다만 주택의 경우 대항요건과 확정일자를 갖춘 임차권의 임대차보증금반환채권 또는 주거용 건물에 설정된 전세권으로 담보된 채권은 그 확정일자 또는 설정일보다 <strong>법정기일이 늦은</strong> 당해세의 우선 징수 순서에 대신하여 변제될 수 있다.(2023.4.~)</p>
 <p>이 경우 대신 변제되는 금액은 우선 징수할 수 있었던 당해세의 <strong>징수액에 한정</strong>한다.</p>
 <p>저당권 등 다른 채권자에게 배분되는 금액은 달라지지 아니한다.</p>
-<h3>4. 국세·지방세 간 순서</h3>
-<p>납세담보물을 매각하였을 때에는 그 <strong>담보 있는 국세</strong> 및 강제징수비는 매각대금 중에서 다른 국세 및 강제징수비와 지방세에 우선하여 징수한다.</p>
+<h3>2. 압류에 의한 우선 <span class="art">법 제36조</span></h3>
+<h4>(1) 국세 강제징수에 의한 압류 <span class="art">제1항</span></h4>
 <p>국세 강제징수에 따라 납세자의 재산을 압류한 경우에 다른 국세 또는 지방세의 교부청구가 있으면 <strong>압류와 관계되는 국세</strong> 및 강제징수비는 교부청구된 다른 국세 및 강제징수비 또는 지방세보다 우선하여 징수한다.</p>
+<h4>(2) 지방세 체납처분에 의한 압류 <span class="art">제2항</span></h4>
 <p>지방세 체납처분에 의하여 납세자의 재산을 압류한 경우에 국세의 교부청구가 있으면 교부청구된 국세 및 강제징수비는 압류에 관계되는 지방세의 <strong>다음 순위</strong>로 징수한다.</p>
+<h3>3. 담보 있는 국세의 우선 <span class="art">법 제37조</span></h3>
+<p>납세담보물을 매각하였을 때에는 그 <strong>담보 있는 국세</strong> 및 강제징수비는 매각대금 중에서 다른 국세 및 강제징수비와 지방세에 우선하여 징수한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제35조">국기법 제35조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제36조">제36조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제37조">제37조</a></p>
 <h2><span class="sn"><i>SECTION</i>10</span><span class="st">제38조~제41조 제2차 납세의무</span><span class="yrs">(20·23·26 기출)</span></h2>
-<h3>1. 제2차 납세의무</h3>
 <p>제2차 납세의무자는 주된 납세자의 재산으로 강제징수를 하여도 징수할 금액에 <strong>부족한 금액</strong>에 대하여 납세의무를 진다.</p>
 <div class="tw"><table>
 <thead>
@@ -646,48 +696,52 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tr>
 <td>청산인</td>
 <td>국세 미납 상태로 잔여재산 분배·인도</td>
-<td><strong>분배·인도한 가액</strong></td>
+<td class="c"><strong>분배·인도한 가액</strong></td>
 </tr>
 <tr>
 <td>잔여재산 받은 자</td>
-<td>위와 같음</td>
-<td><strong>각자 받은 가액</strong></td>
+<td class="c">위와 같음</td>
+<td class="c"><strong>각자 받은 가액</strong></td>
 </tr>
 <tr>
 <td>무한책임사원</td>
-<td>법인 재산 부족</td>
-<td><strong>한도 없음</strong></td>
+<td class="c">법인 재산 부족</td>
+<td class="c"><strong>한도 없음</strong></td>
 </tr>
 <tr>
 <td>과점주주</td>
 <td><strong>50% 초과</strong> + 경영 지배적 영향력</td>
-<td>부족액 × <strong>지분비율</strong></td>
+<td class="c">부족액 × <strong>지분비율</strong></td>
 </tr>
 <tr>
 <td>법인</td>
 <td>출자자 재산 부족 + 지분 매각 불가</td>
-<td>순자산 × <strong>지분비율</strong></td>
+<td class="c">순자산 × <strong>지분비율</strong></td>
 </tr>
 <tr>
 <td>사업양수인</td>
 <td>포괄승계 + 특수관계 또는 조세회피 목적</td>
-<td><strong>양수한 재산가액</strong></td>
+<td class="c"><strong>양수한 재산가액</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 청산인 등의 제2차 납세의무</h3>
+<h3>1. 청산인 등의 제2차 납세의무 <span class="art">법 제38조</span></h3>
 <p>법인이 해산하여 청산하는 경우에 그 법인이 납부할 국세를 납부하지 아니하고 잔여재산을 분배하거나 인도하였을 때에 그 법인에 대하여 강제징수를 하여도 부족한 경우에는 <strong>청산인</strong> 또는 <strong>잔여재산을 분배받거나 인도받은 자</strong>가 제2차 납세의무를 진다.</p>
-<h3>3. 출자자의 제2차 납세의무</h3>
+<h3>2. 출자자의 제2차 납세의무 <span class="art">법 제39조</span></h3>
 <p>법인의 재산으로 그 법인이 납부할 국세에 충당하여도 부족한 경우에는 그 국세의 <strong>납세의무 성립일</strong> 현재 무한책임사원 또는 과점주주가 그 부족한 금액에 대하여 제2차 납세의무를 진다.</p>
 <p>과점주주란 주주 1명과 그의 <strong>특수관계인</strong>의 소유주식 합계가 해당 법인의 발행주식 총수의 <strong>100분의 50을 초과</strong>하면서 그 법인의 경영에 대하여 지배적인 영향력을 행사하는 자들을 말한다.</p>
 <p>증권시장에 주권이 <strong>상장된 법인</strong>의 출자자는 제2차 납세의무를 지지 아니한다.</p>
 <div class="fx"><div>과점주주 한도 = 부족한 금액 × 과점주주가 실질적으로 권리를 행사하는 주식 수 ÷ 발행주식 총수(의결권 없는 주식 제외)</div></div>
-<h3>4. 법인의 제2차 납세의무</h3>
+<h3>3. 법인의 제2차 납세의무 <span class="art">법 제40조</span></h3>
+<h4>(1) 요건 <span class="art">제1항</span></h4>
 <p>국세의 <strong>납부기간 만료일</strong> 현재 법인의 무한책임사원 또는 과점주주의 재산으로 그 출자자가 납부할 국세에 충당하여도 부족한 경우에는 그 법인이 제2차 납세의무를 진다.</p>
 <p>법인은 정부가 출자자의 소유주식을 재공매하거나 수의계약으로 매각하려 하여도 <strong>매수희망자가 없는</strong> 경우, 그 법인이 외국법인으로서 출자자의 소유주식이 외국에 있는 재산에 해당하여 <strong>강제징수가 제한되는</strong> 경우 또는 법률이나 정관에 의하여 소유주식의 <strong>양도가 제한된</strong> 경우에만 제2차 납세의무를 진다.</p>
+<h4>(2) 한도 <span class="art">제2항</span></h4>
 <div class="fx"><div>법인 한도 = (자산총액 − 부채총액) × 출자자의 소유주식 금액 ÷ 발행주식 총액</div></div>
-<h3>5. 사업양수인의 제2차 납세의무</h3>
+<h3>4. 사업양수인의 제2차 납세의무 <span class="art">법 제41조</span></h3>
+<h4>(1) 사업양수인의 제2차 납세의무 <span class="art">제1항</span></h4>
 <p>사업이 양도·양수된 경우에 <strong>양도일 이전에 양도인의 납세의무가 확정된</strong> 그 사업에 관한 국세를 양도인의 재산으로 충당하여도 부족할 때에는 사업의 양수인이 <strong>양수한 재산의 가액</strong>을 한도로 제2차 납세의무를 진다.</p>
+<h4>(2) 사업의 양도·양수의 범위 <span class="art">영 제22조</span></h4>
 <p>사업의 양수인이란 <strong>사업장별로</strong> 그 사업에 관한 모든 권리와 모든 의무를 포괄적으로 승계한 자로서 양도인과 특수관계인인 자 또는 양도인의 조세회피를 목적으로 사업을 양수한 자를 말한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제39조">국기법 제38조~제41조</a></p>
 <h2><span class="sn"><i>SECTION</i>11</span><span class="st">제45조~제45조의3 경정청구와 수정신고</span><span class="yrs">(25 기출)</span></h2>
@@ -701,7 +755,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>통상 경정청구</td>
-<td>법정신고기한 후 <strong>5년</strong></td>
+<td class="c">법정신고기한 후 <strong>5년</strong></td>
 </tr>
 <tr>
 <td>결정·경정 증액분</td>
@@ -709,44 +763,51 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>후발적 경정청구</td>
-<td>사유 안 날부터 <strong>3개월</strong></td>
+<td class="c">사유 안 날부터 <strong>3개월</strong></td>
 </tr>
 <tr>
 <td>세무서장 결과 통지</td>
-<td>청구받은 날부터 <strong>2개월</strong></td>
+<td class="c">청구받은 날부터 <strong>2개월</strong></td>
 </tr>
 <tr>
 <td>기한후신고 결정 통지</td>
-<td>신고일부터 <strong>3개월</strong></td>
+<td class="c">신고일부터 <strong>3개월</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>1. 수정신고</h3>
+<h3>1. 수정신고 <span class="art">법 제45조</span></h3>
+<h4>(1) 수정신고 <span class="art">제1항</span></h4>
 <p>과세표준신고서를 법정신고기한까지 제출한 자 및 기한후과세표준신고서를 제출한 자는 신고한 과세표준 및 세액이 신고하여야 할 것에 미치지 못할 때에는 관할 세무서장이 결정 또는 경정하여 통지하기 전까지 과세표준수정신고서를 제출할 수 있다.</p>
+<h4>(2) 수정신고의 효력 <span class="art">법 제22조의2</span></h4>
 <p>신고로 확정되는 국세의 수정신고는 당초 신고에 따라 확정된 세액을 <strong>증액하여 확정</strong>하는 효력을 가진다.</p>
-<h3>2. 경정청구</h3>
+<h3>2. 경정 등의 청구 <span class="art">법 제45조의2</span></h3>
+<h4>(1) 통상의 경정청구 <span class="art">제1항</span></h4>
 <p>과세표준신고서를 법정신고기한까지 제출한 자 및 기한후과세표준신고서를 제출한 자는 신고한 과세표준 및 세액이 신고하여야 할 것을 초과할 때에는 법정신고기한이 지난 후 <strong>5년</strong> 이내에 결정 또는 경정을 관할 세무서장에게 청구할 수 있다.</p>
 <p>다만 결정 또는 경정으로 증가된 과세표준 및 세액에 대해서는 해당 처분이 있음을 안 날부터 <strong>3개월</strong> 이내(법정신고기한이 지난 후 5년 이내로 한정한다)에 청구할 수 있다.</p>
-<h3>3. 후발적 사유에 의한 경정청구</h3>
+<h4>(2) 후발적 사유에 의한 경정청구 <span class="art">제2항</span></h4>
 <p>과세표준신고서를 법정신고기한까지 제출한 자 또는 국세의 과세표준 및 세액의 결정을 받은 자는 다음의 어느 하나에 해당하는 사유가 발생하였을 때에는 위 기간에도 불구하고 그 사유가 발생한 것을 <strong>안 날부터 3개월</strong> 이내에 결정 또는 경정을 청구할 수 있다.</p>
 <ol>
 <li>과세표준 및 세액의 계산 근거가 된 거래 또는 행위 등이 그에 관한 심사청구, 심판청구의 결정이나 소송에 대한 <strong>판결</strong>에 의하여 다른 것으로 확정되었을 때</li>
 <li>소득이나 그 밖의 과세물건의 <strong>귀속을 제3자에게로 변경</strong>시키는 결정 또는 경정이 있을 때</li>
 <li>조세조약에 따른 <strong>상호합의</strong>가 최초의 신고·결정 또는 경정의 내용과 다르게 이루어졌을 때</li>
 </ol>
-<h3>4. 경정청구에 대한 결정</h3>
+<h4>(3) 경정청구에 대한 결정 <span class="art">제3항</span></h4>
 <p>청구를 받은 세무서장은 그 청구를 받은 날부터 <strong>2개월</strong> 이내에 결정 또는 경정하거나 결정 또는 경정하여야 할 이유가 없다는 뜻을 청구한 자에게 통지하여야 한다.</p>
 <p>청구를 한 자가 2개월 이내에 아무런 통지를 받지 못한 경우에는 통지를 받기 전이라도 그 2개월이 되는 날의 <strong>다음 날</strong>부터 이의신청, 심사청구, 심판청구를 할 수 있다.</p>
-<blockquote class="case"><div class="lb">참고</div>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
 <p>(1) 경정청구 자체에는 세액을 확정하는 효력이 없고 세무서장이 <strong>경정하는 때</strong>에 확정된다.</p>
 </blockquote>
-<h3>5. 기한 후 신고</h3>
+<h3>3. 기한 후 신고 <span class="art">법 제45조의3</span></h3>
+<h4>(1) 기한 후 신고 <span class="art">제1항</span></h4>
 <p>법정신고기한까지 과세표준신고서를 제출하지 아니한 자는 관할 세무서장이 과세표준과 세액을 결정하여 <strong>통지하기 전까지</strong> 기한후과세표준신고서를 제출할 수 있다.</p>
+<h4>(2) 결정과 통지 <span class="art">제3항</span></h4>
 <p>기한후과세표준신고서를 제출한 경우 관할 세무서장은 신고일부터 <strong>3개월</strong> 이내에 과세표준과 세액을 결정하여 신고인에게 통지하여야 한다.</p>
-<p>기한후과세표준신고서를 제출한 자도 수정신고와 경정청구를 <strong>할 수 있다.</strong></p>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 기한후과세표준신고서를 제출한 자도 수정신고와 경정청구를 <strong>할 수 있다.</strong></p>
+</blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제45조">국기법 제45조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제45조의2">제45조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제45조의3">제45조의3</a></p>
 <h2><span class="sn"><i>SECTION</i>12</span><span class="st">제47조의2~제49조 가산세 감면</span><span class="yrs">(17·18 기출)</span></h2>
-<h3>1. 가산세율</h3>
+<h3>1. 무신고가산세 <span class="art">법 제47조의2</span></h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -757,31 +818,31 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>무신고</td>
-<td><strong>20%</strong></td>
+<td class="c"><strong>20%</strong></td>
 </tr>
 <tr>
 <td>과소신고</td>
-<td><strong>10%</strong></td>
+<td class="c"><strong>10%</strong></td>
 </tr>
 <tr>
 <td>부정행위(무신고·과소신고)</td>
-<td><strong>40%</strong></td>
+<td class="c"><strong>40%</strong></td>
 </tr>
 <tr>
 <td>역외거래 부정행위</td>
-<td><strong>60%</strong></td>
+<td class="c"><strong>60%</strong></td>
 </tr>
 <tr>
 <td>납부지연(법정납부기한 후)</td>
-<td>1일 <strong>0.022%</strong></td>
+<td class="c">1일 <strong>0.022%</strong></td>
 </tr>
 <tr>
 <td>납부지연(지정납부기한 후) <span class="tag kai">개정</span></td>
-<td>월 <strong>0.67%</strong></td>
+<td class="c">월 <strong>0.67%</strong></td>
 </tr>
 <tr>
 <td>납부지연(지정납부기한 미납)</td>
-<td><strong>3%</strong></td>
+<td class="c"><strong>3%</strong></td>
 </tr>
 <tr>
 <td>원천징수 등 납부지연</td>
@@ -789,10 +850,18 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<div class="fx"><div>무신고가산세 = 무신고납부세액 × 20%</div><div>과소신고가산세 = 과소신고납부세액 × 10%</div><div>납부지연가산세 = 미납세액 × 법정납부기한 다음 날부터 납부고지일 전날까지 일수 × 0.022% + 지정납부기한 미납세액 × 지정납부기한 다음 날부터 납부일 전날까지 경과한 개월 수 × 0.67% + 지정납부기한 미납세액 × 3%</div></div>
+<div class="fx"><div>무신고가산세 = 무신고납부세액 × 20%</div></div>
+<h3>2. 과소신고·초과환급신고가산세 <span class="art">법 제47조의3</span></h3>
+<div class="fx"><div>과소신고가산세 = 과소신고납부세액 × 10%</div></div>
+<h3>3. 납부지연가산세 <span class="art">법 제47조의4</span></h3>
+<div class="fx"><div>납부지연가산세 = 미납세액 × 법정납부기한 다음 날부터 납부고지일 전날까지 일수 × 0.022% + 지정납부기한 미납세액 × 지정납부기한 다음 날부터 납부일 전날까지 경과한 개월 수 × 0.67% + 지정납부기한 미납세액 × 3%</div></div>
+<h3>4. 원천징수 등 납부지연가산세 <span class="art">법 제47조의5</span></h3>
 <p>원천징수 등 납부지연가산세는 미납세액의 <strong>3%</strong>에 상당하는 금액과 일수분을 합한 금액으로 하되 미납세액의 <strong>10%</strong>를 한도로 한다.</p>
 <p>원천징수 등 납부지연가산세 전체는 미납세액의 <strong>50%</strong>를 한도로 한다.</p>
-<h3>2. 감면율</h3>
+<h3>5. 가산세 감면 등 <span class="art">법 제48조</span></h3>
+<h4>(1) 가산세의 면제 <span class="art">제1항</span></h4>
+<p>가산세 부과의 원인이 되는 사유가 기한 연장 사유에 해당하거나 납세자가 의무를 이행하지 아니한 데에 <strong>정당한 사유</strong>가 있는 경우에는 해당 가산세를 부과하지 아니한다.</p>
+<h4>(2) 가산세의 감면 <span class="art">제2항</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -804,56 +873,62 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>1개월 이내</td>
-<td><strong>90%</strong></td>
-<td><strong>50%</strong></td>
+<td class="c"><strong>90%</strong></td>
+<td class="c"><strong>50%</strong></td>
 </tr>
 <tr>
 <td>1~3개월</td>
-<td><strong>75%</strong></td>
-<td><strong>30%</strong></td>
+<td class="c"><strong>75%</strong></td>
+<td class="c"><strong>30%</strong></td>
 </tr>
 <tr>
 <td>3~6개월</td>
-<td><strong>50%</strong></td>
-<td><strong>20%</strong></td>
+<td class="c"><strong>50%</strong></td>
+<td class="c"><strong>20%</strong></td>
 </tr>
 <tr>
 <td>6개월~1년</td>
-<td><strong>30%</strong></td>
-<td></td>
+<td class="c"><strong>30%</strong></td>
+<td class="c"></td>
 </tr>
 <tr>
 <td>1년~1년 6개월</td>
-<td><strong>20%</strong></td>
-<td></td>
+<td class="c"><strong>20%</strong></td>
+<td class="c"></td>
 </tr>
 <tr>
 <td>1년 6개월~2년</td>
-<td><strong>10%</strong></td>
-<td></td>
+<td class="c"><strong>10%</strong></td>
+<td class="c"></td>
 </tr>
 </tbody>
 </table></div>
 <p>과세표준과 세액을 경정 또는 결정할 것을 <strong>미리 알고</strong> 수정신고서나 기한후과세표준신고서를 제출한 경우는 감면에서 제외한다.</p>
 <p>과세전적부심사 결정·통지기간에 그 결과를 통지하지 아니한 경우에는 결정·통지가 지연된 기간에 부과되는 납부지연가산세의 <strong>50%</strong>를 감면한다.</p>
 <p>세법에 따른 제출, 신고, 가입, 등록, 개설의 기한이 지난 후 <strong>1개월</strong> 이내에 그 의무를 이행하는 경우에는 해당 가산세액의 <strong>50%</strong>를 감면한다.</p>
-<p>가산세 부과의 원인이 되는 사유가 기한 연장 사유에 해당하거나 납세자가 의무를 이행하지 아니한 데에 <strong>정당한 사유</strong>가 있는 경우에는 해당 가산세를 부과하지 아니한다.</p>
-<h3>3. 가산세 한도(협력의무 위반)</h3>
+<h3>6. 가산세 한도 <span class="art">법 제49조</span></h3>
 <p>협력의무 위반에 대한 가산세는 그 의무위반의 종류별로 각각 <strong>5천만원</strong>을 한도로 한다.</p>
 <p>중소기업이 아닌 기업은 <strong>1억원</strong>을 한도로 한다.</p>
 <p>다만 해당 의무를 <strong>고의적으로</strong> 위반한 경우에는 한도를 적용하지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의2">국기법 제47조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의3">제47조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의4">제47조의4</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의5">제47조의5</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제48조">제48조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제49조">제49조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제27조의4">시행령 제27조의4</a></p>
 <h2><span class="sn"><i>SECTION</i>13</span><span class="st">제51조~제54조 국세환급금과 환급가산금</span><span class="yrs">(22·23 기출)</span></h2>
-<h3>1. 충당</h3>
+<h3>1. 국세환급금의 충당과 환급 <span class="art">법 제51조</span></h3>
+<h4>(1) 충당 <span class="art">제2항</span></h4>
 <p>세무서장은 국세환급금으로 결정한 금액을 <strong>체납된 국세 및 강제징수비</strong>에 충당하여야 한다. 이 충당에는 납세자의 동의가 필요하지 아니하다.</p>
 <p>납부고지에 의하여 납부하는 국세와 세법에 따라 자진납부하는 국세에의 충당은 납세자가 그 충당에 <strong>동의하는 경우에만</strong> 한다.</p>
 <p>다만 납부고지에 의하여 납부하는 국세라도 <strong>납부기한 전 징수 사유</strong>에 해당하는 경우에는 동의 없이 충당한다.</p>
+<h4>(2) 충당의 효과 <span class="art">제3항</span></h4>
 <p>체납된 국세에 충당한 경우 체납된 국세와 국세환급금은 체납된 국세의 법정납부기한과 국세환급금 발생일 중 <strong>늦은 때</strong>로 소급하여 대등액에 관하여 소멸한 것으로 본다.</p>
-<p>충당한 후 남은 금액이 <strong>20만원 이하</strong>이고 지급결정을 한 날부터 <strong>1년</strong> 이내에 환급이 이루어지지 아니하는 경우에는 납부고지에 의하여 납부하는 국세에 충당할 수 있다. 이 경우 납세자의 동의가 있는 것으로 본다.</p>
-<h3>2. 환급</h3>
+<h4>(3) 환급 <span class="art">제6항</span></h4>
 <p>국세환급금 중 충당한 후 남은 금액은 국세환급금의 결정을 한 날부터 <strong>30일</strong> 내에 납세자에게 지급하여야 한다.</p>
+<h4>(4) 소액 환급금의 충당 <span class="art">제8항</span></h4>
+<p>충당한 후 남은 금액이 <strong>20만원 이하</strong>이고 지급결정을 한 날부터 <strong>1년</strong> 이내에 환급이 이루어지지 아니하는 경우에는 납부고지에 의하여 납부하는 국세에 충당할 수 있다. 이 경우 납세자의 동의가 있는 것으로 본다.</p>
+<h3>2. 물납재산의 환급 <span class="art">법 제51조의2</span></h3>
 <p>상속세를 물납한 후 그 부과를 취소하거나 감액하는 경정 결정에 따라 환급하는 경우에는 해당 <strong>물납재산으로</strong> 환급하여야 한다. 이 경우 국세환급가산금은 지급하지 아니한다.</p>
-<h3>3. 환급가산금 기산일(다음 날부터)</h3>
+<h3>3. 국세환급가산금 <span class="art">법 제52조</span></h3>
+<h4>(1) 국세환급가산금의 가산 <span class="art">제1항</span></h4>
+<div class="fx"><div>환급가산금 = 환급금 × 기간 × 기본이자율</div></div>
+<h5>1) 기산일(다음 날부터) <span class="art">영 제43조의3 제1항</span></h5>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -864,19 +939,19 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>착오납부·이중납부</td>
-<td><strong>국세 납부일</strong></td>
+<td class="c"><strong>국세 납부일</strong></td>
 </tr>
 <tr>
 <td>신고·부과의 경정·취소</td>
-<td><strong>국세 납부일</strong></td>
+<td class="c"><strong>국세 납부일</strong></td>
 </tr>
 <tr>
 <td>적법 납부 후 감면</td>
-<td><strong>감면 결정일</strong></td>
+<td class="c"><strong>감면 결정일</strong></td>
 </tr>
 <tr>
 <td>법률 개정</td>
-<td><strong>개정 법률 시행일</strong></td>
+<td class="c"><strong>개정 법률 시행일</strong></td>
 </tr>
 <tr>
 <td>환급세액 신고·신청</td>
@@ -884,12 +959,16 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<div class="fx"><div>환급가산금 = 환급금 × 기간 × 기본이자율</div></div>
+<h5>2) 이자율 <span class="art">영 제43조의3 제2항</span></h5>
 <p>이의신청, 심사청구, 심판청구 또는 소송에 대한 결정이나 판결이 확정된 날부터 <strong>40일</strong> 이후에 국세환급금을 지급하는 경우에는 기본이자율의 <strong>1.5배</strong>에 해당하는 이자율을 적용한다.</p>
+<h4>(2) 고충민원의 처리에 따른 환급 <span class="art">제3항</span></h4>
 <p>경정청구나 불복 결정·판결 없이 고충민원의 처리에 따라 국세환급금을 충당하거나 지급하는 경우에는 국세환급가산금을 가산하지 아니한다.</p>
-<h3>4. 양도·소멸시효</h3>
+<h3>4. 국세환급금에 관한 권리의 양도와 충당 <span class="art">법 제53조</span></h3>
 <p>납세자는 국세환급금에 관한 권리를 타인에게 <strong>양도할 수 있다.</strong></p>
+<h3>5. 국세환급금의 소멸시효 <span class="art">법 제54조</span></h3>
+<h4>(1) 소멸시효 <span class="art">제1항</span></h4>
 <p>납세자의 국세환급금과 국세환급가산금에 관한 권리는 행사할 수 있는 때부터 <strong>5년</strong>간 행사하지 아니하면 소멸시효가 완성된다.</p>
+<h4>(2) 환급청구의 안내·통지 <span class="art">제3항</span></h4>
 <p>이 소멸시효는 세무서장이 납세자에게 하는 환급청구의 안내·통지 등으로 인하여 중단되지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제51조">국기법 제51조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제52조">제52조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제53조">제53조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제54조">제54조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제43조의3">시행령 제43조의3</a></p>
 <h2><span class="sn"><i>SECTION</i>14</span><span class="st">제55조~제81조 조세불복</span><span class="star">★</span><span class="yrs">(17·18·21·22·23·24·25·26 기출)</span></h2>
@@ -904,72 +983,68 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>이의신청</td>
-<td>처분 안 날부터 <strong>90일</strong></td>
+<td class="c">처분 안 날부터 <strong>90일</strong></td>
 <td><strong>30일</strong>(항변 시 <strong>60일</strong>)</td>
 </tr>
 <tr>
 <td>심사청구</td>
 <td>안 날 또는 이의 결정 통지일부터 <strong>90일</strong></td>
-<td><strong>90일</strong></td>
+<td class="c"><strong>90일</strong></td>
 </tr>
 <tr>
 <td>심판청구</td>
-<td>심사청구와 같음</td>
-<td><strong>90일</strong></td>
+<td class="c">심사청구와 같음</td>
+<td class="c"><strong>90일</strong></td>
 </tr>
 <tr>
 <td>행정소송</td>
 <td>심사·심판 결정 통지일부터 <strong>90일</strong></td>
-<td></td>
+<td class="c"></td>
 </tr>
 </tbody>
 </table></div>
-<h3>1. 불복 절차</h3>
-<p>이의신청은 심사청구 또는 심판청구에 앞서 <strong>할 수 있다.</strong> 거치지 않아도 된다.</p>
-<p>다만 <strong>국세청장</strong>이 조사·결정 또는 처리하거나 하였어야 할 처분에 대해서는 이의신청을 할 수 없다.</p>
-<p>동일한 처분에 대해서는 심사청구와 심판청구를 <strong>중복하여 제기할 수 없다.</strong></p>
-<h3>2. 행정소송과의 관계</h3>
-<p>위법한 처분에 대한 행정소송은 국세기본법에 따른 심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면 제기할 수 없다.</p>
-<p>감사원법에 따른 심사청구를 거친 경우에는 국세기본법에 따른 심사청구 또는 심판청구를 거친 것으로 본다.</p>
-<h3>3. 집행부정지</h3>
-<p>이의신청, 심사청구 또는 심판청구는 세법에 특별한 규정이 있는 것을 제외하고는 해당 처분의 <strong>집행에 효력을 미치지 아니한다.</strong></p>
-<p>다만 재결청이 처분의 집행 또는 절차의 속행 때문에 청구인에게 <strong>중대한 손해</strong>가 생기는 것을 예방할 필요성이 긴급하다고 인정할 때에는 집행정지를 결정할 수 있다.</p>
-<p>심판청구 등이 계속 중인 국세의 체납으로 압류한 재산은 그 신청 또는 청구에 대한 결정이 확정되기 전에는 <strong>공매할 수 없다.</strong>(국징법 제66조)</p>
-<h3>4. 청구기간의 계산</h3>
-<p>처분이 있음을 안 날은 처분의 통지를 받은 때에는 <strong>그 받은 날</strong>로 한다.</p>
-<p>결정기간 내에 결정의 통지를 받지 못한 경우에는 통지를 받기 전이라도 그 결정기간이 <strong>지난 날부터</strong> 다음 단계의 청구나 행정소송을 제기할 수 있다.</p>
-<p>청구인이 천재지변 등 기한 연장 사유로 청구기간에 청구를 할 수 없을 때에는 그 사유가 소멸한 날부터 <strong>14일</strong> 이내에 청구할 수 있다.</p>
-<h3>5. 불복 제외 처분</h3>
+<h3>1. 불복 <span class="art">법 제55조</span></h3>
+<h4>(1) 불복 대상과 제외 처분 <span class="art">제1항</span></h4>
 <p>국세기본법 또는 세법에 따른 처분으로서 위법 또는 부당한 처분을 받거나 필요한 처분을 받지 못함으로 인하여 권리나 이익을 침해당한 자는 그 처분의 취소 또는 변경을 청구하거나 필요한 처분을 청구할 수 있다. 다만 다음의 처분에 대해서는 그러하지 아니하다.</p>
 <ol>
 <li>조세범 처벌절차법에 따른 <strong>통고처분</strong></li>
 <li><strong>감사원법</strong>에 따라 심사청구를 한 처분이나 그 심사청구에 대한 처분</li>
 <li>국세기본법 및 세법에 따른 <strong>과태료</strong> 부과처분</li>
 </ol>
-<h3>6. 결정</h3>
+<h4>(2) 이의신청 <span class="art">제3항</span></h4>
+<p>이의신청은 심사청구 또는 심판청구에 앞서 <strong>할 수 있다.</strong> 거치지 않아도 된다.</p>
+<p>다만 <strong>국세청장</strong>이 조사·결정 또는 처리하거나 하였어야 할 처분에 대해서는 이의신청을 할 수 없다.</p>
+<h4>(3) 중복 청구의 금지 <span class="art">제9항</span></h4>
+<p>동일한 처분에 대해서는 심사청구와 심판청구를 <strong>중복하여 제기할 수 없다.</strong></p>
+<h3>2. 다른 법률과의 관계 <span class="art">법 제56조</span></h3>
+<h4>(1) 행정소송과의 관계 <span class="art">제2항</span></h4>
+<p>위법한 처분에 대한 행정소송은 국세기본법에 따른 심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면 제기할 수 없다.</p>
+<p>재조사 결정에 따른 처분청의 처분에 대해서는 해당 재조사 결정을 한 재결청에 심사청구 또는 심판청구를 제기하거나 이를 거치지 아니하고 행정소송을 제기할 수 있다.</p>
+<h4>(2) 감사원 심사청구를 거친 경우 <span class="art">제5항</span></h4>
+<p>감사원법에 따른 심사청구를 거친 경우에는 국세기본법에 따른 심사청구 또는 심판청구를 거친 것으로 본다.</p>
+<h3>3. 심사청구 등이 집행에 미치는 효력 <span class="art">법 제57조</span></h3>
+<p>이의신청, 심사청구 또는 심판청구는 세법에 특별한 규정이 있는 것을 제외하고는 해당 처분의 <strong>집행에 효력을 미치지 아니한다.</strong></p>
+<p>다만 재결청이 처분의 집행 또는 절차의 속행 때문에 청구인에게 <strong>중대한 손해</strong>가 생기는 것을 예방할 필요성이 긴급하다고 인정할 때에는 집행정지를 결정할 수 있다.</p>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 심판청구 등이 계속 중인 국세의 체납으로 압류한 재산은 그 신청 또는 청구에 대한 결정이 확정되기 전에는 <strong>공매할 수 없다.</strong>(국징법 제66조)</p>
+</blockquote>
+<h3>4. 청구기간 <span class="art">법 제61조</span></h3>
+<h4>(1) 처분이 있음을 안 날 <span class="art">제1항</span></h4>
+<p>처분이 있음을 안 날은 처분의 통지를 받은 때에는 <strong>그 받은 날</strong>로 한다.</p>
+<h4>(2) 결정의 통지를 받지 못한 경우 <span class="art">제2항</span></h4>
+<p>결정기간 내에 결정의 통지를 받지 못한 경우에는 통지를 받기 전이라도 그 결정기간이 <strong>지난 날부터</strong> 다음 단계의 청구나 행정소송을 제기할 수 있다.</p>
+<h4>(3) 기한 연장 사유가 있는 경우 <span class="art">제4항</span></h4>
+<p>청구인이 천재지변 등 기한 연장 사유로 청구기간에 청구를 할 수 없을 때에는 그 사유가 소멸한 날부터 <strong>14일</strong> 이내에 청구할 수 있다.</p>
+<h3>5. 결정 <span class="art">법 제65조</span></h3>
+<h4>(1) 결정의 종류 <span class="art">제1항</span></h4>
 <p>청구가 부적법한 경우에는 그 청구를 <strong>각하</strong>하는 결정을 한다.</p>
 <p>청구가 이유 없다고 인정될 때에는 그 청구를 <strong>기각</strong>하는 결정을 한다.</p>
 <p>청구가 이유 있다고 인정될 때에는 그 청구의 대상이 된 처분의 <strong>취소·경정</strong> 결정을 하거나 <strong>필요한 처분</strong>의 결정을 한다.</p>
 <p>다만 취소·경정 또는 필요한 처분을 하기 위하여 사실관계 확인 등 추가적으로 조사가 필요한 경우에는 처분청으로 하여금 이를 <strong>재조사</strong>하여 그 결과에 따라 취소·경정하거나 필요한 처분을 하도록 하는 재조사 결정을 할 수 있다.</p>
+<h4>(2) 재조사 결정에 따른 처분 <span class="art">제5항</span></h4>
 <p>재조사 결정이 있는 경우 처분청은 재조사 <strong>결정일로부터 60일</strong> 이내에 결정서 <strong>주문에 기재된 범위</strong>에 한정하여 조사하고 그 결과에 따라 취소·경정하거나 필요한 처분을 하여야 한다.</p>
-<p>재조사 결정에 따른 처분청의 처분에 대해서는 해당 재조사 결정을 한 재결청에 심사청구 또는 심판청구를 제기하거나 이를 거치지 아니하고 행정소송을 제기할 수 있다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제55조">국기법 제55조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제56조">제56조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제57조">제57조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제61조">제61조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제65조">제65조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제66조">제66조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제68조">제68조</a></p>
 <h2><span class="sn"><i>SECTION</i>15</span><span class="st">제81조의4~제81조의12 세무조사와 납세자 권리</span><span class="star">★</span><span class="yrs">(17·20·22·24·25·26 기출)</span></h2>
-<h3>1. 재조사 금지의 예외 <span class="yrs">(17·20·25 기출)</span></h3>
-<p>세무공무원은 다음의 어느 하나에 해당하는 경우가 아니면 같은 세목 및 같은 과세기간에 대하여 재조사를 할 수 없다.</p>
-<ol>
-<li>조세탈루의 혐의를 인정할 만한 <strong>명백한 자료</strong>가 있는 경우</li>
-<li><strong>거래상대방</strong>에 대한 조사가 필요한 경우</li>
-<li><strong>2개 이상의 과세기간</strong>과 관련하여 잘못이 있는 경우</li>
-<li>불복청구 또는 과세전적부심사의 <strong>재조사 결정</strong>에 따라 조사를 하는 경우(결정서 주문에 기재된 범위의 조사에 한정한다)</li>
-<li>납세자가 세무공무원에게 직무와 관련하여 <strong>금품을 제공하거나 금품제공을 알선</strong>한 경우</li>
-<li><strong>부분조사</strong>를 실시한 후 해당 조사에 포함되지 아니한 부분에 대하여 조사하는 경우</li>
-<li>부동산투기, 매점매석, 무자료거래 등 경제질서 교란 등을 통한 세금탈루 혐의가 있는 자에 대하여 <strong>일제조사</strong>를 하는 경우</li>
-<li>과세관청 외의 기관이 직무상 목적을 위해 작성하거나 취득해 과세관청에 제공한 <strong>자료의 처리</strong>를 위해 조사하는 경우</li>
-<li>국세환급금의 결정을 위한 <strong>확인조사</strong>를 하는 경우</li>
-<li>조세범칙행위의 혐의를 인정할 만한 <strong>명백한 자료</strong>가 있는 경우</li>
-</ol>
-<h3>2. 기한과 횟수</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -980,23 +1055,23 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>사전통지</td>
-<td>조사 개시 <strong>20일</strong> 전</td>
+<td class="c">조사 개시 <strong>20일</strong> 전</td>
 </tr>
 <tr>
 <td>재조사 결정에 따른 재조사 통지</td>
-<td><strong>7일</strong> 전</td>
+<td class="c"><strong>7일</strong> 전</td>
 </tr>
 <tr>
 <td>조사기간(수입금액 <strong>100억원 미만</strong>)</td>
-<td><strong>20일</strong> 이내</td>
+<td class="c"><strong>20일</strong> 이내</td>
 </tr>
 <tr>
 <td>연장</td>
-<td>1회 <strong>20일</strong> 이내</td>
+<td class="c">1회 <strong>20일</strong> 이내</td>
 </tr>
 <tr>
 <td>장부 일시보관 반환</td>
-<td>요청일부터 <strong>14일</strong></td>
+<td class="c">요청일부터 <strong>14일</strong></td>
 </tr>
 <tr>
 <td>부분조사</td>
@@ -1004,38 +1079,54 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>결과통지</td>
-<td>조사 종료일부터 <strong>20일</strong></td>
+<td class="c">조사 종료일부터 <strong>20일</strong></td>
 </tr>
 <tr>
 <td>결과통지(공시송달 사유)</td>
-<td><strong>40일</strong></td>
+<td class="c"><strong>40일</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>3. 사전통지</h3>
+<h3>1. 세무조사권 남용 금지 <span class="art">법 제81조의4</span> <span class="yrs">(17·20·25 기출)</span></h3>
+<h4>(1) 재조사 금지의 예외 <span class="art">제2항</span></h4>
+<p>세무공무원은 다음의 어느 하나에 해당하는 경우가 아니면 같은 세목 및 같은 과세기간에 대하여 재조사를 할 수 없다.</p>
+<ol>
+<li>조세탈루의 혐의를 인정할 만한 <strong>명백한 자료</strong>가 있는 경우</li>
+<li><strong>거래상대방</strong>에 대한 조사가 필요한 경우</li>
+<li><strong>2개 이상의 과세기간</strong>과 관련하여 잘못이 있는 경우</li>
+<li>불복청구 또는 과세전적부심사의 <strong>재조사 결정</strong>에 따라 조사를 하는 경우(결정서 주문에 기재된 범위의 조사에 한정한다)</li>
+<li>납세자가 세무공무원에게 직무와 관련하여 <strong>금품을 제공하거나 금품제공을 알선</strong>한 경우</li>
+<li><strong>부분조사</strong>를 실시한 후 해당 조사에 포함되지 아니한 부분에 대하여 조사하는 경우</li>
+</ol>
+<h4>(2) 세무조사를 다시 할 수 있는 경우 <span class="art">영 제63조의2</span></h4>
+<ol>
+<li>부동산투기, 매점매석, 무자료거래 등 경제질서 교란 등을 통한 세금탈루 혐의가 있는 자에 대하여 <strong>일제조사</strong>를 하는 경우</li>
+<li>과세관청 외의 기관이 직무상 목적을 위해 작성하거나 취득해 과세관청에 제공한 <strong>자료의 처리</strong>를 위해 조사하는 경우</li>
+<li>국세환급금의 결정을 위한 <strong>확인조사</strong>를 하는 경우</li>
+<li>조세범칙행위의 혐의를 인정할 만한 <strong>명백한 자료</strong>가 있는 경우</li>
+</ol>
+<h3>2. 세무조사의 통지와 연기신청 등 <span class="art">법 제81조의7</span></h3>
+<h4>(1) 사전통지 <span class="art">제1항</span></h4>
 <p>세무공무원은 조사를 받을 납세자에게 조사를 시작하기 <strong>20일</strong> 전까지 조사대상 세목, 조사기간 및 조사 사유를 통지하여야 한다.</p>
 <p>다만 사전통지를 하면 증거인멸 등으로 조사 목적을 달성할 수 없다고 인정되는 경우에는 사전통지를 하지 아니한다.</p>
-<h3>4. 세무조사 기간</h3>
-<p>조사대상 과세기간 중 연간 수입금액 또는 양도가액이 <strong>가장 큰</strong> 과세기간의 연간 수입금액 또는 양도가액이 <strong>100억원 미만</strong>인 납세자에 대한 세무조사 기간은 <strong>20일</strong> 이내로 한다.</p>
-<p>이 기간을 최초로 연장하는 경우에는 <strong>관할 세무관서의 장</strong>의 승인을 받아야 하고 2회 이후 연장의 경우에는 <strong>관할 상급 세무관서의 장</strong>의 승인을 받아 각각 <strong>20일</strong> 이내에서 연장할 수 있다. 연장 횟수의 제한은 없다.</p>
-<p>세무공무원은 납세자가 자료의 제출을 지연하는 등의 사유로 세무조사를 진행하기 어려운 경우에는 세무조사를 중지할 수 있다. 이 경우 그 중지기간은 세무조사 기간 및 연장기간에 <strong>산입하지 아니한다.</strong></p>
-<h3>5. 조사범위 확대의 제한</h3>
-<p>세무공무원은 구체적인 세금탈루 혐의가 여러 과세기간 또는 다른 세목까지 관련되는 것으로 확인되는 경우 등을 제외하고는 조사진행 중 세무조사의 범위를 <strong>확대할 수 없다.</strong></p>
-<p>세무조사의 범위를 확대하는 경우에는 그 사유와 범위를 납세자에게 <strong>문서로 통지</strong>하여야 한다.</p>
-<h3>6. 통합조사의 원칙</h3>
-<p>세무조사는 납세자의 사업과 관련하여 신고·납부의무가 있는 세목을 <strong>통합하여</strong> 실시하는 것을 원칙으로 한다.</p>
-<h3>7. 세무조사 결과 통지</h3>
-<p>세무공무원은 세무조사를 마쳤을 때에는 그 조사를 마친 날부터 <strong>20일</strong>(공시송달 사유에 해당하는 경우에는 <strong>40일</strong>) 이내에 조사결과를 납세자에게 설명하고 서면으로 통지하여야 한다.</p>
-<h3>8. 연기신청 사유</h3>
+<h4>(2) 연기신청 <span class="art">제2항</span></h4>
 <p>사전통지를 받은 납세자가 다음의 어느 하나에 해당하는 사유로 조사를 받기 곤란한 경우에는 관할 세무관서의 장에게 조사를 연기해 줄 것을 신청할 수 있다.</p>
 <ol>
 <li>천재지변으로 납세자의 생명·신체, 재산 또는 공급망 등에 상당한 피해가 발생한 경우</li>
-<li>화재, 그 밖의 재해로 사업상 심각한 어려움이 있을 때</li>
 <li>납세자가 경영하는 사업에 현저한 손실이 발생하거나 부도 또는 도산의 우려가 있는 경우</li>
+</ol>
+<h5>1) 대통령령으로 정하는 사유 <span class="art">영 제63조의7</span></h5>
+<ol>
+<li>화재, 그 밖의 재해로 사업상 심각한 어려움이 있을 때</li>
 <li>납세자 또는 납세관리인의 질병, 장기출장 등으로 세무조사가 곤란하다고 판단될 때</li>
 <li>권한 있는 기관에 장부, 증거서류가 압수되거나 영치되었을 때</li>
 </ol>
-<h3>9. 조사기간·연장 제한 배제 <span class="yrs">(26 기출)</span></h3>
+<h3>3. 세무조사 기간 <span class="art">법 제81조의8</span></h3>
+<h4>(1) 조사기간의 제한 <span class="art">제2항</span></h4>
+<p>조사대상 과세기간 중 연간 수입금액 또는 양도가액이 <strong>가장 큰</strong> 과세기간의 연간 수입금액 또는 양도가액이 <strong>100억원 미만</strong>인 납세자에 대한 세무조사 기간은 <strong>20일</strong> 이내로 한다.</p>
+<h4>(2) 조사기간의 연장 <span class="art">제3항</span></h4>
+<p>이 기간을 최초로 연장하는 경우에는 <strong>관할 세무관서의 장</strong>의 승인을 받아야 하고 2회 이후 연장의 경우에는 <strong>관할 상급 세무관서의 장</strong>의 승인을 받아 각각 <strong>20일</strong> 이내에서 연장할 수 있다. 연장 횟수의 제한은 없다.</p>
+<h5>1) 조사기간·연장 제한 배제 <span class="yrs">(26 기출)</span></h5>
 <p>다음의 어느 하나에 해당하는 경우에는 세무조사 기간의 제한 및 세무조사 연장기간의 제한을 받지 아니한다.</p>
 <ol>
 <li>무자료거래, 위장·가공거래 등 거래 내용이 사실과 다른 혐의가 있어 실제 거래 내용에 대한 조사가 필요한 경우</li>
@@ -1044,44 +1135,68 @@ p.law a{border-bottom:none;color:var(--mute)}
 <li>거짓계약서 작성, 미등기양도 등을 이용한 부동산 투기 등을 통하여 세금을 탈루한 혐의로 조사하는 경우</li>
 <li>상속세·증여세 조사, 주식변동 조사, 범칙사건 조사 및 출자·거래관계에 있는 관련자에 대하여 동시조사를 하는 경우</li>
 </ol>
-<h3>10. 장부 일시보관 <span class="yrs">(19 기출)</span></h3>
+<h4>(3) 세무조사의 중지 <span class="art">제4항</span></h4>
+<p>세무공무원은 납세자가 자료의 제출을 지연하는 등의 사유로 세무조사를 진행하기 어려운 경우에는 세무조사를 중지할 수 있다. 이 경우 그 중지기간은 세무조사 기간 및 연장기간에 <strong>산입하지 아니한다.</strong></p>
+<h3>4. 세무조사 범위 확대의 제한 <span class="art">법 제81조의9</span></h3>
+<h4>(1) 범위 확대의 제한 <span class="art">제1항</span></h4>
+<p>세무공무원은 구체적인 세금탈루 혐의가 여러 과세기간 또는 다른 세목까지 관련되는 것으로 확인되는 경우 등을 제외하고는 조사진행 중 세무조사의 범위를 <strong>확대할 수 없다.</strong></p>
+<h4>(2) 문서 통지 <span class="art">제2항</span></h4>
+<p>세무조사의 범위를 확대하는 경우에는 그 사유와 범위를 납세자에게 <strong>문서로 통지</strong>하여야 한다.</p>
+<h3>5. 장부등의 보관 금지 <span class="art">법 제81조의10</span> <span class="yrs">(19 기출)</span></h3>
+<h4>(1) 보관 금지 <span class="art">제1항</span></h4>
 <p>세무공무원은 세무조사의 목적으로 납세자의 장부등을 세무관서에 <strong>임의로 보관할 수 없다.</strong></p>
+<h4>(2) 일시 보관 <span class="art">제2항</span></h4>
 <p>다만 수시 세무조사 사유에 해당하는 경우에는 조사 목적에 필요한 최소한의 범위에서 납세자 등이 임의로 제출한 장부등을 <strong>납세자의 동의</strong>를 받아 세무관서에 일시 보관할 수 있다.</p>
+<h4>(3) 반환 <span class="art">제4항</span></h4>
 <p>일시 보관하고 있는 장부등에 대하여 납세자가 반환을 요청한 경우에는 그 반환을 요청한 날부터 <strong>14일</strong> 이내에 장부등을 반환하여야 한다.</p>
+<h4>(4) 보관 기간의 연장 <span class="art">제5항</span></h4>
 <p>다만 조사 목적을 달성하기 위하여 필요한 경우에는 납세자보호위원회의 심의를 거쳐 <strong>한 차례만 14일</strong> 이내의 범위에서 보관 기간을 연장할 수 있다.</p>
-<h3>11. 부분조사 사유</h3>
+<h3>6. 통합조사의 원칙 <span class="art">법 제81조의11</span></h3>
+<h4>(1) 통합조사 <span class="art">제1항</span></h4>
+<p>세무조사는 납세자의 사업과 관련하여 신고·납부의무가 있는 세목을 <strong>통합하여</strong> 실시하는 것을 원칙으로 한다.</p>
+<h4>(2) 부분조사 사유 <span class="art">제3항</span></h4>
 <p>다음의 어느 하나에 해당하는 경우에는 해당 사항에 대한 확인을 위하여 필요한 부분에 한정한 조사(부분조사)를 실시할 수 있다.</p>
 <ol>
 <li>거래상대방에 대한 세무조사 중에 거래 일부의 확인이 필요한 경우</li>
 <li>납세자에 대한 구체적인 탈세 제보가 있는 경우로서 해당 탈세 혐의에 대한 확인이 필요한 경우</li>
 <li>명의위장, 차명계좌의 이용을 통하여 세금을 탈루한 혐의에 대한 확인이 필요한 경우</li>
 </ol>
+<h4>(3) 부분조사의 횟수 제한 <span class="art">제4항</span></h4>
 <p>위 사유로 인한 부분조사는 같은 세목 및 같은 과세기간에 대하여 <strong>2회</strong>를 초과하여 실시할 수 없다.</p>
+<h3>7. 세무조사의 결과 통지 <span class="art">법 제81조의12</span></h3>
+<p>세무공무원은 세무조사를 마쳤을 때에는 그 조사를 마친 날부터 <strong>20일</strong>(공시송달 사유에 해당하는 경우에는 <strong>40일</strong>) 이내에 조사결과를 납세자에게 설명하고 서면으로 통지하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의4">국기법 제81조의4</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의7">제81조의7</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의8">제81조의8</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의10">제81조의10</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의11">제81조의11</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의12">제81조의12</a></p>
 <h2><span class="sn"><i>SECTION</i>16</span><span class="st">제81조의15 과세전적부심사</span><span class="star">★</span><span class="yrs">(22·25 기출)</span></h2>
-<h3>1. 청구와 결정</h3>
-<p>세무조사 결과에 대한 서면통지 또는 과세예고통지를 받은 자는 통지를 받은 날부터 <strong>30일</strong> 이내에 통지를 한 세무서장이나 지방국세청장에게 과세전적부심사를 청구할 수 있다.</p>
-<p>청구를 받은 세무서장, 지방국세청장 또는 국세청장은 국세심사위원회의 심사를 거쳐 결정을 하고 그 결과를 청구를 받은 날부터 <strong>30일</strong> 이내에 청구인에게 통지하여야 한다.</p>
-<p>다만 국세청장의 유권해석을 변경하여야 하거나 새로운 해석이 필요한 것, 청구금액이 <strong>5억원 이상</strong>인 것 등은 국세청장에게 청구할 수 있다.</p>
-<h3>2. 과세예고통지</h3>
+<h3>1. 과세전적부심사 <span class="art">법 제81조의15</span></h3>
+<h4>(1) 과세예고통지 <span class="art">제1항</span></h4>
 <p>세무서장 또는 지방국세청장은 다음의 어느 하나에 해당하는 경우에는 미리 납세자에게 그 내용을 서면으로 통지(과세예고통지)하여야 한다.</p>
 <ol>
 <li>세무서 또는 지방국세청에 대한 지방국세청장 또는 국세청장의 <strong>업무감사 결과</strong>에 따라 과세하는 경우</li>
 <li>세무조사에서 확인된 것으로 <strong>조사대상자 외의 자</strong>에 대한 과세자료 및 현지 확인조사에 따라 과세하는 경우</li>
 <li>납부고지하려는 세액이 <strong>100만원 이상</strong>인 경우</li>
 </ol>
-<h3>3. 조기결정 신청</h3>
-<p>통지를 받은 자는 과세전적부심사를 청구하지 아니하고 통지받은 내용에 대하여 과세표준 및 세액을 <strong>조기에 결정하거나 경정결정</strong>해 줄 것을 신청할 수 있다.</p>
-<p>과세전적부심사 결정·통지기간에 그 결과를 통지하지 아니한 경우에는 지연된 기간에 부과되는 납부지연가산세의 <strong>50%</strong>를 감면한다.</p>
-<h3>4. 과세전적부심사 청구 불가</h3>
+<h4>(2) 청구 <span class="art">제2항</span></h4>
+<p>세무조사 결과에 대한 서면통지 또는 과세예고통지를 받은 자는 통지를 받은 날부터 <strong>30일</strong> 이내에 통지를 한 세무서장이나 지방국세청장에게 과세전적부심사를 청구할 수 있다.</p>
+<p>다만 국세청장의 유권해석을 변경하여야 하거나 새로운 해석이 필요한 것, 청구금액이 <strong>5억원 이상</strong>인 것 등은 국세청장에게 청구할 수 있다.</p>
+<h4>(3) 청구할 수 없는 경우 <span class="art">제3항</span></h4>
 <p>다음의 어느 하나에 해당하는 경우에는 과세전적부심사를 청구할 수 없다.</p>
 <ol>
 <li><strong>납부기한 전 징수</strong>의 사유가 있거나 세법에서 규정하는 <strong>수시부과</strong>의 사유가 있는 경우</li>
 <li>조세범 처벌법 위반으로 <strong>고발 또는 통고처분</strong>하는 경우</li>
 <li>세무조사 결과 통지 및 과세예고통지를 하는 날부터 국세부과 제척기간의 만료일까지의 기간이 <strong>3개월 이하</strong>인 경우</li>
+</ol>
+<h5>1) 대통령령으로 정하는 경우 <span class="art">영 제63조의15 제3항</span></h5>
+<ol>
 <li>조세조약을 체결한 상대국이 <strong>상호합의</strong> 절차의 개시를 요청한 경우</li>
 <li>불복청구 또는 과세전적부심사의 <strong>재조사 결정</strong>에 따라 조사를 하는 경우</li>
 </ol>
+<h4>(4) 결정과 통지 <span class="art">제4항</span></h4>
+<p>청구를 받은 세무서장, 지방국세청장 또는 국세청장은 국세심사위원회의 심사를 거쳐 결정을 하고 그 결과를 청구를 받은 날부터 <strong>30일</strong> 이내에 청구인에게 통지하여야 한다.</p>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 과세전적부심사 결정·통지기간에 그 결과를 통지하지 아니한 경우에는 지연된 기간에 부과되는 납부지연가산세의 <strong>50%</strong>를 감면한다.</p>
+</blockquote>
+<h4>(5) 조기결정 신청 <span class="art">제8항</span></h4>
+<p>통지를 받은 자는 과세전적부심사를 청구하지 아니하고 통지받은 내용에 대하여 과세표준 및 세액을 <strong>조기에 결정하거나 경정결정</strong>해 줄 것을 신청할 수 있다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의15">국기법 제81조의15</a></p></section>
       </div>
     </div>
@@ -1137,6 +1252,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     // guard against trailing empty screen
     while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    measure();
     go(Math.round(frac * (pages - 1)), true);
   }
 
@@ -1144,11 +1260,40 @@ p.law a{border-bottom:none;color:var(--mute)}
     page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, quiet);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
-    $("foL").textContent = "– " + a + " –"; $("foR").textContent = b > a ? "– " + b + " –" : "";
+    heads(a, b);
     $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
     $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
     st.frac = pages > 1 ? page / (pages - 1) : 0;
     save();
+  }
+
+  let secCols = [];
+  function measure() {
+    secCols = [];
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const base = flow.getBoundingClientRect().left;
+    sec.querySelectorAll("h2").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      const sn = h.querySelector(".sn"), stt = h.querySelector(".st");
+      secCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: sn ? sn.lastChild.textContent : "", t: stt ? stt.textContent : h.textContent});
+    });
+  }
+  function secAt(col) { let r = null; for (const s of secCols) { if (s.c <= col) r = s; else break; } return r; }
+  function heads(a, b) {
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const pt = sec.dataset.part || "", nm = sec.dataset.title || "";
+    const lt = (c) => "<b>" + pt + "-" + c + "</b>Part " + pt + " " + nm;
+    const rt = (c) => { const s = secAt(c); return (s ? "Section " + s.no + " " + s.t : nm) + "<b>" + pt + "-" + c + "</b>"; };
+    const L = $("rhL"), Rr = $("rhR"), F = $("foL");
+    L.innerHTML = ""; Rr.innerHTML = ""; F.textContent = "";
+    if (ncol > 1) {
+      if (a === 1) F.textContent = "– " + pt + "-1 –"; else L.innerHTML = lt(a);
+      if (b > a) Rr.innerHTML = rt(b);
+    } else if (a === 1) F.textContent = "– " + pt + "-1 –";
+    else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
+    const s = secAt(b), T = $("tab");
+    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    else T.hidden = true;
   }
 
   function slideTo(x, quiet) {
@@ -1186,7 +1331,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     cur = slug; st.slug = slug;
     app.classList.remove("home");
     home.hidden = true; reader.hidden = false; sheet.classList.remove("on");
-    $("ttl").textContent = sec.dataset.title; $("rh").textContent = sec.dataset.title;
+    $("ttl").textContent = sec.dataset.title;
     let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
     pendingFrac = null;
     pages = 1; page = 0;
