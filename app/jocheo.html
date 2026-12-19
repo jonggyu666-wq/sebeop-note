@@ -161,6 +161,21 @@ th{font-family:var(--sans);font-size:.92em;background:var(--band);color:var(--in
 p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
 p.law a{border-bottom:none;color:var(--mute)}
 
+/* page flip */
+#pf{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden;perspective:2400px}
+#pf.on{visibility:visible}
+#tab{z-index:4}
+.pf-pg{position:absolute;top:0;height:100%;overflow:hidden;background:var(--paper)}
+.pf-leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.pf-leaf>.pf-pg{left:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pf-leaf>.pf-back{transform:rotateY(180deg)}
+.pf-pg>.pf-flow{position:absolute !important;margin:0;padding:0}
+.pf-shade{position:absolute;inset:0;pointer-events:none}
+.pf-sh{position:absolute;top:0;height:100%;width:70px}
+.pf-h .rh{position:absolute}
+.pf-h .rh.l b{margin-right:.7em}.pf-h .rh.r b{margin-left:.7em}
+.pf-h .fo{left:50%}
+
 /* read aloud */
 #tbar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:9;flex-wrap:wrap;align-items:center;gap:6px;
   padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
@@ -231,7 +246,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       </div>
     </main>
     <div id="reader" hidden>
-      <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div>
+      <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div><div id="pf" aria-hidden="true"></div>
       <div id="flow">
 <section class="chap" id="c-jocheo" data-slug="jocheo" data-title="조세범 처벌법" data-part="3" data-short="조처" hidden><h1 class="ct"><span class="tabs"><i>국기</i><i>국징</i><i class="on">조처</i><i>소득</i><i>법인</i><i>부가</i><i>국조</i></span><span class="pt">Part <b>03</b></span><span class="cn">조세범 처벌법</span></h1><h2><span class="sn"><i>SECTION</i>01</span><span class="st">제3조 조세포탈과 부정한 행위</span><span class="star">★</span><span class="yrs">(17·19·21·22·25·26 기출)</span></h2>
 <h3>1. 조세 포탈 등 <span class="art">법 제3조</span></h3>
@@ -564,11 +579,12 @@ p.law a{border-bottom:none;color:var(--mute)}
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
     measure();
     go(Math.round(frac * (pages - 1)), true);
+    pfDirty = true; clearTimeout(pfTimer); pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
   }
 
   function go(p, quiet) {
     page = Math.max(0, Math.min(pages - 1, p));
-    slideTo(page * step, quiet);
+    slideTo(page * step, true);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
     heads(a, b);
     $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
@@ -589,11 +605,12 @@ p.law a{border-bottom:none;color:var(--mute)}
     });
   }
   function secAt(col) { let r = null; for (const s of secCols) { if (s.c <= col) r = s; else break; } return r; }
+  function hinfo() { const sec = document.getElementById("c-" + cur); return sec ? {sec, pt: sec.dataset.part || "", nm: sec.dataset.title || ""} : null; }
+  function lt(c) { const h = hinfo(); return h ? "<b>" + h.pt + "-" + c + "</b>Part " + h.pt + " " + h.nm : ""; }
+  function rt(c) { const h = hinfo(); if (!h) return ""; const s = secAt(c); return (s ? "Section " + s.no + " " + s.t : h.nm) + "<b>" + h.pt + "-" + c + "</b>"; }
   function heads(a, b) {
     const sec = document.getElementById("c-" + cur); if (!sec) return;
-    const pt = sec.dataset.part || "", nm = sec.dataset.title || "";
-    const lt = (c) => "<b>" + pt + "-" + c + "</b>Part " + pt + " " + nm;
-    const rt = (c) => { const s = secAt(c); return (s ? "Section " + s.no + " " + s.t : nm) + "<b>" + pt + "-" + c + "</b>"; };
+    const pt = sec.dataset.part || "";
     const L = $("rhL"), Rr = $("rhR"), F = $("foL");
     L.innerHTML = ""; Rr.innerHTML = ""; F.textContent = "";
     if (ncol > 1) {
@@ -619,15 +636,129 @@ p.law a{border-bottom:none;color:var(--mute)}
     anim = requestAnimationFrame(f);
   }
 
+  // ---------- page flip
+  let pf = null, pfDirty = true, pfTimer = 0, PFc = null;
+  const easeIO = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const easeO = (k) => 1 - Math.pow(1 - k, 3);
+  function pfBuild() {
+    const root = $("pf"); root.textContent = ""; if (root.parentNode !== reader || root.nextSibling) reader.appendChild(root);
+    const mk = (cls, par) => { const d = document.createElement("div"); d.className = cls; (par || root).appendChild(d); return d; };
+    const sh = mk("pf-sh"), cover = mk("pf-pg"), leaf = mk("pf-leaf");
+    const fF = mk("pf-pg", leaf), fB = mk("pf-pg pf-back", leaf);
+    [cover, fF, fB].forEach((pg) => {
+      const c = flow.cloneNode(true);
+      c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id"));
+      c.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
+      c.classList.add("pf-flow"); pg.appendChild(c); mk("pf-h", pg); mk("pf-shade", pg);
+    });
+    pf = {root, sh, cover, leaf, fF, fB}; pfDirty = false;
+  }
+  function hdr(c, left, w) {
+    const h = hinfo(); if (!h) return "";
+    if (c === 1) return '<div class="fo">– ' + h.pt + "-1 –</div>";
+    const a = ncol > 1 ? (left ? "left:24px;right:28px" : "left:28px;right:24px") : "left:24px;right:24px";
+    return '<div class="rh ' + (left ? "l" : "r") + '" style="' + a + ";text-align:" + (left ? "left" : "right") + '">' + (left ? lt(c) : rt(c)) + "</div>";
+  }
+  // show page p (spread index), column `side` (0 left / 1 right) of it in pane pg whose content maps to reader x = x0
+  function paint(pg, p, side, x0, w, blank) {
+    const c = pg.querySelector(".pf-flow");
+    c.style.display = blank ? "none" : "";
+    pg.querySelector(".pf-h").innerHTML = blank ? "" : hdr(p * ncol + side + 1, ncol > 1 ? side === 0 : (p * ncol + side + 1) % 2 === 0, w);
+    if (blank) return;
+    c.style.left = (flow.offsetLeft - x0) + "px"; c.style.top = flow.offsetTop + "px";
+    c.style.width = flow.clientWidth + "px"; c.style.height = flow.clientHeight + "px";
+    c.style.columnWidth = flow.style.columnWidth; c.style.columnGap = flow.style.columnGap;
+    c.scrollLeft = p * step;
+  }
+  function pfStart(dir) {
+    const to = page + dir;
+    if (!cur || to < 0 || to >= pages) return null;
+    if (pfDirty || !pf) pfBuild();
+    const two = ncol > 1, from = page, RW = reader.clientWidth, half = Math.round(RW / 2);
+    const {root, sh, cover, leaf, fF, fB} = pf;
+    const box = (el, x, w) => { el.style.left = x + "px"; el.style.width = w + "px"; };
+    let lx, lw, spineDir;
+    cover.style.display = "";
+    if (two && dir > 0) {
+      box(cover, 0, half); paint(cover, from, 0, 0, half);
+      lx = half; lw = RW - half; leaf.style.transformOrigin = "left center"; spineDir = "right";
+      paint(fF, from, 1, half, lw); paint(fB, to, 0, 0, half);
+    } else if (two) {
+      box(cover, half, RW - half); paint(cover, from, 1, half, RW - half);
+      lx = 0; lw = half; leaf.style.transformOrigin = "right center"; spineDir = "left";
+      paint(fF, from, 0, 0, half); paint(fB, to, 1, half, RW - half);
+    } else {
+      lx = 0; lw = RW; leaf.style.transformOrigin = "left center"; spineDir = "right";
+      if (dir > 0) { cover.style.display = "none"; paint(fF, from, 0, 0, RW); }
+      else { box(cover, 0, RW); paint(cover, from, 0, 0, RW); paint(fF, to, 0, 0, RW); }
+      paint(fB, 0, 0, 0, RW, true);
+    }
+    box(leaf, lx, lw);
+    const sF = fF.querySelector(".pf-shade"), sB = fB.querySelector(".pf-shade"), sC = cover.querySelector(".pf-shade");
+    const spineF = two ? (dir > 0 ? "left" : "right") : "left";   // side of the front face that touches the spine
+    const spineB = two ? (dir > 0 ? "right" : "left") : "left";
+    const gut = (s) => two ? "linear-gradient(to " + (s === "left" ? "right" : "left") + ",rgba(0,0,0,.10),rgba(0,0,0,0) 30px)," : "";
+    sC.style.background = two ? gut(dir > 0 ? "right" : "left").replace(/,$/, "") : "none";
+    const ctl = {t: 0, dir, from, to, two, raf: 0, goal: 1,
+      set(t) {
+        this.t = t;
+        const a = two ? (dir > 0 ? -180 * t : 180 * t) : (dir > 0 ? -92 * t : -92 * (1 - t));
+        leaf.style.transform = "rotateY(" + a + "deg)";
+        const ab = Math.abs(a), rad = ab * Math.PI / 180, sin = Math.sin(rad);
+        const away = (s) => s === "left" ? "right" : "left";
+        const dF = (two ? Math.min(ab, 90) / 90 : ab / 92) * .32, dB = two ? Math.max(0, 180 - ab) / 90 * .32 : .2;
+        sF.style.background = gut(spineF) + "linear-gradient(to " + away(spineF) + ",rgba(0,0,0," + (dF * .25).toFixed(3) + "),rgba(0,0,0," + dF.toFixed(3) + "))";
+        sB.style.background = gut(spineB) + "linear-gradient(to " + away(spineB) + ",rgba(0,0,0," + (dB * .25).toFixed(3) + "),rgba(0,0,0," + dB.toFixed(3) + "))";
+        let xe;
+        if (two) xe = dir > 0 ? half + half * Math.cos(rad) : half - half * Math.cos(rad);
+        else xe = RW * Math.cos(rad);
+        const right = two ? (dir > 0 ? xe >= half : xe > half) : true;
+        const goesRight = two ? (dir > 0 ? ab < 90 : ab > 90) : true;
+        sh.style.left = (goesRight ? xe : xe - 70) + "px";
+        sh.style.background = "linear-gradient(to " + (goesRight ? "right" : "left") + ",rgba(0,0,0," + (.34 * sin).toFixed(3) + "),rgba(0,0,0,0))";
+        sh.style.opacity = sin < .02 ? 0 : 1;
+      },
+      anim(goal, ms, ease, cb) {
+        cancelAnimationFrame(this.raf); this.goal = goal;
+        const s = this.t, t0 = performance.now(), self = this;
+        const f = (now) => { const k = Math.min(1, (now - t0) / ms); self.set(s + (goal - s) * ease(k)); if (k < 1) self.raf = requestAnimationFrame(f); else cb && cb(); };
+        this.raf = requestAnimationFrame(f);
+      },
+      end(commit) {
+        cancelAnimationFrame(this.raf);
+        root.classList.remove("on"); if (PFc === this) PFc = null;
+        if (!commit) go(from, true);
+        if (pfDirty) { clearTimeout(pfTimer); pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 300); }
+      },
+      jump() { this.end(this.goal === 1); }
+    };
+    ctl.set(0);
+    go(to, true);
+    root.classList.add("on");
+    PFc = ctl;
+    return ctl;
+  }
+  function flip(dir) {
+    if (PFc) PFc.jump();
+    if (still || document.hidden) return go(page + dir, true);
+    const c = pfStart(dir); if (!c) return;
+    c.anim(1, c.two ? 640 : 480, easeIO, () => c.end(true));
+  }
+  function dragT(c, dx) {
+    const RW = reader.clientWidth, d = c.dir > 0 ? -dx : dx;
+    c.f = Math.max(0, d / RW);
+    if (c.two) { const f = Math.max(0, Math.min(1, d / RW)); return Math.acos(1 - 2 * f) / Math.PI; }
+    const f = Math.max(0, Math.min(1, d / RW)), A = 92 * Math.PI / 180;
+    return c.dir > 0 ? Math.min(1, Math.acos(1 - f) / A) : Math.max(0, 1 - Math.acos(f) / A);
+  }
+
   function next() {
-    if (page < pages - 1) return go(page + 1);
-    slideTo(page * step);
+    if (page < pages - 1) return flip(1);
     const i = ORDER.indexOf(cur);
     if (i >= 0 && i < ORDER.length - 1) { pendingFrac = 0; location.hash = ORDER[i + 1]; }
   }
   function prev() {
-    if (page > 0) return go(page - 1);
-    slideTo(page * step);
+    if (page > 0) return flip(-1);
     const i = ORDER.indexOf(cur);
     if (i > 0) { pendingFrac = 1; location.hash = ORDER[i - 1]; }
   }
@@ -716,17 +847,18 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (e.touches.length !== 1) { tracking = false; return; }
     tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
   }, {passive:true});
-  let drag = false, t0 = 0;
-  reader.addEventListener("touchstart", () => { drag = false; t0 = Date.now(); }, {passive:true});
+  let drag = false, t0 = 0, dctl = null;
+  reader.addEventListener("touchstart", () => { drag = false; dctl = null; t0 = Date.now(); }, {passive:true});
   reader.addEventListener("touchmove", (e) => {
     if (!tracking) return;
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
     if (!drag) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       drag = true; cancelAnimationFrame(anim);
+      if (PFc) PFc.jump();
+      dctl = still ? null : pfStart(dx < 0 ? 1 : -1);
     }
-    const edge = (dx > 0 && page === 0) || (dx < 0 && page === pages - 1);
-    flow.scrollLeft = page * step - (edge ? dx * 0.25 : dx);
+    if (dctl) dctl.set(dragT(dctl, dx));
   }, {passive:true});
   const endTouch = (e) => {
     if (!tracking) return; tracking = false;
@@ -738,8 +870,11 @@ p.law a{border-bottom:none;color:var(--mute)}
     const far = Math.abs(dx) > reader.clientWidth * 0.18;
     const flick = Math.abs(dx) > 30 && Date.now() - t0 < 300;
     app.classList.remove("ui");
-    if (far || flick) { if (dx < 0) next(); else prev(); }
-    else slideTo(page * step);
+    if (dctl) {
+      const c = dctl; dctl = null;
+      const ok = (c.f || 0) > .2 || (flick && (c.dir > 0 ? dx < 0 : dx > 0));
+      c.anim(ok ? 1 : 0, Math.max(150, (c.two ? 560 : 420) * Math.abs((ok ? 1 : 0) - c.t)), easeO, () => c.end(ok));
+    } else if (far || flick) { if (dx < 0) next(); else prev(); }
   };
   reader.addEventListener("touchend", endTouch, {passive:true});
   reader.addEventListener("touchcancel", endTouch, {passive:true});
@@ -759,10 +894,10 @@ p.law a{border-bottom:none;color:var(--mute)}
     else if (e.key === "Escape") sheet.classList.remove("on");
   });
   // resize (fold / unfold / rotate)
-  let rt = 0;
+  let rsz = 0;
   window.addEventListener("resize", () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
+    clearTimeout(rsz);
+    rsz = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(st.frac));
 
@@ -801,7 +936,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
     curSeg = i; const s = segs[i]; if (!s) return;
     s.el.classList.add("rdg");
-    if (s.pg !== page) go(s.pg);
+    if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1); else go(s.pg, true); }
   }
   function applyVoice() {
     if (NB) { NB.rate(ts.rate); NB.pitch(ts.pitch); if (ts.voice) NB.voice(ts.voice); }
