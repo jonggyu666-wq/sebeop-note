@@ -70,9 +70,9 @@ def post(h):
     h = re.sub(r"<p>근거: ", '<p class="law">근거 ', h)
     h = re.sub(r"<p>(산식:.*?)</p>", _fx, h, flags=re.S)
     h = re.sub(r"</div>\s*<div class=\"fx\">", "", h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고)</strong>\s*</p>",
+    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지)</strong>\s*</p>",
                r'<blockquote class="case"><div class="lb"><i></i>\1</div>', h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고)</strong>\s*",
+    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지)</strong>\s*",
                r'<blockquote class="case"><div class="lb"><i></i>\1</div><p>', h)
     h = h.replace("<blockquote>", '<blockquote class="why">')
     h = h.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
