@@ -58,7 +58,7 @@ def _h2(m, n=[0]):
     if y:
         body = body[:y.start()]
         v = y.group(1)
-        yrs = f'<span class="yrs">({v} 기출)</span>' if re.fullmatch(r"(?:\d\d[·・])*\d\d", v) else f'<span class="yrs">({v})</span>'
+        yrs = f'<span class="yrs">({v} 기출)</span>' if re.fullmatch(r"(?:1차 )?(?:\d\d[·・])*\d\d(?: / 2차 (?:\d\d[·・])*\d\d)?|2차 (?:\d\d[·・])*\d\d", v) else f'<span class="yrs">({v})</span>'
     sn = "" if no == "--" else f'<span class="sn"><i>SECTION</i>{no}</span>'
     return f'<h2{"" if sn else ' class="ns"'}>{sn}<span class="st">{body}</span>{star}{yrs}</h2>'
 
@@ -83,9 +83,9 @@ def post(h):
     h = re.sub(r"<p>근거: ", '<p class="law">근거 ', h)
     h = re.sub(r"<p>(산식:.*?)</p>", _fx, h, flags=re.S)
     h = re.sub(r"</div>\s*<div class=\"fx\">", "", h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지|제도의 취지)</strong>\s*</p>",
+    h = re.sub(r"<blockquote>\s*<p><strong>(기출 문장|관련판례|참고|개정취지|제도의 취지)</strong>\s*</p>",
                r'<blockquote class="case"><div class="lb"><i></i>\1</div>', h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지|제도의 취지)</strong>\s*",
+    h = re.sub(r"<blockquote>\s*<p><strong>(기출 문장|관련판례|참고|개정취지|제도의 취지)</strong>\s*",
                r'<blockquote class="case"><div class="lb"><i></i>\1</div><p>', h)
     h = h.replace("<blockquote>", '<blockquote class="why">')
     h = h.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
