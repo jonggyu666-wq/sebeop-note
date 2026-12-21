@@ -115,6 +115,12 @@ body{
 #flow h1.ct .pt{font-size:.95em;font-weight:700;letter-spacing:.03em;color:#111}
 #flow h1.ct .pt b{font-size:1.5em;font-weight:700;margin-left:.15em}
 #flow h1.ct .cn{font-size:1.5em;font-weight:700;border-bottom:2px solid #111;padding-bottom:.08em;margin-top:.1em}
+#flow .chp{font-family:var(--sans);break-before:column;break-after:avoid;break-inside:avoid;margin:0 0 1.4em;padding:.2em 0 .5em;border-bottom:3px solid var(--accent);display:flex;align-items:flex-end;gap:.7em;word-break:keep-all}
+#flow h1.ct + .chp{break-before:auto}
+#flow .chp .cno{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--accent);font-weight:800;font-size:2.1em;font-variant-numeric:tabular-nums}
+#flow .chp .cno i{font-style:normal;font-size:.3em;letter-spacing:.14em;font-weight:700;margin-bottom:.25em}
+#flow .chp .ctt{font-size:1.35em;font-weight:700;color:var(--ink);line-height:1.3;padding-bottom:.05em}
+#flow .chp + h2{margin-top:.4em}
 #flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.8em 0 .9em;padding:0;
   background:linear-gradient(-65deg,transparent 15px,var(--band) 15.5px);border-bottom:2px solid var(--line);border-radius:6px 0 0 0;
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.6em;break-after:avoid;break-inside:avoid;word-break:keep-all}
@@ -248,7 +254,9 @@ p.law a{border-bottom:none;color:var(--mute)}
     <div id="reader" hidden>
       <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div><div id="pf" aria-hidden="true"></div>
       <div id="flow">
-<section class="chap" id="c-gukgi" data-slug="gukgi" data-title="국세기본법" data-part="1" data-short="국기" hidden><h1 class="ct"><span class="tabs"><i class="on">국기</i><i>국징</i><i>조처</i><i>소득</i><i>법인</i><i>부가</i><i>국조</i></span><span class="pt">Part <b>01</b></span><span class="cn">국세기본법</span></h1><h2><span class="sn"><i>SECTION</i>01</span><span class="st">제3조 세법과의 관계</span><span class="yrs">(19 기출)</span></h2>
+<section class="chap" id="c-gukgi" data-slug="gukgi" data-title="국세기본법" data-part="1" data-short="국기" hidden><h1 class="ct"><span class="tabs"><i class="on">국기</i><i>국징</i><i>조처</i><i>소득</i><i>법인</i><i>부가</i><i>국조</i></span><span class="pt">Part <b>01</b></span><span class="cn">국세기본법</span></h1><div class="chp"><span class="cno"><i>CHAPTER</i>01</span><span class="ctt">조세법의 기본원칙</span></div>
+
+<h2><span class="sn"><i>SECTION</i>01</span><span class="st">제3조 세법과의 관계</span><span class="yrs">(19 기출)</span></h2>
 <h3>1. 세법 등과의 관계 <span class="art">법 제3조</span></h3>
 <p>국세에 관하여 <strong>세법에 별도의 규정</strong>이 있는 경우를 제외하고는 국세기본법에서 정하는 바에 따른다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제3조">국기법 제3조</a></p>
@@ -307,6 +315,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h4>(3) 거주자·비거주자로의 변경 제한 <span class="art">제3항</span></h4>
 <p>승인을 받은 단체는 승인을 받은 날이 속하는 과세기간과 그 과세기간이 끝난 날부터 <strong>3년</strong>이 되는 날이 속하는 과세기간까지는 거주자 또는 비거주자로 변경할 수 없다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제13조">국기법 제13조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>02</span><span class="ctt">국세부과의 원칙과 세법적용의 원칙</span></div>
+
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">제15조 신의성실 원칙</span><span class="yrs">(17 기출)</span></h2>
 <h3>1. 신의·성실 <span class="art">법 제15조</span></h3>
 <p>납세자가 그 의무를 이행할 때에는 신의에 따라 성실하게 하여야 한다. <strong>세무공무원</strong>이 직무를 수행할 때에도 또한 같다.</p>
@@ -319,6 +329,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>(5) 그 처분으로 납세자의 이익이 침해되었을 것</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제15조">국기법 제15조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>03</span><span class="ctt">납세의무 성립·확정·소멸</span></div>
+
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">제21조·제22조 납세의무의 성립과 확정</span><span class="star">★</span><span class="yrs">(17·18·19·23·24 기출)</span></h2>
 <h3>1. 납세의무의 성립시기 <span class="art">법 제21조</span></h3>
 <h4>(1) 국세의 성립시기 <span class="art">제2항·제3항</span></h4>
@@ -483,27 +495,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>(1) 중간예납하는 <strong>소득세</strong>는 자동확정되는 국세가 아니고 정부가 고지한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제21조">국기법 제21조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제22조">제22조</a></p>
-<h2><span class="sn"><i>SECTION</i>06</span><span class="st">제23조~제25조 승계·연대납세의무</span><span class="yrs">(20·23·26 기출)</span></h2>
-<h3>1. 법인의 합병으로 인한 납세의무의 승계 <span class="art">법 제23조</span></h3>
-<p>법인이 합병한 경우 합병 후 존속하는 법인 또는 합병으로 설립된 법인은 합병으로 소멸된 법인에 부과되거나 그 법인이 납부할 국세 및 강제징수비를 납부할 의무를 진다. <strong>한도는 없다.</strong></p>
-<h3>2. 상속으로 인한 납세의무의 승계 <span class="art">법 제24조</span></h3>
-<h4>(1) 상속인의 승계 <span class="art">제1항</span></h4>
-<p>상속이 개시된 때에 그 상속인은 피상속인에게 부과되거나 피상속인이 납부할 국세 및 강제징수비를 <strong>상속으로 받은 재산의 한도</strong>에서 납부할 의무를 진다.</p>
-<h4>(2) 보험금의 상속재산 의제 <span class="art">제2항</span></h4>
-<p>납세의무 승계를 피하면서 재산을 상속받기 위하여 피상속인이 상속인을 수익자로 하는 보험계약을 체결하고 상속을 <strong>한정승인 또는 포기</strong>한 상속인이 피상속인의 사망으로 보험금을 받은 경우에는 그 보험금 전액을 <strong>상속받은 재산</strong>으로 보고 상속을 포기한 사람도 상속인으로 본다.</p>
-<h3>3. 연대납세의무 <span class="art">법 제25조</span></h3>
-<h4>(1) 공유물·공동사업 <span class="art">제1항</span></h4>
-<p>공유물, 공동사업 또는 그 공동사업에 속하는 재산과 관계되는 국세 및 강제징수비는 공유자 또는 공동사업자가 <strong>연대하여</strong> 납부할 의무를 진다.</p>
-<p>다만 공동사업에서 발생한 <strong>소득세</strong>는 연대납세의무가 없고 공동사업자가 각자의 지분에 해당하는 소득에 대하여 납세의무를 진다.(23)</p>
-<h4>(2) 분할법인이 존속하는 경우 <span class="art">제2항</span></h4>
-<p>법인이 분할되거나 분할합병된 후 분할법인이 존속하는 경우 다음의 법인은 <strong>분할등기일 이전</strong>에 분할법인에 부과되거나 납세의무가 성립한 국세 및 강제징수비를 연대하여 납부할 의무가 있다.</p>
-<p>연대하여 납부할 법인은 분할법인, 분할신설법인, 분할합병의 상대방 법인이다.</p>
-<p>이 연대납세의무는 분할로 <strong>승계된 재산가액</strong>을 한도로 한다.</p>
-<blockquote class="case"><div class="lb"><i></i>참고</div>
-<p>(1) 납부의 고지와 독촉에 관한 서류는 연대납세의무자 모두에게 <strong>각각</strong> 송달하여야 한다.</p>
-</blockquote>
-<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제25조">국기법 제23조~제25조</a></p>
-<h2><span class="sn"><i>SECTION</i>07</span><span class="st">제26조의2 부과제척기간</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 기출)</span></h2>
+<h2><span class="sn"><i>SECTION</i>06</span><span class="st">제26조의2 부과제척기간</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 기출)</span></h2>
 <h3>1. 국세의 부과제척기간 <span class="art">법 제26조의2</span></h3>
 <h4>(1) 부과제척기간 <span class="art">제1항·제2항·제4항</span></h4>
 <div class="tw"><table>
@@ -623,7 +615,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 </table></div>
 <p>중간예납·예정신고기한과 수정신고기한은 과세표준신고기한에 포함되지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제26조의2">국기법 제26조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제12조의3">시행령 제12조의3</a></p>
-<h2><span class="sn"><i>SECTION</i>08</span><span class="st">제27조·제28조 징수권 소멸시효</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 기출)</span></h2>
+<h2><span class="sn"><i>SECTION</i>07</span><span class="st">제27조·제28조 징수권 소멸시효</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 기출)</span></h2>
 <h3>1. 국세징수권의 소멸시효 <span class="art">법 제27조</span></h3>
 <h4>(1) 소멸시효 기간 <span class="art">제1항</span></h4>
 <p>국세징수권은 이를 행사할 수 있는 때부터 다음의 구분에 따른 기간 동안 행사하지 아니하면 소멸시효가 완성된다.</p>
@@ -652,7 +644,93 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h4>(3) 소송이 각하·기각·취하된 경우 <span class="art">제4항</span></h4>
 <p>사해행위 취소소송 또는 채권자대위 소송의 제기로 인한 시효정지의 효력은 소송이 각하·기각 또는 취하된 경우에는 효력이 없다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제27조">국기법 제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제28조">제28조</a></p>
-<h2><span class="sn"><i>SECTION</i>09</span><span class="st">제35조~제37조 국세의 우선권과 법정기일</span><span class="yrs">(18·19·21 기출)</span></h2>
+<div class="chp"><span class="cno"><i>CHAPTER</i>04</span><span class="ctt">납세의무의 확장</span></div>
+
+<h2><span class="sn"><i>SECTION</i>08</span><span class="st">제23조~제25조 승계·연대납세의무</span><span class="yrs">(20·23·26 기출)</span></h2>
+<h3>1. 법인의 합병으로 인한 납세의무의 승계 <span class="art">법 제23조</span></h3>
+<p>법인이 합병한 경우 합병 후 존속하는 법인 또는 합병으로 설립된 법인은 합병으로 소멸된 법인에 부과되거나 그 법인이 납부할 국세 및 강제징수비를 납부할 의무를 진다. <strong>한도는 없다.</strong></p>
+<h3>2. 상속으로 인한 납세의무의 승계 <span class="art">법 제24조</span></h3>
+<h4>(1) 상속인의 승계 <span class="art">제1항</span></h4>
+<p>상속이 개시된 때에 그 상속인은 피상속인에게 부과되거나 피상속인이 납부할 국세 및 강제징수비를 <strong>상속으로 받은 재산의 한도</strong>에서 납부할 의무를 진다.</p>
+<h4>(2) 보험금의 상속재산 의제 <span class="art">제2항</span></h4>
+<p>납세의무 승계를 피하면서 재산을 상속받기 위하여 피상속인이 상속인을 수익자로 하는 보험계약을 체결하고 상속을 <strong>한정승인 또는 포기</strong>한 상속인이 피상속인의 사망으로 보험금을 받은 경우에는 그 보험금 전액을 <strong>상속받은 재산</strong>으로 보고 상속을 포기한 사람도 상속인으로 본다.</p>
+<h3>3. 연대납세의무 <span class="art">법 제25조</span></h3>
+<h4>(1) 공유물·공동사업 <span class="art">제1항</span></h4>
+<p>공유물, 공동사업 또는 그 공동사업에 속하는 재산과 관계되는 국세 및 강제징수비는 공유자 또는 공동사업자가 <strong>연대하여</strong> 납부할 의무를 진다.</p>
+<p>다만 공동사업에서 발생한 <strong>소득세</strong>는 연대납세의무가 없고 공동사업자가 각자의 지분에 해당하는 소득에 대하여 납세의무를 진다.(23)</p>
+<h4>(2) 분할법인이 존속하는 경우 <span class="art">제2항</span></h4>
+<p>법인이 분할되거나 분할합병된 후 분할법인이 존속하는 경우 다음의 법인은 <strong>분할등기일 이전</strong>에 분할법인에 부과되거나 납세의무가 성립한 국세 및 강제징수비를 연대하여 납부할 의무가 있다.</p>
+<p>연대하여 납부할 법인은 분할법인, 분할신설법인, 분할합병의 상대방 법인이다.</p>
+<p>이 연대납세의무는 분할로 <strong>승계된 재산가액</strong>을 한도로 한다.</p>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 납부의 고지와 독촉에 관한 서류는 연대납세의무자 모두에게 <strong>각각</strong> 송달하여야 한다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제25조">국기법 제23조~제25조</a></p>
+<h2><span class="sn"><i>SECTION</i>09</span><span class="st">제38조~제41조 제2차 납세의무</span><span class="yrs">(20·23·26 기출)</span></h2>
+<p>제2차 납세의무자는 주된 납세자의 재산으로 강제징수를 하여도 징수할 금액에 <strong>부족한 금액</strong>에 대하여 납세의무를 진다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>제2차 납세의무자</th>
+<th>성립 요건</th>
+<th>책임 한도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>청산인</td>
+<td>국세를 내지 않고 잔여재산을 분배·인도</td>
+<td class="c"><strong>분배·인도한 재산가액</strong></td>
+</tr>
+<tr>
+<td>잔여재산을 받은 자</td>
+<td class="c">위와 같음</td>
+<td class="c"><strong>각자 받은 재산가액</strong></td>
+</tr>
+<tr>
+<td>무한책임사원</td>
+<td>법인 재산으로 국세에 충당해도 부족</td>
+<td class="c"><strong>한도 없음</strong></td>
+</tr>
+<tr>
+<td>과점주주</td>
+<td>지분 <strong>50% 초과</strong> + 실질적 권리 행사</td>
+<td class="c">부족액 × <strong>지분비율</strong></td>
+</tr>
+<tr>
+<td>법인</td>
+<td>출자자 재산으로 부족 + 지분 처분이 곤란</td>
+<td class="c">순자산 × <strong>지분비율</strong></td>
+</tr>
+<tr>
+<td>사업양수인</td>
+<td>사업을 포괄 양수 + 특수관계인 또는 조세회피 목적</td>
+<td class="c"><strong>양수한 재산가액</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>1. 청산인 등의 제2차 납세의무 <span class="art">법 제38조</span></h3>
+<p>법인이 해산하여 청산하는 경우에 그 법인이 납부할 국세를 납부하지 아니하고 잔여재산을 분배하거나 인도하였을 때에 그 법인에 대하여 강제징수를 하여도 부족한 경우에는 <strong>청산인</strong> 또는 <strong>잔여재산을 분배받거나 인도받은 자</strong>가 제2차 납세의무를 진다.</p>
+<h3>2. 출자자의 제2차 납세의무 <span class="art">법 제39조</span></h3>
+<p>법인의 재산으로 그 법인이 납부할 국세에 충당하여도 부족한 경우에는 그 국세의 <strong>납세의무 성립일</strong> 현재 무한책임사원 또는 과점주주가 그 부족한 금액에 대하여 제2차 납세의무를 진다.</p>
+<p>과점주주란 주주 1명과 그의 <strong>특수관계인</strong>의 소유주식 합계가 해당 법인의 발행주식 총수의 <strong>100분의 50을 초과</strong>하면서 그 법인의 경영에 대하여 지배적인 영향력을 행사하는 자들을 말한다.</p>
+<p>증권시장에 주권이 <strong>상장된 법인</strong>의 출자자는 제2차 납세의무를 지지 아니한다.</p>
+<div class="fx"><div>과점주주 한도 = 부족한 금액 × 과점주주가 실질적으로 권리를 행사하는 주식 수 ÷ 발행주식 총수(의결권 없는 주식 제외)</div></div>
+<h3>3. 법인의 제2차 납세의무 <span class="art">법 제40조</span></h3>
+<h4>(1) 요건 <span class="art">제1항</span></h4>
+<p>국세의 <strong>납부기간 만료일</strong> 현재 법인의 무한책임사원 또는 과점주주의 재산으로 그 출자자가 납부할 국세에 충당하여도 부족한 경우에는 그 법인이 제2차 납세의무를 진다.</p>
+<p>법인은 정부가 출자자의 소유주식을 재공매하거나 수의계약으로 매각하려 하여도 <strong>매수희망자가 없는</strong> 경우, 그 법인이 외국법인으로서 출자자의 소유주식이 외국에 있는 재산에 해당하여 <strong>강제징수가 제한되는</strong> 경우 또는 법률이나 정관에 의하여 소유주식의 <strong>양도가 제한된</strong> 경우에만 제2차 납세의무를 진다.</p>
+<h4>(2) 한도 <span class="art">제2항</span></h4>
+<div class="fx"><div>법인 한도 = (자산총액 − 부채총액) × 출자자의 소유주식 금액 ÷ 발행주식 총액</div></div>
+<h3>4. 사업양수인의 제2차 납세의무 <span class="art">법 제41조</span></h3>
+<h4>(1) 사업양수인의 제2차 납세의무 <span class="art">제1항</span></h4>
+<p>사업이 양도·양수된 경우에 <strong>양도일 이전에 양도인의 납세의무가 확정된</strong> 그 사업에 관한 국세를 양도인의 재산으로 충당하여도 부족할 때에는 사업의 양수인이 <strong>양수한 재산의 가액</strong>을 한도로 제2차 납세의무를 진다.</p>
+<h4>(2) 사업의 양도·양수의 범위 <span class="art">영 제22조</span></h4>
+<p>사업의 양수인이란 <strong>사업장별로</strong> 그 사업에 관한 모든 권리와 모든 의무를 포괄적으로 승계한 자로서 양도인과 특수관계인인 자 또는 양도인의 조세회피를 목적으로 사업을 양수한 자를 말한다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제39조">국기법 제38조~제41조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>05</span><span class="ctt">국세와 다른 채권과의 관계</span></div>
+
+<h2><span class="sn"><i>SECTION</i>10</span><span class="st">제35조~제37조 국세의 우선권과 법정기일</span><span class="yrs">(18·19·21 기출)</span></h2>
 <h3>1. 국세의 우선 <span class="art">법 제35조</span></h3>
 <h4>(1) 국세의 우선과 그 예외 <span class="art">제1항</span></h4>
 <p>국세 및 강제징수비는 다른 공과금이나 그 밖의 채권에 <strong>우선하여</strong> 징수한다. 다만 다음의 어느 하나에 해당하는 공과금이나 그 밖의 채권에 대해서는 그러하지 아니하다.</p>
@@ -720,68 +798,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h3>3. 담보 있는 국세의 우선 <span class="art">법 제37조</span></h3>
 <p>납세담보물을 매각하였을 때에는 그 <strong>담보 있는 국세</strong> 및 강제징수비는 매각대금 중에서 다른 국세 및 강제징수비와 지방세에 우선하여 징수한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제35조">국기법 제35조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제36조">제36조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제37조">제37조</a></p>
-<h2><span class="sn"><i>SECTION</i>10</span><span class="st">제38조~제41조 제2차 납세의무</span><span class="yrs">(20·23·26 기출)</span></h2>
-<p>제2차 납세의무자는 주된 납세자의 재산으로 강제징수를 하여도 징수할 금액에 <strong>부족한 금액</strong>에 대하여 납세의무를 진다.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>제2차 납세의무자</th>
-<th>성립 요건</th>
-<th>책임 한도</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>청산인</td>
-<td>국세를 내지 않고 잔여재산을 분배·인도</td>
-<td class="c"><strong>분배·인도한 재산가액</strong></td>
-</tr>
-<tr>
-<td>잔여재산을 받은 자</td>
-<td class="c">위와 같음</td>
-<td class="c"><strong>각자 받은 재산가액</strong></td>
-</tr>
-<tr>
-<td>무한책임사원</td>
-<td>법인 재산으로 국세에 충당해도 부족</td>
-<td class="c"><strong>한도 없음</strong></td>
-</tr>
-<tr>
-<td>과점주주</td>
-<td>지분 <strong>50% 초과</strong> + 실질적 권리 행사</td>
-<td class="c">부족액 × <strong>지분비율</strong></td>
-</tr>
-<tr>
-<td>법인</td>
-<td>출자자 재산으로 부족 + 지분 처분이 곤란</td>
-<td class="c">순자산 × <strong>지분비율</strong></td>
-</tr>
-<tr>
-<td>사업양수인</td>
-<td>사업을 포괄 양수 + 특수관계인 또는 조세회피 목적</td>
-<td class="c"><strong>양수한 재산가액</strong></td>
-</tr>
-</tbody>
-</table></div>
-<h3>1. 청산인 등의 제2차 납세의무 <span class="art">법 제38조</span></h3>
-<p>법인이 해산하여 청산하는 경우에 그 법인이 납부할 국세를 납부하지 아니하고 잔여재산을 분배하거나 인도하였을 때에 그 법인에 대하여 강제징수를 하여도 부족한 경우에는 <strong>청산인</strong> 또는 <strong>잔여재산을 분배받거나 인도받은 자</strong>가 제2차 납세의무를 진다.</p>
-<h3>2. 출자자의 제2차 납세의무 <span class="art">법 제39조</span></h3>
-<p>법인의 재산으로 그 법인이 납부할 국세에 충당하여도 부족한 경우에는 그 국세의 <strong>납세의무 성립일</strong> 현재 무한책임사원 또는 과점주주가 그 부족한 금액에 대하여 제2차 납세의무를 진다.</p>
-<p>과점주주란 주주 1명과 그의 <strong>특수관계인</strong>의 소유주식 합계가 해당 법인의 발행주식 총수의 <strong>100분의 50을 초과</strong>하면서 그 법인의 경영에 대하여 지배적인 영향력을 행사하는 자들을 말한다.</p>
-<p>증권시장에 주권이 <strong>상장된 법인</strong>의 출자자는 제2차 납세의무를 지지 아니한다.</p>
-<div class="fx"><div>과점주주 한도 = 부족한 금액 × 과점주주가 실질적으로 권리를 행사하는 주식 수 ÷ 발행주식 총수(의결권 없는 주식 제외)</div></div>
-<h3>3. 법인의 제2차 납세의무 <span class="art">법 제40조</span></h3>
-<h4>(1) 요건 <span class="art">제1항</span></h4>
-<p>국세의 <strong>납부기간 만료일</strong> 현재 법인의 무한책임사원 또는 과점주주의 재산으로 그 출자자가 납부할 국세에 충당하여도 부족한 경우에는 그 법인이 제2차 납세의무를 진다.</p>
-<p>법인은 정부가 출자자의 소유주식을 재공매하거나 수의계약으로 매각하려 하여도 <strong>매수희망자가 없는</strong> 경우, 그 법인이 외국법인으로서 출자자의 소유주식이 외국에 있는 재산에 해당하여 <strong>강제징수가 제한되는</strong> 경우 또는 법률이나 정관에 의하여 소유주식의 <strong>양도가 제한된</strong> 경우에만 제2차 납세의무를 진다.</p>
-<h4>(2) 한도 <span class="art">제2항</span></h4>
-<div class="fx"><div>법인 한도 = (자산총액 − 부채총액) × 출자자의 소유주식 금액 ÷ 발행주식 총액</div></div>
-<h3>4. 사업양수인의 제2차 납세의무 <span class="art">법 제41조</span></h3>
-<h4>(1) 사업양수인의 제2차 납세의무 <span class="art">제1항</span></h4>
-<p>사업이 양도·양수된 경우에 <strong>양도일 이전에 양도인의 납세의무가 확정된</strong> 그 사업에 관한 국세를 양도인의 재산으로 충당하여도 부족할 때에는 사업의 양수인이 <strong>양수한 재산의 가액</strong>을 한도로 제2차 납세의무를 진다.</p>
-<h4>(2) 사업의 양도·양수의 범위 <span class="art">영 제22조</span></h4>
-<p>사업의 양수인이란 <strong>사업장별로</strong> 그 사업에 관한 모든 권리와 모든 의무를 포괄적으로 승계한 자로서 양도인과 특수관계인인 자 또는 양도인의 조세회피를 목적으로 사업을 양수한 자를 말한다.</p>
-<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제39조">국기법 제38조~제41조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>06</span><span class="ctt">과세</span></div>
+
 <h2><span class="sn"><i>SECTION</i>11</span><span class="st">제45조~제45조의3 경정청구와 수정신고</span><span class="yrs">(25 기출)</span></h2>
 <div class="tw"><table>
 <thead>
@@ -949,6 +967,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>중소기업이 아닌 기업은 <strong>1억원</strong>을 한도로 한다.</p>
 <p>다만 해당 의무를 <strong>고의적으로</strong> 위반한 경우에는 한도를 적용하지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의2">국기법 제47조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의3">제47조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의4">제47조의4</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제47조의5">제47조의5</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제48조">제48조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제49조">제49조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제27조의4">시행령 제27조의4</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>07</span><span class="ctt">국세환급금과 국세환급가산금</span></div>
+
 <h2><span class="sn"><i>SECTION</i>13</span><span class="st">제51조~제54조 국세환급금과 환급가산금</span><span class="yrs">(22·23 기출)</span></h2>
 <h3>1. 국세환급금의 충당과 환급 <span class="art">법 제51조</span></h3>
 <h4>(1) 충당 <span class="art">제2항</span></h4>
@@ -1009,6 +1029,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h4>(2) 환급청구의 안내·통지 <span class="art">제3항</span></h4>
 <p>이 소멸시효는 세무서장이 납세자에게 하는 환급청구의 안내·통지 등으로 인하여 중단되지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제51조">국기법 제51조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제52조">제52조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제53조">제53조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제54조">제54조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법시행령/제43조의3">시행령 제43조의3</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>08</span><span class="ctt">조세구제제도와 납세자의 권리</span></div>
+
 <h2><span class="sn"><i>SECTION</i>14</span><span class="st">제55조~제81조 조세불복</span><span class="star">★</span><span class="yrs">(17·18·21·22·23·24·25·26 기출)</span></h2>
 <div class="tw"><table>
 <thead>
@@ -1306,11 +1328,16 @@ p.law a{border-bottom:none;color:var(--mute)}
     save();
   }
 
-  let secCols = [];
+  let secCols = [], chCols = [];
   function measure() {
     secCols = [];
     const sec = document.getElementById("c-" + cur); if (!sec) return;
     const base = flow.getBoundingClientRect().left;
+    chCols = [];
+    sec.querySelectorAll(".chp").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      chCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: h.querySelector(".cno").lastChild.textContent, t: h.querySelector(".ctt").textContent});
+    });
     sec.querySelectorAll("h2").forEach((h) => {
       const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
       const sn = h.querySelector(".sn"), stt = h.querySelector(".st");
@@ -1319,7 +1346,8 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   function secAt(col) { let r = null; for (const s of secCols) { if (s.c <= col) r = s; else break; } return r; }
   function hinfo() { const sec = document.getElementById("c-" + cur); return sec ? {sec, pt: sec.dataset.part || "", nm: sec.dataset.title || ""} : null; }
-  function lt(c) { const h = hinfo(); return h ? "<b>" + h.pt + "-" + c + "</b>Part " + h.pt + " " + h.nm : ""; }
+  function chAt(col) { let r = null; for (const s of chCols) { if (s.c <= col) r = s; else break; } return r; }
+  function lt(c) { const h = hinfo(); if (!h) return ""; const k = chAt(c); return "<b>" + h.pt + "-" + c + "</b>" + (k ? "Chapter " + k.no + " " + k.t : "Part " + h.pt + " " + h.nm); }
   function rt(c) { const h = hinfo(); if (!h) return ""; const s = secAt(c); return (s ? "Section " + s.no + " " + s.t : h.nm) + "<b>" + h.pt + "-" + c + "</b>"; }
   function heads(a, b) {
     const sec = document.getElementById("c-" + cur); if (!sec) return;

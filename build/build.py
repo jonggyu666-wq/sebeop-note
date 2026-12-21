@@ -25,6 +25,10 @@ def pre(text):
     """문단 바로 뒤에 붙은 목록 앞에 빈 줄을 넣는다(없으면 목록이 문단으로 뭉개짐)."""
     out, prev = [], ""
     for line in text.split("\n"):
+        m = re.match(r"^@ (\d+) (.+)$", line)
+        if m:
+            out.append(f'<div class="chp"><span class="cno"><i>CHAPTER</i>{m.group(1)}</span><span class="ctt">{m.group(2)}</span></div>')
+            prev = ""; continue
         if (LIST.match(line) and prev.strip() and not LIST.match(prev)
                 and not prev.startswith((">", "|", " ", "\t"))):
             out.append("")
