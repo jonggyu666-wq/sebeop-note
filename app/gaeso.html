@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>세법학 암기노트 · 개별소비세법</title>
+<meta name="claude:search" content="세무사 2차 세법학 개별소비세법 암기노트 e북. 과세대상, 과세시기, 미납세반출 등 요건과 숫자, 조문 링크. 흰 바탕 두 쪽 보기로 넘겨 읽는다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
+  --rule:#e2e2e2; --box:#dedede; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
+  --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff;
+  --fs:17px; --lh:1.8; --gut:rgba(0,0,0,.09);
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]){
+    --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
+  }
+}
+html.day{
+  --bg:#ffffff; --paper:#ffffff; --ink:#111111; --ink2:#333333; --mute:#777777;
+  --rule:#e2e2e2; --box:#dedede; --accent:#2743a8; --star:#2743a8; --band:#dbe3f6; --case:#e4eaf8; --line:#8fa3d8;
+  --kai:#1e40af; --y27:#b91c1c; --bar:#ffffff; color-scheme: light;
+}
+html.night{
+  --bg:#000000; --paper:#0a0a0a; --ink:#ededed; --ink2:#b8b8b8; --mute:#888888;
+  --rule:#2a2a2a; --box:#1c1c1e; --accent:#9db5ff; --star:#9db5ff; --band:#1b2440; --case:#161d33; --line:#3d4f8a;
+  --kai:#93b4ff; --y27:#ff8f8f; --bar:#0a0a0a; --gut:rgba(255,255,255,.07); color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:var(--fs); line-height:var(--lh);
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;
+}
+.app{position:relative;height:100vh;height:100dvh;overflow:hidden}
+.bar{
+  display:flex;align-items:center;gap:6px;
+  padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-bottom:1px solid var(--rule);font-size:15px;line-height:1.3;
+  position:absolute;top:0;left:0;right:0;z-index:8;transform:translateY(-101%);transition:transform .18s ease-out;
+}
+.app.ui .bar,.app.home .bar,.app.ui .foot{transform:none}
+.bar .ttl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-weight:700}
+.btn{
+  appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:14px;line-height:1;padding:9px 11px;border-radius:8px;cursor:pointer;min-width:40px;
+}
+.btn:active{transform:translateY(1px)}
+.mid{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+
+/* home */
+#home{height:100%;overflow-y:auto;padding:calc(76px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) 40px}
+#home .in{max-width:720px;margin:0 auto}
+#home h1{font-size:1.55em;line-height:1.35;margin:0 0 4px}
+#home .lede{color:var(--ink2);margin:0 0 20px;font-size:.95em}
+#resume{display:none;margin:0 0 18px}
+#resume.on{display:block}
+#resume a{display:block;padding:12px 14px;border:1px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:680px){.toc{grid-template-columns:1fr 1fr}}
+.toc a{
+  display:grid;grid-template-columns:2em 1fr;grid-template-areas:"no tt" "no sb" "no cnt";
+  padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);
+  color:var(--ink);text-decoration:none;line-height:1.45;
+}
+.toc .no{grid-area:no;color:var(--mute);font-weight:700;font-size:1.1em}
+.toc .tt{grid-area:tt;font-weight:700}
+.toc .sb{grid-area:sb;color:var(--ink2);font-size:.85em}
+.toc .cnt{grid-area:cnt;color:var(--mute);font-size:.8em;margin-top:2px}
+.howto{margin-top:22px;color:var(--mute);font-size:.85em}
+
+/* reader */
+#reader{position:absolute;inset:0;touch-action:pan-y;
+  padding:calc(40px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
+.rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+.rh{top:calc(17px + env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));font-style:italic}
+.rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+#rhL{text-align:left}#rhR{text-align:right}
+#rhL b{margin-right:.7em}#rhR b{margin-left:.7em}
+#reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
+.fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+#foL{left:50%}#reader.two #foL{left:25%}
+#tab{position:absolute;right:0;top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+  padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
+#gut{display:none;position:absolute;top:0;bottom:0;left:50%;width:56px;margin-left:-28px;pointer-events:none;
+  background:linear-gradient(to right,transparent,var(--gut) 50%,transparent)}
+#reader.two #gut{display:block}
+#flow{
+  height:100%;overflow:hidden;position:relative;
+  column-fill:auto;column-gap:56px;
+}
+@counter-style circ{system:fixed;symbols:"①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳";suffix:" "}
+@counter-style hcirc{system:fixed;symbols:"㉠" "㉡" "㉢" "㉣" "㉤" "㉥" "㉦" "㉧" "㉨" "㉩" "㉪" "㉫" "㉬" "㉭";suffix:" "}
+#flow{--sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#flow .chap h1.ct{font-family:var(--sans);font-size:1.25em;margin:0 0 1.3em;padding:.5em .9em 1.5em;position:relative;
+  background:linear-gradient(180deg,#b9c8ee 0,#c9d5f3 55%,#d6dff6 100%);
+  border-radius:0 0 46% 62% / 0 0 26px 18px;box-shadow:0 5px 0 -1px #8ea4e0;
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:#111;word-break:keep-all}
+#flow h1.ct .tabs{align-self:flex-start;display:flex;flex-wrap:wrap;gap:3px;margin:-.4em 0 1.2em -.3em}
+#flow h1.ct .tabs i{font-style:normal;font-size:.5em;font-weight:500;line-height:1;padding:.45em .6em;background:rgba(255,255,255,.55);color:#44548c;border-radius:0 0 5px 5px}
+#flow h1.ct .tabs i.on{background:#2743a8;color:#fff;font-weight:700}
+#flow h1.ct .pt{font-size:.95em;font-weight:700;letter-spacing:.03em;color:#111}
+#flow h1.ct .pt b{font-size:1.5em;font-weight:700;margin-left:.15em}
+#flow h1.ct .cn{font-size:1.5em;font-weight:700;border-bottom:2px solid #111;padding-bottom:.08em;margin-top:.1em}
+#flow .chp{font-family:var(--sans);break-before:column;break-after:avoid;break-inside:avoid;margin:0 0 1.4em;padding:.2em 0 .5em;border-bottom:3px solid var(--accent);display:flex;align-items:flex-end;gap:.7em;word-break:keep-all}
+#flow h1.ct + .chp{break-before:auto}
+#flow .chp .cno{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--accent);font-weight:800;font-size:2.1em;font-variant-numeric:tabular-nums}
+#flow .chp .cno i{font-style:normal;font-size:.3em;letter-spacing:.14em;font-weight:700;margin-bottom:.25em}
+#flow .chp .ctt{font-size:1.35em;font-weight:700;color:var(--ink);line-height:1.3;padding-bottom:.05em}
+#flow .chp + h2{margin-top:.4em}
+#flow .chp .ctt b{color:var(--accent)}#flow .chp .ctt small{font-size:.55em;font-weight:500;margin-left:.6em;color:#555}
+#flow h2.ns{border-left:.4em solid var(--accent)}#flow h2.ns .st{padding-left:.2em}#flow h2.ns .yrs{padding-left:.2em}
+#sheetL li.ch{font-weight:700;color:var(--accent);padding:.9em 0 .2em}
+#flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.8em 0 .9em;padding:0;
+  background:linear-gradient(-65deg,transparent 15px,var(--band) 15.5px);border-bottom:2px solid var(--line);border-radius:6px 0 0 0;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.6em;break-after:avoid;break-inside:avoid;word-break:keep-all}
+#flow h2:first-of-type{margin-top:.4em}
+#flow h2 .sn{grid-row:1 / span 2;display:flex;align-items:center;gap:.25em;background:var(--accent);color:#fff;padding:.3em .5em .3em .3em;font-size:1.05em;font-weight:700;font-variant-numeric:tabular-nums;border-radius:6px 0 0 0}
+#flow h2 .sn i{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:.4em;letter-spacing:.08em;font-weight:700;opacity:.9}
+#flow h2 .st{grid-column:2;padding:.38em 0 .1em;font-weight:700;color:var(--ink)}
+#flow h2 .star{grid-column:3;grid-row:1;align-self:center;color:var(--accent);padding-right:1.6em}
+#flow h2 .yrs{grid-column:2 / 4;grid-row:2;padding:0 1.8em .4em 0;white-space:normal;line-height:1.3}
+#flow h2 .st:last-child,#flow h2 .st:nth-last-child(2):has(+ .star){padding-bottom:.38em}
+#flow .art{font-family:var(--sans);font-weight:400;font-size:.68em;color:var(--mute);white-space:nowrap;margin-left:.2em}
+#flow h3{font-family:var(--sans);font-size:1.02em;line-height:1.45;margin:1.3em 0 .45em;color:var(--accent);font-weight:700;break-after:avoid;word-break:keep-all}
+#flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
+#flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
+#flow p{margin:.4em 0;text-indent:1em}
+#flow p,#flow li{text-align:left;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow p.law{text-align:left;word-break:keep-all;text-indent:0}
+#flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
+#flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
+#flow ol ul{list-style:hcirc;margin:.15em 0;padding-left:1.5em}
+#flow ul{margin:.4em 0;padding-left:1.3em}
+#flow li{margin:.22em 0;line-height:1.7}
+#flow li p{text-indent:0;margin:.15em 0}
+#flow strong{color:var(--accent);font-weight:inherit}
+#flow h3 strong,#flow h4 strong,#flow h5 strong{font-weight:inherit}
+#flow a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.yrs{font-family:var(--sans);font-weight:400;font-size:.68em;color:var(--ink2);white-space:nowrap}
+.star{color:var(--star)}
+.tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
+.tag.kai{color:var(--kai)}
+.tag.y27{color:var(--y27)}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx strong{color:var(--accent)}
+blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
+blockquote p{margin:.35em 0}
+blockquote .lb{display:flex;align-items:center;gap:.35em;position:absolute;top:-.8em;left:0;border-radius:3px 3px 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
+.tw{margin:.7em 0 .9em;break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
+th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
+td+td,th+th{border-left:1px solid var(--line)}
+td.c{text-align:center;word-break:keep-all}
+th{font-family:var(--sans);font-size:.92em;background:var(--band);color:var(--ink);font-weight:500;text-align:center;border-top:1.5px solid var(--accent);border-bottom:1px solid var(--line);letter-spacing:.2em}
+p.law{font-family:var(--sans);font-size:.74em;color:var(--mute);line-height:1.6;margin-top:.7em}
+p.law a{border-bottom:none;color:var(--mute)}
+
+/* page flip */
+#pf{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden;perspective:2400px}
+#pf.on{visibility:visible}
+#tab{z-index:4}
+.pf-pg{position:absolute;top:0;height:100%;overflow:hidden;background:var(--paper)}
+.pf-leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.pf-leaf>.pf-pg{left:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pf-leaf>.pf-back{transform:rotateY(180deg)}
+.pf-pg>.pf-flow{position:absolute !important;margin:0;padding:0}
+.pf-shade{position:absolute;inset:0;pointer-events:none}
+.pf-sh{position:absolute;top:0;height:100%;width:70px}
+.pf-h .rh{position:absolute}
+.pf-h .rh.l b{margin-right:.7em}.pf-h .rh.r b{margin-left:.7em}
+.pf-h .fo{left:50%}
+
+/* read aloud */
+#tbar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:9;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-top:1px solid var(--rule);font-size:13px;line-height:1.2;color:var(--ink2)}
+.app.tts #tbar{display:flex}
+.app.tts .foot{display:none}
+#tbar .tg{display:inline-flex;align-items:center;gap:4px}
+#tbar .tg b{font-weight:500;min-width:5.6em;text-align:center}
+#tbar .btn{padding:8px 10px;min-width:34px}
+#tMsg{flex:1 1 100%;font-size:12px;color:var(--mute);min-height:1em}
+#flow .rdg{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+.app.tts #reader{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* toc sheet */
+#sheet{position:absolute;inset:0;background:var(--bg);display:none;z-index:5;overflow-y:auto;padding:calc(70px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left))}
+#sheet.on{display:block}
+#sheet .in{max-width:640px;margin:0 auto}
+#sheet h3{margin:0 0 10px;font-size:1em;color:var(--ink2)}
+#sheet ol{list-style:none;margin:0;padding:0}
+#sheet li a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;line-height:1.4}
+#sheet li a .pg{color:var(--mute);font-size:.85em;white-space:nowrap}
+
+/* footer */
+.foot{
+  display:flex;align-items:center;gap:10px;
+  padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:var(--bar);border-top:1px solid var(--rule);font-size:13px;line-height:1.2;color:var(--ink2);
+  position:absolute;bottom:0;left:0;right:0;z-index:8;transform:translateY(101%);transition:transform .18s ease-out
+}
+.foot .track{flex:1;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.foot .fill{height:100%;width:0;background:var(--ink)}
+.foot .pn{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.app.home .foot{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.bar,.foot{transition:none}}
+.app.home .rd{display:none}
+@media (max-width:520px){#flow table:has(tr>:nth-child(3)){font-size:.84em}#flow table:has(tr>:nth-child(3)) th{letter-spacing:0}#flow table:has(tr>:nth-child(3)) :is(td,th){padding-left:4px;padding-right:4px;overflow-wrap:anywhere}}
+#bHome{display:none}
+</style>
+</head>
+<body>
+<div class="app home" id="app">
+  <header class="bar">
+    <button class="btn rd" id="bHome" aria-label="처음 화면">목차</button>
+    <button class="btn rd" id="bSec" aria-label="이 장의 쟁점 목록">쟁점</button>
+    <div class="ttl" id="ttl">세법학개론 암기노트</div>
+    <button class="btn rd" id="bRead" aria-label="읽어 주기">읽기</button>
+    <button class="btn" id="bMinus" aria-label="글자 작게">가−</button>
+    <button class="btn" id="bPlus" aria-label="글자 크게">가+</button>
+    <button class="btn" id="bNight" aria-label="밤 모드">밤</button>
+  </header>
+  <div id="tbar">
+    <button class="btn" id="tPlay">■ 멈춤</button>
+    <span class="tg"><button class="btn" id="tR-">−</button><b id="tRv">속도 1.0</b><button class="btn" id="tR+">+</button><button class="btn" id="tX">1.5배</button></span>
+    <span class="tg"><button class="btn" id="tP-">−</button><b id="tPv">음높이 0.8</b><button class="btn" id="tP+">+</button></span>
+    <button class="btn" id="tVoice">목소리</button>
+    <button class="btn" id="tEng">엔진</button>
+    <span id="tMsg"></span>
+  </div>
+  <div class="mid">
+    <main id="home">
+      <div class="in">
+        <h1>세법학개론 세목별 암기노트</h1>
+        <p class="lede">2017~2026년 세무사 1차 기출 400문항을 세목별로 세어 자주 나온 쟁점만 모았습니다. 2026년 12월 15일 법령 기준입니다.</p>
+        <div id="resume"><a href="#" id="resumeA">이어 읽기</a></div>
+        <ol class="toc">
+
+        </ol>
+        <p class="howto">책장을 넘기듯 옆으로 밀면 쪽이 넘어갑니다. 화면 가운데를 누르면 쟁점 목록, 글자 크기, 밤 모드 단추가 나타납니다.</p>
+      </div>
+    </main>
+    <div id="reader" hidden>
+      <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div><div id="pf" aria-hidden="true"></div>
+      <div id="flow">
+<section class="chap" id="c-gaeso" data-slug="gaeso" data-title="개별소비세법" data-part="9" data-short="개소" hidden><h1 class="ct"><span class="tabs"><i>국기</i><i>국징</i><i>조처</i><i>소득</i><i>법인</i><i>부가</i><i>국조</i><i>상증</i><i class="on">개소</i><i>지방</i><i>조특</i></span><span class="pt">Part <b>09</b></span><span class="cn">개별소비세법</span></h1><div class="chp"><span class="cno"><i>CHAPTER</i>01</span><span class="ctt">총설</span></div>
+
+<h2 class="ns"><span class="st">개별소비세의 의의와 특징</span></h2>
+<h3>1. 의의 <span class="art">법 제1조 제1항</span></h3>
+<p>개별소비세는 <strong>특정한 물품</strong>, 특정한 장소 <strong>입장행위</strong>, 특정한 장소에서의 <strong>유흥음식행위</strong> 및 특정한 장소에서의 <strong>영업행위</strong>에 대하여 부과하는 소비세이다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 모든 재화와 용역에 똑같이 과세하는 부가가치세와 달리 법이 골라 열거한 소비에만 따로 과세한다. 기준가격을 넘는 고가품, 사행성 장소, 유류와 담배처럼 세 부담을 달리할 필요가 있는 소비에 부담을 더하는 구조이다.</p>
+</blockquote>
+<h3>2. 특징</h3>
+<ol>
+<li><strong>개별소비세</strong>: 법에 열거한 과세대상에만 과세한다. 열거되지 아니한 물품과 장소는 과세하지 아니한다.</li>
+<li><strong>간접세</strong>: 납세의무자는 물품의 제조자, 수입자, 장소의 경영자이다. 세액은 가격이나 요금에 얹혀 소비자가 부담한다.</li>
+<li><strong>단단계 과세</strong>: 물품은 <strong>제조장 반출</strong> 또는 <strong>수입신고</strong> 단계에서 한 번 과세한다. 이미 과세된 물품을 다른 과세물품의 제조에 쓰면 그 세액을 공제하여 중복과세를 없앤다(법 제20조).</li>
+<li><strong>종가세와 종량세의 병용</strong>: 보석, 자동차 등은 가격에 과세하고 유류, 담배, 입장행위는 수량이나 인원에 과세한다.</li>
+<li><strong>차등세율</strong>: 과세대상마다 세율이 다르다.</li>
+<li><strong>소비지국 과세</strong>: 수출하는 물품은 면제하고(법 제15조) 수입하는 물품은 보세구역에서 반출할 때 과세한다(법 제3조).</li>
+<li><strong>신고납세</strong>: 납세의무자가 과세표준과 세액을 신고하고 납부한다(법 제9조·제10조).</li>
+</ol>
+<h3>3. 부가가치세와의 비교</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>개별소비세</th>
+<th>부가가치세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>과세대상</td>
+<td class="c">열거한 물품과 행위</td>
+<td>재화·용역의 공급과 재화의 수입</td>
+</tr>
+<tr>
+<td>과세단계</td>
+<td>제조장 반출 또는 수입신고 등 한 단계</td>
+<td class="c">모든 거래단계</td>
+</tr>
+<tr>
+<td>세율</td>
+<td class="c">과세대상별 차등세율</td>
+<td class="c">10퍼센트</td>
+</tr>
+<tr>
+<td>과세표준</td>
+<td>가격, 수량, 인원, 요금, 총매출액</td>
+<td class="c">공급가액</td>
+</tr>
+<tr>
+<td>수출</td>
+<td class="c">면세 후 용도 증명</td>
+<td class="c">영세율</td>
+</tr>
+</tbody>
+</table></div>
+<p>개별소비세의 과세표준에는 개별소비세와 부가가치세를 포함하지 아니한다(법 제8조 제2항).</p>
+<h3>4. 교통·에너지·환경세와의 관계 <span class="art">교통·에너지·환경세법 부칙(법률 제4667호) 제2조·제9조</span></h3>
+<p><strong>휘발유</strong>와 <strong>경유</strong> 및 이와 유사한 대체유류는 개별소비세의 과세물품으로도 열거되어 있다. 다만 교통·에너지·환경세법이 시행되는 동안에는 이들 물품에 개별소비세법을 적용하지 아니한다. 교통·에너지·환경세법은 <strong>2027년 12월 31일</strong>까지 효력을 가진다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조">개소세법 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제3조">제3조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제8조">제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제20조">제20조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/교통ㆍ에너지ㆍ환경세법">교통·에너지·환경세법</a></p>
+<h2 class="ns"><span class="st">비과세</span></h2>
+<h3>1. 비과세 <span class="art">법 제2조</span></h3>
+<p>다음 물품에는 개별소비세를 부과하지 아니한다.</p>
+<ol>
+<li><strong>자기</strong>(법인은 제외한다)와 자기 <strong>가족</strong>만이 사용하기 위하여 자기가 <strong>직접 제조</strong>하는 물품</li>
+<li>관세법에 따라 <strong>간이세율</strong>을 적용하는 물품</li>
+<li>축산물 위생관리법, 약사법 또는 식품위생법에 따라 제조장에서 <strong>수거</strong>되는 물품</li>
+<li><strong>알코올분 1도 이상</strong>을 함유하는 물품으로서 주세법에 따라 <strong>주세</strong>가 부과되는 물품</li>
+</ol>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 비과세는 처음부터 납세의무가 생기지 아니한다. 면세는 승인이나 신고 절차를 거쳐야 하고 사후관리를 받는다.</p>
+<p>(2) 제1호는 법인에 적용하지 아니하며 남에게 맡겨 만든 물품에도 적용하지 아니한다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제2조">개소세법 제2조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>02</span><span class="ctt">과세대상과 세율</span></div>
+
+<h2 class="ns"><span class="st">과세물품</span></h2>
+<h3>1. 가격에 과세하는 물품 <span class="art">법 제1조 제2항 제1호~제3호</span></h3>
+<h4>(1) 물품가격 전부에 과세하는 물품 <span class="art">제1호</span></h4>
+<p>다음 물품은 물품가격에 <strong>100분의 20</strong>을 적용한다.</p>
+<ol>
+<li>투전기, 오락용 사행기구, 그 밖의 오락용품<ul>
+<li>슬롯머신, 핀볼머신, 룰렛머신, 카지노용 기구, 골패와 화투류(마작·투전 및 트럼프류 포함)를 말한다(영 별표 1).</li>
+</ul>
+</li>
+<li>수렵용 총포류(공기총은 제외한다)</li>
+</ol>
+<h4>(2) 기준가격 초과분에만 과세하는 물품 <span class="art">제2호, 영 제4조</span></h4>
+<p>다음 물품은 물품가격 중 <strong>기준가격을 초과하는 부분의 가격</strong>(과세가격)에 <strong>100분의 20</strong>을 적용한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>물품</th>
+<th>기준가격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보석·진주·별갑·산호·호박·상아와 이를 사용한 제품</td>
+<td class="c">1개당 500만원</td>
+</tr>
+<tr>
+<td>귀금속 제품</td>
+<td class="c">1개당 500만원</td>
+</tr>
+<tr>
+<td>고급 모피와 그 제품</td>
+<td class="c">1개당 500만원</td>
+</tr>
+<tr>
+<td>고급 시계, 고급 가방</td>
+<td class="c">1개당 200만원</td>
+</tr>
+<tr>
+<td>고급 융단</td>
+<td>1개당 200만원과 면적(제곱미터) × 10만원 중 큰 금액</td>
+</tr>
+<tr>
+<td>고급 가구</td>
+<td>1조당 800만원 또는 1개당 500만원</td>
+</tr>
+</tbody>
+</table></div>
+<div class="fx"><div>세액 = (물품가격 − 기준가격) × 20%</div></div>
+<p>다음은 과세물품에서 제외한다(법 제1조 제2항 제2호, 영 별표 1).</p>
+<ol>
+<li>보석 중 <strong>공업용 다이아몬드</strong>, 가공하지 아니한 <strong>원석</strong> 및 <strong>나석</strong>. 다만 나석을 사용한 제품은 과세한다.</li>
+<li><strong>토끼 모피</strong> 및 그 제품과 <strong>생모피</strong></li>
+<li>중고품인 귀금속 제품을 사용하여 가공한 것과 국가적 기념행사용으로 특별히 제작한 귀금속 제품</li>
+<li>스톱워치, 시각장애인용·차량용·항공기용·선박용·옥외용 시계 등</li>
+<li>악기가방처럼 특정한 물품을 전용으로 운반·보관하기에 적합하도록 제조된 가방</li>
+<li>공예창작품인 가구</li>
+</ol>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 같은 품목이라도 일정한 가격까지는 과세하지 아니하고 넘는 부분에만 과세한다. 이른바 고가품에 해당하는 소비에만 부담을 지우고 기준가격 언저리에서 세액이 갑자기 뛰는 것을 막는다.</p>
+</blockquote>
+<h4>(3) 자동차 <span class="art">제3호, 영 별표 1 제5호</span></h4>
+<p>다음 자동차는 물품가격에 <strong>100분의 5</strong>를 적용한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>과세</th>
+<th>제외</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>승용자동차</td>
+<td class="c">정원 <strong>8명 이하</strong></td>
+<td>배기량 1,000시시 이하로서 길이 3.6미터 이하이고 폭 1.6미터 이하인 것</td>
+</tr>
+<tr>
+<td>이륜자동차</td>
+<td>내연기관은 총배기량 <strong>125시시 초과</strong>, 그 외는 최고정격출력 <strong>12킬로와트 초과</strong></td>
+<td>국방용·경찰용으로서 해당 기관의 장이 증명하는 것</td>
+</tr>
+<tr>
+<td>캠핑용자동차</td>
+<td>캠핑용 트레일러를 포함한다</td>
+<td class="c"></td>
+</tr>
+<tr>
+<td>전기·수소전기·하이브리드 승용자동차</td>
+<td>정원 8명 이하. 하이브리드는 배기량 1,000시시 초과</td>
+<td>길이 3.6미터 이하이고 폭 1.6미터 이하인 것</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2. 수량에 과세하는 물품 <span class="art">법 제1조 제2항 제4호·제6호</span></h3>
+<h4>(1) 유류·가스·유연탄 <span class="art">제4호</span></h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>물품</th>
+<th>법정세율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>휘발유 및 유사 대체유류</td>
+<td class="c">리터당 475원</td>
+</tr>
+<tr>
+<td>경유 및 유사 대체유류</td>
+<td class="c">리터당 340원</td>
+</tr>
+<tr>
+<td>등유 및 유사 대체유류</td>
+<td class="c">리터당 90원</td>
+</tr>
+<tr>
+<td>중유 및 유사 대체유류</td>
+<td class="c">리터당 17원</td>
+</tr>
+<tr>
+<td>석유가스 중 프로판</td>
+<td class="c">킬로그램당 20원</td>
+</tr>
+<tr>
+<td>석유가스 중 부탄</td>
+<td class="c">킬로그램당 252원</td>
+</tr>
+<tr>
+<td>천연가스</td>
+<td>킬로그램당 12원(발전용 외는 60원)</td>
+</tr>
+<tr>
+<td>부생연료유(등유 대체용)</td>
+<td class="c">리터당 90원</td>
+</tr>
+<tr>
+<td>유연탄</td>
+<td class="c">킬로그램당 46원</td>
+</tr>
+</tbody>
+</table></div>
+<p>프로판과 부탄을 혼합한 것은 탄소수 3개인 탄화수소의 혼합률이 몰백분율 기준으로 <strong>100분의 90 이상</strong>이면 프로판으로 보고 그 외에는 부탄으로 본다(영 별표 1).</p>
+<h4>(2) 담배 <span class="art">제6호, 별표</span></h4>
+<p>과세하는 담배는 담배사업법 제2조 제1호에 따른 담배와 그 밖에 이와 유사한 것으로서 대통령령으로 정하는 것이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>종류</th>
+<th>세율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>피우는 담배</td>
+<td class="c">제1종 궐련</td>
+<td class="c">20개비당 594원</td>
+</tr>
+<tr>
+<td></td>
+<td class="c">제2종 파이프담배</td>
+<td class="c">1그램당 21원</td>
+</tr>
+<tr>
+<td></td>
+<td class="c">제3종 엽궐련</td>
+<td class="c">1그램당 61원</td>
+</tr>
+<tr>
+<td></td>
+<td class="c">제4종 각련</td>
+<td class="c">1그램당 21원</td>
+</tr>
+<tr>
+<td></td>
+<td>제5종 전자담배(니코틴 용액)</td>
+<td class="c">1밀리리터당 370원</td>
+</tr>
+<tr>
+<td></td>
+<td>제5종 전자담배(연초·연초고형물, 궐련형)</td>
+<td class="c">20개비당 529원</td>
+</tr>
+<tr>
+<td></td>
+<td>제5종 전자담배(연초·연초고형물, 기타유형)</td>
+<td class="c">1그램당 51원</td>
+</tr>
+<tr>
+<td></td>
+<td class="c">제6종 물담배</td>
+<td class="c">1그램당 422원</td>
+</tr>
+<tr>
+<td>씹거나 머금는 담배</td>
+<td class="c"></td>
+<td class="c">1그램당 215원</td>
+</tr>
+<tr>
+<td>냄새 맡는 담배</td>
+<td class="c"></td>
+<td class="c">1그램당 15원</td>
+</tr>
+</tbody>
+</table></div>
+<p>연초를 원료의 전부 또는 일부로 하여 제조한 담배가 <strong>아닌</strong> 담배에는 위 세율의 <strong>100분의 50</strong>을 적용한다. 이때 연초에는 연초를 원료로 한 니코틴을 포함한다.</p>
+<blockquote class="case"><div class="lb"><i></i>개정취지</div>
+<p>(1) 연초로 만들지 아니한 담배에는 세율을 절반으로 낮추어 적용한다. 이 개정규정은 2026년 4월 24일에 시행되어 시행일부터 <strong>2년이 되는 날</strong>까지 효력을 가진다(법률 제21206호 부칙 제1조·제2조, 대통령령 제36135호 부칙 제2조).</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조">개소세법 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제1조">시행령 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제4조">제4조</a></p>
+<h2 class="ns"><span class="st">과세장소·과세유흥장소·과세영업장소</span></h2>
+<h3>1. 과세장소 입장행위 <span class="art">법 제1조 제3항</span></h3>
+<p>입장행위에는 관련 설비 또는 용품의 <strong>이용</strong>을 포함한다. 세율은 <strong>1명 1회 입장</strong>마다 적용한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>과세장소</th>
+<th>세율</th>
+<th>특례</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>경마장</td>
+<td class="c">1천원</td>
+<td class="c">장외발매소 2천원</td>
+</tr>
+<tr>
+<td>경륜장·경정장</td>
+<td class="c">400원</td>
+<td class="c">장외매장 800원</td>
+</tr>
+<tr>
+<td>투전기를 설치한 장소</td>
+<td class="c">1만원</td>
+<td class="c"></td>
+</tr>
+<tr>
+<td>골프장</td>
+<td class="c">1만2천원</td>
+<td class="c"></td>
+</tr>
+<tr>
+<td>카지노</td>
+<td class="c">5만원</td>
+<td>석탄산업전환지역 카지노 6천300원, 외국인 2천원</td>
+</tr>
+</tbody>
+</table></div>
+<p>다음 장소는 과세장소에서 제외한다(영 별표 2).</p>
+<ol>
+<li>국방부장관이 지도·감독하는 골프장</li>
+<li>문화체육관광부장관이 지정한 <strong>대중형 골프장</strong></li>
+<li><strong>외국인전용 카지노</strong>에 외국인(해외이주자를 포함한다)이 입장하는 경우</li>
+</ol>
+<h3>2. 과세유흥장소에서의 유흥음식행위 <span class="art">법 제1조 제4항, 영 제2조</span></h3>
+<p>유흥주점, 외국인전용 유흥음식점, 그 밖에 이와 유사한 장소의 유흥음식행위는 <strong>유흥음식요금의 100분의 10</strong>으로 과세한다.</p>
+<p>그 밖에 이와 유사한 장소란 식품위생법 시행령에 따른 유흥주점과 <strong>사실상 유사한 영업</strong>을 하는 장소를 말한다. <strong>유흥종사자를 두지 않고</strong> 별도의 <strong>춤추는 공간이 없는</strong> 장소는 제외한다.</p>
+<h3>3. 과세영업장소에서의 영업행위 <span class="art">법 제1조 제5항</span></h3>
+<p>관광진흥법에 따라 허가를 받은 <strong>카지노</strong>(석탄산업전환지역에서 허가를 받은 카지노를 포함한다)의 영업행위는 <strong>연간 총매출액</strong>에 다음 세율로 과세한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>연간 총매출액</th>
+<th>세율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500억원 이하</td>
+<td class="c">100분의 0</td>
+</tr>
+<tr>
+<td>500억원 초과 1천억원 이하</td>
+<td>500억원을 초과하는 금액의 100분의 2</td>
+</tr>
+<tr>
+<td>1천억원 초과</td>
+<td>10억원 + (1천억원을 초과하는 금액의 100분의 4)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 카지노는 두 번 과세될 수 있다. 고객의 <strong>입장행위</strong>에는 인원을 기준으로 과세하고 경영자의 <strong>영업행위</strong>에는 총매출액을 기준으로 과세한다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조">개소세법 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제1조">시행령 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제2조">제2조</a></p>
+<h2 class="ns"><span class="st">탄력세율과 잠정세율</span></h2>
+<h3>1. 탄력세율 <span class="art">법 제1조 제7항</span></h3>
+<h4>(1) 요건과 범위</h4>
+<p>물품과 입장행위의 세율은 다음의 경우에 그 세율의 <strong>100분의 30</strong> 범위에서 대통령령으로 조정할 수 있다.</p>
+<ol>
+<li>국민경제의 효율적 운용을 위하여 <strong>경기 조절, 가격 안정, 수급 조정</strong>에 필요한 경우</li>
+<li>유가변동에 따른 <strong>지원사업의 재원 조달</strong>에 필요한 경우</li>
+</ol>
+<p>제1조 제2항 제4호의 유류 등에 100분의 50까지 허용하던 특례는 <strong>2024년 12월 31일</strong>로 끝났다. 유흥음식행위와 영업행위의 세율은 탄력세율의 대상이 아니다.</p>
+<h4>(2) 세액 차액의 한도 <span class="art">단서</span></h4>
+<p>제1호부터 제3호까지의 물품 중 대통령령으로 정하는 물품은 법정세율에 따른 산출세액과 조정 후 세율에 따른 산출세액의 차액 한도를 <strong>과세물품당 100만원</strong> 범위에서 정할 수 있다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 세율은 법률로 정하는 것이 원칙이지만 경기와 유가에 맞추어 빨리 대응할 필요가 있다. 그래서 사유와 폭을 법률에 정해 두고 그 안에서만 대통령령에 맡긴다.</p>
+</blockquote>
+<h4>(3) 현재 적용하는 탄력세율 <span class="art">영 제2조의2</span></h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>물품</th>
+<th>탄력세율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>등유, 부생연료유</td>
+<td class="c">리터당 63원</td>
+</tr>
+<tr>
+<td>수소 제조용(연료용 제외)·가정용·상업용 프로판</td>
+<td class="c">킬로그램당 14원</td>
+</tr>
+<tr>
+<td>부탄</td>
+<td>킬로그램당 275원(2027년 1월 31일까지 206원)</td>
+</tr>
+<tr>
+<td>열병합 연료용·수소 제조용 등 천연가스</td>
+<td class="c">킬로그램당 8.4원</td>
+</tr>
+<tr>
+<td>발전용 외의 천연가스</td>
+<td class="c">킬로그램당 42원</td>
+</tr>
+<tr>
+<td>발전용 천연가스</td>
+<td>2026년 12월 31일까지 킬로그램당 10.2원</td>
+</tr>
+</tbody>
+</table></div>
+<p>프로판과 천연가스의 탄력세율을 적용받으려는 자는 반출한 날이 속하는 달의 <strong>다음 달 말일</strong>까지(수입물품은 수입신고를 할 때) 사용예정서를 제출하여야 한다(영 제2조의2 제4항).</p>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 자동차에 1천분의 35를 적용하던 탄력세율은 <strong>2026년 6월 30일</strong> 반출·수입신고분까지로 끝났다. 지금은 법정세율 100분의 5를 적용한다(대통령령 제35355호 부칙 제2조·제3조).</p>
+<p>(2) 유연탄에 킬로그램당 39.1원을 적용하던 탄력세율은 <strong>2025년 12월 31일</strong>로 끝났다.</p>
+</blockquote>
+<h3>2. 잠정세율 <span class="art">법 제1조의2</span></h3>
+<p>과세물품 중 <strong>기술개발을 선도</strong>하거나 <strong>환경친화적</strong>인 물품으로서 대통령령으로 정하는 물품에는 다음 세율을 적용한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>기간</th>
+<th>세율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대통령령으로 정하는 날부터 4년간</td>
+<td>기본세율의 100분의 10</td>
+</tr>
+<tr>
+<td>그 다음 1년간</td>
+<td>기본세율의 100분의 40</td>
+</tr>
+<tr>
+<td>그 다음 1년간</td>
+<td>기본세율의 100분의 70</td>
+</tr>
+</tbody>
+</table></div>
+<p>잠정세율은 대통령령으로 그 적용을 <strong>단축 또는 중지</strong>하거나 기본세율의 범위에서 <strong>인상</strong>할 수 있다. 잠정세율은 기본세율 및 탄력세율에 <strong>우선</strong>하여 적용한다. 현행 시행령에는 잠정세율의 적용물품을 정한 규정이 없다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 새 물품이 시장에 자리 잡을 때까지 세 부담을 낮추어 주고 해가 지날수록 기본세율로 되돌린다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조">개소세법 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조의2">제1조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제2조의2">시행령 제2조의2</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>03</span><span class="ctt">과세대상의 판정</span></div>
+
+<h2 class="ns"><span class="st">과세물품의 판정</span></h2>
+<h3>1. 실질에 따른 판정 <span class="art">법 제1조 제8항</span></h3>
+<p>과세물품은 그 <strong>명칭이 무엇이든 상관없이</strong> 그 물품의 <strong>형태·용도·성질</strong>이나 그 밖의 중요한 특성에 따라 판정한다.</p>
+<h3>2. 둘 이상의 품목에 해당하는 경우 <span class="art">법 제1조 제9항</span></h3>
+<p>동일한 과세물품이 둘 이상의 품목에 해당하면 다음 순서로 판정한다.</p>
+<ol>
+<li>그 과세물품의 <strong>특성</strong>에 맞는 물품으로 취급한다.</li>
+<li>특성이 명확하지 아니하면 <strong>주된 용도</strong>로 사용되는 물품으로 취급한다.</li>
+<li>주된 용도도 명확하지 아니하면 <strong>높은 세율</strong>이 적용되는 물품으로 취급한다.</li>
+</ol>
+<h3>3. 과세물품과 비과세물품이 결합된 경우 <span class="art">영 제3조 제3호</span></h3>
+<p>하나의 물품이 과세물품과 비과세물품으로 결합되어 있으면 다음 순서로 판정한다.</p>
+<ol>
+<li>해당 물품의 <strong>특성 및 주된 용도</strong>에 따라 판정한다.</li>
+<li>이에 따라 판정할 수 없으면 <strong>원가가 높은 것</strong>에 따라 판정한다.</li>
+</ol>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 마지막 기준이 서로 다르다. 과세물품끼리 겹치면 <strong>높은 세율</strong>로 가고 과세물품과 비과세물품이 결합되면 <strong>높은 원가</strong>로 간다.</p>
+</blockquote>
+<h3>4. 완제품이 아닌 상태의 반출</h3>
+<h4>(1) 분해·미조립 상태 <span class="art">법 제1조 제10항</span></h4>
+<p>과세물품이 <strong>분해</strong>되었거나 <strong>미조립</strong> 상태로 반출되는 경우에는 완제품으로 취급한다.</p>
+<h4>(2) 불완전·미완성 상태 <span class="art">영 제3조 제2호</span></h4>
+<p>과세물품이 불완전 또는 미완성 상태로 반출되는 경우에 <strong>주된 부분</strong>을 갖추어 그 <strong>기능</strong>을 나타낼 수 있는 물품은 완제품으로 취급한다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 부품으로 나누거나 마지막 공정을 남겨 두고 반출하는 방법으로 과세를 피하는 것을 막는다. 반입한 자가 이를 조립하여 다시 과세되면 앞서 납부한 세액을 공제한다(법 제20조 제1항 제3호).</p>
+</blockquote>
+<h3>5. 보석·귀금속 제품의 판정 <span class="art">영 제3조 제1호</span></h3>
+<p>보석, 진주, 별갑, 산호, 호박, 상아 또는 귀금속 제품은 사용된 원재료의 <strong>전부 또는 대부분</strong>이 이들로 제조된 것으로 한다. 판정은 물품 <strong>원가의 구성비율</strong>에 따르고 원가구성비율이 같으면 <strong>원재료의 구성비율</strong>이 높은 것에 따른다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조">개소세법 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제3조">시행령 제3조</a></p>
+<h2 class="ns"><span class="st">과세유흥장소와 과세영업장소의 판정</span></h2>
+<h3>1. 무허가 영업장소 <span class="art">법 제1조 제11항</span></h3>
+<p>식품위생법, 관광진흥법, 그 밖의 법령에 따라 <strong>허가를 받지 아니하고</strong> 과세유흥장소 또는 과세영업장소를 경영하는 경우에도 그 장소를 과세대상으로 본다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 허가를 받은 자만 과세하면 무허가 영업자가 오히려 유리해진다. 허가 여부가 아니라 실제로 하는 영업을 기준으로 과세하여 부담을 맞춘다.</p>
+</blockquote>
+<h3>2. 장소 밖에서 한 행위 <span class="art">법 제6조 제2항·제3항</span></h3>
+<ol>
+<li>과세유흥장소의 경영자가 과세유흥장소 <strong>외의 장소</strong>에서 유흥음식행위를 하게 한 경우에는 과세유흥장소에서 한 것으로 본다.</li>
+<li>과세영업장소의 경영자가 과세영업장소 <strong>외의 장소</strong>에서 영업행위를 하게 한 경우에는 과세영업장소에서 한 것으로 본다.</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제1조">개소세법 제1조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제6조">제6조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제2조">시행령 제2조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>04</span><span class="ctt">납세의무자</span></div>
+
+<h2 class="ns"><span class="st">납세의무자</span></h2>
+<h3>1. 납세의무자 <span class="art">법 제3조</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>과세대상</th>
+<th>납세의무자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>국내에서 제조한 물품</td>
+<td>과세물품을 <strong>제조하여 반출하는 자</strong></td>
+</tr>
+<tr>
+<td>보세구역에서 반출하는 물품</td>
+<td>관세를 납부할 의무가 있는 자로서 과세물품을 <strong>보세구역에서 반출하는 자</strong></td>
+</tr>
+<tr>
+<td>그 외에 관세를 징수하는 물품</td>
+<td>그 <strong>관세를 납부할 의무</strong>가 있는 자</td>
+</tr>
+<tr>
+<td>입장행위</td>
+<td class="c"><strong>과세장소의 경영자</strong></td>
+</tr>
+<tr>
+<td>유흥음식행위</td>
+<td class="c"><strong>과세유흥장소의 경영자</strong></td>
+</tr>
+<tr>
+<td>영업행위</td>
+<td class="c"><strong>과세영업장소의 경영자</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 세금은 소비자가 부담하지만 소비자 한 사람마다 신고를 받을 수는 없다. 그래서 물품과 요금이 모이는 제조자, 수입자, 경영자를 납세의무자로 정하였다.</p>
+</blockquote>
+<h3>2. 위탁제조의 납세의무자 <span class="art">영 제9조 제2항</span></h3>
+<p>원재료의 일부 또는 전부를 제공하여 과세물품의 제조를 위탁하는 경우에는 그 <strong>수탁자</strong>를 제조자로 보아 반출가격을 계산한다.</p>
+<h3>3. 납세의무자의 특례</h3>
+<p>다음의 경우에는 본래의 제조자가 아닌 자가 납세의무를 지거나 세액을 징수당한다.</p>
+<ol>
+<li><strong>미납세반출</strong>: 반입 장소를 제조장으로 보고 <strong>반입자</strong>를 제조자로 본다(법 제14조 제4항).</li>
+<li><strong>조건부면세</strong>: 반입된 후 용도를 변경하는 등의 사유가 발생하면 <strong>반입자</strong>가 신고·납부한다(법 제18조 제3항).</li>
+<li><strong>군납·외교관 면세</strong>: 사후관리기간에 타인에게 양도하거나 타인이 소지하면 <strong>양수한 자</strong> 또는 <strong>소지한 자</strong>로부터 징수한다(법 제15조 제4항·제16조 제2항).</li>
+<li><strong>외국인전용판매장 면세</strong>: 출국 당시 물품을 소지하지 아니한 <strong>구입자</strong> 또는 구입할 수 없는데 소지한 <strong>소지자</strong>로부터 징수한다(법 제17조 제5항·제6항).</li>
+<li><strong>저유소 혼유 특례</strong>: 혼유 등이 발생하면 <strong>제조자 또는 수입자</strong>가 납세의무자가 된다(법 제10조의5).</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제3조">개소세법 제3조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제14조">제14조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제18조">제18조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제9조">시행령 제9조</a></p>
+<h2 class="ns"><span class="st">제조로 보는 경우</span></h2>
+<h3>1. 제조의제 <span class="art">법 제5조</span></h3>
+<p>다음의 경우에는 해당 물품을 제조하는 것으로 본다.</p>
+<h4>(1) 제조장이 아닌 장소에서 판매 목적으로 하는 행위 <span class="art">제1호</span></h4>
+<ol>
+<li>대통령령으로 정하는 물품을 용기에 <strong>충전</strong>하거나 <strong>재포장</strong>하는 것</li>
+<li>과세물품에 가치를 높이기 위한 <strong>장식, 조립, 첨가</strong> 등의 가공을 하는 것</li>
+<li><strong>프로판과 부탄을 혼합</strong>하는 것. 그 혼합물이 <strong>부탄</strong>인 경우만 해당한다.</li>
+</ol>
+<h4>(2) 중고품의 가공·개조 <span class="art">제2호</span></h4>
+<p>중고품을 <strong>신품과 동등한 정도</strong>로 그 가치를 높이기 위하여 대부분의 재료를 대체 또는 보완하거나 중고품의 부분품의 전부 또는 일부를 재료로 하여 <strong>새로운 물품</strong>으로 가공 또는 개조하는 것</p>
+<h3>2. 효과</h3>
+<p>제조로 보면 그 행위를 한 자가 제조자가 되고 그 물품을 반출할 때 납세의무를 진다. 이미 과세된 물품을 반입하여 제5조 제1호의 행위를 한 경우에는 반입할 때의 세액을 <strong>공제</strong>한다(법 제20조 제1항 제1호).</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 제조장에서 나온 뒤에 가치를 높이는 공정을 거치면 늘어난 가치가 과세에서 빠진다. 또 세율이 낮은 프로판을 섞어 세율이 높은 부탄으로 팔 수 있다. 이런 행위를 새로운 제조로 보아 과세의 빈틈을 메운다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제5조">개소세법 제5조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제20조">제20조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>05</span><span class="ctt">과세시기</span></div>
+
+<h2 class="ns"><span class="st">과세시기</span></h2>
+<h3>1. 과세시기 <span class="art">법 제4조</span></h3>
+<p>개별소비세는 다음의 때에 그 <strong>행위 당시의 법령</strong>에 따라 부과한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>과세대상</th>
+<th>과세시기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>물품</td>
+<td>과세물품을 <strong>제조장에서 반출할 때</strong> 또는 <strong>수입신고를 할 때</strong></td>
+</tr>
+<tr>
+<td>입장행위</td>
+<td class="c">과세장소에 <strong>입장할 때</strong></td>
+</tr>
+<tr>
+<td>유흥음식행위</td>
+<td class="c">유흥음식행위를 <strong>할 때</strong></td>
+</tr>
+<tr>
+<td>영업행위</td>
+<td>과세영업장소의 영업행위를 <strong>할 때</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>보세구역에서 반출하는 물품 외에 관세를 징수하는 물품은 <strong>관세법</strong>에 따른다(단서).</p>
+<h3>2. 과세시기의 효과</h3>
+<ol>
+<li>세율과 과세대상은 과세시기의 법령으로 정한다. 반출한 뒤에 세율이 바뀌어도 이미 반출한 물품에는 영향을 주지 아니한다.</li>
+<li>대금을 받은 때와 관계없이 과세한다. 외상이나 할부로 반출하여도 반출할 때 과세한다.</li>
+</ol>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 물품이 소비될 때를 하나하나 알 수 없으므로 물품이 제조장이나 보세구역을 떠나는 때를 기준으로 삼는다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제4조">개소세법 제4조</a></p>
+<h2 class="ns"><span class="st">반출로 보는 경우</span></h2>
+<h3>1. 반출의제 <span class="art">법 제6조 제1항</span></h3>
+<p>과세물품이 다음에 해당하면 제조장에서 반출하는 것으로 본다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>의제사유</th>
+<th>예외</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제조장에서 <strong>사용되거나 소비</strong>되는 경우</td>
+<td>대통령령으로 정하는 사유</td>
+</tr>
+<tr>
+<td>제조장에 있다가 <strong>공매, 경매 또는 파산절차로 환가</strong>되는 경우</td>
+<td class="c">없음</td>
+</tr>
+<tr>
+<td>제조를 <strong>사실상 폐지</strong>한 경우에 제조장에 남아 있는 경우</td>
+<td>대통령령으로 정하는 사유로 관할 세무서장의 승인을 받은 경우</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 실제로 반출하지 아니하고 제조장 안에서 써 버리거나 주인이 바뀌면 과세할 기회가 사라진다. 소비가 일어났거나 정상적인 반출을 더 기다릴 수 없는 때를 반출로 보아 과세한다.</p>
+</blockquote>
+<h3>2. 제조장에서 사용·소비해도 반출로 보지 아니하는 경우 <span class="art">영 제6조 제1항</span></h3>
+<ol>
+<li><strong>동일 제조장</strong>에서 과세물품의 <strong>원재료</strong>로 사용되는 경우</li>
+<li>동일 제조장에서 <strong>시험·연구 및 검사</strong>의 목적으로 사용되는 경우. 기업부설연구소 또는 연구개발전담부서는 제조장 밖에 있어도 동일 제조장에 있는 것으로 본다.</li>
+<li>개별소비세가 과세되지 않는 석유류의 제조용 원재료로 <strong>정유공정</strong>에 그대로 사용되는 경우</li>
+</ol>
+<p>과세물품이 아닌 물품의 원재료로 사용하면 제1호에 해당하지 아니하므로 원칙적으로 반출로 보아 과세한다.</p>
+<h3>3. 제조를 폐지한 경우의 승인 <span class="art">영 제6조 제2항~제4항</span></h3>
+<ol>
+<li><strong>사유</strong>: 제조를 폐지한 당시 남아 있는 과세물품이 <strong>매월분의 통상적인 반출 수량</strong>보다 많은 경우</li>
+<li><strong>신청</strong>: 제조를 폐지한 날이 속한 달의 <strong>다음 달 25일</strong>까지 관할 세무서장에게 신청한다.</li>
+<li><strong>승인</strong>: 관할 세무서장은 개별소비세의 보전 또는 단속에 지장이 없다고 인정하면 <strong>6개월</strong>의 범위에서 승인할 수 있다.</li>
+</ol>
+<h3>4. 유흥음식요금을 받은 것으로 보는 경우 <span class="art">법 제7조</span></h3>
+<p>과세유흥장소의 경영자가 유흥음식요금의 <strong>전부 또는 일부를 받지 아니하고</strong> 유흥음식행위를 하게 한 경우에는 그 요금의 <strong>전액</strong>을 받은 것으로 본다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제6조">개소세법 제6조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제7조">제7조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제6조">시행령 제6조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>06</span><span class="ctt">과세표준</span></div>
+
+<h2 class="ns"><span class="st">과세표준의 원칙</span></h2>
+<h3>1. 과세표준 <span class="art">법 제8조 제1항</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>과세대상</th>
+<th>과세표준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제조하여 반출하는 물품</td>
+<td>제조장에서 <strong>반출할 때의 가격 또는 수량</strong></td>
+</tr>
+<tr>
+<td>보세구역에서 반출하는 물품</td>
+<td>수입신고를 할 때의 <strong>관세의 과세가격과 관세를 합한 금액</strong> 또는 수량</td>
+</tr>
+<tr>
+<td>그 외에 관세를 징수하는 물품</td>
+<td>관세를 징수할 때의 관세의 과세가격과 관세를 합한 금액 또는 수량</td>
+</tr>
+<tr>
+<td>입장행위</td>
+<td class="c">입장할 때의 <strong>인원</strong></td>
+</tr>
+<tr>
+<td>유흥음식행위</td>
+<td>유흥음식행위를 할 때의 <strong>요금</strong></td>
+</tr>
+<tr>
+<td>영업행위</td>
+<td class="c"><strong>총매출액</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>제1조 제2항 제2호의 물품은 위 가격 중 <strong>기준가격을 초과하는 부분의 가격</strong>을 과세표준으로 한다.</p>
+<h3>2. 가격에 포함하는 것과 포함하지 아니하는 것 <span class="art">법 제8조 제2항</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>포함하지 아니한다</td>
+<td>해당 물품 또는 유흥음식행위에 대한 <strong>개별소비세와 부가가치세</strong></td>
+</tr>
+<tr>
+<td>포함한다</td>
+<td>물품의 <strong>용기 대금과 포장 비용</strong>(대통령령으로 정하는 것은 제외)</td>
+</tr>
+</tbody>
+</table></div>
+<p>용기 대금과 포장 비용은 다음의 경우에 과세표준에서 제외한다(영 제13조 제1항).</p>
+<ol>
+<li><strong>국내 반출</strong>: 용기 또는 포장을 장래 해당 제조장에 <strong>반환할 것을 조건</strong>으로 그 금액을 뺀 금액으로 반출하는 것으로서 관할 세무서장의 승인을 받은 경우</li>
+<li><strong>수입물품</strong>: 용기 대금 또는 포장 비용이 내용물인 과세물품의 가격보다 비싼 것으로서 수입신고 수리일부터 <strong>6개월</strong> 내에 수출자에게 반환할 것을 조건으로 관할 세관장의 승인을 받은 경우</li>
+</ol>
+<p>과세물품과 비과세물품을 한 용기에 넣거나 함께 포장하여 반출하면 과세 전 가격의 <strong>구성비율</strong>에 따라 용기 대금과 포장 비용을 나눈다(영 제13조 제4항).</p>
+<h3>3. 휘발유의 자연감소 <span class="art">법 제8조 제1항 제2호 단서, 영 제10조의2</span></h3>
+<p>휘발유와 유사 대체유류는 반출할 때의 수량에서 수송·저장 과정의 자연감소분인 <strong>1천분의 2</strong>를 뺀 수량을 과세표준으로 한다. 보세구역에서 반출하는 경우에도 같다.</p>
+<div class="fx"><div>과세표준 수량 = 반출 수량 − 반출 수량 × 2/1,000</div></div>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제8조">개소세법 제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제10조의2">시행령 제10조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제13조">제13조</a></p>
+<h2 class="ns"><span class="st">제조장 반출가격의 계산</span></h2>
+<h3>1. 원칙 <span class="art">영 제8조 제1항 본문</span></h3>
+<p>반출할 때의 가격은 제조자가 <strong>실제로 반출하는 금액</strong>으로 한다.</p>
+<h3>2. 거래형태별 반출가격 <span class="art">영 제8조 제1항 단서</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>거래형태</th>
+<th>반출가격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>외상 또는 할부로 반출</td>
+<td>인도한 날의 실제 반출가격</td>
+</tr>
+<tr>
+<td>원재료·자금의 공급을 조건으로 낮은 가격으로 반출하거나 저렴한 가격으로 교환</td>
+<td>반출 또는 교환한 날의 실제 반출가격</td>
+</tr>
+<tr>
+<td>반출한 후 일정 금액을 매수자에게 되돌려 주는 경우</td>
+<td class="c"><strong>처음의</strong> 반출가격</td>
+</tr>
+<tr>
+<td>운송비를 거리와 방법에 상관없이 같은 금액으로 가격에 포함하거나 별도로 받는 경우</td>
+<td class="c">운송비를 <strong>포함</strong>한 가격</td>
+</tr>
+<tr>
+<td>입찰에서 낙찰가격에 운송비를 포함하고 있는 경우</td>
+<td class="c">운송비를 <strong>포함</strong>한 가격</td>
+</tr>
+<tr>
+<td>무상으로 반출</td>
+<td>반출한 날의 실제 반출가격</td>
+</tr>
+<tr>
+<td>공매·경매·파산절차로 환가</td>
+<td>환가된 때의 가격(개별소비세와 부가가치세 제외)</td>
+</tr>
+<tr>
+<td>제조 폐지로 남아 있는 물품</td>
+<td>폐지한 때의 실제 반출가격. 승인을 받은 경우에는 실제 반출되거나 부과하게 되는 때의 가격</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. 판매단계가 섞인 경우의 특례 <span class="art">영 제8조 제1항 제9호·제8조의2</span></h3>
+<h4>(1) 적용대상</h4>
+<ol>
+<li>제조장과 <strong>특수한 관계에 있는 곳</strong>에 판매를 위탁하거나 전담하게 하는 경우로서 통상적인 거래에서 실제 판매가격이 없거나 그보다 <strong>저렴한 가격</strong>으로 반출하는 경우</li>
+<li>제조장에서 별도의 판매장을 거치지 않고 <strong>소비자에게 직접</strong> 반출하는 경우</li>
+<li><strong>제조자와 판매자가 동일</strong>한 경우</li>
+</ol>
+<p>특수한 관계에 있는 곳은 제조자가 자기 제품을 직접 판매하기 위하여 설치한 판매장(하치장 포함)과 국세기본법상 특수관계인이 경영하는 판매장을 말한다(영 제2조 제1항 제6호).</p>
+<h4>(2) 계산</h4>
+<div class="fx"><div>반출가격 = 판매가격 − 판매가격 × 기준판매비율</div></div>
+<p>판매가격에는 개별소비세와 부가가치세를 포함하지 아니한다. <strong>기준판매비율</strong>은 업종과 기업의 특성에 따라 조사한 평균적인 판매비용 등을 고려하여 <strong>국세청장이 고시</strong>하는 비율이다. 고시한 날이 속하는 분기의 종료일 다음 날부터 <strong>3년간</strong> 적용한다.</p>
+<p>특수한 관계에 있는 판매장의 판매가격은 제조장에서 반출한 날이 속하는 <strong>분기</strong> 중에 그 판매장에서 판매한 동종·동질 물품을 기준으로 계산한다(영 제9조 제1항).</p>
+<div class="fx"><div>판매가격 상당액 = (동종·동질 물품 판매금액의 합계 ÷ 판매수량의 합계) × 제조장에서 반출한 수량</div></div>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 개별소비세는 제조단계의 가격에 과세한다. 소비자에게 바로 판 가격에는 판매비용까지 들어 있어 그대로 과세하면 판매장을 거친 물품보다 부담이 커진다. 판매단계의 몫을 덜어 내 같은 물품의 부담을 맞춘다.</p>
+</blockquote>
+<h3>4. 위탁제조의 반출가격</h3>
+<h4>(1) 상표 위탁제조 <span class="art">영 제8조 제1항 제10호</span></h4>
+<p>위탁자가 물품을 직접 제조하지 않고 수탁자에게 의뢰하여 제조하는 경우로서 다음 요건을 <strong>모두</strong> 충족하고 수탁자가 세액을 납부하면 인도한 날에 <strong>위탁자가 실제로 판매하는 가격</strong>을 반출가격으로 한다. 보석 등과 귀금속 제품은 제외한다.</p>
+<ol>
+<li>위탁자가 생산할 물품을 <strong>직접 기획</strong>할 것</li>
+<li>해당 물품을 <strong>위탁자의 명의</strong>로 제조할 것</li>
+<li>해당 물품을 인수하여 <strong>위탁자의 책임</strong> 하에 직접 판매할 것</li>
+</ol>
+<h4>(2) 원재료를 제공하는 위탁제조 <span class="art">영 제9조 제2항·제3항</span></h4>
+<p>원재료의 일부 또는 전부를 제공하여 위탁하면 수탁자를 제조자로 보아 원칙에 따라 계산한다. 다만 다음은 특례를 적용한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>물품</th>
+<th>반출가격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보석 등·귀금속 제품, 과세되는 자동차를 튜닝한 캠핑용자동차</td>
+<td>위탁자의 원재료만 사용하면 <strong>위탁 공임</strong>. 수탁자가 원재료를 보충·첨가하면 <strong>보충·첨가한 원재료 가격 + 위탁 공임</strong></td>
+</tr>
+<tr>
+<td>과세되지 않는 자동차를 튜닝한 캠핑용자동차</td>
+<td>위탁자가 제공한 <strong>자동차의 시가표준액</strong> + 수탁자가 보충·첨가한 원재료 가격 + 위탁 공임</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5. 제조장에서 소비하는 물품 <span class="art">영 제10조</span></h3>
+<p>제조장에서 소비되거나 과세물품이 아닌 물품의 원재료로 제공되어 실제 반출가격을 쓸 수 없으면 다음 금액으로 한다.</p>
+<div class="fx"><div>가격 = 제조 총원가 + 제조 총원가 × 10%</div></div>
+<p>제조 총원가는 원재료비, 보조재료비, 노무비, 경비, 일반관리비 및 판매비 중 해당 물품에 배부되어야 할 금액의 합계이다. 원재료비에는 <strong>부산물 가액</strong>을 포함하지 아니한다.</p>
+<h3>6. 조를 이루는 물품 <span class="art">영 제9조 제4항</span></h3>
+<p>2개 이상이 짝을 이루어 거래되는 물품을 개별로 판매 또는 반출하면 <strong>조를 이루어</strong> 판매 또는 반출하는 것으로 보아 가격을 계산한다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제8조">개소세법 제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제8조">시행령 제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제8조의2">제8조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제9조">제9조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제10조">제10조</a></p>
+<h2 class="ns"><span class="st">수입물품·입장행위·유흥음식행위의 계산</span></h2>
+<h3>1. 보세구역에서 반출하는 물품 <span class="art">영 제11조</span></h3>
+<ol>
+<li>수입신고가격에 물품의 가격에 산입할 수 없는 출판권, 판매권, 공연권 등 <strong>무체재산권의 인수대가</strong>가 포함되어 있으면 그 금액을 뺀 금액을 과세가격으로 한다.</li>
+<li>보세공장에서 제조한 과세물품이 관세법 제189조에 따른 <strong>원료과세</strong>를 받는 경우에는 보세공장에서의 <strong>실제 반출가격</strong>으로 한다.</li>
+</ol>
+<h3>2. 골프장의 입장 인원 <span class="art">영 제11조의2</span></h3>
+<p>강설, 폭우, 안개 등 천재지변 또는 그 밖의 <strong>불가항력적인 사유</strong>로 골프행위를 중단하면 다음과 같이 인원을 계산한다.</p>
+<div class="fx"><div>인원 = 당초 입장할 때의 인원 × (실제 이용한 홀 수 ÷ 전체 홀 수)</div></div>
+<h3>3. 유흥음식요금 <span class="art">영 제2조 제1항 제8호</span></h3>
+<p>유흥음식요금은 음식료, 연주료, 그 밖에 <strong>명목이 무엇이든 상관없이</strong> 과세유흥장소의 경영자가 유흥음식행위를 하는 사람으로부터 받는 금액을 말한다.</p>
+<p>종업원(자유직업소득자를 포함한다)의 <strong>봉사료</strong>는 다음 요건을 모두 갖추면 요금에 포함하지 아니한다.</p>
+<ol>
+<li>세금계산서, 영수증, 신용카드매출전표 또는 직불카드영수증에 봉사료 금액을 <strong>구분하여 기재</strong>할 것</li>
+<li>봉사료가 해당 <strong>종업원에게 지급된 사실</strong>이 확인될 것</li>
+<li>경영자가 그 봉사료를 <strong>자기의 수입금액에 계상하지 아니할</strong> 것</li>
+</ol>
+<h3>4. 금전등록기를 설치한 과세유흥장소 <span class="art">법 제8조 제1항 제6호 단서, 영 제14조의2</span></h3>
+<p>금전등록기로 영수증을 교부하고 감사테이프를 보관하면 <strong>현금 수입금액</strong>을 과세표준으로 할 수 있다. 다만 다음은 과세표준에 합산한다.</p>
+<ol>
+<li><strong>무상</strong>으로 유흥음식행위를 하게 한 것은 해당 월분의 과세표준에 합산한다.</li>
+<li><strong>외상</strong>으로 한 것 중 경영을 폐지한 때의 외상매출금 잔액은 폐업에 따른 신고를 할 때의 과세표준에 합산한다.</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제8조">개소세법 제8조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제2조">시행령 제2조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제11조">제11조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제11조의2">제11조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제14조의2">제14조의2</a></p>
+<h2 class="ns"><span class="st">용도변경 등으로 징수하는 물품의 가격</span></h2>
+<h3>1. 가격 <span class="art">영 제12조 제1항</span></h3>
+<p>미납세 또는 면세로 반출·반입한 물품에 대하여 용도변경, 양도 등의 사유로 개별소비세를 징수하거나 신고·납부하는 경우의 가격은 다음과 같다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>사유</th>
+<th>가격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미납세반출 물품의 반입·용도를 증명하지 아니한 경우</td>
+<td class="c">미납세된 때의 가격</td>
+</tr>
+<tr>
+<td>수출·군납 면세물품의 용도를 증명하지 아니한 경우 등</td>
+<td class="c">면세된 때의 가격</td>
+</tr>
+<tr>
+<td>군납·외교관 면세물품을 양수한 경우</td>
+<td><strong>양수한 금액</strong>. 수입한 물품은 여기에 관세를 합한 금액</td>
+</tr>
+<tr>
+<td>외국인전용판매장에서 구입한 자가 출국할 때 소지하지 아니한 경우</td>
+<td class="c">면세로 구입한 가격</td>
+</tr>
+<tr>
+<td>외국인전용판매장에서 구입할 수 없는 자가 소지한 경우</td>
+<td>소지 당시 면세판매장의 판매가격</td>
+</tr>
+<tr>
+<td>외국인전용판매장·조건부면세 물품의 반입을 증명하지 아니한 경우</td>
+<td class="c">면세된 물품의 가격</td>
+</tr>
+<tr>
+<td>조건부면세 물품을 용도변경한 경우 등</td>
+<td><strong>판매가격</strong>. 승용자동차는 취득세 시가표준액을 준용하여 국세청장이 고시하는 금액</td>
+</tr>
+</tbody>
+</table></div>
+<p>군납·외교관 면세물품을 증여받았거나 소지한 경우에는 관세법 제33조부터 제35조까지를 준용하여 가격을 정한다.</p>
+<h3>2. 조건부면세 물품의 세율 <span class="art">영 제12조 제2항</span></h3>
+<p>조건부면세 물품의 용도변경 등으로 신고·납부하는 경우에는 그 <strong>사유가 발생할 때</strong>의 세율을 적용한다. 다만 그 세율이 면제받은 때의 세율보다 높으면 <strong>면제받은 때</strong>의 세율을 적용한다. 결국 둘 중 <strong>낮은 세율</strong>을 적용한다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제12조">시행령 제12조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>07</span><span class="ctt">미납세반출</span></div>
+
+<h2 class="ns"><span class="st">미납세반출의 대상과 절차</span></h2>
+<h3>1. 의의 <span class="art">법 제14조 제1항</span></h3>
+<p>일정한 사유로 과세물품을 제조장 또는 보세구역에서 반출하는 경우에 개별소비세를 <strong>징수하지 아니하고</strong> 납세의무를 반입 장소로 옮기는 제도이다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 개별소비세는 제조장을 떠나는 순간 과세된다. 그런데 아직 소비로 가지 아니하고 다른 장소로 옮기기만 하는 물품까지 과세하면 세액을 미리 내는 자금 부담이 생기고 다시 돌려주는 일이 반복된다. 그래서 과세를 다음 반출까지 미룬다.</p>
+</blockquote>
+<h3>2. 대상 <span class="art">법 제14조 제1항</span></h3>
+<ol>
+<li><strong>수출할 물품</strong>을 다른 장소에 반출하는 것</li>
+<li><strong>박람회·전시회·품평회·전람회</strong> 등과 관련된 다음의 것<ul>
+<li>국내 박람회 등에 출품하기 위하여 제조장에서 반출하는 것</li>
+<li>국내외 박람회 등에 출품한 물품을 제조장에 환입하거나 보세구역에서 반출하는 것</li>
+<li>국제적인 박람회 등에 출품할 것을 조건으로 수입하는 것</li>
+<li>국내 박람회 등에 출품하기 위하여 무상으로 수입하는 것으로서 관세가 면세되는 것</li>
+</ul>
+</li>
+<li>원료를 공급받거나 위탁 공임만을 받고 제조한 물품을 제조장에서 <strong>위탁자의 제품 저장창고</strong>에 반출하는 것</li>
+<li>제조장 외의 장소에서 <strong>규격 검사</strong>를 받기 위하여 제조장에서 반출하거나 그 제조장에 환입하는 것</li>
+<li>수출할 물품, 수탁가공 물품 또는 면세 물품으로 반입된 것을 <strong>품질 불량</strong>이나 그 밖의 사유로 <strong>제조장에 반환</strong>하는 것</li>
+<li>개별소비세 보전이나 단속에 지장이 없다고 인정되는 것으로서 <strong>대통령령으로 정하는 것</strong></li>
+</ol>
+<h3>3. 대통령령으로 정하는 대상 <span class="art">영 제19조 제3항</span></h3>
+<ol>
+<li>수출물품 또는 그 제조·가공용 물품을 <strong>내국신용장</strong>(원내국신용장과 제2차 내국신용장으로 한정)에 의하여 수출업자 또는 제조·가공업자에게 반출하는 것</li>
+<li>수출물품을 제조·가공하기 위하여 동일 제조장에서 다른 제품의 원료로 사용하거나 다른 제조장으로 반출하는 것</li>
+<li>판매장 또는 제조장을 <strong>이전</strong>하기 위하여 반출하는 것</li>
+<li><strong>자동차</strong>를 보관·관리하기 위하여 제조장에서 하치장으로, 하치장에서 다른 하치장으로 반출하거나 해당 제조장에 환입하는 것</li>
+<li>과세물품을 제조·가공하기 위한 <strong>원료</strong>로 사용하기 위하여 다른 제조장으로 반출하는 것</li>
+<li>유류 등을 석유비축시책에 따라 <strong>한국석유공사</strong>에 공급하기 위하여 반출하는 것 등</li>
+<li>부생연료유를 석유정제업자에게 석유제품 원료용으로 공급하기 위하여 반출하는 것</li>
+<li><strong>승용자동차</strong>를 제조자 또는 수입업자의 판매장에 <strong>30일 이상 전시</strong>하기 위하여 반출하거나 환입하는 것</li>
+<li>유류 등을 제조·가공하기 위하여 동일한 제조자의 다른 제조장으로 반출하는 것</li>
+</ol>
+<h3>4. 절차</h3>
+<h4>(1) 승인신청 <span class="art">영 제19조 제1항·제2항</span></h4>
+<p>미납세반출을 하려는 자는 해당 물품을 <strong>반출할 때</strong>에 관할 세무서장 또는 세관장에게 신청하여 승인을 받아야 한다. 수입물품은 수입신고 시부터 수입신고 수리 전까지 신청한다.</p>
+<h4>(2) 과세표준신고로 갈음하는 특례 <span class="art">영 제19조의2</span></h4>
+<p>반출할 때 승인을 신청하지 아니하고 반출한 날이 속하는 <strong>분기의 다음 달 25일</strong>(유류 등은 반출한 날이 속하는 달의 다음 달 말일)까지 과세표준신고서에 반입 또는 용도를 증명하는 서류를 첨부하여 제출할 수 있다. 수출·군납 면세, 외국인전용판매장 면세 및 조건부면세에도 적용한다.</p>
+<h4>(3) 반입신고 <span class="art">법 제14조 제5항</span></h4>
+<p>반입한 자는 반입한 날이 속하는 <strong>분기의 다음 달 15일</strong>(유류 등과 담배는 반입한 날이 속하는 달의 다음 달 15일)까지 반입지 관할 세무서장 또는 세관장에게 반입 사실을 신고하여야 한다.</p>
+<h4>(4) 반입증명 <span class="art">영 제20조 제4항·제5항</span></h4>
+<p>반입 사실 또는 용도 제공 사실을 증명하는 서류는 반출한 날부터 <strong>3개월</strong>의 범위에서 관할 세무서장 또는 세관장이 지정하는 날까지 제출한다. 부득이한 사정이 있으면 제출기한이 지난 날부터 <strong>3개월</strong>의 범위에서 연장할 수 있다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제14조">개소세법 제14조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제19조">시행령 제19조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제19조의2">제19조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제20조">제20조</a></p>
+<h2 class="ns"><span class="st">미납세반출의 효과와 사후관리</span></h2>
+<h3>1. 납세의무의 이전 <span class="art">법 제14조 제4항</span></h3>
+<p>해당 물품의 <strong>반입 장소를 제조장</strong>으로 보고 <strong>반입자를 제조자</strong>로 본다. 반입자가 그 물품을 다시 반출할 때 반입자에게 납세의무가 성립한다.</p>
+<h3>2. 증명하지 아니한 경우의 징수 <span class="art">법 제14조 제2항</span></h3>
+<p>반입 장소에 반입된 사실 또는 정해진 용도로 제공한 사실을 증명하지 아니하면 <strong>반출자 또는 수입신고인</strong>으로부터 개별소비세를 징수한다. 관할 세무서장 또는 세관장은 세액을 징수할 수 있는 날부터 <strong>30일</strong> 이내에 증명서류를 제출하지 않으면 징수한다는 뜻을 지체 없이 통지하여야 한다(영 제20조 제6항).</p>
+<h3>3. 반입 전 멸실 <span class="art">법 제14조 제3항, 영 제21조</span></h3>
+<p>반입 장소에 반입되기 <strong>전에</strong> 재해나 그 밖의 <strong>부득이한 사유</strong>로 멸실된 경우에는 징수하지 아니한다. 이 경우 반입증명서의 제출기한까지 멸실승인신청서를 반출지 관할 세무서장 또는 세관장에게 제출하여 승인을 받아야 한다.</p>
+<h3>4. 책임을 지는 자의 정리</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>반입을 증명한 경우</td>
+<td>반출자는 책임을 벗고 <strong>반입자</strong>가 제조자가 된다</td>
+</tr>
+<tr>
+<td>반입을 증명하지 못한 경우</td>
+<td><strong>반출자 또는 수입신고인</strong>으로부터 징수한다</td>
+</tr>
+<tr>
+<td>반입 전에 부득이한 사유로 멸실된 경우</td>
+<td>승인을 받아 징수하지 아니한다</td>
+</tr>
+<tr>
+<td>반입한 후 반출한 경우</td>
+<td class="c"><strong>반입자</strong>에게 과세한다</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5. 신고·납부의 특례 <span class="art">법 제10조의4</span></h3>
+<p>미납세반출자와 반입한 자가 <strong>동일한 사업자</strong>이면 반입지에서 판매 또는 반출할 때 반입자가 아니라 <strong>미납세반출자</strong>가 자기 관할 세무서장 또는 세관장에게 신고·납부할 수 있다.</p>
+<h3>6. 담배의 특례 <span class="art">법 제20조의3 제1항</span></h3>
+<p>담배의 미납세반출 <strong>사유</strong>는 개별소비세법이 아니라 <strong>지방세법 제53조</strong>(담배소비세의 미납세반출)를 준용한다. 절차와 추징은 개별소비세법 제14조에 따른다.</p>
+<ol>
+<li>과세면제 담배를 제조장에서 다른 제조장으로 반출하는 것</li>
+<li>외국물품인 담배를 보세구역에서 다른 보세구역으로 반출하는 것</li>
+<li>담배를 다른 담배의 원료로 사용하기 위하여 반출하는 것</li>
+<li>제조장을 이전하기 위하여 반출하는 등 지방세법 시행령에서 정하는 것</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제10조의4">개소세법 제10조의4</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제14조">제14조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제20조의3">제20조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제20조">시행령 제20조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제21조">제21조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제53조">지방세법 제53조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>08</span><span class="ctt">신고·납부 및 결정</span></div>
+
+<h2 class="ns"><span class="st">과세표준의 신고와 납부</span></h2>
+<h3>1. 신고·납부기한 <span class="art">법 제9조·제10조</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>과세기간</th>
+<th>신고·납부기한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>물품(유류 등·담배 제외)</td>
+<td class="c">매 분기</td>
+<td>반출한 날이 속하는 <strong>분기의 다음 달 25일</strong></td>
+</tr>
+<tr>
+<td>유류 등(제4호)·담배(제6호)</td>
+<td class="c">매월</td>
+<td>반출한 날이 속하는 달의 <strong>다음 달 말일</strong></td>
+</tr>
+<tr>
+<td>과세장소</td>
+<td class="c">매 분기</td>
+<td>입장한 날이 속하는 <strong>분기의 다음 달 25일</strong></td>
+</tr>
+<tr>
+<td>과세유흥장소</td>
+<td class="c">매월</td>
+<td>유흥음식행위를 한 날이 속하는 달의 <strong>다음 달 25일</strong></td>
+</tr>
+<tr>
+<td>과세영업장소</td>
+<td class="c">매년</td>
+<td>영업행위를 한 날이 속하는 해의 <strong>다음 해 3월 31일</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>과세영업장소의 경영자는 신고서와 함께 공인회계사의 <strong>감사보고서</strong>가 첨부된 전년도 재무제표를 제출한다. 신고는 제조장 또는 각 장소의 관할 세무서장에게 한다. 제조장에서 사용·소비하여 반출로 보는 물품도 물품의 신고기한에 따른다.</p>
+<h3>2. 사유 발생에 따른 신고 <span class="art">법 제9조 제7항·제10조 제2항</span></h3>
+<p>다음의 경우에는 그 <strong>사유가 발생한 날이 속한 달의 다음 달 25일</strong>까지 신고하고 납부한다.</p>
+<ol>
+<li>제조장에 있는 과세물품이 공매, 경매 또는 파산절차로 <strong>환가</strong>되는 경우</li>
+<li>제조를 <strong>사실상 폐지</strong>하여 과세물품이 제조장에 남아 있는 경우</li>
+<li>제조장, 과세장소, 과세유흥장소 및 과세영업장소의 영업을 <strong>폐업</strong>한 경우</li>
+</ol>
+<h3>3. 수입물품 <span class="art">법 제9조 제2항·제3항·제10조 제3항·제4항</span></h3>
+<ol>
+<li>보세구역에서 반출하는 자가 관할 세관장에게 <strong>수입신고</strong>를 하면 과세표준을 신고한 것으로 본다.</li>
+<li>그 외에 관세를 징수하는 물품은 <strong>관세법</strong>을 준용한다.</li>
+<li>수입물품의 납부는 관세법에 따른다.</li>
+<li><strong>수입신고 수리 전</strong>에 보세구역에서 반출하려는 자는 개별소비세액에 상당하는 <strong>담보</strong>를 제공하여야 한다.</li>
+</ol>
+<h3>4. 과세유흥장소·과세영업장소의 납세담보 <span class="art">법 제10조 제5항, 영 제17조</span></h3>
+<p>관할 세무서장은 <strong>납세 보전</strong>을 위하여 필요하다고 인정하면 과세유흥장소 또는 과세영업장소의 경영자에게 담보의 제공을 요구할 수 있다.</p>
+<ol>
+<li><strong>기한</strong>: 요구한 날부터 <strong>30일</strong> 이내에 제공하도록 통지한다.</li>
+<li><strong>한도</strong>: 전월(과세영업장소는 전년도)에 납부한 세액의 <strong>100분의 120</strong>. 현금 또는 납세보험증권이면 <strong>100분의 110</strong>으로 한다. 납부한 세액이 없으면 해당 월 또는 해당 연도의 추정액으로 한다.</li>
+<li><strong>처분</strong>: 납부기한까지 납부하지 아니하면 담보물로 충당한다. 부족하면 징수하고 남으면 환급한다.</li>
+</ol>
+<p>경영자가 담보 요구에 따르지 아니하면 영업정지나 허가취소를 요구할 수 있는 사유가 된다(법 제27조).</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제9조">개소세법 제9조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제10조">제10조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제15조">시행령 제15조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제17조">제17조</a></p>
+<h2 class="ns"><span class="st">신고·납부의 특례</span></h2>
+<h3>1. 총괄납부 <span class="art">법 제10조의2, 영 제16조의2·제16조의3</span></h3>
+<h4>(1) 대상</h4>
+<p>과세물품을 제조하여 반출하는 자는 다음의 경우에 해당 물품을 제조·반출한 <strong>제조장에서 총괄</strong>하여 납부하거나 환급받을 수 있다.</p>
+<ol>
+<li>제조장이 아닌 장소에서 <strong>프로판과 부탄을 혼합</strong>하여 납부하게 되는 경우</li>
+<li>박람회 등 출품 또는 규격 검사를 위하여 미납세반출한 물품이 반입된 장소에서 <strong>용도가 변경</strong>되어 납부하게 되는 경우</li>
+<li>하치장에 미납세반출한 <strong>자동차</strong>를 판매하기 위하여 그 하치장에서 반출하는 경우</li>
+<li><strong>가정용부탄</strong>의 환급 또는 공제를 받으려는 경우</li>
+</ol>
+<h4>(2) 신청과 승인</h4>
+<p>납부하려는 기간이 시작되기 <strong>20일 전</strong>에 제조장 관할 세무서장에게 신청하고 세무서장은 신청일부터 <strong>20일</strong> 이내에 승인 사실을 통지한다. 다음에 해당하여 납세관리에 지장이 있다고 인정하면 승인하지 아니한다.</p>
+<ol>
+<li>하치장 설치신고를 하지 아니한 경우</li>
+<li>과거 <strong>2년</strong> 이내에 조세범 처벌법에 따른 처분 또는 처벌을 받은 경우</li>
+<li>과거 <strong>2년</strong> 이내에 경정조사에서 매출누락금액이 <strong>1억원 이상</strong> 발견된 경우</li>
+<li>과거 <strong>2년</strong> 이내에 국세 또는 지방세를 체납한 경우</li>
+</ol>
+<h4>(3) 철회와 포기</h4>
+<p>사업 내용의 변경 등으로 총괄납부가 적당하지 않으면 세무서장이 승인을 <strong>철회</strong>할 수 있다. 납세의무자가 <strong>포기</strong>하려면 납부하려는 기간이 시작되기 20일 전에 신고한다.</p>
+<h3>2. 사업자 단위 신고·납부 <span class="art">법 제10조의3·제21조</span></h3>
+<p>둘 이상의 사업장이 있는 사업자가 <strong>사업자 단위로 신고</strong>하면 본점 또는 주사무소에서 총괄하여 <strong>신고·납부</strong>할 수 있다. 이 경우 본점 또는 주사무소를 각 제조장, 과세장소, 과세유흥장소 또는 과세영업장소로 본다.</p>
+<p>이미 개업 신고를 한 사업자는 적용받으려는 과세기간이 시작되기 <strong>20일 전</strong>까지 신고하여야 한다. 사업장별 신고로 돌아가려는 경우에도 과세기간 시작 20일 전까지 전환신고를 한다(영 제35조 제5항).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>총괄납부</th>
+<th>사업자 단위 신고·납부</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>총괄하는 곳</td>
+<td>물품을 제조·반출한 <strong>제조장</strong></td>
+<td class="c"><strong>본점 또는 주사무소</strong></td>
+</tr>
+<tr>
+<td>총괄하는 범위</td>
+<td>정해진 사유의 납부와 환급</td>
+<td class="c">신고와 납부</td>
+</tr>
+<tr>
+<td>절차</td>
+<td class="c">신청과 <strong>승인</strong></td>
+<td class="c"><strong>신고</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. 저유소 혼유 등의 특례 <span class="art">법 제10조의5, 영 제16조의5</span></h3>
+<h4>(1) 요건</h4>
+<ol>
+<li>제조자 또는 수입자가 <strong>휘발유, 경유 또는 등유</strong>를 제조장 또는 보세구역에서 송유관, 선박, 탱크로리 등으로 반출할 것</li>
+<li>제조자 또는 수입자가 <strong>소유 또는 임차한 저유소</strong>에서 다시 반출할 것</li>
+<li>그 저유소에서 <strong>서로 다른 유류가 혼합</strong>되거나 <strong>첨가제</strong>를 혼합하였을 것</li>
+</ol>
+<h4>(2) 효과</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>특례</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>납세의무자</td>
+<td class="c">제조자 또는 수입자</td>
+</tr>
+<tr>
+<td>과세시기</td>
+<td class="c">혼유 등이 <strong>발생한 때</strong></td>
+</tr>
+<tr>
+<td>과세표준</td>
+<td>혼유 등이 발생한 때의 <strong>수량</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제10조의2">개소세법 제10조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제10조의3">제10조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제10조의5">제10조의5</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제16조의2">시행령 제16조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제16조의3">제16조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제16조의5">제16조의5</a></p>
+<h2 class="ns"><span class="st">결정·경정과 수시부과</span></h2>
+<h3>1. 결정·경정 <span class="art">법 제11조</span></h3>
+<h4>(1) 사유와 주체 <span class="art">제1항·제3항</span></h4>
+<p>신고서를 제출하지 아니하거나 신고한 내용에 오류 또는 탈루가 있으면 관할 세무서장, 관할 지방국세청장 또는 세관장이 과세표준과 세액을 <strong>결정 또는 경정결정</strong>한다. 결정하거나 경정결정한 것에 오류 또는 탈루가 발견되면 <strong>다시 경정</strong>한다.</p>
+<h4>(2) 근거과세와 추계 <span class="art">제2항</span></h4>
+<p>결정과 경정은 <strong>장부나 그 밖의 증명 자료</strong>를 근거로 하여야 한다. 다만 다음의 경우에는 <strong>추계</strong>할 수 있다.</p>
+<ol>
+<li>필요한 장부나 증명 자료가 <strong>없거나</strong> 중요한 부분이 <strong>갖추어지지 아니한</strong> 경우</li>
+<li>그 내용이 시설규모, 종업원 수와 원자재·상품·제품 또는 각종 요금의 <strong>시가</strong> 등에 비추어 거짓임이 명백한 경우</li>
+<li>그 내용이 <strong>원자재 사용량, 동력 사용량</strong> 또는 그 밖의 조업 상황 등에 비추어 거짓임이 명백한 경우</li>
+</ol>
+<h4>(3) 추계의 방법 <span class="art">영 제18조 제2항</span></h4>
+<p>다음 어느 하나의 방법에 따른다.</p>
+<ol>
+<li>기장이 정당하고 신고가 성실하여 결정·경정을 받지 아니한 <strong>다른 동업자와 비교</strong>하는 방법</li>
+<li>국세청장이 조사한 다음의 <strong>비율</strong>을 적용하는 방법<ul>
+<li>투입 원재료·부재료와 생산량·매출액의 관계</li>
+<li>인적·물적 시설과 생산량·매출액의 관계</li>
+<li>일정한 기간의 평균 재고와 생산량·매출액의 관계</li>
+<li>매출 총이익 또는 부가가치액과 매출액의 관계</li>
+</ul>
+</li>
+<li>추계대상 사업자에 대하여 위 비율을 <strong>직접 산정</strong>할 수 있으면 그 비율을 적용하는 방법</li>
+<li>유흥음식행위는 국세청장이 정하는 <strong>입회조사기준</strong>에 따라 계산하는 방법</li>
+</ol>
+<h3>2. 수시부과 <span class="art">법 제12조</span></h3>
+<p>다음의 경우에는 신고기한을 기다리지 아니하고 <strong>수시로</strong> 과세표준과 세액을 결정할 수 있다. 근거과세와 추계에 관한 규정을 준용한다.</p>
+<ol>
+<li>개별소비세를 <strong>포탈할 우려</strong>가 있다고 인정되는 경우</li>
+<li>사업 부진이나 그 밖의 사유로 <strong>휴업 또는 폐업</strong> 상태인 경우</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제11조">개소세법 제11조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제12조">제12조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제18조">시행령 제18조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>09</span><span class="ctt">면세</span></div>
+
+<h2 class="ns"><span class="st">면세의 체계</span></h2>
+<h3>1. 면세의 종류</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>대상</th>
+<th>사후관리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수출·군납 면세(법 제15조)</td>
+<td class="c">수출, 주한외국군 납품</td>
+<td class="c">있다. 군납은 5년</td>
+</tr>
+<tr>
+<td>외교관 면세(법 제16조)</td>
+<td>외교공관 공용품, 외교관 자가용품, 석유류</td>
+<td class="c">있다. 3년</td>
+</tr>
+<tr>
+<td>외국인전용판매장 면세(법 제17조)</td>
+<td>지정 판매장에 반입하는 물품</td>
+<td class="c">있다</td>
+</tr>
+<tr>
+<td>조건부면세(법 제18조)</td>
+<td>특정한 용도로 쓰는 물품</td>
+<td class="c">있다. 원칙 5년</td>
+</tr>
+<tr>
+<td>무조건 면세(법 제19조)</td>
+<td>성질상 과세하지 아니하는 물품</td>
+<td class="c">없다</td>
+</tr>
+<tr>
+<td>입장·유흥음식행위 면세(법 제19조의2·제19조의3)</td>
+<td class="c">선수, 외국군인 등</td>
+<td class="c"></td>
+</tr>
+</tbody>
+</table></div>
+<h3>2. 미납세반출과 면세의 비교</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>미납세반출</th>
+<th>면세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성격</td>
+<td>과세를 다음 반출까지 <strong>미룬다</strong></td>
+<td class="c">세액을 <strong>면제</strong>한다</td>
+</tr>
+<tr>
+<td>반입자</td>
+<td>제조자로 보아 반출할 때 납세의무를 진다</td>
+<td>정해진 용도로 쓰면 부담이 없다</td>
+</tr>
+<tr>
+<td>추징</td>
+<td>반입을 증명하지 못한 때</td>
+<td>반입·용도를 증명하지 못하거나 용도를 변경한 때 등</td>
+</tr>
+</tbody>
+</table></div>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제14조">개소세법 제14조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제15조">제15조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제18조">제18조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제19조">제19조</a></p>
+<h2 class="ns"><span class="st">수출 및 군납 면세</span></h2>
+<h3>1. 대상 <span class="art">법 제15조 제1항, 영 제2조</span></h3>
+<ol>
+<li><strong>수출</strong>하는 것<ul>
+<li>내국물품을 국외로 반출하는 것</li>
+<li>외국공공기관 또는 국제금융기관의 차관자금으로 실시하는 국제경쟁입찰의 낙찰자가 계약에 따라 국내에서 생산된 물품을 납품하는 것</li>
+</ul>
+</li>
+<li><strong>주한외국군에 납품</strong>하는 것. 주한외국군기관에 매각하거나 그 기관의 공사 및 용역의 시공을 위하여 사용하는 물품을 말한다.</li>
+</ol>
+<h3>2. 용도의 증명과 징수 <span class="art">법 제15조 제2항</span></h3>
+<p>정해진 용도로 제공한 사실을 증명하지 아니하면 <strong>반출자 또는 수입신고인</strong>으로부터 징수한다. 용도를 <strong>변경한 사실이 확인</strong>되면 증명기한을 기다리지 아니하고 <strong>즉시</strong> 징수한다.</p>
+<p>용도 제공은 다음 서류로 증명한다(영 제20조 제3항).</p>
+<ol>
+<li>수출신고를 수리한 세관장이 발급한 신고필증</li>
+<li>소포우편으로 수출한 경우에는 우체국장이 발행한 소포수령증</li>
+<li>납품을 받은 군 기관의 장이 발행한 납품증명서</li>
+<li>그 밖에 국세청장이 정하는 수출 증명서류</li>
+</ol>
+<h3>3. 사후관리</h3>
+<ol>
+<li><strong>수출면세</strong>: 면제받은 물품을 반입하는 자에게 일정한 사유가 발생하면 그 <strong>반입자</strong>로부터 징수한다(법 제15조 제3항).</li>
+<li><strong>군납면세</strong>: 면제의 승인을 받은 날부터 <strong>5년</strong> 내에 타인에게 양도하면 <strong>양수한 자</strong>가, 타인이 소지하면 <strong>소지한 자</strong>가 반출 또는 수입신고를 한 것으로 보아 징수한다(법 제15조 제4항).</li>
+<li><strong>멸실</strong>: 반입되기 전에 부득이한 사유로 멸실되면 징수하지 아니한다(법 제15조 제5항).</li>
+</ol>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 소비세는 소비되는 나라에서 과세하는 것이 원칙이다. 국외에서 소비될 물품에서 우리나라의 소비세를 빼 주어 이중으로 과세되는 것을 막는다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제15조">개소세법 제15조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제2조">시행령 제2조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제20조">제20조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제22조">제22조</a></p>
+<h2 class="ns"><span class="st">외교관 면세</span></h2>
+<h3>1. 대상 <span class="art">법 제16조 제1항, 영 제25조</span></h3>
+<ol>
+<li>우리나라에 주재하는 외교공관과 이에 준하는 기관(주한외교공관등)에서 <strong>공용품</strong>으로 수입하거나 제조장에서 구입하는 것<ul>
+<li>이에 준하는 기관은 상주하는 영사기관(명예영사관원을 장으로 하는 영사기관은 제외), 국제연합과 이에 준하는 국제기구 등을 말한다.</li>
+</ul>
+</li>
+<li>우리나라에 주재하는 외교관과 이에 준하는 사람(주한외교관등) 및 그 가족이 <strong>자가용품</strong>으로 수입하는 것</li>
+<li>주한외교공관등과 주한외교관등이 사용하는 <strong>자동차에 사용되는 석유류</strong></li>
+</ol>
+<p>제3호의 석유류는 외교부장관이 재정경제부장관과 협의하여 매 연도분의 <strong>면세한도량</strong>을 전년도 12월 31일까지 정한다(법 제16조 제4항).</p>
+<h3>2. 상호주의 <span class="art">법 제16조 제5항</span></h3>
+<p>해당 국가가 우리나라의 공관 또는 외교관 등에게 개별소비세와 유사한 조세를 <strong>면제</strong>하거나 해당 국가에 그러한 조세가 <strong>없는</strong> 경우에만 적용한다.</p>
+<h3>3. 사후관리 <span class="art">법 제16조 제2항</span></h3>
+<p>면세 승인을 받은 날부터 <strong>3년</strong> 내에 타인에게 양도하면 <strong>양수한 자</strong>로부터, 타인이 소지하면 <strong>소지한 자</strong>로부터 징수한다.</p>
+<p>다만 <strong>자동차</strong>는 다음의 부득이한 사유가 있으면 3년 내에 양도하거나 타인이 소지하여도 징수하지 아니한다(영 제25조의2). 이 예외도 해당 국가가 우리나라에 똑같이 징수를 면제하는 경우로 한정한다.</p>
+<ol>
+<li>주한외교관등이 본국이나 제3국으로 <strong>이임</strong>하는 경우</li>
+<li>주한외교관등의 <strong>직무가 종료</strong>되거나 직위를 상실한 경우</li>
+<li>주한외교관등이 <strong>사망</strong>한 경우</li>
+<li>외교관계 단절 등으로 주한외교공관등이 <strong>폐쇄</strong>되는 경우</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제16조">개소세법 제16조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제25조">시행령 제25조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제25조의2">제25조의2</a></p>
+<h2 class="ns"><span class="st">외국인전용판매장 면세</span></h2>
+<h3>1. 요건 <span class="art">법 제17조 제1항, 영 제27조</span></h3>
+<ol>
+<li><strong>판매장</strong>: 관할 세무서장이 <strong>지정</strong>하는 외국인전용판매장일 것</li>
+<li><strong>구입자</strong>: <strong>비거주자</strong> 또는 국내에 주소나 거소를 둔 <strong>주한외교관등</strong>에게 판매할 목적일 것</li>
+<li><strong>반출</strong>: 그 판매장에 반입하게 하기 위하여 <strong>제조장에서 반출</strong>할 것</li>
+<li><strong>물품</strong>: 보석과 이를 사용한 제품, 귀금속 제품, 골패와 화투류, 고급 가구, 고급 융단, 고급 가방일 것</li>
+</ol>
+<h3>2. 판매장의 의무</h3>
+<ol>
+<li>구입자의 신분을 확인하고 면세물품 구입기록표를 작성하여 여권에 첨부하고 간인한다(영 제29조 제1항).</li>
+<li>매 분기 판매한 면세물품에 대하여 <strong>면세판매신고서</strong>를 제출한다. 기한은 과세표준의 신고기한과 같다(법 제17조 제3항).</li>
+<li>반입증명, 멸실, 납세의무와 반입신고에는 미납세반출의 규정을 준용한다(법 제17조 제2항).</li>
+</ol>
+<h3>3. 징수 <span class="art">법 제17조 제5항·제6항, 영 제29조 제6항</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>사유</th>
+<th>징수대상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구입한 자가 <strong>출국 당시</strong> 그 물품을 소지하지 아니한 경우</td>
+<td class="c">구입자</td>
+</tr>
+<tr>
+<td>판매장에서 <strong>구입할 수 없는 자</strong>가 소지한 경우</td>
+<td>소지자. 다만 경영자나 구입자로부터 이미 징수한 사실이 확인되면 제외</td>
+</tr>
+<tr>
+<td>판매량과 재고량을 조사하여 <strong>차이</strong>가 있는 경우</td>
+<td class="c">판매자</td>
+</tr>
+</tbody>
+</table></div>
+<p>구입물품이 재해 등으로 멸실되어 세관장에게 <strong>즉시 신고</strong>하였거나 우편 등으로 출국 전에 외국으로 반출하고 증명서류를 제출하면 휴대한 것으로 본다(영 제29조 제5항).</p>
+<h3>4. 지정의 취소 <span class="art">영 제28조 제3항</span></h3>
+<p>관할 세무서장은 다음의 경우에 지정을 취소할 수 있다.</p>
+<ol>
+<li>면세물품을 <strong>부정하게 판매</strong>한 경우</li>
+<li>납세 보전을 위한 명령을 위반하여 처벌 또는 처분을 받은 경우</li>
+<li>관계 법령에 따른 허가 또는 등록이 취소되거나 처분을 받은 경우</li>
+<li>사업자 또는 임원이 국세 또는 지방세를 <strong>50만원 이상 포탈</strong>하여 처벌 또는 처분을 받은 경우</li>
+<li>판매장을 <strong>양도하거나 대여</strong>한 경우</li>
+<li>지정신청 서류에 거짓 내용을 적은 경우</li>
+<li>국내에 거주하지 아니하거나 실종된 경우. 관리인이 따로 있으면 제외한다.</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제17조">개소세법 제17조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제27조">시행령 제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제28조">제28조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제29조">제29조</a></p>
+<h2 class="ns"><span class="st">조건부면세</span></h2>
+<h3>1. 대상 <span class="art">법 제18조 제1항</span></h3>
+<ol>
+<li>원자로, 원자력 또는 동위원소의 생산·사용·개발에 제공하거나 그 제조용 원료로 사용하는 물품</li>
+<li><strong>보석</strong>으로서 이화학 실험연구용, 공업용 및 축음기 침 제작용인 것</li>
+<li><strong>승용자동차</strong>로서 정해진 용도의 것(아래 2.)</li>
+<li>외국으로부터 <strong>자선 또는 구호기관·단체에 기증</strong>되는 물품</li>
+<li>외국으로부터 사원·교회 등에 기증되는 <strong>의식용품 또는 예배용품</strong></li>
+<li>학교, 어린이집, 과학관, 박물관 등에 진열하거나 교재로 사용하기 위한 <strong>표본 또는 참고품</strong></li>
+<li>외국으로부터 학술연구단체 또는 교육기관에 기증되는 <strong>학술연구용·교육용</strong> 물품</li>
+<li><strong>재수출할 물품</strong>을 보세구역에서 반출하는 것으로서 관세가 면제되는 것</li>
+<li><strong>외국항행선박, 원양어업선박 또는 항공기</strong>에 사용하는 석유류</li>
+<li><strong>의료용, 의약품·비료·농약 제조용 또는 석유화학공업용 원료</strong>로 사용하는 석유류</li>
+<li>외국 무역선, 원양어업선박 또는 외국항행 항공기에서 사용할 연료 외의 <strong>소모품</strong></li>
+<li><strong>발전사업 외의 용도</strong>로만 사용되는 유연탄(영 제32조의2)</li>
+</ol>
+<h3>2. 승용자동차의 면세 <span class="art">법 제18조 제1항 제3호</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>용도</th>
+<th>요건과 한도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>장애인</strong>이 구입하는 것</td>
+<td>1명당 <strong>1대</strong>. <strong>500만원</strong> 한도(특수장비 설치비용은 과세표준에서 제외하고 계산)</td>
+</tr>
+<tr>
+<td><strong>환자 수송</strong> 전용</td>
+<td class="c"></td>
+</tr>
+<tr>
+<td><strong>여객자동차운송사업</strong>에 사용</td>
+<td class="c"></td>
+</tr>
+<tr>
+<td><strong>자동차대여사업</strong>에 사용</td>
+<td>구입일부터 <strong>3년</strong> 이내에 동일인 또는 동일 법인에 대여한 기간의 합이 <strong>6개월을 초과</strong>하는 것은 제외</td>
+</tr>
+<tr>
+<td>기업부설연구소 등의 <strong>시험·연구용</strong></td>
+<td>신제품·신기술 개발을 위하여 <strong>수입</strong>하여 사용하는 것</td>
+</tr>
+<tr>
+<td><strong>다자녀 양육자</strong>가 구입하는 것</td>
+<td><strong>18세 미만</strong> 자녀 <strong>3명 이상</strong> 양육. <strong>300만원</strong> 한도</td>
+</tr>
+</tbody>
+</table></div>
+<p>자녀 수는 가족관계등록부를 기준으로 한다. 양자와 배우자의 자녀는 포함하고 입양된 자녀는 친생부모의 자녀 수에 포함하지 아니한다.</p>
+<h4>(1) 장애인의 범위 <span class="art">영 제31조 제1항</span></h4>
+<ol>
+<li>국가유공자 중 장애인</li>
+<li>장애인복지법에 따른 장애인(장애의 정도가 <strong>심한</strong> 장애인으로 한정)</li>
+<li>5·18민주화운동부상자로서 등록된 사람</li>
+<li>고엽제후유의증환자로서 경도 장애 이상의 장애등급 판정을 받은 사람</li>
+</ol>
+<h4>(2) 장애인의 구입방법 <span class="art">영 제31조 제3항</span></h4>
+<p>장애인 <strong>본인 명의</strong>로 구입하거나 세대를 함께 하는 것이 확인되는 <strong>배우자, 직계존비속, 형제자매 또는 직계비속의 배우자</strong>와 <strong>공동명의</strong>로 구입하여야 한다.</p>
+<p>노후한 차량을 교체하거나 폐차하기 위하여 취득하여 1인 2대가 된 경우에는 새로 취득한 날부터 <strong>3개월</strong> 이내에 종전의 차량을 처분하고 그 사실을 알려야 한다.</p>
+<h3>3. 절차</h3>
+<ol>
+<li><strong>승인신청</strong>: 반출할 때 관할 세무서장 또는 세관장에게 신청하여 승인을 받는다(영 제30조 제1항). 과세표준신고서에 증명서류를 첨부하여 제출하는 방법으로 갈음할 수 있다(영 제19조의2).</li>
+<li><strong>승용자동차</strong>: 과세표준신고서에 면세반출 신고서 등을 첨부하여 제출한다. 반입신고는 <strong>자동차등록</strong>으로 갈음한다(영 제19조의3·제20조 제1항).</li>
+<li><strong>반입신고</strong>: 반입한 날이 속하는 분기의 다음 달 15일(유류 등은 다음 달 15일)까지 한다(법 제18조 제5항).</li>
+</ol>
+<h3>4. 사후관리</h3>
+<h4>(1) 반입을 증명하지 아니한 경우 <span class="art">법 제18조 제2항</span></h4>
+<p><strong>반출자 또는 수입신고인</strong>으로부터 징수한다. 반입되기 전에 부득이한 사유로 멸실되면 징수하지 아니한다.</p>
+<h4>(2) 반입 후 용도변경 등 <span class="art">법 제18조 제3항, 영 제33조 제1항</span></h4>
+<p><strong>반입자</strong>가 사유가 발생한 날이 속하는 <strong>분기의 다음 달 25일</strong>까지(유류 등과 담배는 다음 달 말일까지) 반입지 관할 세무서장 또는 세관장에게 신고하고 납부한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>물품</th>
+<th>사유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>승용자동차</td>
+<td>반입한 날부터 <strong>5년</strong> 이내의 용도변경·양도, 반입자의 사망</td>
+</tr>
+<tr>
+<td>원자력용 물품, 보석, 기증품, 표본, 재수출 물품, 유연탄 등</td>
+<td>반입한 날부터 <strong>5년</strong> 이내의 용도변경·양도</td>
+</tr>
+<tr>
+<td>항공기용 석유류, 의료용·의약품 제조용 등 석유류</td>
+<td>반입한 날부터 <strong>6개월</strong> 이내에 사용보고서 등을 제출하지 아니한 경우(3개월 범위에서 연장 가능)</td>
+</tr>
+<tr>
+<td>외국항행선박·원양어업선박용 석유류, 소모품</td>
+<td>유류공급명세서 등을 제출한 후의 용도변경·양도</td>
+</tr>
+</tbody>
+</table></div>
+<p>장애인이 새 차를 취득한 날부터 3개월 이내에 종전의 차량을 처분하지 아니한 경우에도 신고·납부한다.</p>
+<p>다음의 경우에는 승용자동차라도 징수하지 아니한다.</p>
+<ol>
+<li><strong>장애인·다자녀 양육자</strong>가 반입한 날부터 5년 이내에 <strong>사망</strong>한 경우</li>
+<li><strong>여객자동차운송사업</strong>의 반입자가 5년 이내에 사망하여 상속인이 상속개시일부터 <strong>3개월</strong> 이내에 승용자동차 면세 용도로 양도하는 경우</li>
+<li><strong>다자녀 양육자</strong>에게 다음 사유가 생긴 경우<ul>
+<li>같은 세대의 배우자에게 양도하거나 같은 세대의 배우자 또는 자녀와 공동으로 소유권을 등록하는 경우</li>
+<li>이혼으로 자녀와 함께 거주하지 않게 된 경우</li>
+<li>반입일 이후 자녀가 18세 이상이 되거나 사망한 경우</li>
+</ul>
+</li>
+</ol>
+<h4>(3) 대여사업용 승용자동차 <span class="art">법 제18조 제4항, 영 제33조 제4항·제5항</span></h4>
+<p>동일인 또는 동일 법인에 대여한 기간의 합이 6개월을 초과하면 반입자는 그 <strong>초과하는 날이 속하는 분기의 다음 달 25일</strong>까지 면제받은 개별소비세 <strong>전액</strong>을 신고·납부한다.</p>
+<p>다만 구입일부터 <strong>3개월 이상</strong>의 기간 동안 그 동일인 또는 동일 법인에 대여한 사실이 없으면 그에게 <strong>최초로 대여한 날</strong>에 용도변경이 된 것으로 보아 세액을 계산한다.</p>
+<p>시간단위로 대여하면 시간단위로 합산하여 <strong>24시간을 1일</strong>로 계산한다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 한 사람에게 오래 빌려주는 차는 이름만 대여이고 실제로는 자가용과 같다. 단기 대여용만 면세하고 사실상 자가용으로 쓰는 차는 원래대로 과세한다.</p>
+</blockquote>
+<h4>(4) 폐기한 경우 <span class="art">영 제33조 제3항</span></h4>
+<p>부패·파손 등으로 정해진 용도로 계속 사용할 수 없게 되어 관할 세무서장의 <strong>승인을 받아 폐기</strong>하면 징수하지 아니한다. 승용자동차는 말소등록을 하고 폐기한 날이 속하는 달의 다음 달 말일까지 증명서류를 제출하면 승인을 받은 것으로 본다.</p>
+<h3>5. 재반출 <span class="art">법 제18조 제6항</span></h3>
+<p>조건부면세로 반입한 물품을 <strong>다시</strong> 조건부면세 또는 무조건 면세의 용도로 제공하기 위하여 재반출하면 개별소비세를 면제한다. 이 경우 5년의 사후관리기간에는 재반출자의 사용기간을 포함한다(영 제33조 제1항 제1호).</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 누가 만들었는지가 아니라 <strong>어디에 쓰는지</strong>를 보고 면제한다. 그 용도를 벗어나면 면제할 이유가 없어지므로 반입자에게 세액을 되찾는다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제18조">개소세법 제18조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제19조의3">시행령 제19조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제30조">제30조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제31조">제31조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제32조의2">제32조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제33조">제33조</a></p>
+<h2 class="ns"><span class="st">무조건 면세</span></h2>
+<h3>1. 대상 <span class="art">법 제19조</span></h3>
+<ol>
+<li>외국의 자선 또는 구호기관·단체에 <strong>기증하는</strong> 물품</li>
+<li>외국으로부터 수여되는 훈장·기장 또는 이에 준하는 표창품과 상패</li>
+<li>외국에 항행 중인 군함 또는 재외공관으로부터 송부되는 공용품</li>
+<li>우리나라의 선박이나 운송기관이 <strong>조난</strong>으로 해체되어 생긴 해체재와 장비품</li>
+<li><strong>수출 물품의 용기</strong>로서 재수입하는 것</li>
+<li>외국 무역선 또는 원양어업 선박이 세관장의 승인을 받아 <strong>내항선</strong>이 된 경우 그 선박에 실린 연료나 소모품 중 관세가 부과되지 아니하는 것</li>
+<li><strong>국가 또는 지방자치단체에 기증</strong>하는 물품</li>
+<li>군사원조로 수입하는 원조 물품 또는 이를 원료로 하여 제조하는 군수용 물품. 섞어 쓴 원조 물품 외의 원료에 대해서는 면제하지 아니한다.</li>
+<li>거주 이전 <strong>외의</strong> 목적으로 입국하는 사람이 휴대하거나 따로 수입하는 물품으로서 자기가 직접 사용할 것으로 인정되어 관세가 면제되는 것</li>
+<li>거주 이전을 목적으로 입국하는 사람의 <strong>이사 화물</strong>로서 관세가 면제되는 것</li>
+<li>거주자가 받는 <strong>소액물품</strong>으로서 관세가 면제되는 것</li>
+<li>수입하는 <strong>상업용 견본 또는 광고용 물품</strong>으로서 관세가 면제되는 것</li>
+<li><strong>외국에서 개최되는 박람회 등</strong>에 출품하기 위하여 해외로 반출하는 물품</li>
+<li>개별소비세가 <strong>부과된</strong> 물품으로서 수출한 후 환급이나 공제를 받은 사실이 없다는 것을 관할 세무서장이 증명하는 물품이 <strong>재수입</strong>되는 것</li>
+<li>개별소비세가 <strong>부과되지 아니한</strong> 국내 제조 물품이 수출신고 수리일부터 <strong>6개월</strong> 내에 재수입되어 과세물품이 되는 경우로서 원재료에 대하여 면제·환급 또는 공제를 받은 사실이 없다는 것을 관할 세무서장이 증명하는 것</li>
+<li><strong>국가원수의 경호용</strong>으로 사용할 물품</li>
+</ol>
+<h3>2. 조건부면세와의 비교</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>조건부면세</th>
+<th>무조건 면세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>면세의 근거</td>
+<td class="c">정해진 <strong>용도</strong></td>
+<td>물품의 <strong>성질</strong>이나 반출 사유</td>
+</tr>
+<tr>
+<td>승인신청</td>
+<td class="c">필요하다</td>
+<td class="c">필요하다(영 제30조)</td>
+</tr>
+<tr>
+<td>반입 증명</td>
+<td class="c">필요하다</td>
+<td class="c">규정이 없다</td>
+</tr>
+<tr>
+<td>용도변경에 따른 징수</td>
+<td class="c">반입자가 신고·납부한다</td>
+<td class="c">규정이 없다</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="case"><div class="lb"><i></i>참고</div>
+<p>(1) 기증품을 구별한다. 외국<strong>으로부터</strong> 자선·구호기관에 기증되는 것은 <strong>조건부면세</strong>이고 외국의 자선·구호기관<strong>에</strong> 기증하는 것은 <strong>무조건 면세</strong>이다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제19조">개소세법 제19조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제30조">시행령 제30조</a></p>
+<h2 class="ns"><span class="st">입장행위와 유흥음식행위의 면세</span></h2>
+<h3>1. 입장행위의 면세 <span class="art">법 제19조의2, 영 제33조의2</span></h3>
+<ol>
+<li><strong>경기대회 참가 선수</strong>: 대한체육회 및 그 회원인 단체 또는 문화체육관광부장관이 지정하는 프로골프선수 단체가 개최하는 경기대회에 참가하는 선수가 <strong>대회 기간 중</strong> 경기 시설을 이용하거나 입장하는 경우</li>
+<li><strong>골프선수</strong>가 골프장에 입장하는 경우<ul>
+<li>대한체육회 및 그 회원인 단체에 등록된 <strong>학생선수</strong></li>
+<li>지정된 프로골프선수 단체에 등록된 <strong>정회원</strong>인 선수</li>
+</ul>
+</li>
+<li><strong>외국인</strong>이나 <strong>해외이주자</strong>가 석탄산업전환지역에서 허가받은 카지노에 입장하는 경우</li>
+</ol>
+<p>골프장의 경영자는 골프선수의 입장 내역을 기록한 장부를 갖춰 두어야 한다.</p>
+<h3>2. 유흥음식행위의 면세 <span class="art">법 제19조의3, 영 제33조의3</span></h3>
+<p>다음 요건을 모두 갖춘 유흥음식행위는 면제한다.</p>
+<ol>
+<li>주한 국제연합군이나 미국군이 <strong>주둔하는 지역</strong>의 과세유흥장소일 것</li>
+<li>경영자가 관할 세무서장의 <strong>지정</strong>을 받을 것</li>
+<li><strong>외국군인</strong>에게 <strong>외화</strong>를 받고 제공할 것</li>
+</ol>
+<p>경영자는 해당 월분 과세표준신고서의 제출기한까지 <strong>외국환 매입증명서</strong>를 첨부하여 제출하여야 한다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제19조의2">개소세법 제19조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제19조의3">제19조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제33조의2">시행령 제33조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제33조의3">제33조의3</a></p>
+<h2 class="ns"><span class="st">세액의 공제와 환급</span></h2>
+<h3>1. 세액공제 <span class="art">법 제20조 제1항</span></h3>
+<p>이미 개별소비세가 납부되었거나 납부될 물품 또는 그 원재료가 다음에 해당하면 납부 또는 징수할 세액에서 공제한다.</p>
+<ol>
+<li>과세물품의 <strong>제조장 또는 보세구역으로부터</strong> 과세물품을 반입하여 <strong>다른 과세물품의 제조·가공에 직접 사용</strong>하거나 제5조 제1호의 제조의제에 해당하여 세액을 납부 또는 징수하는 경우</li>
+<li>분해 또는 미조립 상태의 과세물품을 제조장 또는 보세구역으로부터 반입하여 <strong>가공 또는 조립한 물품을 반출</strong>하는 것으로서 세액을 납부 또는 징수하는 경우</li>
+</ol>
+<p>도시가스사업자로부터 천연가스를 공급받는 등 부득이한 사유로 제조장이나 보세구역이 아닌 장소에서 반입한 경우도 제1호에 포함한다(영 제34조 제2항).</p>
+<p>원재료의 세액이 그 원재료로 제조한 물품의 세액을 초과하면 그 <strong>초과 부분은 공제하지 아니한다</strong>(제6항).</p>
+<div class="fx"><div>공제세액 = min(원재료에 대한 세액, 제조한 물품에 대한 세액)</div></div>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 원재료와 완성품이 모두 과세물품이면 같은 가치에 두 번 과세된다. 먼저 낸 세액을 빼 주어 한 번만 과세하는 결과로 맞춘다.</p>
+</blockquote>
+<h3>2. 세액환급 <span class="art">법 제20조 제2항</span></h3>
+<p>이미 개별소비세가 납부되었거나 납부될 물품 또는 그 원재료가 다음에 해당하면 이미 납부한 세액을 환급한다. 납부 또는 징수할 세액이 있으면 이를 <strong>공제</strong>한다.</p>
+<ol>
+<li>과세물품 또는 이를 사용하여 제조·가공한 물품을 <strong>수출</strong>하거나 <strong>주한외국군에 납품</strong>하는 경우</li>
+<li>개별소비세가 <strong>면제되는 물품</strong>과 그 원재료로 사용되는 물품</li>
+<li>제조장으로부터 반출된 과세물품이 <strong>환입</strong>된 경우로서 다음 요건을 모두 갖춘 것<ul>
+<li>품질 불량, 변질, 자연재해 또는 소비자기본법에 따른 교환·환급의 사유일 것</li>
+<li>같은 제조장(유류 등은 같은 회사의 다른 제조장 포함) 또는 <strong>하치장</strong>에 환입할 것</li>
+<li><strong>중고품이 아닐 것</strong>. 다만 소비자기본법에 따라 교환이나 환불되어 환입한 중고품은 포함한다.</li>
+<li>환입한 날이 속하는 <strong>분기의 다음 달 25일</strong>(유류 등은 다음 달 말일)까지 신고하여 확인을 받을 것</li>
+</ul>
+</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>공제</th>
+<th>환급</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사유</td>
+<td>과세된 물품으로 다른 <strong>과세물품</strong>을 만든 경우</td>
+<td>과세된 물품이 <strong>과세되지 아니할 곳</strong>으로 간 경우</td>
+</tr>
+<tr>
+<td>한도</td>
+<td class="c">제조한 물품의 세액까지</td>
+<td class="c">이미 납부한 세액</td>
+</tr>
+<tr>
+<td>신청</td>
+<td class="c">신청인의 관할 세무서장</td>
+<td>세액을 부과하였거나 부과할 세무서장 또는 세관장</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. 공제·환급의 제한</h3>
+<ol>
+<li><strong>반입 미증명·용도변경</strong>: 반입 사실을 증명하지 아니하여 징수하거나 용도변경 등으로 신고·납부하는 물품의 원재료 세액은 공제하거나 환급하지 아니한다(제3항).</li>
+<li><strong>가산세</strong>: 공제하거나 환급하지 아니한다(제5항).</li>
+<li><strong>용도 외 사용</strong>: 수출·군납 또는 면세를 이유로 환급 또는 공제를 받은 물품이 정해진 용도로 사용되지 아니한 사실이 확인되면 <strong>징수</strong>한다(제7항). 정해진 용도로 사용하지 않은 자로부터 징수한다(영 제34조 제8항).</li>
+</ol>
+<h3>4. 절차 <span class="art">법 제20조 제4항, 영 제34조</span></h3>
+<ol>
+<li><strong>기한</strong>: 해당 사유가 발생한 날부터 <strong>6개월</strong>이 지난 날이 속하는 달의 말일까지 과세표준신고와 함께 서류를 제출한다.</li>
+<li><strong>연명신청</strong>: 환급을 받으려는 자가 개별소비세를 납부한 자가 아니면 <strong>납부한 자와 연명</strong>으로 신청한다.</li>
+<li><strong>환급시기</strong>: 장래에 납부할 세액이 있으면 그 세액에서 공제한다. 제조 폐지 등으로 납부할 세액이 없으면 신청을 받은 날부터 <strong>30일</strong> 내에 환급한다.</li>
+</ol>
+<h3>5. 교통·에너지·환경세의 공제 <span class="art">법 제20조 제8항</span></h3>
+<p>교통·에너지·환경세 과세물품이 개별소비세 과세물품의 원재료로 사용되면 그 교통·에너지·환경세액을 개별소비세액에서 공제하거나 환급한다. 이 항은 <strong>2028년 1월 1일</strong>부터 시행하는 제20조에는 없다.</p>
+<h3>6. 가정용부탄 등의 환급 특례 <span class="art">법 제20조의2</span></h3>
+<h4>(1) 대상</h4>
+<p>액화석유가스충전사업자와 해당 부탄을 제조하거나 수입하는 납세의무자가 다음의 부탄을 판매하면 세액을 환급하거나 공제할 수 있다.</p>
+<ol>
+<li><strong>가정용부탄</strong>: 용기내장형 난방기, 이동식 부탄연소기, 1회용 가스라이터 등의 용도로 액화석유가스판매사업자 등에게 판매하는 부탄</li>
+<li><strong>수소제조용부탄</strong>: 수소추출설비 또는 연료전지에 공급하는 부탄. 연료용은 제외한다.</li>
+</ol>
+<div class="fx"><div>환급세액 = 판매한 수량 × (부탄의 세액 − 프로판의 세액)</div></div>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 부탄의 세율은 프로판보다 훨씬 높다. 취사와 난방에 쓰는 부탄까지 높은 세율을 물리면 부담이 커지므로 프로판 수준으로 낮추어 준다.</p>
+</blockquote>
+<h4>(2) 신청과 추징</h4>
+<p>매월 판매한 수량과 환급세액을 적은 신청서를 <strong>다음 달 말일</strong>까지 제출한다. 다음의 경우에는 해당 금액에 <strong>100분의 40</strong>(단순착오는 <strong>100분의 10</strong>)의 가산세를 합쳐 징수한다.</p>
+<ol>
+<li>허위세금계산서 발급 등의 사유로 <strong>과다하게</strong> 환급 또는 공제받은 경우</li>
+<li>공급받은 사업자가 정해진 <strong>용도 외</strong>로 사용하는 경우</li>
+</ol>
+<p>최근 <strong>2년</strong> 이내에 <strong>3회</strong> 이상 추징당하거나 추징된 세액의 합계가 <strong>200만원</strong> 이상이면 국세징수법 제112조(사업에 관한 허가등의 제한)를 준용한다(영 제34조의2 제7항).</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제20조">개소세법 제20조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제20조의2">제20조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제34조">시행령 제34조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제34조의2">제34조의2</a></p>
+<h2 class="ns"><span class="st">담배의 면세와 공제·환급 특례</span></h2>
+<h3>1. 면세 <span class="art">법 제20조의3 제2항</span></h3>
+<p>담배의 면세 <strong>사유</strong>는 수출·군납, 외교관, 조건부, 무조건 면세의 규정이 아니라 <strong>지방세법 제54조</strong>(담배소비세의 과세면제)를 준용한다.</p>
+<ol>
+<li>수출(수출 상담을 위한 견본용 담배를 포함한다)</li>
+<li>주한외국군의 관할 구역에서 군인, 군대에서 근무하는 외국 국적의 민간인 및 그 가족에 대한 판매</li>
+<li>보세구역에서의 판매</li>
+<li>외항선 또는 원양어선의 선원에 대한 판매</li>
+<li>국제항로에 취항하는 항공기 또는 여객선의 승객에 대한 판매</li>
+<li>제품개발, 품질개선, 품질검사 등 시험분석 또는 연구활동</li>
+<li>반출승인을 받은 담배로서 북한지역에서 취업 중인 근로자 및 관광객에게 판매하는 담배</li>
+<li>그 밖에 이와 유사한 것으로서 지방세법 시행령으로 정하는 용도</li>
+<li>입국자가 반입하는 일정한 범위의 담배와 수출된 담배가 품질 불량 등으로 재수입되어 제조장 등으로 반입되는 경우</li>
+</ol>
+<p>절차와 추징은 수출(견본용 담배 제외)이면 법 제15조에 따르고 그 외에는 조건부면세의 규정에 따른다. 면제받은 담배를 해당 용도에 사용하지 아니하고 매도·판매·소비 등 처분을 하면 <strong>그 처분을 한 자</strong>로부터 징수한다.</p>
+<h3>2. 공제와 환급 <span class="art">법 제20조의3 제3항</span></h3>
+<ol>
+<li>반출된 담배가 천재지변이나 부득이한 사유로 <strong>멸실되거나 훼손</strong>된 경우</li>
+<li>반출된 담배가 포장 또는 품질의 불량, 판매부진 등으로 제조장이나 수입판매업자의 담배보관 장소로 <strong>반입</strong>되거나 반입되지 아니하고 지방세법에 따라 <strong>폐기</strong>된 경우</li>
+<li>신고·납부한 세액이 <strong>초과 납부</strong>된 경우</li>
+<li>면제되는 담배와 그 원재료로 사용되는 담배</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제20조의3">개소세법 제20조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제54조">지방세법 제54조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제63조">제63조</a></p>
+<div class="chp"><span class="cno"><i>CHAPTER</i>10</span><span class="ctt">보칙</span></div>
+
+<h2 class="ns"><span class="st">개업·폐업 신고와 승계</span></h2>
+<h3>1. 개업·휴업·폐업의 신고 <span class="art">법 제21조, 영 제35조</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>신고</th>
+<th>기한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>과세물품의 제조 개시</td>
+<td class="c">사업개시 <strong>5일 전</strong>까지</td>
+</tr>
+<tr>
+<td>과세장소·과세유흥장소·과세영업장소의 영업 개시</td>
+<td class="c"><strong>영업개시 전</strong>까지</td>
+</tr>
+<tr>
+<td><strong>1개월 이상</strong>의 휴업</td>
+<td class="c">휴업을 개시하기 전까지</td>
+</tr>
+<tr>
+<td>신고사항의 변동, 폐업</td>
+<td class="c">지체 없이</td>
+</tr>
+<tr>
+<td>영업의 양수, 상속 또는 합병에 따른 승계</td>
+<td class="c"><strong>즉시</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>신고는 사업장 관할 세무서장에게 한다. 둘 이상의 사업장이 있으면 본점 또는 주사무소 관할 세무서장에게 <strong>사업자 단위</strong>로 신고할 수 있다.</li>
+<li>양수인은 양도인과, 합병법인은 피합병법인과 <strong>연명</strong>하여 신고한다.</li>
+<li>제조자와 과세장소 또는 과세유흥장소의 경영자가 과세표준신고서에 폐업연월일과 사유를 적어 제출하면 폐업신고서를 제출한 것으로 본다.</li>
+</ol>
+<h3>2. 폐업으로 보지 아니하는 경우 <span class="art">법 제22조</span></h3>
+<p>제조장 또는 영업장소를 <strong>사실상 이전하지 아니하고</strong> 제조업 또는 영업을 <strong>포괄승계</strong>하는 경우에는 폐업한 것으로 보지 아니한다. 따라서 제조 폐지에 따른 반출의제와 폐업에 따른 신고도 적용하지 아니한다.</p>
+<h3>3. 권리·의무의 승계 <span class="art">법 제24조</span></h3>
+<p>포괄승계하는 경우 승계인은 피승계인에게 속하였던 다음의 권리·의무를 승계한다.</p>
+<ol>
+<li>과세표준의 신고, 세액 및 가산세 납부 등의 의무</li>
+<li><strong>공제와 환급</strong>에 관한 권리·의무</li>
+<li>장부의 비치·기록 의무</li>
+<li><strong>미납세 또는 면세로 반입된 물품</strong>으로서 사후관리를 받고 있는 것에 관한 권리·의무</li>
+</ol>
+<p>미납세반출 또는 조건부면세로 물품을 반입한 자에 대해서도 이를 적용한다(제2항).</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
+<p>(1) 주인만 바뀌고 제조와 영업이 그 자리에서 그대로 이어지면 물품이 소비로 넘어간 것이 아니다. 남은 재고를 반출로 보지 아니하고 사후관리와 공제도 끊기지 않게 이어 준다.</p>
+</blockquote>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제21조">개소세법 제21조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제22조">제22조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제24조">제24조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제35조">시행령 제35조</a></p>
+<h2 class="ns"><span class="st">장부·영수증과 명령·조사</span></h2>
+<h3>1. 장부 기록의 의무 <span class="art">법 제23조, 영 제36조</span></h3>
+<p>과세물품의 판매자 또는 제조자와 과세장소, 과세유흥장소, 과세영업장소의 경영자는 <strong>장소별로</strong> 장부를 갖춰 두고 제조·저장·판매·입장·유흥음식행위 또는 영업행위에 관한 사항을 기재하여야 한다.</p>
+<ol>
+<li>과세유흥장소의 경영자는 <strong>과세분과 면세분을 구분</strong>하여 기록한다.</li>
+<li>금전등록기를 설치한 경영자가 <strong>감사테이프를 보관</strong>하면 장부를 갖추고 기록한 것으로 본다.</li>
+</ol>
+<h3>2. 영수증과 금전등록기 <span class="art">법 제23조의2·제23조의3</span></h3>
+<p>과세유흥장소의 경영자는 유흥음식요금을 받으면 영수증을 발급하고 그 <strong>사본을 보관</strong>하여야 한다. 금전등록기를 설치·사용하여 영수증을 발급하면 영수증을 발급한 것으로 본다.</p>
+<h3>3. 명령사항 <span class="art">법 제25조</span></h3>
+<p>관할 지방국세청장 또는 관할 세무서장은 <strong>납세 보전</strong>을 위하여 필요하다고 인정하면 다음의 명령을 할 수 있다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>상대방</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>과세물품의 판매자·제조자, 각 장소의 경영자</td>
+<td>세금계산서 발행, 입장권 사용, 영수증 발행, 표지판의 게시 등</td>
+</tr>
+<tr>
+<td>외국인전용판매장의 경영자, 미납세 또는 면세로 물품을 반입한 자, 부분품을 제조·가공하는 자</td>
+<td>물품의 구분·적재·보관, 과세자료 제출 등</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4. 질문검사권 <span class="art">법 제26조</span></h3>
+<p>세무공무원은 조사를 위하여 필요하다고 인정하면 과세물품의 판매자 또는 제조자와 각 장소의 경영자에게 질문하거나 장부, 서류 또는 그 밖의 물건을 검사할 수 있다.</p>
+<ol>
+<li><strong>운반 중인 과세물품</strong>의 출처 또는 도착지를 질문할 수 있다. 단속에 필요하면 운반을 정지시키거나 화물 또는 선박·차량을 봉인할 수 있다.</li>
+<li>권한을 표시하는 <strong>증표</strong>를 지니고 관계인에게 보여주어야 한다.</li>
+<li>직무상 필요한 범위 외에 다른 목적 등을 위하여 권한을 남용해서는 아니 된다.</li>
+</ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제23조">개소세법 제23조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제23조의2">제23조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제23조의3">제23조의3</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제25조">제25조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제26조">제26조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제36조">시행령 제36조</a></p>
+<h2 class="ns"><span class="st">영업정지·허가취소의 요구와 과태료</span></h2>
+<h3>1. 영업정지·허가취소의 요구 <span class="art">법 제27조, 영 제37조의2</span></h3>
+<p>관할 세무서장은 다음의 경우에 <strong>지방국세청장을 거쳐</strong> 영업의 허가관청에 과세장소, 과세유흥장소 및 과세영업장소의 영업정지나 허가취소를 요구할 수 있다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>사유</th>
+<th>영업정지 15일 요구</th>
+<th>허가취소 요구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조세범 처벌법 등에 따른 <strong>처벌이나 처분</strong></td>
+<td class="c">1회</td>
+<td class="c">2회</td>
+</tr>
+<tr>
+<td>신고·납부의 <strong>불이행</strong></td>
+<td class="c">3회 이상</td>
+<td class="c">6회 이상</td>
+</tr>
+<tr>
+<td>과세유흥장소·과세영업장소의 경영자가 <strong>납세담보 요구</strong>에 따르지 아니한 경우</td>
+<td class="c">바로 요구</td>
+<td>정지기간이 지난 날부터 30일이 지날 때까지 따르지 않은 경우</td>
+</tr>
+</tbody>
+</table></div>
+<p>앞의 두 가지 횟수는 사유가 처음 발생한 날부터 <strong>1년</strong>을 단위로 계산한다. 요구를 받은 허가관청은 <strong>정당한 사유가 없으면</strong> 요구에 따라야 한다.</p>
+<h3>2. 사무 관할 <span class="art">법 제28조</span></h3>
+<p>보세구역에서 반출하거나 보세공장으로 반입한 물품에 대한 부과·징수는 보세구역의 <strong>관할 세관장</strong>이 처리한다.</p>
+<h3>3. 과태료 <span class="art">법 제29조</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>위반행위</th>
+<th>과태료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>면세받은 외국항행선박·원양어업선박용 석유류 중 <strong>다른 용도로 반출한 석유류</strong>를 판매하거나 그 사실을 알면서 취득한 자</td>
+<td>판매가액 또는 취득가액의 <strong>3배 이하</strong></td>
+</tr>
+<tr>
+<td><strong>납세 보전을 위한 명령</strong>을 위반한 자</td>
+<td class="c"><strong>2천만원 이하</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>과태료의 부과기준은 시행령 별표 3에 따른다. 가중된 부과기준은 최근 <strong>3년간</strong> 같은 위반행위로 과태료를 받은 경우에 적용한다.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제27조">개소세법 제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제28조">제28조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법/제29조">제29조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제37조의2">시행령 제37조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/개별소비세법시행령/제39조">제39조</a></p></section>
+      </div>
+    </div>
+    <div id="sheet"><div class="in"><h3 id="sheetH">쟁점</h3><ol id="sheetL"></ol></div></div>
+  </div>
+  <footer class="foot">
+    <button class="btn" id="bPrev" aria-label="앞쪽">‹</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="pn" id="pn">1 / 1</span>
+    <button class="btn" id="bNext" aria-label="다음 쪽">›</button>
+  </footer>
+</div>
+<script>
+{
+  const ORDER = ["gaeso"];
+  const KEY = "sbgn-ebook-v1-gaeso";
+  const GAP = 56;
+  const $ = (id) => document.getElementById(id);
+  const app = $("app"), home = $("home"), reader = $("reader"), flow = $("flow");
+  const sheet = $("sheet");
+  let st = {slug:null, frac:0, fs:null, mode:null};
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+
+  let cur = null, page = 0, pages = 1, step = 1, ncol = 1, colStep = 1, cols = 1, anim = 0;
+  const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // font size
+  const defFs = () => (window.innerWidth >= 680 ? 16 : 17);
+  const applyFs = () => document.documentElement.style.setProperty("--fs", (st.fs || defFs()) + "px");
+  applyFs();
+  // night mode
+  const applyMode = () => {
+    const h = document.documentElement;
+    h.classList.remove("day","night");
+    if (st.mode) h.classList.add(st.mode);
+  };
+  applyMode();
+  const isDark = () => getComputedStyle(document.documentElement).colorScheme.indexOf("dark") >= 0;
+
+  function layout(keepFrac) {
+    if (!cur) return;
+    const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
+    const W = flow.clientWidth;
+    const n = W >= 640 ? 2 : 1;
+    const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.columnWidth = colW + "px";
+    flow.style.columnGap = GAP + "px";
+    ncol = n; colStep = colW + GAP;
+    reader.classList.toggle("two", n > 1);
+    step = n * colStep;
+    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    // guard against trailing empty screen
+    while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
+    cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    measure();
+    go(Math.round(frac * (pages - 1)), true);
+    pfDirty = true; clearTimeout(pfTimer); pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
+  }
+
+  function go(p, quiet) {
+    page = Math.max(0, Math.min(pages - 1, p));
+    slideTo(page * step, true);
+    const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
+    heads(a, b);
+    $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
+    $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
+    st.frac = pages > 1 ? page / (pages - 1) : 0;
+    save();
+  }
+
+  let secCols = [], chCols = [];
+  function measure() {
+    secCols = [];
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const base = flow.getBoundingClientRect().left;
+    chCols = [];
+    sec.querySelectorAll(".chp").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      chCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: h.querySelector(".cno").lastChild.textContent, t: h.querySelector(".ctt").firstChild.textContent.trim()});
+    });
+    sec.querySelectorAll("h2").forEach((h) => {
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      const sn = h.querySelector(".sn"), stt = h.querySelector(".st");
+      secCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: sn ? sn.lastChild.textContent : "", t: stt ? stt.textContent : h.textContent});
+    });
+  }
+  function secAt(col) { let r = null; for (const s of secCols) { if (s.c <= col) r = s; else break; } return r; }
+  function hinfo() { const sec = document.getElementById("c-" + cur); return sec ? {sec, pt: sec.dataset.part || "", nm: sec.dataset.title || ""} : null; }
+  function chAt(col) { let r = null; for (const s of chCols) { if (s.c <= col) r = s; else break; } return r; }
+  function lt(c) { const h = hinfo(); if (!h) return ""; const k = chAt(c); return "<b>" + h.pt + "-" + c + "</b>" + (k ? "Chapter " + k.no + " " + k.t : "Part " + h.pt + " " + h.nm); }
+  function rt(c) { const h = hinfo(); if (!h) return ""; const s = secAt(c); return (s ? (s.no ? "Section " + s.no + " " : "") + s.t : h.nm) + "<b>" + h.pt + "-" + c + "</b>"; }
+  function heads(a, b) {
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const pt = sec.dataset.part || "";
+    const L = $("rhL"), Rr = $("rhR"), F = $("foL");
+    L.innerHTML = ""; Rr.innerHTML = ""; F.textContent = "";
+    if (ncol > 1) {
+      if (a === 1) F.textContent = "– " + pt + "-1 –"; else L.innerHTML = lt(a);
+      if (b > a) Rr.innerHTML = rt(b);
+    } else if (a === 1) F.textContent = "– " + pt + "-1 –";
+    else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
+    const s = secAt(b), T = $("tab");
+    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    else T.hidden = true;
+  }
+
+  function slideTo(x, quiet) {
+    cancelAnimationFrame(anim);
+    const s = flow.scrollLeft, d = x - s;
+    if (quiet || still || !d) { flow.scrollLeft = x; return; }
+    const t0 = performance.now(), T = 260;
+    const f = (t) => {
+      const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3);
+      flow.scrollLeft = s + d * e;
+      if (k < 1) anim = requestAnimationFrame(f);
+    };
+    anim = requestAnimationFrame(f);
+  }
+
+  // ---------- page flip
+  let pf = null, pfDirty = true, pfTimer = 0, PFc = null;
+  const easeIO = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const easeO = (k) => 1 - Math.pow(1 - k, 3);
+  function pfBuild() {
+    const root = $("pf"); root.textContent = ""; if (root.parentNode !== reader || root.nextSibling) reader.appendChild(root);
+    const mk = (cls, par) => { const d = document.createElement("div"); d.className = cls; (par || root).appendChild(d); return d; };
+    const sh = mk("pf-sh"), cover = mk("pf-pg"), leaf = mk("pf-leaf");
+    const fF = mk("pf-pg", leaf), fB = mk("pf-pg pf-back", leaf);
+    [cover, fF, fB].forEach((pg) => {
+      const c = flow.cloneNode(true);
+      c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id"));
+      c.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
+      c.classList.add("pf-flow"); pg.appendChild(c); mk("pf-h", pg); mk("pf-shade", pg);
+    });
+    pf = {root, sh, cover, leaf, fF, fB}; pfDirty = false;
+  }
+  function hdr(c, left, w) {
+    const h = hinfo(); if (!h) return "";
+    if (c === 1) return '<div class="fo">– ' + h.pt + "-1 –</div>";
+    const a = ncol > 1 ? (left ? "left:24px;right:28px" : "left:28px;right:24px") : "left:24px;right:24px";
+    return '<div class="rh ' + (left ? "l" : "r") + '" style="' + a + ";text-align:" + (left ? "left" : "right") + '">' + (left ? lt(c) : rt(c)) + "</div>";
+  }
+  // show page p (spread index), column `side` (0 left / 1 right) of it in pane pg whose content maps to reader x = x0
+  function paint(pg, p, side, x0, w, blank) {
+    const c = pg.querySelector(".pf-flow");
+    c.style.display = blank ? "none" : "";
+    pg.querySelector(".pf-h").innerHTML = blank ? "" : hdr(p * ncol + side + 1, ncol > 1 ? side === 0 : (p * ncol + side + 1) % 2 === 0, w);
+    if (blank) return;
+    c.style.left = (flow.offsetLeft - x0) + "px"; c.style.top = flow.offsetTop + "px";
+    c.style.width = flow.clientWidth + "px"; c.style.height = flow.clientHeight + "px";
+    c.style.columnWidth = flow.style.columnWidth; c.style.columnGap = flow.style.columnGap;
+    c.scrollLeft = p * step;
+  }
+  function pfStart(dir) {
+    const to = page + dir;
+    if (!cur || to < 0 || to >= pages) return null;
+    if (pfDirty || !pf) pfBuild();
+    const two = ncol > 1, from = page, RW = reader.clientWidth, half = Math.round(RW / 2);
+    const {root, sh, cover, leaf, fF, fB} = pf;
+    const box = (el, x, w) => { el.style.left = x + "px"; el.style.width = w + "px"; };
+    let lx, lw, spineDir;
+    cover.style.display = "";
+    if (two && dir > 0) {
+      box(cover, 0, half); paint(cover, from, 0, 0, half);
+      lx = half; lw = RW - half; leaf.style.transformOrigin = "left center"; spineDir = "right";
+      paint(fF, from, 1, half, lw); paint(fB, to, 0, 0, half);
+    } else if (two) {
+      box(cover, half, RW - half); paint(cover, from, 1, half, RW - half);
+      lx = 0; lw = half; leaf.style.transformOrigin = "right center"; spineDir = "left";
+      paint(fF, from, 0, 0, half); paint(fB, to, 1, half, RW - half);
+    } else {
+      lx = 0; lw = RW; leaf.style.transformOrigin = "left center"; spineDir = "right";
+      if (dir > 0) { cover.style.display = "none"; paint(fF, from, 0, 0, RW); }
+      else { box(cover, 0, RW); paint(cover, from, 0, 0, RW); paint(fF, to, 0, 0, RW); }
+      paint(fB, 0, 0, 0, RW, true);
+    }
+    box(leaf, lx, lw);
+    const sF = fF.querySelector(".pf-shade"), sB = fB.querySelector(".pf-shade"), sC = cover.querySelector(".pf-shade");
+    const spineF = two ? (dir > 0 ? "left" : "right") : "left";   // side of the front face that touches the spine
+    const spineB = two ? (dir > 0 ? "right" : "left") : "left";
+    const gut = (s) => two ? "linear-gradient(to " + (s === "left" ? "right" : "left") + ",rgba(0,0,0,.10),rgba(0,0,0,0) 30px)," : "";
+    sC.style.background = two ? gut(dir > 0 ? "right" : "left").replace(/,$/, "") : "none";
+    const ctl = {t: 0, dir, from, to, two, raf: 0, goal: 1,
+      set(t) {
+        this.t = t;
+        const a = two ? (dir > 0 ? -180 * t : 180 * t) : (dir > 0 ? -92 * t : -92 * (1 - t));
+        leaf.style.transform = "rotateY(" + a + "deg)";
+        const ab = Math.abs(a), rad = ab * Math.PI / 180, sin = Math.sin(rad);
+        const away = (s) => s === "left" ? "right" : "left";
+        const dF = (two ? Math.min(ab, 90) / 90 : ab / 92) * .32, dB = two ? Math.max(0, 180 - ab) / 90 * .32 : .2;
+        sF.style.background = gut(spineF) + "linear-gradient(to " + away(spineF) + ",rgba(0,0,0," + (dF * .25).toFixed(3) + "),rgba(0,0,0," + dF.toFixed(3) + "))";
+        sB.style.background = gut(spineB) + "linear-gradient(to " + away(spineB) + ",rgba(0,0,0," + (dB * .25).toFixed(3) + "),rgba(0,0,0," + dB.toFixed(3) + "))";
+        let xe;
+        if (two) xe = dir > 0 ? half + half * Math.cos(rad) : half - half * Math.cos(rad);
+        else xe = RW * Math.cos(rad);
+        const right = two ? (dir > 0 ? xe >= half : xe > half) : true;
+        const goesRight = two ? (dir > 0 ? ab < 90 : ab > 90) : true;
+        sh.style.left = (goesRight ? xe : xe - 70) + "px";
+        sh.style.background = "linear-gradient(to " + (goesRight ? "right" : "left") + ",rgba(0,0,0," + (.34 * sin).toFixed(3) + "),rgba(0,0,0,0))";
+        sh.style.opacity = sin < .02 ? 0 : 1;
+      },
+      anim(goal, ms, ease, cb) {
+        cancelAnimationFrame(this.raf); this.goal = goal;
+        const s = this.t, t0 = performance.now(), self = this;
+        const f = (now) => { const k = Math.min(1, (now - t0) / ms); self.set(s + (goal - s) * ease(k)); if (k < 1) self.raf = requestAnimationFrame(f); else cb && cb(); };
+        this.raf = requestAnimationFrame(f);
+      },
+      end(commit) {
+        cancelAnimationFrame(this.raf);
+        root.classList.remove("on"); if (PFc === this) PFc = null;
+        if (!commit) go(from, true);
+        if (pfDirty) { clearTimeout(pfTimer); pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 300); }
+      },
+      jump() { this.end(this.goal === 1); }
+    };
+    ctl.set(0);
+    go(to, true);
+    root.classList.add("on");
+    PFc = ctl;
+    return ctl;
+  }
+  function flip(dir) {
+    if (PFc) PFc.jump();
+    if (still || document.hidden) return go(page + dir, true);
+    const c = pfStart(dir); if (!c) return;
+    c.anim(1, c.two ? 640 : 480, easeIO, () => c.end(true));
+  }
+  function dragT(c, dx) {
+    const RW = reader.clientWidth, d = c.dir > 0 ? -dx : dx;
+    c.f = Math.max(0, d / RW);
+    if (c.two) { const f = Math.max(0, Math.min(1, d / RW)); return Math.acos(1 - 2 * f) / Math.PI; }
+    const f = Math.max(0, Math.min(1, d / RW)), A = 92 * Math.PI / 180;
+    return c.dir > 0 ? Math.min(1, Math.acos(1 - f) / A) : Math.max(0, 1 - Math.acos(f) / A);
+  }
+
+  function next() {
+    if (page < pages - 1) return flip(1);
+    const i = ORDER.indexOf(cur);
+    if (i >= 0 && i < ORDER.length - 1) { pendingFrac = 0; location.hash = ORDER[i + 1]; }
+  }
+  function prev() {
+    if (page > 0) return flip(-1);
+    const i = ORDER.indexOf(cur);
+    if (i > 0) { pendingFrac = 1; location.hash = ORDER[i - 1]; }
+  }
+
+  let pendingFrac = null;
+  function openChapter(slug) {
+    const sec = document.getElementById("c-" + slug);
+    if (!sec) return showHome();
+    document.querySelectorAll("#flow .chap").forEach((s) => { s.hidden = s !== sec; });
+    const same = st.slug === slug;
+    cur = slug; st.slug = slug;
+    app.classList.remove("home");
+    home.hidden = true; reader.hidden = false; sheet.classList.remove("on");
+    $("ttl").textContent = sec.dataset.title;
+    let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
+    pendingFrac = null;
+    pages = 1; page = 0;
+    requestAnimationFrame(() => layout(f));
+  }
+  function showHome() {
+    cur = null;
+    app.classList.add("home");
+    reader.hidden = true; home.hidden = false; sheet.classList.remove("on");
+    $("ttl").textContent = "세법학개론 암기노트";
+    const r = $("resume");
+    if (st.slug && document.getElementById("c-" + st.slug)) {
+      const t = document.getElementById("c-" + st.slug).dataset.title;
+      $("resumeA").textContent = "이어 읽기 · " + t + " " + Math.round((st.frac || 0) * 100) + "%";
+      $("resumeA").setAttribute("href", "#" + st.slug);
+      r.classList.add("on");
+    } else r.classList.remove("on");
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    openChapter(ORDER[0]);
+  }
+  window.addEventListener("hashchange", route);
+
+  // section sheet
+  function openSheet() {
+    if (!cur) return;
+    const sec = document.getElementById("c-" + cur);
+    const L = $("sheetL"); L.textContent = "";
+    $("sheetH").textContent = sec.dataset.title + " 쟁점";
+    const base = flow.getBoundingClientRect().left;
+    sec.querySelectorAll(".chp, h2").forEach((h) => {
+      if (h.matches(".chp")) { const k = document.createElement("li"); k.className = "ch"; k.textContent = "Chapter " + h.querySelector(".cno").lastChild.textContent + "  " + h.querySelector(".ctt").firstChild.textContent.trim(); L.append(k); return; }
+      const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
+      const c = Math.max(0, Math.floor((x + 2) / colStep));
+      const p = Math.floor(c / ncol);
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + cur;
+      const t = document.createElement("span"); t.textContent = (h.querySelector(".sn") ? h.querySelector(".sn").lastChild.textContent + "  " : "") + (h.querySelector(".st") || h).textContent;
+      const g = document.createElement("span"); g.className = "pg"; g.textContent = (c + 1) + "쪽";
+      a.append(t, g);
+      a.addEventListener("click", (e) => { e.preventDefault(); sheet.classList.remove("on"); app.classList.remove("ui"); go(p, true); });
+      li.append(a); L.append(li);
+    });
+    sheet.classList.add("on");
+  }
+  $("bSec").addEventListener("click", () => sheet.classList.contains("on") ? sheet.classList.remove("on") : openSheet());
+  $("bHome").addEventListener("click", () => { location.hash = "home"; });
+  $("bPrev").addEventListener("click", prev);
+  $("bNext").addEventListener("click", next);
+  $("bPlus").addEventListener("click", () => { st.fs = Math.min(26, (st.fs || defFs()) + 1); applyFs(); save(); layout(); });
+  $("bMinus").addEventListener("click", () => { st.fs = Math.max(12, (st.fs || defFs()) - 1); applyFs(); save(); layout(); });
+  $("bNight").addEventListener("click", () => {
+    st.mode = isDark() ? "day" : "night"; applyMode(); save();
+    $("bNight").textContent = isDark() ? "낮" : "밤";
+  });
+  $("bNight").textContent = isDark() ? "낮" : "밤";
+
+  // taps
+  reader.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    if (suppressClick) { suppressClick = false; return; }
+    const r = reader.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    if (x > 0.66) { app.classList.remove("ui"); next(); }
+    else if (x < 0.34) { app.classList.remove("ui"); prev(); }
+    else app.classList.toggle("ui");
+  });
+  // swipe
+  let sx = 0, sy = 0, tracking = false, suppressClick = false;
+  reader.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  let drag = false, t0 = 0, dctl = null;
+  reader.addEventListener("touchstart", () => { drag = false; dctl = null; t0 = Date.now(); }, {passive:true});
+  reader.addEventListener("touchmove", (e) => {
+    if (!tracking) return;
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!drag) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      drag = true; cancelAnimationFrame(anim);
+      if (PFc) PFc.jump();
+      dctl = still ? null : pfStart(dx < 0 ? 1 : -1);
+    }
+    if (dctl) dctl.set(dragT(dctl, dx));
+  }, {passive:true});
+  const endTouch = (e) => {
+    if (!tracking) return; tracking = false;
+    if (!drag) return;
+    drag = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 400);
+    const far = Math.abs(dx) > reader.clientWidth * 0.18;
+    const flick = Math.abs(dx) > 30 && Date.now() - t0 < 300;
+    app.classList.remove("ui");
+    if (dctl) {
+      const c = dctl; dctl = null;
+      const ok = (c.f || 0) > .2 || (flick && (c.dir > 0 ? dx < 0 : dx > 0));
+      c.anim(ok ? 1 : 0, Math.max(150, (c.two ? 560 : 420) * Math.abs((ok ? 1 : 0) - c.t)), easeO, () => c.end(ok));
+    } else if (far || flick) { if (dx < 0) next(); else prev(); }
+  };
+  reader.addEventListener("touchend", endTouch, {passive:true});
+  reader.addEventListener("touchcancel", endTouch, {passive:true});
+  // wheel
+  let wt = 0;
+  reader.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = Date.now(); if (now - wt < 350) return; wt = now;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (d > 0) next(); else if (d < 0) prev();
+  }, {passive:false});
+  // keys
+  document.addEventListener("keydown", (e) => {
+    if (!cur) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Escape") sheet.classList.remove("on");
+  });
+  // resize (fold / unfold / rotate)
+  let rsz = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(rsz);
+    rsz = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(st.frac));
+
+  // ---------- read aloud
+  const TK = "sbgn-tts";
+  let ts = {rate:1, pitch:0.8, voice:"", engine:""};
+  try { ts = Object.assign(ts, JSON.parse(localStorage.getItem(TK) || "{}")); } catch(e) {}
+  const tsave = () => { try { localStorage.setItem(TK, JSON.stringify(ts)); } catch(e) {} };
+  const NB = window.NoteTTS || null, WS = window.speechSynthesis || null;
+  let segs = [], reading = false, curSeg = -1, run = 0, kvoices = [];
+  const msg = (s) => { $("tMsg").textContent = s || ""; };
+  const clean = (s, fx) => {
+    s = s.replace(/\s+/g, " ").replace(/[〔〕\[\]]/g, " ").replace(/(\d)\s*~\s*(제?\d)/g, "$1부터 $2").replace(/→/g, ", 다음, ").replace(/·/g, ", ");
+    if (fx) s = s.replace(/=/g, " 은 ").replace(/×/g, " 곱하기 ").replace(/÷|\//g, " 나누기 ").replace(/[−–-]/g, " 빼기 ").replace(/\+/g, " 더하기 ");
+    else s = s.replace(/×/g, " 곱하기 ").replace(/−/g, " 빼기 ");
+    return s.trim();
+  };
+  const own = (el) => { const c = el.cloneNode(true); c.querySelectorAll("ul,ol,.art,.yrs,.sn i").forEach((x) => x.remove()); return c.textContent; };
+  function collect() {
+    segs = [];
+    const sec = document.getElementById("c-" + cur); if (!sec) return;
+    const base = flow.getBoundingClientRect().left;
+    const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
+    sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
+      if (el.matches("p.law")) return;
+      if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
+      if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
+      if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, (n ? "섹션 " + parseInt(n.lastChild.textContent, 10) + ". " : "") + clean(el.querySelector(".st").textContent)); }
+      if (el.matches("tr")) return add(el, clean([...el.children].map((c) => c.textContent.trim()).filter(Boolean).join(", ")));
+      if (el.matches("li")) { const par = el.parentElement, i = [...par.children].indexOf(el) + 1; return add(el, (par.tagName === "OL" && !par.closest("li") ? i + "호. " : "") + clean(own(el))); }
+      if (el.matches(".fx>div")) return add(el, clean(el.textContent, true));
+      add(el, clean(own(el)));
+    });
+  }
+  function mark(i) {
+    document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
+    curSeg = i; const s = segs[i]; if (!s) return;
+    s.el.classList.add("rdg");
+    if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1); else go(s.pg, true); }
+  }
+  function applyVoice() {
+    if (NB) { NB.rate(ts.rate); NB.pitch(ts.pitch); if (ts.voice) NB.voice(ts.voice); }
+  }
+  function loadVoices() {
+    kvoices = [];
+    if (NB) { try { kvoices = JSON.parse(NB.voices()).map((v) => v.n).sort(); } catch(e) {} }
+    else if (WS) kvoices = WS.getVoices().filter((v) => /^ko/i.test(v.lang)).map((v) => v.name);
+    if (!ts.voice || kvoices.indexOf(ts.voice) < 0) {
+      const male = kvoices.filter((n) => /koc|kod|male|남성|\bm\d|injoon|minsu/i.test(n) && !/female|여성/i.test(n));
+      const loc = male.filter((n) => !/network/i.test(n));
+      ts.voice = loc[0] || male[0] || ts.voice || "";
+    }
+    label();
+  }
+  function label() {
+    $("tRv").textContent = "속도 " + ts.rate.toFixed(1);
+    $("tX").textContent = ts.rate === 1.5 ? "1배" : "1.5배";
+    $("tPv").textContent = "음높이 " + ts.pitch.toFixed(2);
+    const i = kvoices.indexOf(ts.voice);
+    $("tVoice").textContent = "목소리 " + (kvoices.length ? (i + 1) + "/" + kvoices.length : "기본");
+  }
+  function speakFrom(i) {
+    run++; const my = run;
+    if (NB) {
+      applyVoice();
+      if (NB.bg) { const sc = document.getElementById("c-" + cur); NB.bg(true, "세법 암기노트 · " + (sc ? sc.dataset.title : "")); }
+      for (let k = i; k < segs.length; k++) NB.speak(segs[k].text, my + ":" + k, k === i);
+    } else if (WS) {
+      WS.cancel();
+      const v = WS.getVoices().find((x) => x.name === ts.voice);
+      const one = (k) => {
+        if (my !== run || k >= segs.length) { if (my === run) stopRead(); return; }
+        const u = new SpeechSynthesisUtterance(segs[k].text);
+        u.lang = "ko-KR"; u.rate = ts.rate; u.pitch = ts.pitch; if (v) u.voice = v;
+        u.onstart = () => { if (my === run) mark(k); };
+        u.onend = () => one(k + 1);
+        WS.speak(u);
+      };
+      one(i);
+    }
+  }
+  window.__tts = (kind, id) => {
+    if (kind === "r") { loadVoices(); msg(""); return; }
+    if (kind === "q") { if (reading) stopRead(); return; }
+    if (kind === "x") { msg("폰에 음성 엔진이 없습니다. 설정 → 일반 → 글자 읽어주기에서 확인하세요."); return; }
+    const p = String(id).split(":"); if (+p[0] !== run || !reading) return;
+    if (kind === "s") mark(+p[1]);
+    else if (kind === "d" && +p[1] === segs.length - 1) stopRead();
+  };
+  function startRead() {
+    if (!NB && !WS) { app.classList.add("tts", "ui"); msg("이 앱 버전에는 읽어 주기가 없습니다. 새 설치 파일을 한 번 설치해야 합니다."); return; }
+    collect(); if (!segs.length) return;
+    loadVoices();
+    let i = segs.findIndex((s) => s.pg >= page); if (i < 0) i = 0;
+    reading = true; app.classList.add("tts"); app.classList.remove("ui");
+    $("tPlay").textContent = "■ 멈춤"; $("bRead").textContent = "멈춤";
+    requestAnimationFrame(() => { layout(st.frac); collect(); let j = segs.findIndex((s) => s.pg >= page); speakFrom(j < 0 ? 0 : j); });
+  }
+  function stopRead() {
+    run++; reading = false;
+    if (NB) { NB.stop(); if (NB.bg) NB.bg(false, ""); } else if (WS) WS.cancel();
+    document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
+    $("tPlay").textContent = "▶ 이어 읽기"; $("bRead").textContent = "읽기";
+  }
+  function closeRead() { stopRead(); app.classList.remove("tts"); requestAnimationFrame(() => layout(st.frac)); }
+  const restart = () => { tsave(); label(); if (reading) { const k = Math.max(0, curSeg); speakFrom(k); } };
+  $("bRead").addEventListener("click", () => { if (reading || app.classList.contains("tts")) closeRead(); else startRead(); });
+  $("tPlay").addEventListener("click", () => { if (reading) stopRead(); else startRead(); });
+  $("tR-").addEventListener("click", () => { ts.rate = Math.max(0.6, +(ts.rate - 0.1).toFixed(1)); restart(); });
+  $("tR+").addEventListener("click", () => { ts.rate = Math.min(2.5, +(ts.rate + 0.1).toFixed(1)); restart(); });
+  $("tX").addEventListener("click", () => { ts.rate = ts.rate === 1.5 ? 1 : 1.5; restart(); });
+  $("tP-").addEventListener("click", () => { ts.pitch = Math.max(0.5, +(ts.pitch - 0.05).toFixed(2)); restart(); });
+  $("tP+").addEventListener("click", () => { ts.pitch = Math.min(1.5, +(ts.pitch + 0.05).toFixed(2)); restart(); });
+  $("tVoice").addEventListener("click", () => {
+    loadVoices(); if (!kvoices.length) { msg("고를 수 있는 한국어 목소리가 없습니다."); return; }
+    ts.voice = kvoices[(kvoices.indexOf(ts.voice) + 1) % kvoices.length]; msg(ts.voice); restart();
+  });
+  $("tEng").addEventListener("click", () => {
+    if (!NB) { msg("엔진 바꾸기는 앱에서만 됩니다."); return; }
+    let es = []; try { es = JSON.parse(NB.engines()); } catch(e) {}
+    if (es.length < 2) { msg("설치된 음성 엔진이 하나뿐입니다."); return; }
+    const now = ts.engine || NB.engine(); const i = es.findIndex((e) => e.n === now);
+    const nx = es[(i + 1) % es.length]; ts.engine = nx.n; ts.voice = ""; tsave(); stopRead(); msg("엔진: " + nx.l); NB.setEngine(nx.n);
+  });
+  if (!NB) $("tEng").style.display = "none";
+  if (NB && ts.engine && ts.engine !== NB.engine()) NB.setEngine(ts.engine);
+  if (WS && !NB) WS.onvoiceschanged = loadVoices;
+  // tapping a paragraph while reading jumps there
+  flow.addEventListener("click", (e) => {
+    if (!reading) return;
+    const i = segs.findIndex((s) => s.el === e.target.closest("h2,h3,h4,h5,p,li,tr,.fx>div"));
+    if (i >= 0) { e.stopPropagation(); speakFrom(i); }
+  }, true);
+
+  route();
+  if (!st.seen) { app.classList.add("ui"); st.seen = 1; save(); }
+}
+</script>
+</body>
+</html>

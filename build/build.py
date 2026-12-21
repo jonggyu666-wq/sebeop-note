@@ -14,6 +14,10 @@ META = {
     "05-beobin": ("법인세법", "beobin", "10문항 · 기업업무추진비, 감가상각, 기부금"),
     "06-bugase": ("부가가치세법", "bugase", "8문항 · 공급의제, 과세표준, 영세율·면세"),
     "07-gukjo": ("국제조세조정법", "gukjo", "2문항 · 이전가격, 과소자본, CFC"),
+    "11-sangjeung": ("상속세 및 증여세법", "sangjeung", "2차 · 상속세, 증여세, 재산평가"),
+    "12-gaeso": ("개별소비세법", "gaeso", "2차 · 과세대상, 과세시기, 미납세반출"),
+    "13-jibang": ("지방세법", "jibang", "2차 · 취득세, 등록면허세, 재산세"),
+    "14-joteuk": ("조세특례제한법", "joteuk", "2차 · 중소기업, 구조조정, 근로장려"),
     "08-burok": ("부록", "burok", "10년 출제표, 만든 방법, 확인할 것"),
 }
 
@@ -25,9 +29,9 @@ def pre(text):
     """문단 바로 뒤에 붙은 목록 앞에 빈 줄을 넣는다(없으면 목록이 문단으로 뭉개짐)."""
     out, prev = [], ""
     for line in text.split("\n"):
-        m = re.match(r"^@ (\d+) (.+)$", line)
+        m = re.match(r"^@ (\d+) (.+?)( ★)?(?: \(([^()]*전부)\))?$", line)
         if m:
-            out.append(f'<div class="chp"><span class="cno"><i>CHAPTER</i>{m.group(1)}</span><span class="ctt">{m.group(2)}</span></div>')
+            out.append(f'<div class="chp"><span class="cno"><i>CHAPTER</i>{m.group(1)}</span><span class="ctt">{m.group(2)}{" <b>★</b>" if m.group(3) else ""}{f"<small>({m.group(4)} 기출)</small>" if m.group(4) else ""}</span></div>')
             prev = ""; continue
         if (LIST.match(line) and prev.strip() and not LIST.match(prev)
                 and not prev.startswith((">", "|", " ", "\t"))):
@@ -45,13 +49,18 @@ def _h2(m, n=[0]):
     star = ""
     if body.startswith("★"):
         star = '<span class="star">★</span>'; body = body[1:].strip()
+    no = f"{n[0]:02d}"
+    k = re.match(r"(.*?)\[(\d\d(?:\.\d)?|--)\]\s*(.*)$", body, flags=re.S)
+    if k:
+        no, body = k.group(2), k.group(1) + k.group(3)
     yrs = ""
     y = re.search(r"\s*\(([^()]*)\)$", body)
     if y:
         body = body[:y.start()]
         v = y.group(1)
         yrs = f'<span class="yrs">({v} 기출)</span>' if re.fullmatch(r"(?:\d\d[·・])*\d\d", v) else f'<span class="yrs">({v})</span>'
-    return f'<h2><span class="sn"><i>SECTION</i>{n[0]:02d}</span><span class="st">{body}</span>{star}{yrs}</h2>'
+    sn = "" if no == "--" else f'<span class="sn"><i>SECTION</i>{no}</span>'
+    return f'<h2{"" if sn else ' class="ns"'}>{sn}<span class="st">{body}</span>{star}{yrs}</h2>'
 
 
 def _fx(m):
@@ -74,9 +83,9 @@ def post(h):
     h = re.sub(r"<p>근거: ", '<p class="law">근거 ', h)
     h = re.sub(r"<p>(산식:.*?)</p>", _fx, h, flags=re.S)
     h = re.sub(r"</div>\s*<div class=\"fx\">", "", h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지)</strong>\s*</p>",
+    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지|제도의 취지)</strong>\s*</p>",
                r'<blockquote class="case"><div class="lb"><i></i>\1</div>', h)
-    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지)</strong>\s*",
+    h = re.sub(r"<blockquote>\s*<p><strong>(관련판례|참고|개정취지|제도의 취지)</strong>\s*",
                r'<blockquote class="case"><div class="lb"><i></i>\1</div><p>', h)
     h = h.replace("<blockquote>", '<blockquote class="why">')
     h = h.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')

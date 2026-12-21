@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 AJ=${AJ:-$(pwd)/android-34.jar}  # https://raw.githubusercontent.com/Sable/android-platforms/master/android-34/android.jar
-declare -A NAME=([gukgi]="국세기본법" [gukjing]="국세징수법" [jocheo]="조세범처벌법" [sodeuk]="소득세법" [beobin]="법인세법" [bugase]="부가가치세법" [gukjo]="국제조세조정법")
-declare -A COL=([gukgi]="#111111" [gukjing]="#1d4ed8" [jocheo]="#dc2626" [sodeuk]="#059669" [beobin]="#6d28d9" [bugase]="#0284c7" [gukjo]="#db2777")
-L="gukgi gukjing jocheo sodeuk beobin bugase gukjo"
+declare -A NAME=([gukgi]="국세기본법" [gukjing]="국세징수법" [jocheo]="조세범처벌법" [sodeuk]="소득세법" [beobin]="법인세법" [bugase]="부가가치세법" [gukjo]="국제조세조정법" [sangjeung]="상속세및증여세법" [gaeso]="개별소비세법" [jibang]="지방세법" [joteuk]="조세특례제한법")
+declare -A COL=([gukgi]="#111111" [gukjing]="#1d4ed8" [jocheo]="#dc2626" [sodeuk]="#059669" [beobin]="#6d28d9" [bugase]="#0284c7" [gukjo]="#db2777" [sangjeung]="#475569" [gaeso]="#ea580c" [jibang]="#3f6212" [joteuk]="#78350f")
+L="gukgi gukjing jocheo sodeuk beobin bugase gukjo sangjeung gaeso jibang joteuk"
 W=work/one; rm -rf $W; mkdir -p $W/src/kr/sebeop/note $W/res/mipmap-xxxhdpi $W/res/mipmap-anydpi-v26 $W/res/values $W/assets $W/obj $W/dex
 ACT=""; STR=""
 for s in $L; do
@@ -19,7 +19,7 @@ done
 echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"app\">세법 암기노트</string>$STR</resources>" > $W/res/values/v.xml
 cat > $W/AndroidManifest.xml <<X
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="5" android:versionName="2026.12.16b">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="6" android:versionName="2026.12.22">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>

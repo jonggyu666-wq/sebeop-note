@@ -41,19 +41,20 @@ def strip(text):
 
 tpl = (ROOT / "build" / "template.html").read_text(encoding="utf-8")
 (ROOT / "vol").mkdir(exist_ok=True)
-SHORT = {"gukgi": "국기", "gukjing": "국징", "jocheo": "조처", "sodeuk": "소득", "beobin": "법인", "bugase": "부가", "gukjo": "국조"}
-for f in sorted((ROOT / "src").glob("0[1-7]-*.md")):
+SHORT = {"gukgi": "국기", "gukjing": "국징", "jocheo": "조처", "sodeuk": "소득", "beobin": "법인", "bugase": "부가", "gukjo": "국조", "sangjeung": "상증", "gaeso": "개소", "jibang": "지방", "joteuk": "조특"}
+PART = {k: i for i, k in enumerate(SHORT, 1)}
+for f in [x for x in sorted((ROOT / "src").glob("*.md")) if META[x.stem][1] in SHORT]:
     title, slug, sub = META[f.stem]
     tabs = "".join(f'<i class="on">{v}</i>' if k == slug else f"<i>{v}</i>" for k, v in SHORT.items())
     body = post(markdown.markdown(pre(strip(f.read_text(encoding="utf-8"))), extensions=["tables"]))
-    part = int(f.stem[:2])
+    part = PART[slug]
     sec = (f'<section class="chap" id="c-{slug}" data-slug="{slug}" data-title="{html.escape(title)}" data-part="{part}" data-short="{SHORT[slug]}" hidden>'
            f'<h1 class="ct"><span class="tabs">{tabs}</span><span class="pt">Part <b>{part:02d}</b></span><span class="cn">{html.escape(title)}</span></h1>{body}</section>')
-    full = f"세법학개론 암기노트 · {title}"
+    full = f"{'세법학' if PART[slug] > 7 else '세법학개론'} 암기노트 · {title}"
     out = tpl.replace("%%TOC%%", "").replace("%%SECTIONS%%", sec).replace("%%ORDER%%", json.dumps([slug]))
     out = out.replace("<title>세법학개론 암기노트</title>", f"<title>{full}</title>")
     out = re.sub(r'(<meta name="claude:search" content=")[^"]*(")',
-                 lambda m: m.group(1) + f"세무사 1차 세법학개론 {title} 암기노트 e북. 2017~2026 10년 기출 빈도로 고른 {sub.split(' · ')[1]} 쟁점의 숫자표와 요건, 조문 링크. 흰 바탕 두 쪽 보기로 넘겨 읽는다." + m.group(2), out)
+                 lambda m: m.group(1) + (f"세무사 2차 세법학 {title} 암기노트 e북." if PART[slug] > 7 else f"세무사 1차 세법학개론 {title} 암기노트 e북.") + f" {sub.split(' · ')[1]} 등 요건과 숫자, 조문 링크. 흰 바탕 두 쪽 보기로 넘겨 읽는다." + m.group(2), out)
     out = out.replace('const KEY = "sbgn-ebook-v1";', f'const KEY = "sbgn-ebook-v1-{slug}";')
     out = out.replace("if (h && ORDER.indexOf(h) >= 0) openChapter(h); else showHome();", "openChapter(ORDER[0]);")
     out = out.replace("</style>", "#bHome{display:none}\n</style>", 1)

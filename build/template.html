@@ -112,7 +112,7 @@ body{
   background:linear-gradient(180deg,#b9c8ee 0,#c9d5f3 55%,#d6dff6 100%);
   border-radius:0 0 46% 62% / 0 0 26px 18px;box-shadow:0 5px 0 -1px #8ea4e0;
   display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;color:#111;word-break:keep-all}
-#flow h1.ct .tabs{align-self:flex-start;display:flex;gap:3px;margin:-.4em 0 1.2em -.3em}
+#flow h1.ct .tabs{align-self:flex-start;display:flex;flex-wrap:wrap;gap:3px;margin:-.4em 0 1.2em -.3em}
 #flow h1.ct .tabs i{font-style:normal;font-size:.5em;font-weight:500;line-height:1;padding:.45em .6em;background:rgba(255,255,255,.55);color:#44548c;border-radius:0 0 5px 5px}
 #flow h1.ct .tabs i.on{background:#2743a8;color:#fff;font-weight:700}
 #flow h1.ct .pt{font-size:.95em;font-weight:700;letter-spacing:.03em;color:#111}
@@ -124,6 +124,9 @@ body{
 #flow .chp .cno i{font-style:normal;font-size:.3em;letter-spacing:.14em;font-weight:700;margin-bottom:.25em}
 #flow .chp .ctt{font-size:1.35em;font-weight:700;color:var(--ink);line-height:1.3;padding-bottom:.05em}
 #flow .chp + h2{margin-top:.4em}
+#flow .chp .ctt b{color:var(--accent)}#flow .chp .ctt small{font-size:.55em;font-weight:500;margin-left:.6em;color:#555}
+#flow h2.ns{border-left:.4em solid var(--accent)}#flow h2.ns .st{padding-left:.2em}#flow h2.ns .yrs{padding-left:.2em}
+#sheetL li.ch{font-weight:700;color:var(--accent);padding:.9em 0 .2em}
 #flow h2{font-family:var(--sans);font-size:1.05em;line-height:1.4;margin:1.8em 0 .9em;padding:0;
   background:linear-gradient(-65deg,transparent 15px,var(--band) 15.5px);border-bottom:2px solid var(--line);border-radius:6px 0 0 0;
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.6em;break-after:avoid;break-inside:avoid;word-break:keep-all}
@@ -199,7 +202,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 .app.tts #reader{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* toc sheet */
-#sheet{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:none;z-index:5;overflow-y:auto;padding:calc(70px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left))}
+#sheet{position:absolute;inset:0;background:var(--bg);display:none;z-index:5;overflow-y:auto;padding:calc(70px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-left))}
 #sheet.on{display:block}
 #sheet .in{max-width:640px;margin:0 auto}
 #sheet h3{margin:0 0 10px;font-size:1em;color:var(--ink2)}
@@ -220,6 +223,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 .app.home .foot{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.bar,.foot{transition:none}}
 .app.home .rd{display:none}
+@media (max-width:520px){#flow table:has(tr>:nth-child(3)){font-size:.84em}#flow table:has(tr>:nth-child(3)) th{letter-spacing:0}#flow table:has(tr>:nth-child(3)) :is(td,th){padding-left:4px;padding-right:4px;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -335,7 +339,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     chCols = [];
     sec.querySelectorAll(".chp").forEach((h) => {
       const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
-      chCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: h.querySelector(".cno").lastChild.textContent, t: h.querySelector(".ctt").textContent});
+      chCols.push({c: Math.max(0, Math.floor((x + 2) / colStep)) + 1, no: h.querySelector(".cno").lastChild.textContent, t: h.querySelector(".ctt").firstChild.textContent.trim()});
     });
     sec.querySelectorAll("h2").forEach((h) => {
       const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
@@ -347,7 +351,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   function hinfo() { const sec = document.getElementById("c-" + cur); return sec ? {sec, pt: sec.dataset.part || "", nm: sec.dataset.title || ""} : null; }
   function chAt(col) { let r = null; for (const s of chCols) { if (s.c <= col) r = s; else break; } return r; }
   function lt(c) { const h = hinfo(); if (!h) return ""; const k = chAt(c); return "<b>" + h.pt + "-" + c + "</b>" + (k ? "Chapter " + k.no + " " + k.t : "Part " + h.pt + " " + h.nm); }
-  function rt(c) { const h = hinfo(); if (!h) return ""; const s = secAt(c); return (s ? "Section " + s.no + " " + s.t : h.nm) + "<b>" + h.pt + "-" + c + "</b>"; }
+  function rt(c) { const h = hinfo(); if (!h) return ""; const s = secAt(c); return (s ? (s.no ? "Section " + s.no + " " : "") + s.t : h.nm) + "<b>" + h.pt + "-" + c + "</b>"; }
   function heads(a, b) {
     const sec = document.getElementById("c-" + cur); if (!sec) return;
     const pt = sec.dataset.part || "";
@@ -544,7 +548,8 @@ p.law a{border-bottom:none;color:var(--mute)}
     const L = $("sheetL"); L.textContent = "";
     $("sheetH").textContent = sec.dataset.title + " 쟁점";
     const base = flow.getBoundingClientRect().left;
-    sec.querySelectorAll("h2").forEach((h) => {
+    sec.querySelectorAll(".chp, h2").forEach((h) => {
+      if (h.matches(".chp")) { const k = document.createElement("li"); k.className = "ch"; k.textContent = "Chapter " + h.querySelector(".cno").lastChild.textContent + "  " + h.querySelector(".ctt").firstChild.textContent.trim(); L.append(k); return; }
       const x = h.getBoundingClientRect().left - base + flow.scrollLeft;
       const c = Math.max(0, Math.floor((x + 2) / colStep));
       const p = Math.floor(c / ncol);
@@ -665,7 +670,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       if (el.matches("p.law")) return;
       if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
       if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
-      if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, "섹션 " + parseInt(n ? n.lastChild.textContent : "0", 10) + ". " + clean(el.querySelector(".st").textContent)); }
+      if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, (n ? "섹션 " + parseInt(n.lastChild.textContent, 10) + ". " : "") + clean(el.querySelector(".st").textContent)); }
       if (el.matches("tr")) return add(el, clean([...el.children].map((c) => c.textContent.trim()).filter(Boolean).join(", ")));
       if (el.matches("li")) { const par = el.parentElement, i = [...par.children].indexOf(el) + 1; return add(el, (par.tagName === "OL" && !par.closest("li") ? i + "호. " : "") + clean(own(el))); }
       if (el.matches(".fx>div")) return add(el, clean(el.textContent, true));
