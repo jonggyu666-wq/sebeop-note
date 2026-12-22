@@ -122,6 +122,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
   padding:calc(40px + env(safe-area-inset-top)) max(var(--mx),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--mx),env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 .rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+#reader:not(.two) #tab{font-size:9.5px;padding:8px 1.5px}
 .rh{top:calc(17px + env(safe-area-inset-top));left:max(var(--mx),env(safe-area-inset-left));right:max(var(--mx),env(safe-area-inset-right));font-style:italic}
 .rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
 #rhL{text-align:left}#rhR{text-align:right}
@@ -129,7 +130,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
 #foL{left:50%}#reader.two #foL{left:25%}
-#tab{position:absolute;right:var(--iR);top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+#tab{position:absolute;right:var(--iR);top:22%;white-space:pre;text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1.25;
   padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
 #gut{display:none;position:absolute;top:var(--iT);bottom:var(--iB);left:50%;width:160px;margin-left:-80px;pointer-events:none;opacity:var(--gk);
   background:linear-gradient(to right,rgba(0,0,0,.026),rgba(0,0,0,.065) 12.5%,rgba(0,0,0,.162) 25%,rgba(0,0,0,.403) 37.5%,rgba(0,0,0,.635) 43.75%,#000 50%,rgba(0,0,0,.635) 56.25%,rgba(0,0,0,.403) 62.5%,rgba(0,0,0,.162) 75%,rgba(0,0,0,.065) 87.5%,rgba(0,0,0,.026))}
@@ -175,7 +176,8 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
 #flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
 #flow p{margin:.4em 0;text-indent:1em}
-#flow p,#flow li{text-align:left;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow p,#flow li{text-align:justify;text-justify:inter-character;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow .nb{white-space:nowrap}#flow p.nl{padding-left:1.8em;text-indent:0}#flow .nn{float:left;width:1.8em;margin-left:-1.8em;text-indent:0;white-space:nowrap}
 #flow p.law{text-align:left;word-break:keep-all;text-indent:0}
 #flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
 #flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
@@ -191,7 +193,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;text-wrap:balance;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
 blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
@@ -199,8 +201,8 @@ blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margi
 html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
 #flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
-#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
-#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .55em 2.14em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{display:inline-block;text-indent:0;font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
 #flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
 #flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
 #flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -328,15 +330,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>보통세 (9)</td>
-<td>취득세, 등록면허세, 레저세, 담배소비세, 지방소비세, 주민세, 지방소득세, 재산세, 자동차세</td>
+<td>취득세, 등록<wbr>면허세, 레저세, 담배<wbr>소비세, 지방소비세, 주민세, 지방<wbr>소득세, 재산세, 자동차세</td>
 </tr>
 <tr>
 <td>목적세 (2)</td>
-<td>지역자원시설세, 지방교육세</td>
+<td>지역자원시설세, 지방<wbr>교육세</td>
 </tr>
 </tbody>
 </table></div>
-<h4>(2) 지방자치단체의 세목 <span class="art">제8조</span></h4>
+<h4>(2) 지방<wbr>자치<wbr>단체의 세목 <span class="art">제8조</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -347,27 +349,27 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>특별시·광역시</td>
-<td>취득세, 레저세, 담배소비세, 지방소비세, 주민세, 지방소득세, 자동차세</td>
-<td>지역자원시설세, 지방교육세</td>
+<td>특별<span class="nb">시·</span><wbr>광역시</td>
+<td>취득세, 레저세, 담배<wbr>소비세, 지방소비세, 주민세, 지방<wbr>소득세, 자동차세</td>
+<td>지역자원시설세, 지방<wbr>교육세</td>
 </tr>
 <tr>
 <td>도</td>
-<td>취득세, 등록면허세, 레저세, 지방소비세</td>
-<td>지역자원시설세, 지방교육세</td>
+<td>취득세, 등록<wbr>면허세, 레저세, 지방소비세</td>
+<td>지역자원시설세, 지방<wbr>교육세</td>
 </tr>
 <tr>
 <td>구</td>
-<td class="c">등록면허세, 재산세</td>
+<td class="c">등록<wbr>면허세, 재산세</td>
 <td class="c"></td>
 </tr>
 <tr>
-<td>시·군</td>
-<td>담배소비세, 주민세, 지방소득세, 재산세, 자동차세</td>
+<td><span class="nb">시·</span>군</td>
+<td>담배<wbr>소비세, 주민세, 지방<wbr>소득세, 재산세, 자동차세</td>
 <td class="c"></td>
 </tr>
 <tr>
-<td>특별자치시·특별자치도</td>
+<td>특별자치<span class="nb">시·</span><wbr>특별자치도</td>
 <td class="c">위 세목 전부</td>
 <td class="c">위 세목 전부</td>
 </tr>
@@ -376,12 +378,12 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>광역시의 군 지역에서는 도세를 광역시세로 한다.</p>
 <h3>2. 부과의 원칙 <span class="art">지기법 제17조~제20조</span></h3>
 <ol>
-<li>실질과세 [제17조]: 과세의 대상이 되는 소득·수익·재산·행위 또는 거래가 서류상 귀속되는 자는 명의만 있을 뿐 사실상 귀속되는 자가 따로 있을 때에는 사실상 귀속되는 자를 납세의무자로 한다.</li>
-<li>신의·성실 [제18조]: 납세자와 세무공무원은 신의에 따라 성실하게 의무를 이행하거나 직무를 수행하여야 한다.</li>
-<li>해석의 기준과 소급과세의 금지 [제20조]: 지방세관계법을 해석·적용할 때에는 과세의 형평과 해당 조항의 목적에 비추어 납세자의 재산권이 부당하게 침해되지 아니하도록 하여야 한다. 납세의무가 성립한 후의 새로운 법에 따라 소급하여 과세하지 아니한다. 지방세관계법의 해석 또는 지방세 행정의 관행이 일반적으로 납세자에게 받아들여진 후에는 그 해석 또는 관행에 따른 행위나 계산은 정당한 것으로 보며 새로운 해석 또는 관행에 따라 소급하여 과세되지 아니한다.</li>
+<li>실질<wbr>과세 [제17조]: 과세의 대상이 되는 소<span class="nb">득·</span><wbr>수<span class="nb">익·</span><wbr>재<span class="nb">산·</span><wbr>행위 또는 거래가 서류상 귀속되는 자는 명의만 있을 뿐 사실상 귀속되는 자가 따로 있을 때에는 사실상 귀속되는 자를 납세<wbr>의무자로 한다.</li>
+<li>신<span class="nb">의·</span><wbr>성실 [제18조]: 납세자와 세무<wbr>공무원은 신의에 따라 성실하게 의무를 이행하거나 직무를 수행하여야 한다.</li>
+<li>해석의 기준과 소급<wbr>과세의 금지 [제20조]: 지방세<wbr>관계법을 해<span class="nb">석·</span><wbr>적용할 때에는 과세의 형평과 해당 조항의 목적에 비추어 납세자의 재산권이 부당하게 침해되지 아니하도록 하여야 한다. 납세<wbr>의무가 성립한 후의 새로운 법에 따라 소급하여 과세하지 아니한다. 지방세<wbr>관계법의 해석 또는 지방세 행정의 관행이 일반적으로 납세자에게 받아들여진 후에는 그 해석 또는 관행에 따른 행위나 계산은 정당한 것으로 보며 새로운 해석 또는 관행에 따라 소급하여 과세되지 아니한다.</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>납세의무가 성립한 뒤의 새로운 법이나 해석으로 과세하면 납세자의 예측가능성과 신뢰가 침해된다. 그래서 새로운 법과 새로운 해석·관행에 따른 소급과세를 모두 금지한다.</p>
+<p>납세<wbr>의무가 성립한 뒤의 새로운 법이나 해석으로 과세하면 납세자의 예측<wbr>가능성과 신뢰가 침해된다. 그래서 새로운 법과 새로운 해<span class="nb">석·</span><wbr>관행에 따른 소급<wbr>과세를 모두 금지한다.</p>
 </blockquote>
 <h3>3. 납세의무의 성립 <span class="art">지기법 제34조</span></h3>
 <div class="tw"><table>
@@ -394,15 +396,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>취득세</td>
-<td class="c">과세물건을 취득하는 때</td>
+<td class="c">과세<wbr>물건을 취득하는 때</td>
 </tr>
 <tr>
-<td>등록면허세 (등록분)</td>
+<td>등록<wbr>면허세 (등록분)</td>
 <td>재산권과 그 밖의 권리를 등기하거나 등록하는 때</td>
 </tr>
 <tr>
 <td>재산세</td>
-<td class="c">과세기준일</td>
+<td class="c">과세<wbr>기준일</td>
 </tr>
 <tr>
 <td>자동차세 (소유분)</td>
@@ -410,10 +412,10 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<h3>4. 납세의무의 확정 <span class="art">지기법 제35조~제36조</span></h3>
+<h3>4. 납세<wbr>의무의 확정 <span class="art">지기법 제35조~제36조</span></h3>
 <ol>
-<li>납세의무자가 과세표준과 세액을 신고납부하는 지방세: <strong>신고하는 때</strong>. 다만 신고하지 아니하거나 신고한 내용이 지방세관계법에 맞지 아니하면 지방자치단체가 결정하거나 경정하는 때</li>
-<li>그 밖의 지방세: 과세표준과 세액을 해당 지방자치단체가 <strong>결정하는 때</strong></li>
+<li>납세<wbr>의무자가 과세<wbr>표준과 세액을 신고<wbr>납부하는 지방세: <strong>신고하는 때</strong>. 다만 신고하지 아니하거나 신고한 내용이 지방세<wbr>관계법에 맞지 아니하면 지방<wbr>자치<wbr>단체가 결정하거나 경정하는 때</li>
+<li>그 밖의 지방세: 과세<wbr>표준과 세액을 해당 지방<wbr>자치<wbr>단체가 <strong>결정하는 때</strong></li>
 </ol>
 <p>취득세는 1호에 재산세는 2호에 해당한다.</p>
 <h3>5. 부과의 제척기간 <span class="art">지기법 제38조, 영 제19조</span></h3>
@@ -427,11 +429,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>사기나 그 밖의 부정한 행위로 지방세를 포탈하거나 환급·공제·감면받은 경우</td>
+<td>사기나 그 밖의 부정한 행위로 지방세를 포탈하거나 환<span class="nb">급·</span><wbr>공<span class="nb">제·</span><wbr>감면받은 경우</td>
 <td class="c"><strong>10년</strong></td>
 </tr>
 <tr>
-<td>법정신고기한까지 신고서를 제출하지 아니한 경우</td>
+<td>법정<wbr>신고<wbr>기한까지 신고서를 제출하지 아니한 경우</td>
 <td class="c"><strong>7년</strong></td>
 </tr>
 <tr>
@@ -446,13 +448,13 @@ p.law a{border-bottom:none;color:var(--mute)}
 </table></div>
 <p>무신고에 10년을 적용하는 취득은 다음과 같다.</p>
 <ol>
-<li>상속 또는 증여(부담부증여 포함)를 원인으로 취득하는 경우</li>
-<li>명의신탁약정으로 실권리자가 사실상 취득하는 경우</li>
-<li>타인의 명의로 법인의 주식·지분을 취득하였으나 실권리자가 과점주주가 되어 해당 법인의 부동산등을 취득한 것으로 보는 경우</li>
+<li>상속 또는 증여<wbr>(부담부<wbr>증여 포함)를 원인으로 취득하는 경우</li>
+<li>명의<wbr>신탁<wbr>약정으로 실권리자가 사실상 취득하는 경우</li>
+<li>타인의 명의로 법인의 주<span class="nb">식·</span><wbr>지분을 취득하였으나 실권리자가 과점<wbr>주주가 되어 해당 법인의 부동산등을 취득한 것으로 보는 경우</li>
 </ol>
-<p>신고납부하는 지방세는 신고기한의 <strong>다음 날</strong>부터, 그 밖의 지방세는 납세의무성립일부터 기산한다. [영 제19조]</p>
+<p>신고<wbr>납부하는 지방세는 신고<wbr>기한의 <strong>다음 날</strong>부터, 그 밖의 지방세는 납세<wbr>의무<wbr>성립일부터 기산한다. [영 제19조]</p>
 <h3>6. 지방세징수권의 소멸시효 <span class="art">지기법 제39조~제40조</span></h3>
-<p>지방세징수권은 가산세를 제외한 징수금이 5천만원 이상이면 <strong>10년</strong>, 5천만원 미만이면 <strong>5년</strong>간 행사하지 아니하면 시효로 소멸한다.</p>
+<p>지방세<wbr>징수권은 가산세를 제외한 징수금이 5천만원 이상이면 <strong>10년</strong>, 5천만원 미만이면 <strong>5년</strong>간 행사하지 아니하면 시효로 소멸한다.</p>
 <h3>7. 가산세 <span class="art">지기법 제52조~제57조</span></h3>
 <h4>(1) 신고 관련 가산세 <span class="art">제53조, 제54조</span></h4>
 <div class="tw"><table>
@@ -465,26 +467,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>무신고가산세</td>
-<td>무신고 납부세액의 <strong>20%</strong></td>
+<td>무신고<wbr>가산세</td>
+<td>무신고 납부<wbr>세액의 <strong>20%</strong></td>
 <td class="c">40%</td>
 </tr>
 <tr>
-<td>과소신고· 초과환급신고 가산세</td>
-<td>과소신고 납부세액 등의 <strong>10%</strong></td>
-<td>부정과소신고 분은 40%</td>
+<td>과소<wbr>신<span class="nb">고·</span> 초과<wbr>환급<wbr>신고 가산세</td>
+<td>과소<wbr>신고 납부<wbr>세액 등의 <strong>10%</strong></td>
+<td>부정<wbr>과소<wbr>신고 분은 40%</td>
 </tr>
 </tbody>
 </table></div>
-<h4>(2) 납부지연가산세 <span class="art">제55조</span></h4>
-<p>미납세액에 법정납부기한의 다음 날부터 자진납부일 또는 납세고지일까지의 일수와 <strong>1일 10만분의 22</strong>를 곱한 금액(미납세액의 75%를 한도로 한다)을 부과한다. 납세고지서에 따른 납부기한까지 납부하지 아니하면 그 세액의 <strong>3%</strong>와 1개월이 지날 때마다 1만분의 66(60개월 한도)을 더한다.</p>
+<h4>(2) 납부<wbr>지연<wbr>가산세 <span class="art">제55조</span></h4>
+<p>미납<wbr>세액에 법정<wbr>납부<wbr>기한의 다음 날부터 자진<wbr>납부일 또는 납세<wbr>고지일까지의 일수와 <strong>1일 10만분의 22</strong>를 곱한 금액<wbr>(미납<wbr>세액의 75%를 한도로 한다)을 부과한다. 납세<wbr>고지서에 따른 납부<wbr>기한까지 납부하지 아니하면 그 세액의 <strong>3%</strong>와 1개월이 지날 때마다 1만분의 66(60개월 한도)을 더한다.</p>
 <h3>8. 지방세의 우선 징수 <span class="art">지기법 제71조~제75조</span></h3>
-<p>지방자치단체의 징수금은 다른 공과금과 그 밖의 채권에 우선하여 징수한다. 다만 <strong>법정기일 전</strong>에 전세권·질권·저당권의 설정을 등기·등록하거나 대항요건과 확정일자를 갖춘 임차권으로 담보된 채권, 체납처분비, 강제집행·경매 비용, 소액임차보증금, 우선변제되는 임금채권 등에는 우선하지 못한다. 재산세 등 <strong>그 재산에 대하여 부과된 지방세</strong>는 법정기일 전에 설정된 담보채권보다도 우선하되 주거용 건물의 임차보증금에는 예외가 있다.</p>
+<p>지방<wbr>자치<wbr>단체의 징수금은 다른 공과금과 그 밖의 채권에 우선하여 징수한다. 다만 <strong>법정<wbr>기일 전</strong>에 전세<span class="nb">권·</span><wbr>질<span class="nb">권·</span><wbr>저당권의 설정을 등<span class="nb">기·</span><wbr>등록하거나 대항<wbr>요건과 확정<wbr>일자를 갖춘 임차권으로 담보된 채권, 체납<wbr>처분비, 강제<wbr>집<span class="nb">행·</span><wbr>경매 비용, 소액<wbr>임차<wbr>보증금, 우선<wbr>변제되는 임금<wbr>채권 등에는 우선하지 못한다. 재산세 등 <strong>그 재산에 대하여 부과된 지방세</strong>는 법정<wbr>기일 전에 설정된 담보<wbr>채권보다도 우선하되 주거용 건물의 임차<wbr>보증금에는 예외가 있다.</p>
 <h3>9. 과세전적부심사 <span class="art">지기법 제88조</span></h3>
-<p>세무조사결과에 대한 서면 통지 또는 과세예고통지를 받은 자는 통지를 받은 날부터 <strong>30일</strong> 이내에 통지내용의 적법성에 관한 심사를 청구할 수 있다.</p>
+<p>세무<wbr>조사<wbr>결과에 대한 서면 통지 또는 과세<wbr>예고<wbr>통지를 받은 자는 통지를 받은 날부터 <strong>30일</strong> 이내에 통지<wbr>내용의 적법성에 관한 심사를 청구할 수 있다.</p>
 <h3>10. 이의신청과 심판청구 <span class="art">지기법 제89조~제100조</span></h3>
 <h4>(1) 청구대상 <span class="art">제89조</span></h4>
-<p>위법·부당한 처분을 받았거나 필요한 처분을 받지 못하여 권리 또는 이익을 침해당한 자는 이의신청 또는 심판청구를 할 수 있다. 통고처분, 감사원 심사청구를 한 처분, 과태료의 부과 등은 대상이 아니다.</p>
+<p>위<span class="nb">법·</span><wbr>부당한 처분을 받았거나 필요한 처분을 받지 못하여 권리 또는 이익을 침해당한 자는 이의<wbr>신청 또는 심판<wbr>청구를 할 수 있다. 통고<wbr>처분, 감사원 심사<wbr>청구를 한 처분, 과태료의 부과 등은 대상이 아니다.</p>
 <h4>(2) 절차</h4>
 <div class="tw"><table>
 <thead>
@@ -505,8 +507,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tr>
 <td>기간</td>
 <td>처분이 있은 것을 안 날(통지를 받은 날)부터 <strong>90일</strong></td>
-<td>이의신청 결정통지를 받은 날부터 90일. 이의신청 없이 바로 하면 처분을 안 날부터 90일</td>
-<td>심판청구 결정통지를 받은 날부터 90일 (불변기간)</td>
+<td>이의<wbr>신청 결정<wbr>통지를 받은 날부터 90일. 이의<wbr>신청 없이 바로 하면 처분을 안 날부터 90일</td>
+<td>심판<wbr>청구 결정<wbr>통지를 받은 날부터 90일 (불변<wbr>기간)</td>
 </tr>
 </tbody>
 </table></div>
@@ -515,7 +517,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">통칙</span><span class="star">★</span><span class="yrs">(2차 18·21·23 기출)</span></h2>
 <h3>1. 취득의 정의 <span class="art">법 제6조</span></h3>
-<p>취득이란 매매, 교환, 상속, 증여, 기부, 법인에 대한 현물출자, 건축, 개수, 공유수면의 매립, 간척에 의한 토지의 조성 등과 그 밖에 이와 유사한 취득으로서 원시취득, 승계취득 또는 유상·무상의 <strong>모든 취득</strong>을 말한다. 수용재결로 취득한 경우 등 과세대상이 이미 존재하는 상태에서 취득하는 경우는 원시취득에서 제외한다.</p>
+<p>취득이란 매매, 교환, 상속, 증여, 기부, 법인에 대한 현물<wbr>출자, 건축, 개수, 공유<wbr>수면의 매립, 간척에 의한 토지의 조성 등과 그 밖에 이와 유사한 취득으로서 원시<wbr>취득, 승계<wbr>취득 또는 유<span class="nb">상·</span><wbr>무상의 <strong>모든 취득</strong>을 말한다. 수용재결로 취득한 경우 등 과세<wbr>대상이 이미 존재하는 상태에서 취득하는 경우는 원시<wbr>취득에서 제외한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -525,26 +527,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>원시취득</td>
-<td>건축물의 신축·증축, 공유수면 매립, 간척</td>
+<td>원시<wbr>취득</td>
+<td>건축물의 신<span class="nb">축·</span><wbr>증축, 공유<wbr>수면 매립, 간척</td>
 </tr>
 <tr>
-<td>승계취득</td>
-<td>매매·교환 등 유상승계, 상속·증여 등 무상승계</td>
+<td>승계<wbr>취득</td>
+<td>매<span class="nb">매·</span><wbr>교환 등 유상<wbr>승계, 상<span class="nb">속·</span><wbr>증여 등 무상<wbr>승계</td>
 </tr>
 <tr>
-<td>간주취득</td>
-<td>개수, 지목변경, 차량 등의 종류변경, 과점주주가 되는 것</td>
+<td>간주<wbr>취득</td>
+<td>개수, 지목<wbr>변경, 차량 등의 종류<wbr>변경, 과점<wbr>주주가 되는 것</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>연부</strong>란 매매계약서상 연부계약 형식을 갖추고 일시에 완납할 수 없는 대금을 <strong>2년 이상</strong>에 걸쳐 일정액씩 분할하여 지급하는 것을 말한다. <strong>중과기준세율</strong>은 1천분의 20이다.</p>
+<p><strong>연부</strong>란 매매<wbr>계약서상 연부<wbr>계약 형식을 갖추고 일시에 완납할 수 없는 대금을 <strong>2년 이상</strong>에 걸쳐 일정액씩 분할하여 지급하는 것을 말한다. <strong>중과<wbr>기준<wbr>세율</strong>은 1천분의 20이다.</p>
 <h3>2. 과세대상 <span class="art">법 제7조 제1항</span></h3>
-<p>취득세는 부동산, 차량, 기계장비, 항공기, 선박, 입목, 광업권, 어업권, 양식업권, 골프회원권, 승마회원권, 콘도미니엄 회원권, 종합체육시설 이용회원권, 요트회원권을 취득한 자에게 부과한다. 법에 열거된 물건만 과세한다.</p>
+<p>취득세는 부동산, 차량, 기계<wbr>장비, 항공기, 선박, 입목, 광업권, 어업권, 양식업권, 골프<wbr>회원권, 승마<wbr>회원권, 콘도미니엄 회원권, 종합<wbr>체육<wbr>시설 이용<wbr>회원권, 요트<wbr>회원권을 취득한 자에게 부과한다. 법에 열거된 물건만 과세한다.</p>
 <h3>3. 사실상의 취득 <span class="art">법 제7조 제2항</span></h3>
-<p>민법 등 관계 법령에 따른 등기·등록 등을 하지 아니한 경우라도 <strong>사실상 취득</strong>하면 취득한 것으로 보고 소유자 또는 양수인을 취득자로 한다. 다만 차량, 기계장비, 항공기 및 주문을 받아 건조하는 선박은 <strong>승계취득인 경우에만</strong> 해당한다. <strong>명의신탁약정</strong>으로 실권리자가 사실상 취득하고 신고서를 제출하지 아니하면 부과제척기간은 10년이다. [지기법 제38조 제1항]</p>
+<p>민법 등 관계 법령에 따른 등<span class="nb">기·</span><wbr>등록 등을 하지 아니한 경우라도 <strong>사실상 취득</strong>하면 취득한 것으로 보고 소유자 또는 양수인을 취득자로 한다. 다만 차량, 기계<wbr>장비, 항공기 및 주문을 받아 건조하는 선박은 <strong>승계<wbr>취득인 경우에만</strong> 해당한다. <strong>명의<wbr>신탁<wbr>약정</strong>으로 실권리자가 사실상 취득하고 신고서를 제출하지 아니하면 부과<wbr>제척<wbr>기간은 10년이다. [지기법 제38조 제1항]</p>
 <blockquote class="case"><div class="lb"><i></i>관련판례</div>
-<p>매매대금을 모두 지급한 매수인에게는 <strong>사실상의 잔금지급일</strong>에 취득세 납세의무가 성립한다. 그 후 등기를 하더라도 새로운 취득세 납세의무는 성립하지 아니한다. <strong>3자간 등기명의신탁</strong>에서 명의신탁자가 매매대금을 모두 지급하고 수탁자 명의로 등기하였다가 자기 명의로 등기한 경우에도 같다(<a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=194226">대법원 2018.3.22. 2014두43110 전원합의체</a>).</p>
+<p>매매<wbr>대금을 모두 지급한 매수인에게는 <strong>사실상의 잔금<wbr>지급일</strong>에 취득세 납세<wbr>의무가 성립한다. 그 후 등기를 하더라도 새로운 취득세 납세<wbr>의무는 성립하지 아니한다. <strong>3자간 등기<wbr>명의<wbr>신탁</strong>에서 명의<wbr>신탁자가 매매<wbr>대금을 모두 지급하고 수탁자 명의로 등기하였다가 자기 명의로 등기한 경우에도 같다(<a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=194226">대법원 2018.3.22. 2014두43110 전원<wbr>합의체</a>).</p>
 <p><strong>제도의 취지</strong>
 취득세는 재산이 옮겨가는 사실 자체에 담세력을 인정하는 유통세이다. 등기를 미루어 과세를 피하지 못하도록 형식이 아니라 실질을 기준으로 한다.</p>
 </blockquote>
@@ -559,65 +561,65 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>선박·차량·기계장비의 종류를 변경하거나 토지의 지목을 사실상 변경하여 가액이 증가한 경우 [제4항]</td>
-<td>그 소유자. 환지방식 도시개발사업은 환지는 조합원, 체비지·보류지는 사업시행자</td>
+<td>선<span class="nb">박·</span><wbr>차<span class="nb">량·</span><wbr>기계<wbr>장비의 종류를 변경하거나 토지의 지목을 사실상 변경하여 가액이 증가한 경우 [제4항]</td>
+<td>그 소유자. 환지<wbr>방식 도시<wbr>개발<wbr>사업은 환지는 조합원, 체비<span class="nb">지·</span><wbr>보류지는 사업<wbr>시행자</td>
 </tr>
 <tr>
-<td>법인의 주식·지분을 취득하여 과점주주가 된 경우 [제5항]</td>
-<td class="c"><strong>과점주주</strong></td>
+<td>법인의 주<span class="nb">식·</span><wbr>지분을 취득하여 과점<wbr>주주가 된 경우 [제5항]</td>
+<td class="c"><strong>과점<wbr>주주</strong></td>
 </tr>
 <tr>
-<td>상속(유증·신탁재산의 상속 등 포함) [제7항]</td>
-<td>상속인 각자. 연대납세의무를 진다.</td>
+<td>상속<wbr>(유<span class="nb">증·</span><wbr>신탁<wbr>재산의 상속 등 포함) [제7항]</td>
+<td>상속인 각자. 연대<wbr>납세<wbr>의무를 진다.</td>
 </tr>
 <tr>
-<td>주택조합등이 조합원용으로 취득하는 조합주택용 부동산 [제8항]</td>
+<td>주택조합등이 조합원용으로 취득하는 조합<wbr>주택용 부동산 [제8항]</td>
 <td><strong>조합원</strong>. 조합원에게 귀속되지 아니하는 비조합원용 부동산은 주택조합등</td>
 </tr>
 <tr>
-<td>신탁재산의 위탁자 지위가 이전된 경우 [제15항]</td>
+<td>신탁<wbr>재산의 위탁자 지위가 이전된 경우 [제15항]</td>
 <td><strong>새로운 위탁자</strong>. 위탁자 지위의 이전에도 실질적인 소유권 변동이 없는 경우는 제외</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>주택조합등이 조합원용으로 취득하는 부동산은 실질적으로 조합원이 취득하는 것이므로 조합원을 납세의무자로 하여 조합과 조합원에게 거듭 과세되지 아니하게 한다. 조합원에게 귀속되지 아니하는 비조합원용 부동산은 조합의 취득으로 과세한다.</p>
+<p>주택조합등이 조합원용으로 취득하는 부동산은 실질적으로 조합원이 취득하는 것이므로 조합원을 납세<wbr>의무자로 하여 조합과 조합원에게 거듭 과세되지 아니하게 한다. 조합원에게 귀속되지 아니하는 비조합원용 부동산은 조합의 취득으로 과세한다.</p>
 </blockquote>
-<h4>(2) 배우자·직계존비속 간의 취득 <span class="art">제11항</span></h4>
-<p>배우자 또는 직계존비속의 부동산등을 취득하는 경우에는 <strong>증여로 취득한 것으로 본다</strong>. 다만 공매(경매 포함)로 취득한 경우, 파산선고로 처분되는 부동산등을 취득한 경우, 등기·등록이 필요한 부동산등을 서로 교환한 경우, 취득자의 소득이나 재산으로 <strong>그 대가를 지급한 사실이 증명</strong>되는 경우에는 유상으로 취득한 것으로 본다. 대가 지급이 증명되더라도 시가인정액과 그 대가의 차액이 <strong>3억원 이상</strong>이거나 시가인정액의 <strong>30% 이상</strong>이면 유상취득으로 보지 아니한다. [영 제11조의3]</p>
+<h4>(2) 배우<span class="nb">자·</span>직계존비속 간의 취득 <span class="art">제11항</span></h4>
+<p>배우자 또는 직계<wbr>존비속의 부동산등을 취득하는 경우에는 <strong>증여로 취득한 것으로 본다</strong>. 다만 공매<wbr>(경매 포함)로 취득한 경우, 파산<wbr>선고로 처분되는 부동산등을 취득한 경우, 등<span class="nb">기·</span><wbr>등록이 필요한 부동산등을 서로 교환한 경우, 취득자의 소득이나 재산으로 <strong>그 대가를 지급한 사실이 증명</strong>되는 경우에는 유상으로 취득한 것으로 본다. 대가 지급이 증명되더라도 시가<wbr>인정액과 그 대가의 차액이 <strong>3억원 이상</strong>이거나 시가<wbr>인정액의 <strong>30% 이상</strong>이면 유상<wbr>취득으로 보지 아니한다. [영 제11조의3]</p>
 <h4>(3) 부담부증여 <span class="art">제12항</span></h4>
-<p>증여자의 채무를 인수하는 부담부증여의 경우 그 <strong>채무액</strong>에 상당하는 부분은 유상으로 취득한 것으로 본다. 나머지는 무상취득이다. 배우자 또는 직계존비속으로부터의 부담부증여에는 제11항을 적용한다.</p>
+<p>증여자의 채무를 인수하는 부담부<wbr>증여의 경우 그 <strong>채무액</strong>에 상당하는 부분은 유상으로 취득한 것으로 본다. 나머지는 무상<wbr>취득이다. 배우자 또는 직계<wbr>존비속으로부터의 부담부<wbr>증여에는 제11항을 적용한다.</p>
 <h4>(4) 상속재산의 재분할 <span class="art">제13항</span></h4>
-<p>상속재산에 대하여 등기·등록 등으로 각 상속인의 상속분이 확정된 후 공동상속인이 협의하여 재분할한 결과 특정 상속인이 당초 상속분을 초과하여 취득하게 되는 재산가액은 상속분이 감소한 상속인으로부터 <strong>증여받아 취득한 것으로 본다</strong>. 다만 취득세 신고납부기한 내에 재분할에 의한 취득과 등기등을 모두 마친 경우 등은 제외한다.</p>
-<h4>(5) 도시개발사업·정비사업 <span class="art">제16항</span></h4>
-<p>사업의 시행으로 해당 사업의 대상이 되는 부동산의 소유자(상속인 포함)가 환지계획 또는 관리처분계획에 따라 공급받는 경우에는 <strong>건축물은 원시취득, 토지는 승계취득</strong>한 것으로 본다. 이 경우 토지는 당초 소유한 토지 면적을 초과하는 경우로서 그 <strong>초과한 면적</strong>에 해당하는 부분에 한정하여 취득한 것으로 본다.</p>
+<p>상속<wbr>재산에 대하여 등<span class="nb">기·</span><wbr>등록 등으로 각 상속인의 상속분이 확정된 후 공동<wbr>상속인이 협의하여 재분할한 결과 특정 상속인이 당초 상속분을 초과하여 취득하게 되는 재산<wbr>가액은 상속분이 감소한 상속인으로부터 <strong>증여받아 취득한 것으로 본다</strong>. 다만 취득세 신고<wbr>납부<wbr>기한 내에 재분할에 의한 취득과 등기등을 모두 마친 경우 등은 제외한다.</p>
+<h4>(5) 도시개발사<span class="nb">업·</span>정비사업 <span class="art">제16항</span></h4>
+<p>사업의 시행으로 해당 사업의 대상이 되는 부동산의 소유자<wbr>(상속인 포함)가 환지<wbr>계획 또는 관리<wbr>처분<wbr>계획에 따라 공급받는 경우에는 <strong>건축물은 원시<wbr>취득, 토지는 승계<wbr>취득</strong>한 것으로 본다. 이 경우 토지는 당초 소유한 토지 면적을 초과하는 경우로서 그 <strong>초과한 면적</strong>에 해당하는 부분에 한정하여 취득한 것으로 본다.</p>
 <h3>5. 부동산등의 시가표준액 <span class="art">법 제4조</span></h3>
-<p>시가표준액은 토지·주택은 부동산 가격공시법에 따라 공시된 가액으로 하고, 그 밖의 건축물 등은 지방자치단체의 장이 결정한 가액으로 한다.</p>
-<p>부동산·차량 등은 공부상의 등재현황에도 불구하고 취득 당시의 <strong>사실상 현황</strong>에 따라 부과한다. 사실상 현황이 분명하지 아니하면 공부상의 등재현황에 따른다. [영 제13조]</p>
+<p>시가<wbr>표준액은 토<span class="nb">지·</span><wbr>주택은 부동산 가격<wbr>공시법에 따라 공시된 가액으로 하고, 그 밖의 건축물 등은 지방<wbr>자치<wbr>단체의 장이 결정한 가액으로 한다.</p>
+<p>부동<span class="nb">산·</span><wbr>차량 등은 공부상의 등재<wbr>현황에도 불구하고 취득 당시의 <strong>사실상 현황</strong>에 따라 부과한다. 사실상 현황이 분명하지 아니하면 공부상의 등재<wbr>현황에 따른다. [영 제13조]</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제7조">지방세법 제7조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">과세표준</span></h2>
 <h3>1. 과세표준의 기준 <span class="art">법 제10조</span></h3>
-<p>취득세의 과세표준은 <strong>취득 당시의 가액</strong>으로 한다. 연부로 취득하는 경우에는 연부금액(매회 사실상 지급되는 금액을 말하며 계약보증금을 포함)으로 한다.</p>
+<p>취득세의 과세<wbr>표준은 <strong>취득 당시의 가액</strong>으로 한다. 연부로 취득하는 경우에는 연부<wbr>금액<wbr>(매회 사실상 지급되는 금액을 말하며 계약<wbr>보증금을 포함)으로 한다.</p>
 <h3>2. 무상취득 <span class="art">법 제10조의2</span></h3>
-<p>무상취득의 취득당시가액은 <strong>시가인정액</strong>으로 한다. 시가인정액이란 취득일 <strong>전 6개월부터 취득일 후 3개월 이내</strong>의 기간에 취득 대상이 된 부동산등에 대하여 매매, 감정, 경매 또는 공매한 사실이 있는 경우의 가액을 말한다. 다만 다음의 경우는 예외로 한다.</p>
+<p>무상<wbr>취득의 취득<wbr>당시<wbr>가액은 <strong>시가<wbr>인정액</strong>으로 한다. 시가<wbr>인정액이란 취득일 <strong>전 6개월부터 취득일 후 3개월 이내</strong>의 기간에 취득 대상이 된 부동산등에 대하여 매매, 감정, 경매 또는 공매한 사실이 있는 경우의 가액을 말한다. 다만 다음의 경우는 예외로 한다.</p>
 <ol>
-<li>상속에 따른 무상취득의 경우: 시가표준액</li>
-<li>시가표준액이 <strong>1억원 이하</strong>인 부동산등을 무상취득(상속 제외)하는 경우: 시가인정액과 시가표준액 중에서 납세자가 정하는 가액</li>
-<li>그 밖의 경우로서 시가인정액을 산정하기 어려운 경우: 시가표준액</li>
+<li>상속에 따른 무상<wbr>취득의 경우: 시가<wbr>표준액</li>
+<li>시가<wbr>표준액이 <strong>1억원 이하</strong>인 부동산등을 무상<wbr>취득<wbr>(상속 제외)하는 경우: 시가<wbr>인정액과 시가<wbr>표준액 중에서 납세자가 정하는 가액</li>
+<li>그 밖의 경우로서 시가<wbr>인정액을 산정하기 어려운 경우: 시가<wbr>표준액</li>
 </ol>
-<p>부담부증여는 <strong>채무부담액</strong>에 유상승계취득의 과세표준을, 시가인정액에서 채무부담액을 뺀 잔액에 무상취득의 과세표준을 적용한다.</p>
+<p>부담부<wbr>증여는 <strong>채무<wbr>부담액</strong>에 유상<wbr>승계<wbr>취득의 과세<wbr>표준을, 시가<wbr>인정액에서 채무<wbr>부담액을 뺀 잔액에 무상<wbr>취득의 과세<wbr>표준을 적용한다.</p>
 <h3>3. 유상승계취득 <span class="art">법 제10조의3, 영 제18조</span></h3>
-<p>유상승계취득의 취득당시가액은 취득시기 이전에 해당 물건을 취득하기 위하여 납세의무자 등이 거래 상대방이나 제3자에게 <strong>지급하였거나 지급하여야 할 일체의 비용</strong>(사실상취득가격)으로 한다. 부가가치세는 포함하지 아니한다. 법인이 아닌 자는 다음 비용을 제외한다.</p>
+<p>유상<wbr>승계<wbr>취득의 취득<wbr>당시<wbr>가액은 취득<wbr>시기 이전에 해당 물건을 취득하기 위하여 납세<wbr>의무자 등이 거래 상대방이나 제3자에게 <strong>지급하였거나 지급하여야 할 일체의 비용</strong>(사실상<wbr>취득<wbr>가격)으로 한다. 부가<wbr>가치세는 포함하지 아니한다. 법인이 아닌 자는 다음 비용을 제외한다.</p>
 <ol>
-<li>건설자금에 충당한 차입금의 이자</li>
+<li>건설<wbr>자금에 충당한 차입금의 이자</li>
 <li>할부 또는 연부 계약에 따른 이자 상당액과 연체료</li>
-<li>공인중개사에게 지급한 중개보수</li>
+<li>공인<wbr>중개사에게 지급한 중개<wbr>보수</li>
 </ol>
-<p>지방자치단체의 장은 특수관계인으로부터 시가인정액보다 낮은 가격으로 부동산을 취득한 경우로서 그 차액이 <strong>3억원 이상</strong>이거나 시가인정액의 <strong>5% 이상</strong>이면 <strong>시가인정액</strong>을 취득당시가액으로 결정할 수 있다. [제2항, 영 제18조의2]</p>
+<p>지방<wbr>자치<wbr>단체의 장은 특수<wbr>관계인으로부터 시가<wbr>인정액보다 낮은 가격으로 부동산을 취득한 경우로서 그 차액이 <strong>3억원 이상</strong>이거나 시가<wbr>인정액의 <strong>5% 이상</strong>이면 <strong>시가<wbr>인정액</strong>을 취득<wbr>당시<wbr>가액으로 결정할 수 있다. [제2항, 영 제18조의2]</p>
 <h3>4. 원시취득 <span class="art">법 제10조의4</span></h3>
-<p>부동산등을 원시취득하는 경우 취득당시가액은 사실상취득가격으로 한다. 다만 <strong>법인이 아닌 자</strong>가 건축물을 건축하여 취득하는 경우로서 사실상취득가격을 확인할 수 없으면 시가표준액으로 한다.</p>
+<p>부동산등을 원시<wbr>취득하는 경우 취득<wbr>당시<wbr>가액은 사실상<wbr>취득<wbr>가격으로 한다. 다만 <strong>법인이 아닌 자</strong>가 건축물을 건축하여 취득하는 경우로서 사실상<wbr>취득<wbr>가격을 확인할 수 없으면 시가<wbr>표준액으로 한다.</p>
 <h3>5. 일괄취득의 안분 <span class="art">영 제19조</span></h3>
-<p>부동산등을 한꺼번에 취득하여 각 과세물건의 취득 당시의 가액이 구분되지 아니하는 경우에는 한꺼번에 취득한 가격을 각 과세물건별 <strong>시가표준액 비율</strong>로 나눈다.</p>
+<p>부동산등을 한꺼번에 취득하여 각 과세<wbr>물건의 취득 당시의 가액이 구분되지 아니하는 경우에는 한꺼번에 취득한 가격을 각 과세<wbr>물건별 <strong>시가<wbr>표준액 비율</strong>로 나눈다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제10조의2">지방세법 제10조의2</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">세율</span><span class="yrs">(2차 24 기출)</span></h2>
 <h3>1. 부동산 취득의 세율 <span class="art">법 제11조</span></h3>
@@ -642,22 +644,22 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c">1천분의 28</td>
 </tr>
 <tr>
-<td>상속 외의 무상취득</td>
+<td>상속 외의 무상<wbr>취득</td>
 <td class="c">일반</td>
 <td class="c">1천분의 35</td>
 </tr>
 <tr>
-<td>상속 외의 무상취득</td>
-<td class="c">비영리사업자</td>
+<td>상속 외의 무상<wbr>취득</td>
+<td class="c">비영리<wbr>사업자</td>
 <td class="c">1천분의 28</td>
 </tr>
 <tr>
-<td>원시취득</td>
+<td>원시<wbr>취득</td>
 <td class="c"></td>
 <td class="c">1천분의 28</td>
 </tr>
 <tr>
-<td>공유물의 분할, 공유권 해소를 위한 지분이전 (본인 지분을 초과하는 부분은 제외)</td>
+<td>공유물의 분할, 공유권 해소를 위한 지분<wbr>이전 (본인 지분을 초과하는 부분은 제외)</td>
 <td class="c"></td>
 <td class="c">1천분의 23</td>
 </tr>
@@ -672,13 +674,13 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c">1천분의 40</td>
 </tr>
 <tr>
-<td>유상거래로 취득하는 주택</td>
+<td>유상<wbr>거래로 취득하는 주택</td>
 <td class="c">아래 (2)</td>
 <td class="c">1천분의 10~30</td>
 </tr>
 </tbody>
 </table></div>
-<h4>(2) 유상거래 주택 <span class="art">제1항 제8호</span></h4>
+<h4>(2) 유상<wbr>거래 주택 <span class="art">제1항 제8호</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -701,18 +703,18 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<div class="fx"><div>세율 = (해당 주택의 취득당시가액 × 2 ÷ 3억원 − 3) × 1 ÷ 100 (소수점 이하 다섯째 자리에서 반올림)</div></div>
-<p>지분으로 취득한 주택은 <strong>전체 주택</strong>의 취득당시가액을 기준으로 세율을 정한다.</p>
+<div class="fx"><div>세율 = (해당 주택의 취득<wbr>당시<wbr>가액 × 2 ÷ 3억원 − 3) × 1 ÷ 100 (소수점 이하 다섯째 자리에서 반올림)</div></div>
+<p>지분으로 취득한 주택은 <strong>전체 주택</strong>의 취득<wbr>당시<wbr>가액을 기준으로 세율을 정한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>6억원이나 9억원을 조금 넘었다고 세율이 한꺼번에 오르면 그 바로 앞 가격에 거래가 몰린다. 중간 구간의 세율을 가액에 비례하여 올려 문턱을 없앤다.</p>
 </blockquote>
 <h4>(3) 적용상의 유의점 <span class="art">제2항~제5항</span></h4>
 <ol>
-<li>건축(신축과 재축 제외) 또는 개수로 건축물 <strong>면적이 증가</strong>하면 그 증가된 부분에 대하여 원시취득으로 보아 1천분의 28을 적용한다.</li>
+<li>건축<wbr>(신축과 재축 제외) 또는 개수로 건축물 <strong>면적이 증가</strong>하면 그 증가된 부분에 대하여 원시<wbr>취득으로 보아 1천분의 28을 적용한다.</li>
 <li>법인이 합병 또는 분할에 따라 부동산을 취득하는 경우에는 그 밖의 원인으로 인한 취득의 세율을 적용한다.</li>
 </ol>
 <h3>2. 부동산 외 취득의 세율 <span class="art">법 제12조</span></h3>
-<p>비영업용 승용자동차(경자동차 제외)는 1천분의 70, 등록 대상 기계장비는 1천분의 30, 입목·광업권·회원권 등은 1천분의 20으로 한다.</p>
-<p>지방자치단체의 장은 조례로 정하는 바에 따라 취득세의 세율을 표준세율의 <strong>50% 범위</strong>에서 가감할 수 있다. [법 제14조]</p>
+<p>비영업용 승용<wbr>자동차<wbr>(경자동차 제외)는 1천분의 70, 등록 대상 기계<wbr>장비는 1천분의 30, 입<span class="nb">목·</span><wbr>광업<span class="nb">권·</span><wbr>회원권 등은 1천분의 20으로 한다.</p>
+<p>지방<wbr>자치<wbr>단체의 장은 조례로 정하는 바에 따라 취득세의 세율을 표준<wbr>세율의 <strong>50% 범위</strong>에서 가감할 수 있다. [법 제14조]</p>
 <h3>3. 과밀억제권역 안 취득 등 중과 <span class="art">법 제13조</span></h3>
 <h4>(1) 중과의 구조</h4>
 <div class="tw"><table>
@@ -726,36 +728,36 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>제1항</td>
-<td>과밀억제권역의 <strong>본점 사업용</strong> 신축·증축 건축물과 부속토지, 공장 신설·증설용 물건</td>
-<td>표준세율 + 중과기준세율 × 200%</td>
+<td>과밀<wbr>억제<wbr>권역의 <strong>본점 사업용</strong> 신<span class="nb">축·</span><wbr>증축 건축물과 부속<wbr>토지, 공장 신<span class="nb">설·</span><wbr>증설용 물건</td>
+<td>표준<wbr>세율 + 중과<wbr>기준<wbr>세율 × 200%</td>
 </tr>
 <tr>
 <td>제2항</td>
-<td><strong>대도시 법인</strong> 설립·지점 설치·전입에 따른 부동산, 대도시 공장 신설·증설에 따른 부동산</td>
-<td>표준세율 × 300% − 중과기준세율 × 200%</td>
+<td><strong>대도시 법인</strong> 설<span class="nb">립·</span><wbr>지점 설<span class="nb">치·</span><wbr>전입에 따른 부동산, 대도시 공장 신<span class="nb">설·</span><wbr>증설에 따른 부동산</td>
+<td>표준<wbr>세율 × 300% − 중과<wbr>기준<wbr>세율 × 200%</td>
 </tr>
 <tr>
 <td>제5항</td>
-<td><strong>골프장, 고급주택, 고급오락장, 고급선박</strong></td>
-<td>표준세율 + 중과기준세율 × 400%</td>
+<td><strong>골프장, 고급<wbr>주택, 고급<wbr>오락장, 고급<wbr>선박</strong></td>
+<td>표준<wbr>세율 + 중과<wbr>기준<wbr>세율 × 400%</td>
 </tr>
 </tbody>
 </table></div>
 <p>예를 들어 농지 외의 토지를 매매로 취득하면 제1항은 4% + 4% = 8%, 제2항은 12% − 4% = 8%, 제5항은 4% + 8% = 12%가 된다.</p>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>제1항과 제2항은 인구와 산업이 수도권에 몰리는 것을 억제하려는 정책세제이다. 제5항은 사치성 재산의 취득을 억제하려는 것이다. 그래서 제5항은 지역을 가리지 않는다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>제1항과 제2항은 인구와 산업이 수도권에 몰리는 것을 억제하려는 정책<wbr>세제이다. 제5항은 사치성 재산의 취득을 억제하려는 것이다. 그래서 제5항은 지역을 가리지 않는다.</p>
 </blockquote>
-<h4>(2) 본점·주사무소 사업용 부동산 <span class="art">제1항, 영 제25조</span></h4>
+<h4>(2) 본<span class="nb">점·</span>주사무소 사업용 부동산 <span class="art">제1항, 영 제25조</span></h4>
 <ol>
-<li><strong>신축하거나 증축</strong>하는 건축물과 그 부속토지에 한정한다. 이미 있는 건축물을 승계취득하여 본점으로 쓰는 경우는 제1항의 대상이 아니다.</li>
+<li><strong>신축하거나 증축</strong>하는 건축물과 그 부속<wbr>토지에 한정한다. 이미 있는 건축물을 승계<wbr>취득하여 본점으로 쓰는 경우는 제1항의 대상이 아니다.</li>
 </ol>
 <h4>(3) 대도시 법인의 부동산 취득 <span class="art">제2항, 영 제27조</span></h4>
-<p><strong>대도시</strong>란 과밀억제권역에서 산업단지를 제외한 지역을 말한다.</p>
+<p><strong>대도시</strong>란 과밀<wbr>억제<wbr>권역에서 산업<wbr>단지를 제외한 지역을 말한다.</p>
 <ol>
-<li>대도시에서 법인을 설립하거나 지점 또는 분사무소를 설치하는 경우의 부동산 취득. 휴면법인을 인수하는 경우를 설립에 포함한다.</li>
-<li>본점·주사무소·지점·분사무소를 대도시 밖에서 대도시로 전입함에 따른 부동산 취득 등</li>
+<li>대도시에서 법인을 설립하거나 지점 또는 분사무소를 설치하는 경우의 부동산 취득. 휴면<wbr>법인을 인수하는 경우를 설립에 포함한다.</li>
+<li>본<span class="nb">점·</span><wbr>주사무<span class="nb">소·</span><wbr>지<span class="nb">점·</span><wbr>분사무소를 대도시 밖에서 대도시로 전입함에 따른 부동산 취득 등</li>
 </ol>
-<p>중과 범위는 설립·설치·전입 <strong>이전</strong>에는 본점·지점 등의 용도로 직접 사용하기 위한 부동산 취득이고, 설립·설치·전입 <strong>이후 5년 이내</strong>에는 업무용·비업무용을 가리지 않는 <strong>모든 부동산</strong> 취득이다.</p>
-<p>은행업, 의료업, 주택건설사업 등 대도시에 설치가 불가피하다고 인정되는 업종에 직접 사용할 목적으로 취득하는 경우에는 제11조에 따른 세율을 적용한다. 다만 정당한 사유 없이 취득일부터 <strong>1년</strong>이 경과할 때까지 직접 사용하지 아니하는 등의 경우에는 중과한다.</p>
+<p>중과 범위는 설<span class="nb">립·</span><wbr>설<span class="nb">치·</span><wbr>전입 <strong>이전</strong>에는 본<span class="nb">점·</span><wbr>지점 등의 용도로 직접 사용하기 위한 부동산 취득이고, 설<span class="nb">립·</span><wbr>설<span class="nb">치·</span><wbr>전입 <strong>이후 5년 이내</strong>에는 업무<span class="nb">용·</span><wbr>비업무용을 가리지 않는 <strong>모든 부동산</strong> 취득이다.</p>
+<p>은행업, 의료업, 주택<wbr>건설<wbr>사업 등 대도시에 설치가 불가피하다고 인정되는 업종에 직접 사용할 목적으로 취득하는 경우에는 제11조에 따른 세율을 적용한다. 다만 정당한 사유 없이 취득일부터 <strong>1년</strong>이 경과할 때까지 직접 사용하지 아니하는 등의 경우에는 중과한다.</p>
 <h4>(4) 사치성 재산 <span class="art">제5항, 영 제28조</span></h4>
 <div class="tw"><table>
 <thead>
@@ -767,26 +769,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>골프장</td>
-<td>회원제 골프장용 부동산 중 구분등록의 대상이 되는 토지와 건축물 및 그 토지 위의 입목</td>
+<td>회원제 골프장용 부동산 중 구분<wbr>등록의 대상이 되는 토지와 건축물 및 그 토지 위의 입목</td>
 </tr>
 <tr>
-<td>고급주택</td>
-<td>아래의 기준을 초과하는 주거용 건축물과 그 부속토지</td>
+<td>고급<wbr>주택</td>
+<td>아래의 기준을 초과하는 주거용 건축물과 그 부속<wbr>토지</td>
 </tr>
 <tr>
-<td>고급오락장</td>
-<td>카지노장(외국인전용 제외), 자동도박기 설치장소, 욕실 등을 부설한 미용실, 유흥주점영업장(영업장 면적 100㎡ 초과)</td>
+<td>고급<wbr>오락장</td>
+<td>카지노장<wbr>(외국인<wbr>전용 제외), 자동<wbr>도박기 설치<wbr>장소, 욕실 등을 부설한 미용실, 유흥<wbr>주점<wbr>영업장<wbr>(영업장 면적 100㎡ 초과)</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>고급주택</strong>은 취득 당시의 시가표준액이 <strong>9억원을 초과</strong>하면서 다음의 어느 하나에 해당하는 것을 말한다. 3호에는 가액 요건이 없다.</p>
+<p><strong>고급<wbr>주택</strong>은 취득 당시의 시가<wbr>표준액이 <strong>9억원을 초과</strong>하면서 다음의 어느 하나에 해당하는 것을 말한다. 3호에는 가액 요건이 없다.</p>
 <ol>
-<li>1구의 건축물의 연면적(주차장면적 제외)이 331㎡를 초과하는 주거용 건축물과 그 부속토지</li>
-<li>1구의 건축물의 대지면적이 662㎡를 초과하는 주거용 건축물과 그 부속토지 등</li>
-<li>에스컬레이터 또는 67㎡ 이상의 수영장 중 1개 이상의 시설이 설치된 주거용 건축물(공동주택 제외)과 그 부속토지</li>
-<li>1구의 공동주택의 연면적(공용면적 제외)이 245㎡(복층형은 274㎡로 하되 한 층의 면적이 245㎡를 초과하는 것은 제외)를 초과하는 공동주택과 그 부속토지</li>
+<li>1구의 건축물의 연면적<wbr>(주차장<wbr>면적 제외)이 331㎡를 초과하는 주거용 건축물과 그 부속<wbr>토지</li>
+<li>1구의 건축물의 대지면적이 662㎡를 초과하는 주거용 건축물과 그 부속<wbr>토지 등</li>
+<li>에스컬레이터 또는 67㎡ 이상의 수영장 중 1개 이상의 시설이 설치된 주거용 건축물<wbr>(공동<wbr>주택 제외)과 그 부속<wbr>토지</li>
+<li>1구의 공동<wbr>주택의 연면적<wbr>(공용<wbr>면적 제외)이 245㎡(복층형은 274㎡로 하되 한 층의 면적이 245㎡를 초과하는 것은 제외)를 초과하는 공동<wbr>주택과 그 부속<wbr>토지</li>
 </ol>
-<p>고급주택과 고급오락장은 취득한 날부터 <strong>60일</strong>(상속은 상속개시일이 속하는 달의 말일부터 6개월) 이내에 다른 용도로 사용하거나 용도변경공사를 착공하면 중과하지 아니한다.</p>
+<p>고급<wbr>주택과 고급<wbr>오락장은 취득한 날부터 <strong>60일</strong>(상속은 상속<wbr>개시일이 속하는 달의 말일부터 6개월) 이내에 다른 용도로 사용하거나 용도<wbr>변경<wbr>공사를 착공하면 중과하지 아니한다.</p>
 <h3>4. 법인의 주택 취득 등 중과 <span class="art">법 제13조의2</span></h3>
 <h4>(1) 유상취득 <span class="art">제1항</span></h4>
 <div class="tw"><table>
@@ -825,75 +827,75 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<p>취득하는 주택을 포함하여 주택 수를 센다. 시가표준액이 수도권은 <strong>1억원 이하</strong>, 수도권 외는 <strong>2억원 이하</strong>인 주택(정비구역 등에 소재하는 주택은 제외) 등에는 중과하지 아니한다. [영 제28조의2]</p>
+<p>취득하는 주택을 포함하여 주택 수를 센다. 시가<wbr>표준액이 수도권은 <strong>1억원 이하</strong>, 수도권 외는 <strong>2억원 이하</strong>인 주택<wbr>(정비<wbr>구역 등에 소재하는 주택은 제외) 등에는 중과하지 아니한다. [영 제28조의2]</p>
 <h4>(2) 무상취득 <span class="art">제2항</span></h4>
-<p>조정대상지역에 있는 시가표준액 <strong>3억원 이상</strong>의 주택을 상속 외의 무상취득을 원인으로 취득하는 경우에는 12%를 적용한다. 1세대 1주택자가 소유한 주택을 배우자 또는 직계존비속이 무상취득하는 경우 등은 제외한다.</p>
+<p>조정<wbr>대상<wbr>지역에 있는 시가<wbr>표준액 <strong>3억원 이상</strong>의 주택을 상속 외의 무상<wbr>취득을 원인으로 취득하는 경우에는 12%를 적용한다. 1세대 1주택자가 소유한 주택을 배우자 또는 직계<wbr>존비속이 무상<wbr>취득하는 경우 등은 제외한다.</p>
 <h4>(3) 1세대 <span class="art">영 제28조의3</span></h4>
-<p>주택 취득일 현재 취득하는 사람과 세대별 주민등록표 등에 함께 기재되어 있는 가족(동거인 제외)으로 구성된 세대를 말한다. <strong>배우자</strong>와 취득일 현재 <strong>미혼인 30세 미만의 자녀</strong> 등은 따로 기재되어 있어도 1세대에 속한 것으로 본다.</p>
+<p>주택 취득일 현재 취득하는 사람과 세대별 주민<wbr>등록표 등에 함께 기재되어 있는 가족<wbr>(동거인 제외)으로 구성된 세대를 말한다. <strong>배우자</strong>와 취득일 현재 <strong>미혼인 30세 미만의 자녀</strong> 등은 따로 기재되어 있어도 1세대에 속한 것으로 본다.</p>
 <h4>(4) 주택 수의 산정 <span class="art">법 제13조의3, 영 제28조의4</span></h4>
 <ol>
 <li>신탁법에 따라 신탁된 주택은 <strong>위탁자</strong>의 주택 수에 가산한다.</li>
-<li><strong>조합원입주권</strong>, <strong>주택분양권</strong>, 주택으로 과세하는 <strong>오피스텔</strong>은 소유자의 주택 수에 가산한다.</li>
+<li><strong>조합원<wbr>입주권</strong>, <strong>주택<wbr>분양권</strong>, 주택으로 과세하는 <strong>오피스텔</strong>은 소유자의 주택 수에 가산한다.</li>
 </ol>
 <h4>(5) 일시적 2주택 <span class="art">영 제28조의5</span></h4>
-<p>국내에 주택, 조합원입주권, 주택분양권 또는 오피스텔을 1개 소유한 1세대가 이사·학업·취업 등의 사유로 신규 주택을 추가로 취득한 후 <strong>3년</strong>(종전 주택등과 신규 주택이 모두 조정대상지역에 있으면 <strong>2년</strong>) 이내에 종전 주택등을 처분하는 경우의 신규 주택을 말한다.</p>
+<p>국내에 주택, 조합원<wbr>입주권, 주택<wbr>분양권 또는 오피스텔을 1개 소유한 1세대가 이<span class="nb">사·</span><wbr>학<span class="nb">업·</span><wbr>취업 등의 사유로 신규 주택을 추가로 취득한 후 <strong>3년</strong>(종전 주택등과 신규 주택이 모두 조정<wbr>대상<wbr>지역에 있으면 <strong>2년</strong>) 이내에 종전 주택등을 처분하는 경우의 신규 주택을 말한다.</p>
 <h3>5. 세율의 특례 <span class="art">법 제15조</span></h3>
 <h4>(1) 중과기준세율을 뺀 세율 <span class="art">제1항</span></h4>
-<p>형식적인 취득에는 제11조 및 제12조에 따른 세율에서 <strong>중과기준세율을 뺀</strong> 세율을 적용한다. 유상거래 주택은 해당 세율에 50%를 곱한 세율을 적용한다. 대표적인 취득은 다음과 같다.</p>
+<p>형식적인 취득에는 제11조 및 제12조에 따른 세율에서 <strong>중과<wbr>기준<wbr>세율을 뺀</strong> 세율을 적용한다. 유상<wbr>거래 주택은 해당 세율에 50%를 곱한 세율을 적용한다. 대표적인 취득은 다음과 같다.</p>
 <ol>
-<li>환매등기를 병행하는 부동산의 매매로서 환매기간 내에 매도자가 환매한 경우의 그 매도자와 매수자의 취득</li>
-<li>상속으로 인한 취득 중 <strong>1가구 1주택</strong>의 취득과 자경농민 감면대상이 되는 농지의 취득</li>
-<li>적격합병으로 인한 취득. 합병등기일부터 3년 이내에 사후관리 위반 사유가 발생하면 제외한다.</li>
-<li>공유물·합유물의 분할 또는 공유권 해소를 위한 지분이전으로 인한 취득. 본인 지분을 초과하는 부분은 제외한다.</li>
-<li>이혼에 따른 재산분할로 인한 취득</li>
+<li>환매<wbr>등기를 병행하는 부동산의 매매로서 환매<wbr>기간 내에 매도자가 환매한 경우의 그 매도자와 매수자의 취득</li>
+<li>상속으로 인한 취득 중 <strong>1가구 1주택</strong>의 취득과 자경<wbr>농민 감면<wbr>대상이 되는 농지의 취득</li>
+<li>적격합병으로 인한 취득. 합병<wbr>등기일부터 3년 이내에 사후<wbr>관리 위반 사유가 발생하면 제외한다.</li>
+<li>공유<span class="nb">물·</span><wbr>합유물의 분할 또는 공유권 해소를 위한 지분<wbr>이전으로 인한 취득. 본인 지분을 초과하는 부분은 제외한다.</li>
+<li>이혼에 따른 재산<wbr>분할로 인한 취득</li>
 </ol>
-<h4>(2) 중과기준세율만 적용 <span class="art">제2항</span></h4>
-<p>다음 취득에는 <strong>중과기준세율(2%)</strong>만 적용한다. 제13조 제1항에 해당하면 중과기준세율의 300%, 제13조 제5항에 해당하면 500%를 적용한다.</p>
+<h4>(2) 중과<wbr>기준<wbr>세율만 적용 <span class="art">제2항</span></h4>
+<p>다음 취득에는 <strong>중과<wbr>기준<wbr>세율(2%)</strong>만 적용한다. 제13조 제1항에 해당하면 중과<wbr>기준<wbr>세율의 300%, 제13조 제5항에 해당하면 500%를 적용한다.</p>
 <ol>
-<li>개수로 인한 취득(면적이 증가하는 경우 제외)</li>
-<li>선박·차량·기계장비의 종류변경 및 토지의 지목변경에 따른 가액 증가</li>
-<li><strong>과점주주</strong>의 취득 등</li>
+<li>개수로 인한 취득<wbr>(면적이 증가하는 경우 제외)</li>
+<li>선<span class="nb">박·</span><wbr>차<span class="nb">량·</span><wbr>기계<wbr>장비의 종류<wbr>변경 및 토지의 지목<wbr>변경에 따른 가액 증가</li>
+<li><strong>과점<wbr>주주</strong>의 취득 등</li>
 </ol>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>지금의 취득세는 옛 취득세(2%)와 옛 등록세를 합친 것이다. 제1항은 옛 취득세만 비과세하던 취득이고 제2항은 등기·등록이 없어 옛 등록세가 붙지 않던 취득이다. 통합 전의 세부담을 그대로 유지하려고 2%를 빼거나 2%만 매긴다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>지금의 취득세는 옛 취득세(2%)와 옛 등록세를 합친 것이다. 제1항은 옛 취득세만 비과세하던 취득이고 제2항은 등<span class="nb">기·</span><wbr>등록이 없어 옛 등록세가 붙지 않던 취득이다. 통합 전의 세부담을 그대로 유지하려고 2%를 빼거나 2%만 매긴다.</p>
 </blockquote>
 <h3>6. 세율 적용 <span class="art">법 제16조</span></h3>
 <ol>
-<li>토지나 건축물을 취득한 후 <strong>5년 이내</strong>에 본점·주사무소의 사업용 부동산, 공장의 신설·증설용 부동산, 골프장·고급주택·고급오락장이 된 경우에는 해당 중과세율을 적용하여 추징한다.</li>
-<li>같은 취득물건에 둘 이상의 세율이 해당되면 그중 <strong>높은 세율</strong>을 적용한다. 동시 적용에 관한 별도 규정이 있으면 그에 따른다.</li>
+<li>토지나 건축물을 취득한 후 <strong>5년 이내</strong>에 본<span class="nb">점·</span><wbr>주사무소의 사업용 부동산, 공장의 신<span class="nb">설·</span><wbr>증설용 부동산, 골프<span class="nb">장·</span><wbr>고급<wbr>주<span class="nb">택·</span><wbr>고급<wbr>오락장이 된 경우에는 해당 중과<wbr>세율을 적용하여 추징한다.</li>
+<li>같은 취득<wbr>물건에 둘 이상의 세율이 해당되면 그중 <strong>높은 세율</strong>을 적용한다. 동시 적용에 관한 별도 규정이 있으면 그에 따른다.</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제11조">지방세법 제11조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제13조">제13조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">면세점</span></h2>
 <h3>1. 면세점 <span class="art">법 제17조</span></h3>
 <ol>
-<li>취득가액이 <strong>50만원 이하</strong>일 때에는 취득세를 부과하지 아니한다.</li>
+<li>취득<wbr>가액이 <strong>50만원 이하</strong>일 때에는 취득세를 부과하지 아니한다.</li>
 <li>토지나 건축물을 취득한 자가 그 취득한 날부터 <strong>1년 이내</strong>에 그에 인접한 토지나 건축물을 취득한 경우에는 각각 그 전후의 취득에 관한 토지나 건축물의 취득을 1건의 토지 취득 또는 1구의 건축물 취득으로 보아 면세점을 판단한다.</li>
 </ol>
-<p>면세점에 해당하는 물건을 등기·등록하는 경우에는 <strong>등록면허세</strong>를 부과한다. [법 제23조 제1호]</p>
+<p>면세점에 해당하는 물건을 등<span class="nb">기·</span><wbr>등록하는 경우에는 <strong>등록<wbr>면허세</strong>를 부과한다. [법 제23조 제1호]</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제17조">지방세법 제17조</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">취득세의 비과세</span></h2>
 <h3>1. 국가 등의 취득 <span class="art">법 제9조 제1항</span></h3>
-<p>국가 또는 지방자치단체, 지방자치단체조합, 외국정부 및 주한국제기구의 취득에 대해서는 취득세를 부과하지 아니한다. 다만 대한민국 정부기관의 취득에 대하여 과세하는 외국정부의 취득에 대해서는 부과한다(상호주의).</p>
-<h3>2. 귀속·기부채납 부동산 <span class="art">법 제9조 제2항</span></h3>
-<p>국가등에 귀속 또는 기부채납을 조건으로 취득하는 <strong>부동산 및 사회기반시설</strong>에 대해서는 취득세를 부과하지 아니한다. 다만 조건을 이행하지 아니하고 매각·증여하는 경우나 귀속등의 <strong>반대급부</strong>로 국가등의 재산을 무상으로 양여받는 경우 등에는 그 해당 부분에 부과한다.</p>
+<p>국가 또는 지방<wbr>자치<wbr>단체, 지방<wbr>자치<wbr>단체<wbr>조합, 외국<wbr>정부 및 주한<wbr>국제<wbr>기구의 취득에 대해서는 취득세를 부과하지 아니한다. 다만 대한민국 정부<wbr>기관의 취득에 대하여 과세하는 외국<wbr>정부의 취득에 대해서는 부과한다<wbr>(상호주의).</p>
+<h3>2. 귀<span class="nb">속·</span>기부채납 부동산 <span class="art">법 제9조 제2항</span></h3>
+<p>국가등에 귀속 또는 기부<wbr>채납을 조건으로 취득하는 <strong>부동산 및 사회<wbr>기반<wbr>시설</strong>에 대해서는 취득세를 부과하지 아니한다. 다만 조건을 이행하지 아니하고 매<span class="nb">각·</span><wbr>증여하는 경우나 귀속등의 <strong>반대급부</strong>로 국가등의 재산을 무상으로 양여받는 경우 등에는 그 해당 부분에 부과한다.</p>
 <h3>3. 신탁재산의 취득 <span class="art">법 제9조 제3항</span></h3>
-<p>신탁법에 따른 신탁으로서 <strong>신탁등기가 병행되는 것</strong>에 한정하여 다음의 취득에 취득세를 부과하지 아니한다.</p>
+<p>신탁법에 따른 신탁으로서 <strong>신탁<wbr>등기가 병행되는 것</strong>에 한정하여 다음의 취득에 취득세를 부과하지 아니한다.</p>
 <ol>
-<li>위탁자로부터 수탁자에게 신탁재산을 이전하는 경우</li>
-<li>신탁의 종료로 인하여 수탁자로부터 위탁자에게 신탁재산을 이전하는 경우</li>
-<li>수탁자가 변경되어 신수탁자에게 신탁재산을 이전하는 경우</li>
+<li>위탁자로부터 수탁자에게 신탁<wbr>재산을 이전하는 경우</li>
+<li>신탁의 종료로 인하여 수탁자로부터 위탁자에게 신탁<wbr>재산을 이전하는 경우</li>
+<li>수탁자가 변경되어 신수탁자에게 신탁<wbr>재산을 이전하는 경우</li>
 </ol>
 <p>다만 주택조합등과 조합원 간의 부동산 취득 및 주택조합등의 비조합원용 부동산 취득은 제외한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>신탁으로 소유권이 옮겨가는 것은 관리·처분을 맡기기 위한 형식적 이전이므로 담세력이 없다.</p>
+<p>신탁으로 소유권이 옮겨가는 것은 관<span class="nb">리·</span><wbr>처분을 맡기기 위한 형식적 이전이므로 담세력이 없다.</p>
 </blockquote>
 <h3>4. 그 밖의 비과세 <span class="art">법 제9조 제4항~제7항</span></h3>
 <p>다음의 취득 등에도 부과하지 아니한다.</p>
 <ol>
-<li>징발재산 등에 대한 <strong>환매권의 행사</strong>로 매수하는 부동산의 취득</li>
-<li>임시흥행장, 공사현장사무소 등 <strong>임시건축물</strong>의 취득. 존속기간이 <strong>1년을 초과</strong>하거나 사치성 재산에 해당하면 부과한다.</li>
-<li>공동주택의 <strong>개수</strong>(대수선 제외)로 인한 취득. 개수로 인한 취득 당시 시가표준액이 <strong>9억원 이하</strong>인 주택으로 한정한다.
-근거: <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제9조">지방세법 제9조</a></li>
+<li>징발<wbr>재산 등에 대한 <strong>환매권의 행사</strong>로 매수하는 부동산의 취득</li>
+<li>임시<wbr>흥행장, 공사<wbr>현장<wbr>사무소 등 <strong>임시<wbr>건축물</strong>의 취득. 존속<wbr>기간이 <strong>1년을 초과</strong>하거나 사치성 재산에 해당하면 부과한다.</li>
+<li>공동<wbr>주택의 <strong>개수</strong>(대수선 제외)로 인한 취득. 개수로 인한 취득 당시 시가<wbr>표준액이 <strong>9억원 이하</strong>인 주택으로 한정한다.</li>
 </ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제9조">지방세법 제9조</a></p>
 <h2><span class="sn"><i>SECTION</i>06</span><span class="st">취득시기</span><span class="yrs">(2차 20 기출)</span></h2>
 <h3>1. 취득의 시기 <span class="art">영 제20조</span></h3>
 <div class="tw"><table>
@@ -905,40 +907,40 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>무상취득</td>
+<td>무상<wbr>취득</td>
 <td><strong>계약일</strong>. 상속 또는 유증은 상속 또는 유증 개시일</td>
 </tr>
 <tr>
-<td>유상승계취득</td>
-<td><strong>사실상의 잔금지급일</strong>. 확인할 수 없으면 계약상의 잔금지급일. 계약상 잔금지급일이 명시되지 아니하면 계약일부터 60일이 경과한 날</td>
+<td>유상<wbr>승계<wbr>취득</td>
+<td><strong>사실상의 잔금<wbr>지급일</strong>. 확인할 수 없으면 계약상의 잔금<wbr>지급일. 계약상 잔금<wbr>지급일이 명시되지 아니하면 계약일부터 60일이 경과한 날</td>
 </tr>
 <tr>
-<td>연부취득</td>
+<td>연부<wbr>취득</td>
 <td class="c">사실상의 <strong>연부금 지급일</strong></td>
 </tr>
 <tr>
-<td>건축물의 건축·개수</td>
-<td>사용승인서를 내주는 날(임시사용승인을 받으면 그 임시사용승인일)과 사실상의 사용일 중 <strong>빠른 날</strong></td>
+<td>건축물의 건<span class="nb">축·</span><wbr>개수</td>
+<td>사용<wbr>승인서를 내주는 날(임시<wbr>사용<wbr>승인을 받으면 그 임시<wbr>사용<wbr>승인일)과 사실상의 사용일 중 <strong>빠른 날</strong></td>
 </tr>
 <tr>
-<td>매립·간척</td>
-<td>공사준공인가일. 그 전에 사용승낙·허가를 받거나 사실상 사용하면 그중 빠른 날</td>
+<td>매<span class="nb">립·</span><wbr>간척</td>
+<td>공사<wbr>준공<wbr>인가일. 그 전에 사용<wbr>승<span class="nb">낙·</span><wbr>허가를 받거나 사실상 사용하면 그중 빠른 날</td>
 </tr>
 <tr>
-<td>토지의 지목변경</td>
+<td>토지의 지목<wbr>변경</td>
 <td>사실상 변경된 날과 공부상 변경된 날 중 빠른 날. 변경일 이전에 사용하는 부분은 사실상의 사용일</td>
 </tr>
 <tr>
-<td>점유취득, 이혼에 따른 재산분할</td>
+<td>점유<wbr>취득, 이혼에 따른 재산<wbr>분할</td>
 <td class="c"><strong>등기일 또는 등록일</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>무상취득, 유상승계취득 및 연부취득에서 위의 취득일 전에 등기 또는 등록을 한 경우에는 그 <strong>등기일 또는 등록일</strong>에 취득한 것으로 본다.</p>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>취득시기는 납세의무 성립일이면서 과세표준, 세율, 신고기한의 기준이 된다. 유상취득은 대금을 다 치러 사실상 처분할 수 있게 된 때로 보고 먼저 등기하였다면 형식까지 갖춘 때로 앞당긴다.</p>
+<p>무상<wbr>취득, 유상<wbr>승계<wbr>취득 및 연부<wbr>취득에서 위의 취득일 전에 등기 또는 등록을 한 경우에는 그 <strong>등기일 또는 등록일</strong>에 취득한 것으로 본다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>취득<wbr>시기는 납세<wbr>의무 성립일이면서 과세<wbr>표준, 세율, 신고<wbr>기한의 기준이 된다. 유상<wbr>취득은 대금을 다 치러 사실상 처분할 수 있게 된 때로 보고 먼저 등기하였다면 형식까지 갖춘 때로 앞당긴다.</p>
 </blockquote>
-<h3>2. 계약의 해제 <span class="art">영 제20조 제1항·제2항</span></h3>
-<p>해당 취득물건을 <strong>등기·등록하지 아니하고</strong> 다음 서류로 계약이 해제된 사실이 입증되는 경우에는 취득한 것으로 보지 아니한다.</p>
+<h3>2. 계약의 해제 <span class="art">영 제20조 제1<span class="nb">항·</span>제2항</span></h3>
+<p>해당 취득<wbr>물건을 <strong>등<span class="nb">기·</span><wbr>등록하지 아니하고</strong> 다음 서류로 계약이 해제된 사실이 입증되는 경우에는 취득한 것으로 보지 아니한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -955,21 +957,21 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>서류</td>
-<td>화해조서·인낙조서, 공정증서, 계약해제신고서</td>
-<td>왼쪽 서류와 부동산거래계약 해제등 신고서</td>
+<td>화해<wbr>조<span class="nb">서·</span><wbr>인낙조서, 공정<wbr>증서, 계약<wbr>해제<wbr>신고서</td>
+<td>왼쪽 서류와 부동산<wbr>거래<wbr>계약 해제등 신고서</td>
 </tr>
 </tbody>
 </table></div>
-<p>등기·등록까지 마친 뒤 해제한 경우는 이 규정의 대상이 아니다.</p>
+<p>등<span class="nb">기·</span><wbr>등록까지 마친 뒤 해제한 경우는 이 규정의 대상이 아니다.</p>
 <h3>3. 비조합원용 토지 <span class="art">영 제20조 제7항</span></h3>
 <ol>
-<li>주택조합이 조합원으로부터 취득하는 토지 중 조합원에게 귀속되지 아니하는 토지: <strong>사용검사를 받은 날</strong></li>
-<li>재건축조합·소규모재건축조합이 취득하는 그러한 토지: 소유권이전고시일의 <strong>다음 날</strong></li>
+<li>주택<wbr>조합이 조합원으로부터 취득하는 토지 중 조합원에게 귀속되지 아니하는 토지: <strong>사용<wbr>검사를 받은 날</strong></li>
+<li>재건축<wbr>조<span class="nb">합·</span><wbr>소규모재건축<wbr>조합이 취득하는 그러한 토지: 소유권<wbr>이전<wbr>고시일의 <strong>다음 날</strong></li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법시행령/제20조">시행령 제20조</a></p>
 <h2><span class="sn"><i>SECTION</i>07</span><span class="st">취득세의 납세절차</span></h2>
 <h3>1. 징수방법 <span class="art">법 제18조</span></h3>
-<p>취득세의 징수는 <strong>신고납부</strong>의 방법으로 한다.</p>
+<p>취득세의 징수는 <strong>신고<wbr>납부</strong>의 방법으로 한다.</p>
 <h3>2. 신고 및 납부 <span class="art">법 제20조</span></h3>
 <h4>(1) 신고납부기한 <span class="art">제1항</span></h4>
 <div class="tw"><table>
@@ -985,46 +987,46 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c">취득한 날부터 <strong>60일</strong></td>
 </tr>
 <tr>
-<td>무상취득(상속 제외), 부담부증여</td>
+<td>무상<wbr>취득<wbr>(상속 제외), 부담부<wbr>증여</td>
 <td>취득일이 속하는 달의 말일부터 <strong>3개월</strong></td>
 </tr>
 <tr>
 <td>상속</td>
-<td>상속개시일이 속하는 달의 말일부터 <strong>6개월</strong>(외국에 주소를 둔 상속인이 있으면 9개월)</td>
+<td>상속<wbr>개시일이 속하는 달의 말일부터 <strong>6개월</strong>(외국에 주소를 둔 상속인이 있으면 9개월)</td>
 </tr>
 </tbody>
 </table></div>
 <h4>(2) 중과세 대상이 된 경우 <span class="art">제2항, 영 제34조</span></h4>
-<p>취득한 후에 중과세율의 적용대상이 되었을 때에는 본점 사업용으로 최초로 사용한 날 등 대통령령으로 정하는 날부터 <strong>60일</strong> 이내에 중과세율로 산출한 세액에서 이미 납부한 세액(가산세 제외)을 공제한 금액을 신고하고 납부하여야 한다.</p>
-<h4>(3) 비과세·감면 후의 추징 <span class="art">제3항</span></h4>
-<p>취득세를 비과세, 과세면제 또는 경감받은 후에 부과대상 또는 추징대상이 되었을 때에는 그 사유 발생일부터 <strong>60일</strong> 이내에 신고하고 납부하여야 한다.</p>
-<h4>(4) 등기·등록하려는 경우 <span class="art">제4항</span></h4>
-<p>신고·납부기한 이내에 공부에 등기하거나 등록하려는 경우에는 등기 또는 등록 <strong>신청서를 등기·등록관서에 접수하는 날</strong>까지 신고·납부하여야 한다.</p>
+<p>취득한 후에 중과<wbr>세율의 적용<wbr>대상이 되었을 때에는 본점 사업용으로 최초로 사용한 날 등 대통령령으로 정하는 날부터 <strong>60일</strong> 이내에 중과세율로 산출한 세액에서 이미 납부한 세액<wbr>(가산세 제외)을 공제한 금액을 신고하고 납부하여야 한다.</p>
+<h4>(3) 비과<span class="nb">세·</span>감면 후의 추징 <span class="art">제3항</span></h4>
+<p>취득세를 비과세, 과세<wbr>면제 또는 경감받은 후에 부과<wbr>대상 또는 추징<wbr>대상이 되었을 때에는 그 사유 발생일부터 <strong>60일</strong> 이내에 신고하고 납부하여야 한다.</p>
+<h4>(4) 등<span class="nb">기·</span>등록하려는 경우 <span class="art">제4항</span></h4>
+<p>신<span class="nb">고·</span><wbr>납부<wbr>기한 이내에 공부에 등기하거나 등록하려는 경우에는 등기 또는 등록 <strong>신청서를 등<span class="nb">기·</span><wbr>등록<wbr>관서에 접수하는 날</strong>까지 신<span class="nb">고·</span><wbr>납부하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제20조">지방세법 제20조</a></p>
 <h2><span class="sn"><i>SECTION</i>08</span><span class="st">보통징수 및 가산세</span></h2>
 <h3>1. 보통징수 <span class="art">법 제21조 제1항</span></h3>
-<p>취득세 납세의무자가 신고 또는 납부의무를 다하지 아니한 경우에는 산출세액 또는 그 부족세액에 지방세기본법에 따른 무신고·과소신고·납부지연가산세를 합한 금액을 세액으로 하여 <strong>보통징수</strong>의 방법으로 징수한다.</p>
+<p>취득세 납세<wbr>의무자가 신고 또는 납부<wbr>의무를 다하지 아니한 경우에는 산출<wbr>세액 또는 그 부족<wbr>세액에 지방세<wbr>기본법에 따른 무신<span class="nb">고·</span><wbr>과소<wbr>신<span class="nb">고·</span><wbr>납부<wbr>지연<wbr>가산세를 합한 금액을 세액으로 하여 <strong>보통징수</strong>의 방법으로 징수한다.</p>
 <h3>2. 중가산세 <span class="art">법 제21조 제2항, 영 제37조</span></h3>
-<p>납세의무자가 취득세 과세물건을 사실상 취득한 후 신고를 하지 아니하고 <strong>매각</strong>하는 경우에는 산출세액에 <strong>80%</strong>를 가산한 금액을 세액으로 하여 보통징수의 방법으로 징수한다. 다음 과세물건은 제외한다.</p>
+<p>납세<wbr>의무자가 취득세 과세<wbr>물건을 사실상 취득한 후 신고를 하지 아니하고 <strong>매각</strong>하는 경우에는 산출<wbr>세액에 <strong>80%</strong>를 가산한 금액을 세액으로 하여 보통징수의 방법으로 징수한다. 다음 과세<wbr>물건은 제외한다.</p>
 <ol>
-<li>취득세 과세물건 중 등기 또는 등록이 필요하지 아니하는 과세물건. 다만 회원권(골프·승마·콘도미니엄·종합체육시설 이용·요트회원권)은 중가산세를 적용한다.</li>
-<li>지목변경, 차량·기계장비 또는 선박의 종류변경, 주식등의 취득 등 취득으로 보는 과세물건</li>
+<li>취득세 과세<wbr>물건 중 등기 또는 등록이 필요하지 아니하는 과세<wbr>물건. 다만 회원권<wbr>(골<span class="nb">프·</span><wbr>승<span class="nb">마·</span><wbr>콘도미니<span class="nb">엄·</span><wbr>종합<wbr>체육<wbr>시설 이<span class="nb">용·</span><wbr>요트<wbr>회원권)은 중가산세를 적용한다.</li>
+<li>지목<wbr>변경, 차<span class="nb">량·</span><wbr>기계<wbr>장비 또는 선박의 종류<wbr>변경, 주식등의 취득 등 취득으로 보는 과세<wbr>물건</li>
 </ol>
-<h3>3. 시가인정액·시가표준액 수정신고의 특례 <span class="art">법 제21조 제3항</span></h3>
-<p>납세의무자가 신고기한까지 취득세를 시가인정액 또는 시가표준액으로 신고한 후 지방자치단체의 장이 세액을 경정하기 전에 그 가액을 수정신고한 경우에는 <strong>과소신고가산세와 납부지연가산세를 부과하지 아니한다</strong>.
-근거: <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제21조">지방세법 제21조</a></p>
+<h3>3. 시가<wbr>인정<span class="nb"><span class="nb">액·</span></span>시가<wbr>표준액 수정<wbr>신고의 특례 <span class="art">법 제21조 제3항</span></h3>
+<p>납세<wbr>의무자가 신고<wbr>기한까지 취득세를 시가<wbr>인정액 또는 시가<wbr>표준액으로 신고한 후 지방<wbr>자치<wbr>단체의 장이 세액을 경정하기 전에 그 가액을 수정<wbr>신고한 경우에는 <strong>과소<wbr>신고<wbr>가산세와 납부<wbr>지연<wbr>가산세를 부과하지 아니한다</strong>.</p>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제21조">지방세법 제21조</a></p>
 <h2><span class="sn"><i>SECTION</i>09</span><span class="st">과점주주의 취득세 납세의무</span><span class="yrs">(2차 16 기출)</span></h2>
 <h3>1. 의의 <span class="art">법 제7조 제5항</span></h3>
-<p>법인의 주식 또는 지분을 취득함으로써 지방세기본법 제46조 제2호에 따른 <strong>과점주주</strong>가 되었을 때에는 그 과점주주가 해당 법인의 부동산등(신탁한 재산으로서 수탁자 명의로 등기·등록이 되어 있는 부동산등을 포함)을 취득한 것으로 본다. 법인 <strong>설립 시</strong>에 발행하는 주식 또는 지분을 취득함으로써 과점주주가 된 경우에는 취득으로 보지 아니한다.</p>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>과점주주가 되면 법인의 재산을 사실상 임의로 처분하거나 관리할 수 있어 재산을 직접 가진 것과 다르지 않다. 부동산 대신 주식을 사는 방법으로 취득세를 피하지 못하게 한다.</p>
+<p>법인의 주식 또는 지분을 취득함으로써 지방세<wbr>기본법 제46조 제2호에 따른 <strong>과점<wbr>주주</strong>가 되었을 때에는 그 과점<wbr>주주가 해당 법인의 부동산등<wbr>(신탁한 재산으로서 수탁자 명의로 등<span class="nb">기·</span><wbr>등록이 되어 있는 부동산등을 포함)을 취득한 것으로 본다. 법인 <strong>설립 시</strong>에 발행하는 주식 또는 지분을 취득함으로써 과점<wbr>주주가 된 경우에는 취득으로 보지 아니한다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>과점<wbr>주주가 되면 법인의 재산을 사실상 임의로 처분하거나 관리할 수 있어 재산을 직접 가진 것과 다르지 않다. 부동산 대신 주식을 사는 방법으로 취득세를 피하지 못하게 한다.</p>
 </blockquote>
 <h3>2. 과점주주의 범위 <span class="art">지기법 제46조 제2호, 영 제10조의2</span></h3>
 <ol>
-<li>주주 또는 유한책임사원 1명과 그의 특수관계인의 소유주식 합계 또는 출자액 합계가 발행주식 총수 또는 출자총액의 <strong>50%를 초과</strong>하여야 한다. 의결권 없는 주식은 빼고 계산한다.</li>
+<li>주주 또는 유한<wbr>책임<wbr>사원 1명과 그의 특수<wbr>관계인의 소유<wbr>주식 합계 또는 출자액 합계가 발행<wbr>주식 총수 또는 출자<wbr>총액의 <strong>50%를 초과</strong>하여야 한다. 의결권 없는 주식은 빼고 계산한다.</li>
 <li>그에 관한 권리를 <strong>실질적으로 행사</strong>하는 자들이어야 한다.</li>
-<li>과점주주들은 <strong>연대납세의무</strong>를 진다. [법 제7조 제5항 후단, 지기법 제44조]</li>
+<li>과점<wbr>주주들은 <strong>연대<wbr>납세<wbr>의무</strong>를 진다. [법 제7조 제5항 후단, 지기법 제44조]</li>
 </ol>
-<h3>3. 과세되는 지분비율 <span class="art">영 제11조</span></h3>
+<h3>3. 과세되는 지분<wbr>비율 <span class="art">영 제11조</span></h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1034,20 +1036,20 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>과점주주가 아닌 주주가 주식 취득·증자 등으로 <strong>최초로</strong> 과점주주가 된 경우 [제1항]</td>
-<td>최초로 과점주주가 된 날 현재 소유하고 있는 주식등 <strong>전부</strong></td>
+<td>과점<wbr>주주가 아닌 주주가 주식 취<span class="nb">득·</span><wbr>증자 등으로 <strong>최초로</strong> 과점<wbr>주주가 된 경우 [제1항]</td>
+<td>최초로 과점<wbr>주주가 된 날 현재 소유하고 있는 주식등 <strong>전부</strong></td>
 </tr>
 <tr>
-<td>이미 과점주주인 자의 비율이 증가된 경우 [제2항]</td>
-<td>그 <strong>증가분</strong>. 이전에 가지고 있던 최고비율보다 증가되지 아니하면 부과하지 아니한다.</td>
+<td>이미 과점<wbr>주주인 자의 비율이 증가된 경우 [제2항]</td>
+<td>그 <strong>증가분</strong>. 이전에 가지고 있던 최고<wbr>비율보다 증가되지 아니하면 부과하지 아니한다.</td>
 </tr>
 <tr>
-<td>과점주주였다가 해당하지 아니하게 된 자가 <strong>다시</strong> 과점주주가 된 경우 [제3항]</td>
-<td>이전에 과점주주가 된 당시의 비율보다 증가된 경우에만 그 증가분</td>
+<td>과점<wbr>주주였다가 해당하지 아니하게 된 자가 <strong>다시</strong> 과점<wbr>주주가 된 경우 [제3항]</td>
+<td>이전에 과점<wbr>주주가 된 당시의 비율보다 증가된 경우에만 그 증가분</td>
 </tr>
 </tbody>
 </table></div>
-<p>예를 들어 지분 40%인 주주가 20%를 더 취득하여 60%가 되면 60% 전부가 과세된다. 이후 70%가 되면 10%만 과세된다. 특수관계인 사이에서 주식이 옮겨져도 과점주주 전체의 비율이 그대로이면 증가분이 없다.</p>
+<p>예를 들어 지분 40%인 주주가 20%를 더 취득하여 60%가 되면 60% 전부가 과세된다. 이후 70%가 되면 10%만 과세된다. 특수<wbr>관계인 사이에서 주식이 옮겨져도 과점<wbr>주주 전체의 비율이 그대로이면 증가분이 없다.</p>
 <h3>4. 과세표준과 세율 <span class="art">법 제10조의6 제4항, 제15조 제2항 제3호</span></h3>
 <div class="fx"><div>과세표준 = 법인의 결산서와 장부 등에 따른 부동산등의 총가액 ÷ 주식 또는 출자의 총수 × 과점주주가 취득한 주식 또는 출자의 수</div></div>
 <div class="tw"><table>
@@ -1060,15 +1062,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>원칙</td>
-<td class="c">중과기준세율 <strong>2%</strong></td>
+<td class="c">중과<wbr>기준<wbr>세율 <strong>2%</strong></td>
 </tr>
 <tr>
-<td>과밀억제권역의 본점 사업용 부동산 등 (제13조 제1항)</td>
-<td>중과기준세율의 300% (6%)</td>
+<td>과밀<wbr>억제<wbr>권역의 본점 사업용 부동산 등 (제13조 제1항)</td>
+<td>중과<wbr>기준<wbr>세율의 300% (6%)</td>
 </tr>
 <tr>
-<td>골프장·고급주택·고급오락장 등 (제13조 제5항)</td>
-<td>중과기준세율의 500% (10%)</td>
+<td>골프<span class="nb">장·</span><wbr>고급<wbr>주<span class="nb">택·</span><wbr>고급<wbr>오락장 등 (제13조 제5항)</td>
+<td>중과<wbr>기준<wbr>세율의 500% (10%)</td>
 </tr>
 </tbody>
 </table></div>
@@ -1078,36 +1080,36 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">등록면허세의 납세의무자와 비과세</span><span class="yrs">(2차 25 기출)</span></h2>
 <h3>1. 정의 <span class="art">법 제23조</span></h3>
 <ol>
-<li><strong>등록</strong>: 재산권과 그 밖의 권리의 설정·변경 또는 소멸에 관한 사항을 공부에 등기하거나 등록하는 것을 말한다. 취득세의 과세대상인 <strong>취득을 원인으로 이루어지는 등기 또는 등록은 제외</strong>한다. 다만 다음은 등록에 포함한다.<ul>
-<li>광업권·어업권 및 양식업권의 취득에 따른 등록</li>
-<li>외국인 소유의 취득세 과세대상 물건(차량, 기계장비, 항공기 및 선박)의 연부취득에 따른 등기 또는 등록</li>
-<li>취득세 부과제척기간이 경과한 물건의 등기 또는 등록</li>
+<li><strong>등록</strong>: 재산권과 그 밖의 권리의 설<span class="nb">정·</span><wbr>변경 또는 소멸에 관한 사항을 공부에 등기하거나 등록하는 것을 말한다. 취득세의 과세<wbr>대상인 <strong>취득을 원인으로 이루어지는 등기 또는 등록은 제외</strong>한다. 다만 다음은 등록에 포함한다.<ul>
+<li>광업<span class="nb">권·</span><wbr>어업권 및 양식업권의 취득에 따른 등록</li>
+<li>외국인 소유의 취득세 과세<wbr>대상 물건<wbr>(차량, 기계<wbr>장비, 항공기 및 선박)의 연부<wbr>취득에 따른 등기 또는 등록</li>
+<li>취득세 부과<wbr>제척<wbr>기간이 경과한 물건의 등기 또는 등록</li>
 <li>취득세 면세점에 해당하는 물건의 등기 또는 등록</li>
 </ul>
 </li>
-<li><strong>면허</strong>: 각종 법령에 규정된 면허·허가·인가·등록·지정·검사·심사 등 특정한 영업설비 또는 행위에 대한 권리의 설정, 금지의 해제 또는 신고의 수리 등 행정청의 행위를 말한다. 제1종부터 제5종까지로 구분한다.</li>
+<li><strong>면허</strong>: 각종 법령에 규정된 면<span class="nb">허·</span><wbr>허<span class="nb">가·</span><wbr>인<span class="nb">가·</span><wbr>등<span class="nb">록·</span><wbr>지<span class="nb">정·</span><wbr>검<span class="nb">사·</span><wbr>심사 등 특정한 영업<wbr>설비 또는 행위에 대한 권리의 설정, 금지의 해제 또는 신고의 수리 등 행정청의 행위를 말한다. 제1종부터 제5종까지로 구분한다.</li>
 </ol>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>취득에 따른 등기는 취득세에 이미 옛 등록세가 합쳐져 있으므로 등록면허세에서 뺀다. 취득세를 매기지 못하는 물건의 등기에는 등록면허세를 매겨 과세의 빈틈을 막는다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>취득에 따른 등기는 취득세에 이미 옛 등록세가 합쳐져 있으므로 등록<wbr>면허세에서 뺀다. 취득세를 매기지 못하는 물건의 등기에는 등록<wbr>면허세를 매겨 과세의 빈틈을 막는다.</p>
 </blockquote>
 <h3>2. 납세의무자 <span class="art">법 제24조</span></h3>
 <ol>
 <li>등록을 하는 자</li>
-<li>면허를 받는 자(변경면허를 받는 자를 포함). 납세의무자가 면허의 종류마다 각각 납부한다.</li>
+<li>면허를 받는 자(변경<wbr>면허를 받는 자를 포함). 납세<wbr>의무자가 면허의 종류마다 각각 납부한다.</li>
 </ol>
 <h3>3. 납세지 <span class="art">법 제25조</span></h3>
-<p>납세지는 부동산 등기는 부동산 소재지, 법인 등기는 본점·지점 등의 소재지, 면허는 영업장 또는 사무소의 소재지 등으로 한다.</p>
+<p>납세지는 부동산 등기는 부동산 소재지, 법인 등기는 본<span class="nb">점·</span><wbr>지점 등의 소재지, 면허는 영업장 또는 사무소의 소재지 등으로 한다.</p>
 <h3>4. 비과세 <span class="art">법 제26조</span></h3>
 <h4>(1) 국가 등 <span class="art">제1항</span></h4>
-<p>국가, 지방자치단체, 지방자치단체조합, 외국정부 및 주한국제기구가 자기를 위하여 받는 등록 또는 면허에는 부과하지 아니한다. 대한민국 정부기관의 등록 또는 면허에 과세하는 외국정부의 경우에는 부과한다.</p>
+<p>국가, 지방<wbr>자치<wbr>단체, 지방<wbr>자치<wbr>단체<wbr>조합, 외국<wbr>정부 및 주한<wbr>국제<wbr>기구가 자기를 위하여 받는 등록 또는 면허에는 부과하지 아니한다. 대한민국 정부<wbr>기관의 등록 또는 면허에 과세하는 외국<wbr>정부의 경우에는 부과한다.</p>
 <h4>(2) 그 밖의 비과세 <span class="art">제2항</span></h4>
-<p>행정구역의 변경, 지번 변경, 등기 담당 공무원의 착오 등으로 인한 등기 또는 등록으로서 <strong>단순한 표시변경·회복 또는 경정</strong> 등기 또는 등록 등에는 부과하지 아니한다.</p>
+<p>행정<wbr>구역의 변경, 지번 변경, 등기 담당 공무원의 착오 등으로 인한 등기 또는 등록으로서 <strong>단순한 표시<wbr>변<span class="nb">경·</span><wbr>회복 또는 경정</strong> 등기 또는 등록 등에는 부과하지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제23조">지방세법 제23조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">등록에 대한 등록면허세</span><span class="yrs">(2차 25 기출)</span></h2>
 <h3>1. 과세표준 <span class="art">법 제27조</span></h3>
 <ol>
-<li>부동산, 선박, 항공기, 자동차 및 건설기계의 등록에 대한 과세표준은 <strong>등록 당시의 가액</strong>으로 한다. [제1항]</li>
-<li>등록 당시의 가액은 등록자의 신고에 따른다. 신고가 없거나 신고가액이 시가표준액보다 적은 경우에는 <strong>시가표준액</strong>을 과세표준으로 한다. [제2항]</li>
-<li>취득을 원인으로 하는 등록(제23조 제1호 각 목)의 경우에는 취득세의 <strong>취득당시가액</strong>을 과세표준으로 한다. [제3항]</li>
+<li>부동산, 선박, 항공기, 자동차 및 건설기계의 등록에 대한 과세<wbr>표준은 <strong>등록 당시의 가액</strong>으로 한다. [제1항]</li>
+<li>등록 당시의 가액은 등록자의 신고에 따른다. 신고가 없거나 신고<wbr>가액이 시가<wbr>표준액보다 적은 경우에는 <strong>시가<wbr>표준액</strong>을 과세<wbr>표준으로 한다. [제2항]</li>
+<li>취득을 원인으로 하는 등록<wbr>(제23조 제1호 각 목)의 경우에는 취득세의 <strong>취득<wbr>당시<wbr>가액</strong>을 과세<wbr>표준으로 한다. [제3항]</li>
 </ol>
 <div class="tw"><table>
 <thead>
@@ -1118,16 +1120,16 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>광업권 등의 취득, 외국인 소유 물건의 연부취득, 면세점 물건</td>
-<td class="c">취득당시가액</td>
+<td>광업권 등의 취득, 외국인 소유 물건의 연부<wbr>취득, 면세점 물건</td>
+<td class="c">취득<wbr>당시<wbr>가액</td>
 </tr>
 <tr>
-<td>취득세 부과제척기간이 경과한 물건</td>
-<td>등록 당시의 가액과 취득당시가액 중 <strong>높은 가액</strong></td>
+<td>취득세 부과<wbr>제척<wbr>기간이 경과한 물건</td>
+<td>등록 당시의 가액과 취득<wbr>당시<wbr>가액 중 <strong>높은 가액</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>등록 당시에 자산재평가 또는 감가상각 등의 사유로 그 가액이 달라진 경우에는 <strong>변경된 가액</strong>을 과세표준으로 한다.</p>
+<p>등록 당시에 자산재평가 또는 감가상각 등의 사유로 그 가액이 달라진 경우에는 <strong>변경된 가액</strong>을 과세<wbr>표준으로 한다.</p>
 <h3>2. 세율 <span class="art">법 제28조</span></h3>
 <h4>(1) 부동산 등기 <span class="art">제1항 제1호</span></h4>
 <div class="tw"><table>
@@ -1161,7 +1163,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>저당권</td>
-<td class="c">채권금액</td>
+<td class="c">채권<wbr>금액</td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
@@ -1171,22 +1173,22 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>전세권</td>
-<td class="c">전세금액</td>
+<td class="c">전세<wbr>금액</td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
 <td>임차권</td>
-<td class="c"><strong>월 임대차금액</strong></td>
+<td class="c"><strong>월 임대차<wbr>금액</strong></td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
-<td>경매신청·가압류·가처분</td>
-<td class="c">채권금액</td>
+<td>경매<wbr>신<span class="nb">청·</span><wbr>가압<span class="nb">류·</span><wbr>가처분</td>
+<td class="c">채권<wbr>금액</td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
 <td>가등기</td>
-<td>부동산 가액 또는 채권금액</td>
+<td>부동산 가액 또는 채권<wbr>금액</td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
@@ -1196,7 +1198,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<p>산출한 세액이 6천원보다 적을 때에는 <strong>6천원</strong>으로 한다. 지방자치단체의 장은 조례로 정하는 바에 따라 부동산 등기의 세율을 표준세율의 50% 범위에서 가감할 수 있다.</p>
+<p>산출한 세액이 6천원보다 적을 때에는 <strong>6천원</strong>으로 한다. 지방<wbr>자치<wbr>단체의 장은 조례로 정하는 바에 따라 부동산 등기의 세율을 표준<wbr>세율의 50% 범위에서 가감할 수 있다.</p>
 <h4>(2) 법인 등기 <span class="art">제1항 제6호</span></h4>
 <div class="tw"><table>
 <thead>
@@ -1207,12 +1209,12 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>영리법인의 설립·자본증가</td>
+<td>영리<wbr>법인의 설<span class="nb">립·</span><wbr>자본<wbr>증가</td>
 <td>납입한 금액 등의 1천분의 4</td>
 </tr>
 <tr>
-<td>비영리법인의 설립·출자총액 증가</td>
-<td>납입한 출자총액 또는 재산가액의 1천분의 2</td>
+<td>비영리<wbr>법인의 설<span class="nb">립·</span><wbr>출자<wbr>총액 증가</td>
+<td>납입한 출자<wbr>총액 또는 재산<wbr>가액의 1천분의 2</td>
 </tr>
 <tr>
 <td>본점 또는 주사무소의 이전</td>
@@ -1232,10 +1234,10 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h3>3. 대도시 법인등기의 중과 <span class="art">법 제28조 제2항~제5항</span></h3>
 <p>다음의 등기를 할 때에는 해당 세율의 <strong>300%</strong>로 한다.</p>
 <ol>
-<li>대도시에서 법인을 설립하거나 지점이나 분사무소를 설치함에 따른 등기. 설립 후 또는 휴면법인을 인수한 후 <strong>5년 이내</strong>에 자본 또는 출자액을 증가하는 경우를 포함한다.</li>
+<li>대도시에서 법인을 설립하거나 지점이나 분사무소를 설치함에 따른 등기. 설립 후 또는 휴면<wbr>법인을 인수한 후 <strong>5년 이내</strong>에 자본 또는 출자액을 증가하는 경우를 포함한다.</li>
 <li>대도시 밖에 있는 법인의 본점이나 주사무소를 대도시로 전입함에 따른 등기. 전입 후 5년 이내에 자본 또는 출자액이 증가하는 경우를 포함하며 전입은 <strong>법인의 설립으로 보아</strong> 세율을 적용한다.</li>
 </ol>
-<p>대도시 중과 제외 업종에는 중과하지 아니한다. 다만 그 업종으로 법인등기를 한 법인이 정당한 사유 없이 등기일부터 <strong>2년 이내</strong>에 중과 제외 업종 외의 업종으로 변경하거나 추가하는 경우 그 해당 부분은 중과한다. 건당 40,200원인 그 밖의 등기에는 중과하지 아니한다.</p>
+<p>대도시 중과 제외 업종에는 중과하지 아니한다. 다만 그 업종으로 법인<wbr>등기를 한 법인이 정당한 사유 없이 등기일부터 <strong>2년 이내</strong>에 중과 제외 업종 외의 업종으로 변경하거나 추가하는 경우 그 해당 부분은 중과한다. 건당 40,200원인 그 밖의 등기에는 중과하지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>취득세의 대도시 법인 중과와 짝을 이루는 제도이다. 부동산 취득뿐 아니라 법인의 설립과 전입 자체를 억제하여 대도시로의 집중을 막는다.</p>
 </blockquote>
 <h3>4. 신고 및 납부 <span class="art">법 제30조, 영 제48조</span></h3>
@@ -1249,27 +1251,27 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>원칙 [제1항]</td>
-<td><strong>등록을 하기 전까지</strong>. 등기·등록 신청서를 접수하는 날까지를 말한다.</td>
+<td><strong>등록을 하기 전까지</strong>. 등<span class="nb">기·</span><wbr>등록 신청서를 접수하는 날까지를 말한다.</td>
 </tr>
 <tr>
-<td>중과세율의 적용대상이 되었을 때 [제2항]</td>
-<td>대통령령으로 정하는 날부터 60일 이내. 이미 납부한 세액(가산세 제외)을 공제한다.</td>
+<td>중과<wbr>세율의 적용<wbr>대상이 되었을 때 [제2항]</td>
+<td>대통령령으로 정하는 날부터 60일 이내. 이미 납부한 세액<wbr>(가산세 제외)을 공제한다.</td>
 </tr>
 <tr>
-<td>비과세·감면 후 부과대상 또는 추징대상이 되었을 때 [제3항]</td>
+<td>비과<span class="nb">세·</span><wbr>감면 후 부과<wbr>대상 또는 추징<wbr>대상이 되었을 때 [제3항]</td>
 <td>사유 발생일부터 60일 이내</td>
 </tr>
 </tbody>
 </table></div>
-<p>신고의무를 다하지 아니한 경우에도 산출세액을 <strong>등록을 하기 전까지 납부</strong>하였을 때에는 신고를 하고 납부한 것으로 본다. 이 경우 무신고가산세와 과소신고가산세를 부과하지 아니한다. [제4항]</p>
+<p>신고<wbr>의무를 다하지 아니한 경우에도 산출<wbr>세액을 <strong>등록을 하기 전까지 납부</strong>하였을 때에는 신고를 하고 납부한 것으로 본다. 이 경우 무신고<wbr>가산세와 과소<wbr>신고<wbr>가산세를 부과하지 아니한다. [제4항]</p>
 <h3>5. 보통징수 <span class="art">법 제32조</span></h3>
-<p>납세의무자가 신고 또는 납부의무를 다하지 아니하면 산출세액 또는 부족세액에 지방세기본법에 따른 가산세를 합한 금액을 보통징수의 방법으로 징수한다.</p>
+<p>납세<wbr>의무자가 신고 또는 납부<wbr>의무를 다하지 아니하면 산출<wbr>세액 또는 부족<wbr>세액에 지방세<wbr>기본법에 따른 가산세를 합한 금액을 보통징수의 방법으로 징수한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제28조">지방세법 제28조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>04</span><span class="ctt">재산세</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">통칙</span><span class="star">★</span><span class="yrs">(2차 16·19·21·22 기출)</span></h2>
 <h3>1. 과세대상 <span class="art">법 제104조, 제105조</span></h3>
-<p>재산세는 <strong>토지, 건축물, 주택, 항공기 및 선박</strong>을 과세대상으로 한다. 토지와 건축물의 범위에서 주택은 제외한다. 주택은 건물과 부속토지를 합하여 하나의 과세대상으로 본다.</p>
+<p>재산세는 <strong>토지, 건축물, 주택, 항공기 및 선박</strong>을 과세<wbr>대상으로 한다. 토지와 건축물의 범위에서 주택은 제외한다. 주택은 건물과 부속<wbr>토지를 합하여 하나의 과세<wbr>대상으로 본다.</p>
 <h3>2. 토지의 구분 <span class="art">법 제106조 제1항</span></h3>
 <div class="tw"><table>
 <thead>
@@ -1281,29 +1283,29 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td><strong>종합합산</strong></td>
-<td>별도합산 또는 분리과세대상이 되는 토지를 제외한 토지</td>
-<td>관할구역 내 소유자별 합산, 누진세율</td>
+<td><strong>종합<wbr>합산</strong></td>
+<td>별도<wbr>합산 또는 분리<wbr>과세<wbr>대상이 되는 토지를 제외한 토지</td>
+<td>관할<wbr>구역 내 소유자별 합산, 누진<wbr>세율</td>
 </tr>
 <tr>
-<td><strong>별도합산</strong></td>
-<td>건축물의 부속토지, 업무 또는 경제활동에 활용되는 토지, 철거·멸실된 건축물 또는 주택의 부속토지</td>
-<td>관할구역 내 소유자별 합산, 완화된 누진세율</td>
+<td><strong>별도<wbr>합산</strong></td>
+<td>건축물의 부속<wbr>토지, 업무 또는 경제<wbr>활동에 활용되는 토지, 철<span class="nb">거·</span><wbr>멸실된 건축물 또는 주택의 부속<wbr>토지</td>
+<td>관할<wbr>구역 내 소유자별 합산, 완화된 누진<wbr>세율</td>
 </tr>
 <tr>
-<td><strong>분리과세</strong></td>
-<td>국가의 보호·지원 또는 중과가 필요한 토지</td>
-<td class="c">토지별 비례세율</td>
+<td><strong>분리<wbr>과세</strong></td>
+<td>국가의 보<span class="nb">호·</span><wbr>지원 또는 중과가 필요한 토지</td>
+<td class="c">토지별 비례<wbr>세율</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>놀리는 땅은 한 사람이 가진 것을 모두 합하여 무겁게 과세한다. 사업에 쓰는 땅은 따로 합산하여 부담을 덜어 준다. 농지·공장용지처럼 보호할 땅이나 골프장처럼 억제할 땅은 합산에서 떼어 내 정책에 맞는 세율을 따로 매긴다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>놀리는 땅은 한 사람이 가진 것을 모두 합하여 무겁게 과세한다. 사업에 쓰는 땅은 따로 합산하여 부담을 덜어 준다. 농<span class="nb">지·</span><wbr>공장<wbr>용지처럼 보호할 땅이나 골프장처럼 억제할 땅은 합산에서 떼어 내 정책에 맞는 세율을 따로 매긴다.</p>
 </blockquote>
 <h4>(1) 별도합산과세대상 <span class="art">영 제101조</span></h4>
 <ol>
-<li>건축물의 부속토지 중 건축물 <strong>바닥면적에 용도지역별 적용배율</strong>을 곱하여 산정한 면적 범위의 토지</li>
-<li>차고용 토지, 보세창고용 토지, 시험·연구·검사용 토지, 물류단지시설용 토지 등 업무 또는 경제활동에 활용되는 토지</li>
-<li>사실상 철거·멸실된 날부터 <strong>1년</strong>(빈집정비사업 등은 3년)이 지나지 아니한 건축물 또는 주택의 부속토지</li>
+<li>건축물의 부속<wbr>토지 중 건축물 <strong>바닥면적에 용도<wbr>지역별 적용<wbr>배율</strong>을 곱하여 산정한 면적 범위의 토지</li>
+<li>차고용 토지, 보세<wbr>창고용 토지, 시<span class="nb">험·</span><wbr>연<span class="nb">구·</span><wbr>검사용 토지, 물류<wbr>단지<wbr>시설용 토지 등 업무 또는 경제<wbr>활동에 활용되는 토지</li>
+<li>사실상 철<span class="nb">거·</span><wbr>멸실된 날부터 <strong>1년</strong>(빈집<wbr>정비<wbr>사업 등은 3년)이 지나지 아니한 건축물 또는 주택의 부속<wbr>토지</li>
 </ol>
 <div class="tw"><table>
 <thead>
@@ -1314,33 +1316,33 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>전용주거지역</td>
+<td>전용<wbr>주거<wbr>지역</td>
 <td class="c">5배</td>
 </tr>
 <tr>
-<td>준주거지역·상업지역</td>
+<td>준주거<wbr>지<span class="nb">역·</span><wbr>상업<wbr>지역</td>
 <td class="c">3배</td>
 </tr>
 <tr>
-<td>일반주거지역·공업지역</td>
+<td>일반<wbr>주거<wbr>지<span class="nb">역·</span><wbr>공업<wbr>지역</td>
 <td class="c">4배</td>
 </tr>
 <tr>
-<td>녹지지역</td>
+<td>녹지<wbr>지역</td>
 <td class="c">7배</td>
 </tr>
 <tr>
-<td>도시지역 외의 용도지역</td>
+<td>도시<wbr>지역 외의 용도<wbr>지역</td>
 <td class="c">7배</td>
 </tr>
 </tbody>
 </table></div>
-<p>다음 건축물의 부속토지는 별도합산에서 제외한다.</p>
+<p>다음 건축물의 부속<wbr>토지는 별도<wbr>합산에서 제외한다.</p>
 <ol>
-<li>허가 등을 받지 아니하거나 사용승인을 받지 아니하고 사용 중인 건축물의 부속토지</li>
-<li>건축물의 시가표준액이 부속토지 시가표준액의 <strong>2%에 미달</strong>하는 건축물의 부속토지 중 바닥면적을 제외한 부속토지</li>
+<li>허가 등을 받지 아니하거나 사용<wbr>승인을 받지 아니하고 사용 중인 건축물의 부속<wbr>토지</li>
+<li>건축물의 시가<wbr>표준액이 부속<wbr>토지 시가<wbr>표준액의 <strong>2%에 미달</strong>하는 건축물의 부속<wbr>토지 중 바닥면적을 제외한 부속<wbr>토지</li>
 </ol>
-<h4>(2) 분리과세대상 <span class="art">영 제102조</span></h4>
+<h4>(2) 분리<wbr>과세<wbr>대상 <span class="art">영 제102조</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1353,21 +1355,21 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tr>
 <td>저율</td>
 <td class="c">1천분의 0.7</td>
-<td>전·답·과수원·목장용지, 산림의 보호육성을 위하여 필요한 임야와 종중 소유 임야</td>
+<td><span class="nb">전·</span><span class="nb">답·</span><wbr>과수<span class="nb">원·</span><wbr>목장<wbr>용지, 산림의 보호<wbr>육성을 위하여 필요한 임야와 종중 소유 임야</td>
 </tr>
 <tr>
 <td>일반</td>
 <td class="c">1천분의 2</td>
-<td>공장용지, 개발제한구역 지정 전에 취득한 공장의 부속토지, 국가·지방자치단체 지원을 위한 특정목적 사업용 토지, 기반시설용 토지, 개발사업용 토지 등</td>
+<td>공장<wbr>용지, 개발제한구역 지정 전에 취득한 공장의 부속<wbr>토지, 국<span class="nb">가·</span><wbr>지방<wbr>자치<wbr>단체 지원을 위한 특정<wbr>목적 사업용 토지, 기반<wbr>시설용 토지, 개발<wbr>사업용 토지 등</td>
 </tr>
 <tr>
 <td>고율</td>
 <td class="c">1천분의 40</td>
-<td>골프장용 토지, 고급오락장용 토지</td>
+<td>골프장용 토지, 고급<wbr>오락장용 토지</td>
 </tr>
 </tbody>
 </table></div>
-<p>농지는 과세기준일 현재 <strong>실제 영농에 사용되고 있는 개인이 소유</strong>하는 것을 원칙으로 한다. 시지역 등의 도시지역 농지는 개발제한구역과 녹지지역에 있는 것으로 한정하고, 법인 소유 농지는 농업법인이 소유하는 농지 등 열거된 것만 해당한다.</p>
+<p>농지는 과세<wbr>기준일 현재 <strong>실제 영농에 사용되고 있는 개인이 소유</strong>하는 것을 원칙으로 한다. 시지역 등의 도시<wbr>지역 농지는 개발<wbr>제한<wbr>구역과 녹지<wbr>지역에 있는 것으로 한정하고, 법인 소유 농지는 농업<wbr>법인이 소유하는 농지 등 열거된 것만 해당한다.</p>
 <h3>3. 주택의 범위 <span class="art">법 제106조 제2항</span></h3>
 <div class="tw"><table>
 <thead>
@@ -1379,33 +1381,33 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td><strong>1동</strong>의 건물이 주거와 주거 외의 용도로 사용되는 경우</td>
-<td>주거용으로 사용되는 <strong>부분만</strong> 주택으로 본다. 부속토지는 건물의 면적비율에 따라 안분한다.</td>
+<td>주거용으로 사용되는 <strong>부분만</strong> 주택으로 본다. 부속<wbr>토지는 건물의 면적<wbr>비율에 따라 안분한다.</td>
 </tr>
 <tr>
 <td><strong>1구</strong>의 건물이 주거와 주거 외의 용도로 사용되는 경우</td>
 <td>주거용 면적이 전체의 <strong>50% 이상</strong>이면 주택으로 본다.</td>
 </tr>
 <tr>
-<td>허가 등이나 사용승인을 받지 아니하고 주거용으로 사용하는 면적이 전체의 50% 이상인 경우</td>
-<td>그 건축물 <strong>전체를 주택으로 보지 아니하고</strong> 부속토지는 종합합산과세대상으로 본다.</td>
+<td>허가 등이나 사용<wbr>승인을 받지 아니하고 주거용으로 사용하는 면적이 전체의 50% 이상인 경우</td>
+<td>그 건축물 <strong>전체를 주택으로 보지 아니하고</strong> 부속<wbr>토지는 종합<wbr>합산<wbr>과세<wbr>대상으로 본다.</td>
 </tr>
 </tbody>
 </table></div>
-<p>주택 부속토지의 경계가 명백하지 아니한 경우에는 주택 바닥면적의 <strong>10배</strong>에 해당하는 토지를 주택의 부속토지로 한다. [영 제105조]</p>
+<p>주택 부속<wbr>토지의 경계가 명백하지 아니한 경우에는 주택 바닥면적의 <strong>10배</strong>에 해당하는 토지를 주택의 부속<wbr>토지로 한다. [영 제105조]</p>
 <h3>4. 현황부과의 원칙 <span class="art">법 제106조 제3항, 영 제105조의2</span></h3>
-<p>공부상 등재되지 아니하였거나 공부상 등재현황과 사실상의 현황이 다른 경우에는 <strong>사실상의 현황</strong>에 따라 재산세를 부과한다. 다만 다음의 경우에는 <strong>공부상 등재현황</strong>에 따라 부과한다.</p>
+<p>공부상 등재되지 아니하였거나 공부상 등재<wbr>현황과 사실상의 현황이 다른 경우에는 <strong>사실상의 현황</strong>에 따라 재산세를 부과한다. 다만 다음의 경우에는 <strong>공부상 등재<wbr>현황</strong>에 따라 부과한다.</p>
 <ol>
 <li>관계 법령에 따라 허가 등을 받아야 함에도 허가 등을 받지 아니하고 이용하는 경우로서 사실상 현황에 따라 부과하면 오히려 재산세 부담이 <strong>낮아지는</strong> 경우</li>
-<li>과세기준일 현재의 사용이 <strong>일시적</strong>으로 공부상 등재현황과 달리 사용하는 것으로 인정되는 경우</li>
+<li>과세<wbr>기준일 현재의 사용이 <strong>일시적</strong>으로 공부상 등재<wbr>현황과 달리 사용하는 것으로 인정되는 경우</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>실질에 따라 과세하되 법을 어겨 이용한 사람이 그 덕분에 세금을 덜 내는 결과는 막는다.</p>
 </blockquote>
 <h3>5. 납세의무자 <span class="art">법 제107조</span></h3>
 <h4>(1) 원칙 <span class="art">제1항</span></h4>
-<p>과세기준일 현재 재산을 <strong>사실상 소유하고 있는 자</strong>를 납세의무자로 한다.</p>
+<p>과세<wbr>기준일 현재 재산을 <strong>사실상 소유하고 있는 자</strong>를 납세<wbr>의무자로 한다.</p>
 <ol>
-<li>공유재산인 경우: 그 지분에 해당하는 부분에 대해서는 그 <strong>지분권자</strong>. 지분의 표시가 없으면 균등한 것으로 본다.</li>
-<li>주택의 건물과 부속토지의 소유자가 다를 경우: 그 주택에 대한 <strong>산출세액</strong>을 건축물과 부속토지의 <strong>시가표준액 비율</strong>로 안분계산한 부분에 대해서는 그 소유자</li>
+<li>공유<wbr>재산인 경우: 그 지분에 해당하는 부분에 대해서는 그 <strong>지분권자</strong>. 지분의 표시가 없으면 균등한 것으로 본다.</li>
+<li>주택의 건물과 부속<wbr>토지의 소유자가 다를 경우: 그 주택에 대한 <strong>산출<wbr>세액</strong>을 건축물과 부속<wbr>토지의 <strong>시가<wbr>표준액 비율</strong>로 안분<wbr>계산한 부분에 대해서는 그 소유자</li>
 </ol>
 <h4>(2) 특례 <span class="art">제2항</span></h4>
 <p>대표적인 경우는 다음과 같다.</p>
@@ -1422,49 +1424,49 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c">공부상 소유자</td>
 </tr>
 <tr>
-<td>상속등기가 이행되지 아니하고 사실상의 소유자를 신고하지 아니한 상속재산</td>
+<td>상속<wbr>등기가 이행되지 아니하고 사실상의 소유자를 신고하지 아니한 상속<wbr>재산</td>
 <td class="c">주된 상속자</td>
 </tr>
 <tr>
-<td>종중소유임을 신고하지 아니한 개인 명의의 종중재산</td>
+<td>종중<wbr>소유임을 신고하지 아니한 개인 명의의 종중<wbr>재산</td>
 <td class="c">공부상 소유자</td>
 </tr>
 <tr>
-<td>국가등과 연부로 매매계약을 체결하고 사용권을 무상으로 받은 재산</td>
-<td class="c">매수계약자</td>
+<td>국가등과 연부로 매매<wbr>계약을 체결하고 사용권을 무상으로 받은 재산</td>
+<td class="c">매수<wbr>계약자</td>
 </tr>
 <tr>
-<td>수탁자 명의로 등기·등록된 <strong>신탁재산</strong></td>
-<td><strong>위탁자</strong>. 지역주택조합등이 조합원이 납부한 금전으로 매수한 신탁재산은 해당 조합</td>
+<td>수탁자 명의로 등<span class="nb">기·</span><wbr>등록된 <strong>신탁<wbr>재산</strong></td>
+<td><strong>위탁자</strong>. 지역<wbr>주택<wbr>조합등이 조합원이 납부한 금전으로 매수한 신탁<wbr>재산은 해당 조합</td>
 </tr>
 <tr>
-<td>도시개발사업·재개발사업의 체비지 또는 보류지</td>
-<td class="c">사업시행자</td>
+<td>도시<wbr>개발<wbr>사<span class="nb">업·</span><wbr>재개발<wbr>사업의 체비지 또는 보류지</td>
+<td class="c">사업<wbr>시행자</td>
 </tr>
 </tbody>
 </table></div>
 <h4>(3) 사용자 <span class="art">제3항</span></h4>
-<p>과세기준일 현재 소유권의 귀속이 분명하지 아니하여 사실상의 소유자를 확인할 수 없는 경우에는 그 <strong>사용자</strong>가 납부할 의무가 있다. 이 경우 미리 그 사실을 사용자에게 통지하여야 한다.</p>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>신탁재산의 납세의무자를 수탁자로 두면 재산을 여러 수탁자에게 나누어 합산과 누진세율을 피할 수 있다. 그래서 실질적 소유자인 위탁자를 납세의무자로 하고 징수의 공백은 수탁자의 물적납세의무로 메운다.</p>
+<p>과세<wbr>기준일 현재 소유권의 귀속이 분명하지 아니하여 사실상의 소유자를 확인할 수 없는 경우에는 그 <strong>사용자</strong>가 납부할 의무가 있다. 이 경우 미리 그 사실을 사용자에게 통지하여야 한다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>신탁<wbr>재산의 납세<wbr>의무자를 수탁자로 두면 재산을 여러 수탁자에게 나누어 합산과 누진<wbr>세율을 피할 수 있다. 그래서 실질적 소유자인 위탁자를 납세<wbr>의무자로 하고 징수의 공백은 수탁자의 물적<wbr>납세<wbr>의무로 메운다.</p>
 </blockquote>
 <h3>6. 신탁재산 수탁자의 물적납세의무 <span class="art">법 제119조의2</span></h3>
 <ol>
-<li>요건: 위탁자가 해당 신탁재산과 관련하여 발생한 재산세등을 체납하고 그의 <strong>다른 재산에 대하여 체납처분을 하여도 징수할 금액에 미치지 못할 것</strong></li>
-<li>대상: <strong>신탁 설정일 이후에 법정기일이 도래하는</strong> 재산세와 그 납부지연가산세 및 체납처분비. 다른 토지와 합산하여 과세하는 경우에는 시가표준액 비율로 안분한 신탁재산 부분에 한정한다.</li>
-<li>책임의 범위: 해당 <strong>신탁재산</strong>으로써 납부한다.
-근거: <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제106조">지방세법 제106조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제107조">제107조</a></li>
+<li>요건: 위탁자가 해당 신탁<wbr>재산과 관련하여 발생한 재산세등을 체납하고 그의 <strong>다른 재산에 대하여 체납<wbr>처분을 하여도 징수할 금액에 미치지 못할 것</strong></li>
+<li>대상: <strong>신탁 설정일 이후에 법정<wbr>기일이 도래하는</strong> 재산세와 그 납부<wbr>지연<wbr>가산세 및 체납<wbr>처분비. 다른 토지와 합산하여 과세하는 경우에는 시가<wbr>표준액 비율로 안분한 신탁<wbr>재산 부분에 한정한다.</li>
+<li>책임의 범위: 해당 <strong>신탁<wbr>재산</strong>으로써 납부한다.</li>
 </ol>
+<p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제106조">지방세법 제106조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제107조">제107조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">비과세</span></h2>
 <h3>1. 국가 등이 소유하는 재산 <span class="art">법 제109조 제1항</span></h3>
-<p>국가, 지방자치단체, 지방자치단체조합, 외국정부 및 주한국제기구의 소유에 속하는 재산에는 재산세를 부과하지 아니한다. 다만 대한민국 정부기관의 재산에 대하여 과세하는 외국정부의 재산과 국가등과 연부로 매매계약을 체결하여 <strong>매수계약자</strong>에게 납세의무가 있는 재산에는 부과한다.</p>
+<p>국가, 지방<wbr>자치<wbr>단체, 지방<wbr>자치<wbr>단체<wbr>조합, 외국<wbr>정부 및 주한<wbr>국제<wbr>기구의 소유에 속하는 재산에는 재산세를 부과하지 아니한다. 다만 대한민국 정부<wbr>기관의 재산에 대하여 과세하는 외국<wbr>정부의 재산과 국가등과 연부로 매매<wbr>계약을 체결하여 <strong>매수<wbr>계약자</strong>에게 납세<wbr>의무가 있는 재산에는 부과한다.</p>
 <h3>2. 국가 등이 사용하는 재산 <span class="art">법 제109조 제2항</span></h3>
-<p>국가, 지방자치단체 또는 지방자치단체조합이 <strong>1년 이상 공용 또는 공공용</strong>으로 사용하는 재산에는 부과하지 아니한다. 다만 다음의 경우에는 부과한다.</p>
+<p>국가, 지방<wbr>자치<wbr>단체 또는 지방<wbr>자치<wbr>단체<wbr>조합이 <strong>1년 이상 공용 또는 공공용</strong>으로 사용하는 재산에는 부과하지 아니한다. 다만 다음의 경우에는 부과한다.</p>
 <ol>
 <li><strong>유료로 사용</strong>하는 경우</li>
-<li>소유권의 유상이전을 약정한 경우로서 그 재산을 취득하기 전에 미리 사용하는 경우</li>
+<li>소유권의 유상<wbr>이전을 약정한 경우로서 그 재산을 취득하기 전에 미리 사용하는 경우</li>
 </ol>
 <h3>3. 용도에 따른 비과세 <span class="art">법 제109조 제3항, 영 제108조</span></h3>
-<p>도로·하천·제방·구거·유지 및 묘지, 산림보호구역의 토지, 과세기준일 현재 <strong>1년 미만</strong>의 임시건축물, 철거명령을 받은 주택의 건축물 부분 등에는 부과하지 아니한다. 다만 사치성 재산, 수익사업에 사용하는 경우와 유료로 사용되는 경우(임시건축물 등 제외) 등에는 부과한다.</p>
+<p>도<span class="nb">로·</span><wbr>하<span class="nb">천·</span><wbr>제<span class="nb">방·</span><wbr>구<span class="nb">거·</span><wbr>유지 및 묘지, 산림<wbr>보호<wbr>구역의 토지, 과세<wbr>기준일 현재 <strong>1년 미만</strong>의 임시<wbr>건축물, 철거<wbr>명령을 받은 주택의 건축물 부분 등에는 부과하지 아니한다. 다만 사치성 재산, 수익<wbr>사업에 사용하는 경우와 유료로 사용되는 경우<wbr>(임시<wbr>건축물 등 제외) 등에는 부과한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제109조">지방세법 제109조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">과세표준과 세율</span><span class="yrs">(2차 24 기출)</span></h2>
 <h3>1. 과세표준 <span class="art">법 제110조, 영 제109조</span></h3>
@@ -1492,21 +1494,21 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tr>
 <td>1세대 1주택</td>
 <td class="c">30~70%</td>
-<td>2026년도 성립분: 시가표준액 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%</td>
+<td>2026년도 성립분: 시가<wbr>표준액 3억원 이하 43%, 3억원 초과 6억원 이하 44%, 6억원 초과 45%</td>
 </tr>
 <tr>
 <td>선박 및 항공기</td>
 <td class="c"></td>
-<td class="c">시가표준액 그대로</td>
+<td class="c">시가<wbr>표준액 그대로</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>공시가격이 오르면 세부담도 바로 뛴다. 비율을 대통령령에 맡겨 부동산 시장과 지방재정 여건에 맞추어 세부담을 조절한다.</p>
+<blockquote class="case"><div class="lb"><i></i>제도의 취지</div><p>공시<wbr>가격이 오르면 세부담도 바로 뛴다. 비율을 대통령령에 맡겨 부동산 시장과 지방<wbr>재정 여건에 맞추어 세부담을 조절한다.</p>
 </blockquote>
 <h4>(2) 주택의 과세표준상한액 <span class="art">제3항</span></h4>
-<p>주택의 과세표준이 과세표준상한액보다 큰 경우에는 <strong>과세표준상한액</strong>을 과세표준으로 한다.</p>
+<p>주택의 과세<wbr>표준이 과세<wbr>표준<wbr>상한액보다 큰 경우에는 <strong>과세<wbr>표준<wbr>상한액</strong>을 과세<wbr>표준으로 한다.</p>
 <div class="fx"><div>과세표준상한액 = 직전 연도 해당 주택의 과세표준 상당액 + (과세기준일 당시 시가표준액으로 산정한 과세표준 × 과세표준상한율)</div></div>
-<p>과세표준상한율은 소비자물가지수, 주택가격변동률, 지방재정 여건 등을 고려하여 0~5% 범위에서 정하며 현행은 <strong>5%</strong>이다.</p>
+<p>과세<wbr>표준<wbr>상한율은 소비자<wbr>물가<wbr>지수, 주택<wbr>가격<wbr>변동률, 지방<wbr>재정 여건 등을 고려하여 0~5% 범위에서 정하며 현행은 <strong>5%</strong>이다.</p>
 <h3>2. 세율 <span class="art">법 제111조</span></h3>
 <h4>(1) 토지 <span class="art">제1항 제1호</span></h4>
 <div class="tw"><table>
@@ -1519,47 +1521,47 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>종합합산</td>
+<td>종합<wbr>합산</td>
 <td class="c">5천만원 이하</td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
-<td>종합합산</td>
+<td>종합<wbr>합산</td>
 <td>5천만원 초과 1억원 이하</td>
-<td>10만원 + 5천만원 초과금액의 1천분의 3</td>
+<td>10만원 + 5천만원 초과<wbr>금액의 1천분의 3</td>
 </tr>
 <tr>
-<td>종합합산</td>
+<td>종합<wbr>합산</td>
 <td class="c">1억원 초과</td>
-<td>25만원 + 1억원 초과금액의 1천분의 5</td>
+<td>25만원 + 1억원 초과<wbr>금액의 1천분의 5</td>
 </tr>
 <tr>
-<td>별도합산</td>
+<td>별도<wbr>합산</td>
 <td class="c">2억원 이하</td>
 <td class="c">1천분의 2</td>
 </tr>
 <tr>
-<td>별도합산</td>
+<td>별도<wbr>합산</td>
 <td>2억원 초과 10억원 이하</td>
-<td>40만원 + 2억원 초과금액의 1천분의 3</td>
+<td>40만원 + 2억원 초과<wbr>금액의 1천분의 3</td>
 </tr>
 <tr>
-<td>별도합산</td>
+<td>별도<wbr>합산</td>
 <td class="c">10억원 초과</td>
-<td>280만원 + 10억원 초과금액의 1천분의 4</td>
+<td>280만원 + 10억원 초과<wbr>금액의 1천분의 4</td>
 </tr>
 <tr>
-<td>분리과세</td>
-<td>전·답·과수원·목장용지 및 임야</td>
+<td>분리<wbr>과세</td>
+<td><span class="nb">전·</span><span class="nb">답·</span><wbr>과수<span class="nb">원·</span><wbr>목장<wbr>용지 및 임야</td>
 <td class="c">1천분의 0.7</td>
 </tr>
 <tr>
-<td>분리과세</td>
-<td>골프장용 토지 및 고급오락장용 토지</td>
+<td>분리<wbr>과세</td>
+<td>골프장용 토지 및 고급<wbr>오락장용 토지</td>
 <td class="c">1천분의 40</td>
 </tr>
 <tr>
-<td>분리과세</td>
+<td>분리<wbr>과세</td>
 <td class="c">그 밖의 토지</td>
 <td class="c">1천분의 2</td>
 </tr>
@@ -1575,11 +1577,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>골프장, 고급오락장용 건축물</td>
+<td>골프장, 고급<wbr>오락장용 건축물</td>
 <td class="c">1천분의 40</td>
 </tr>
 <tr>
-<td>특별시·광역시·시 지역의 주거지역 등에 있는 공장용 건축물</td>
+<td>특별<span class="nb">시·</span><wbr>광역<span class="nb">시·</span>시 지역의 주거<wbr>지역 등에 있는 공장용 건축물</td>
 <td class="c">1천분의 5</td>
 </tr>
 <tr>
@@ -1588,9 +1590,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<p>과밀억제권역(산업단지, 유치지역, 공업지역 제외)에서 공장을 신설·증설하는 경우 그 건축물은 최초의 과세기준일부터 <strong>5년간</strong> 1천분의 2.5의 <strong>500%</strong>를 적용한다. [제2항]</p>
+<p>과밀<wbr>억제<wbr>권역<wbr>(산업<wbr>단지, 유치<wbr>지역, 공업<wbr>지역 제외)에서 공장을 신<span class="nb">설·</span><wbr>증설하는 경우 그 건축물은 최초의 과세<wbr>기준일부터 <strong>5년간</strong> 1천분의 2.5의 <strong>500%</strong>를 적용한다. [제2항]</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>골프장용·고급오락장용 토지와 건축물에는 사치성 재산의 보유를 억제하려고, 과밀억제권역의 신설·증설 공장에는 공장의 수도권 집중을 억제하려고 무거운 세율을 적용한다.</p>
+<p>골프장<span class="nb">용·</span><wbr>고급<wbr>오락장용 토지와 건축물에는 사치성 재산의 보유를 억제하려고, 과밀<wbr>억제<wbr>권역의 신<span class="nb">설·</span><wbr>증설 공장에는 공장의 수도권 집중을 억제하려고 무거운 세율을 적용한다.</p>
 </blockquote>
 <h4>(3) 주택 <span class="art">제1항 제3호, 제111조의2</span></h4>
 <div class="tw"><table>
@@ -1609,39 +1611,39 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>6천만원 초과 1억5천만원 이하</td>
-<td>6만원 + 초과금액의 1천분의 1.5</td>
-<td>3만원 + 초과금액의 1천분의 1</td>
+<td>6만원 + 초과<wbr>금액의 1천분의 1.5</td>
+<td>3만원 + 초과<wbr>금액의 1천분의 1</td>
 </tr>
 <tr>
 <td>1억5천만원 초과 3억원 이하</td>
-<td>19만5천원 + 초과금액의 1천분의 2.5</td>
-<td>12만원 + 초과금액의 1천분의 2</td>
+<td>19만5천원 + 초과<wbr>금액의 1천분의 2.5</td>
+<td>12만원 + 초과<wbr>금액의 1천분의 2</td>
 </tr>
 <tr>
 <td>3억원 초과</td>
-<td>57만원 + 초과금액의 1천분의 4</td>
-<td>42만원 + 초과금액의 1천분의 3.5</td>
+<td>57만원 + 초과<wbr>금액의 1천분의 4</td>
+<td>42만원 + 초과<wbr>금액의 1천분의 3.5</td>
 </tr>
 </tbody>
 </table></div>
-<p>고급주택도 재산세에서는 따로 중과하지 아니하고 위의 세율을 적용한다.</p>
-<h4>(4) 선박과 항공기 <span class="art">제1항 제4호·제5호</span></h4>
-<p>고급선박은 1천분의 50, 그 밖의 선박은 1천분의 3, 항공기는 1천분의 3으로 한다.</p>
+<p>고급<wbr>주택도 재산세에서는 따로 중과하지 아니하고 위의 세율을 적용한다.</p>
+<h4>(4) 선박과 항공기 <span class="art">제1항 제4<span class="nb">호·</span>제5호</span></h4>
+<p>고급<wbr>선박은 1천분의 50, 그 밖의 선박은 1천분의 3, 항공기는 1천분의 3으로 한다.</p>
 <h4>(5) 조례에 의한 조정 <span class="art">제3항</span></h4>
-<p>지방자치단체의 장은 특별한 재정수요나 재해 등의 발생으로 재산세의 세율 조정이 불가피하다고 인정되는 경우 조례로 표준세율의 <strong>50% 범위</strong>에서 가감할 수 있다. 가감한 세율은 <strong>해당 연도에만</strong> 적용한다.</p>
+<p>지방<wbr>자치<wbr>단체의 장은 특별한 재정<wbr>수요나 재해 등의 발생으로 재산세의 세율 조정이 불가피하다고 인정되는 경우 조례로 표준<wbr>세율의 <strong>50% 범위</strong>에서 가감할 수 있다. 가감한 세율은 <strong>해당 연도에만</strong> 적용한다.</p>
 <h3>3. 1세대 1주택 세율 특례 <span class="art">법 제111조의2, 영 제110조의2</span></h3>
-<p>시가표준액이 <strong>9억원 이하</strong>인 1세대 1주택에 적용한다. <strong>2026년 12월 28일까지 성립한 납세의무</strong>에 한정하므로 연장되지 아니하면 2026년도분이 마지막이다. [법률 제17769호 부칙 제2조]</p>
+<p>시가<wbr>표준액이 <strong>9억원 이하</strong>인 1세대 1주택에 적용한다. <strong>2026년 12월 28일까지 성립한 납세<wbr>의무</strong>에 한정하므로 연장되지 아니하면 2026년도분이 마지막이다. [법률 제17769호 부칙 제2조]</p>
 <h3>4. 재산세 도시지역분 <span class="art">법 제112조</span></h3>
-<p>지방자치단체의 장은 도시지역 중 지방의회의 의결을 거쳐 고시한 지역 안에 있는 토지·건축물 또는 주택에 대하여 재산세 과세표준에 <strong>1천분의 1.4</strong>를 적용하여 산출한 세액을 합산하여 부과할 수 있다. 조례로 1천분의 2.3을 초과하지 아니하는 범위에서 다르게 정할 수 있다.</p>
+<p>지방<wbr>자치<wbr>단체의 장은 도시<wbr>지역 중 지방<wbr>의회의 의결을 거쳐 고시한 지역 안에 있는 토<span class="nb">지·</span><wbr>건축물 또는 주택에 대하여 재산세 과세<wbr>표준에 <strong>1천분의 1.4</strong>를 적용하여 산출한 세액을 합산하여 부과할 수 있다. 조례로 1천분의 2.3을 초과하지 아니하는 범위에서 다르게 정할 수 있다.</p>
 <h3>5. 세율의 적용 <span class="art">법 제113조</span></h3>
-<p>종합합산 토지와 별도합산 토지는 납세의무자가 소유하고 있는 <strong>해당 지방자치단체 관할구역</strong>의 토지 가액을 각각 모두 합한다. 분리과세 토지는 <strong>토지별</strong>로, 주택은 <strong>주택별</strong>로 적용하며 주택은 여러 채가 있어도 합산하지 아니한다.</p>
-<p>주택을 2명 이상이 공동으로 소유하거나 토지와 건물의 소유자가 다를 경우에는 그 주택의 <strong>토지와 건물의 가액을 합산한 과세표준</strong>에 세율을 적용한다. 산출세액을 지분 또는 시가표준액 비율로 나누어 각자에게 부과한다.</p>
+<p>종합<wbr>합산 토지와 별도<wbr>합산 토지는 납세<wbr>의무자가 소유하고 있는 <strong>해당 지방<wbr>자치<wbr>단체 관할<wbr>구역</strong>의 토지 가액을 각각 모두 합한다. 분리<wbr>과세 토지는 <strong>토지별</strong>로, 주택은 <strong>주택별</strong>로 적용하며 주택은 여러 채가 있어도 합산하지 아니한다.</p>
+<p>주택을 2명 이상이 공동으로 소유하거나 토지와 건물의 소유자가 다를 경우에는 그 주택의 <strong>토지와 건물의 가액을 합산한 과세<wbr>표준</strong>에 세율을 적용한다. 산출<wbr>세액을 지분 또는 시가<wbr>표준액 비율로 나누어 각자에게 부과한다.</p>
 <h3>6. 세부담의 상한 <span class="art">법 제122조</span></h3>
-<p>해당 재산에 대한 재산세의 산출세액이 직전 연도의 해당 재산에 대한 재산세액 상당액의 <strong>150%를 초과</strong>하는 경우에는 150%에 해당하는 금액을 해당 연도에 징수할 세액으로 한다. <strong>주택에는 적용하지 아니한다</strong>.</p>
+<p>해당 재산에 대한 재산세의 산출<wbr>세액이 직전 연도의 해당 재산에 대한 재산<wbr>세액 상당액의 <strong>150%를 초과</strong>하는 경우에는 150%에 해당하는 금액을 해당 연도에 징수할 세액으로 한다. <strong>주택에는 적용하지 아니한다</strong>.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제111조">지방세법 제111조</a></p>
-<h2><span class="sn"><i>SECTION</i>04</span><span class="st">부과·징수</span></h2>
+<h2><span class="sn"><i>SECTION</i>04</span><span class="st">부<span class="nb">과·</span>징수</span></h2>
 <h3>1. 과세기준일과 납기 <span class="art">법 제114조, 제115조</span></h3>
-<p>재산세의 과세기준일은 매년 <strong>6월 1일</strong>로 한다.</p>
+<p>재산세의 과세<wbr>기준일은 매년 <strong>6월 1일</strong>로 한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1665,21 +1667,21 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tbody>
 </table></div>
 <ol>
-<li>주택에 부과할 세액이 <strong>20만원 이하</strong>인 경우에는 조례로 정하는 바에 따라 7월에 한꺼번에 부과·징수할 수 있다.</li>
+<li>주택에 부과할 세액이 <strong>20만원 이하</strong>인 경우에는 조례로 정하는 바에 따라 7월에 한꺼번에 부<span class="nb">과·</span><wbr>징수할 수 있다.</li>
 </ol>
-<h3>2. 징수방법 <span class="art">법 제116조, 제119조</span></h3>
+<h3>2. 징수<wbr>방법 <span class="art">법 제116조, 제119조</span></h3>
 <ol>
-<li>재산세는 관할 지방자치단체의 장이 세액을 산정하여 <strong>보통징수</strong>의 방법으로 부과·징수한다.</li>
-<li>토지, 건축물, 주택, 선박 및 항공기로 구분한 납세고지서에 과세표준과 세액을 적어 늦어도 <strong>납기개시 5일 전까지</strong> 발급하여야 한다.</li>
+<li>재산세는 관할 지방<wbr>자치<wbr>단체의 장이 세액을 산정하여 <strong>보통징수</strong>의 방법으로 부<span class="nb">과·</span><wbr>징수한다.</li>
+<li>토지, 건축물, 주택, 선박 및 항공기로 구분한 납세<wbr>고지서에 과세<wbr>표준과 세액을 적어 늦어도 <strong>납기<wbr>개시 5일 전까지</strong> 발급하여야 한다.</li>
 </ol>
-<h3>3. 신고의무 <span class="art">법 제120조</span></h3>
-<p>과세기준일까지 등기·등록이 되지 아니한 재산의 공부상 소유자, 상속등기가 되지 아니한 상속재산의 주된 상속자, 신탁재산의 수탁자 등은 과세기준일부터 <strong>15일 이내</strong>에 신고하여야 한다.</p>
+<h3>3. 신고<wbr>의무 <span class="art">법 제120조</span></h3>
+<p>과세<wbr>기준일까지 등<span class="nb">기·</span><wbr>등록이 되지 아니한 재산의 공부상 소유자, 상속<wbr>등기가 되지 아니한 상속<wbr>재산의 주된 상속자, 신탁<wbr>재산의 수탁자 등은 과세<wbr>기준일부터 <strong>15일 이내</strong>에 신고하여야 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제114조">지방세법 제114조</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">재산세의 물납과 분할납부 및 납부유예</span></h2>
 <h3>1. 물납 <span class="art">법 제117조, 영 제113조~제115조</span></h3>
-<p>재산세의 납부세액이 <strong>1천만원</strong>을 초과하는 경우 납세의무자의 신청(납부기한 <strong>10일 전</strong>까지)을 받아 <strong>해당 지방자치단체의 관할구역에 있는 부동산</strong>에 대하여만 허가할 수 있다. 부동산의 가액은 <strong>과세기준일 현재의 시가</strong>로 한다.</p>
+<p>재산세의 납부<wbr>세액이 <strong>1천만원</strong>을 초과하는 경우 납세<wbr>의무자의 신청<wbr>(납부<wbr>기한 <strong>10일 전</strong>까지)을 받아 <strong>해당 지방<wbr>자치<wbr>단체의 관할<wbr>구역에 있는 부동산</strong>에 대하여만 허가할 수 있다. 부동산의 가액은 <strong>과세<wbr>기준일 현재의 시가</strong>로 한다.</p>
 <h3>2. 분할납부 <span class="art">법 제118조, 영 제116조</span></h3>
-<p>납부세액이 <strong>250만원</strong>을 초과하면 납부기한이 지난 날부터 <strong>3개월</strong> 이내에 나누어 납부할 수 있다.</p>
+<p>납부<wbr>세액이 <strong>250만원</strong>을 초과하면 납부<wbr>기한이 지난 날부터 <strong>3개월</strong> 이내에 나누어 납부할 수 있다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1698,37 +1700,37 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<h3>3. 납부유예 <span class="art">법 제118조의2</span></h3>
-<p>다음 요건을 <strong>모두</strong> 충족하는 납세의무자가 신청하는 경우 허가할 수 있다. 신청한 납세의무자는 유예할 주택 재산세에 상당하는 <strong>담보를 제공</strong>하여야 한다.</p>
+<h3>3. 납부<wbr>유예 <span class="art">법 제118조의2</span></h3>
+<p>다음 요건을 <strong>모두</strong> 충족하는 납세<wbr>의무자가 신청하는 경우 허가할 수 있다. 신청한 납세<wbr>의무자는 유예할 주택 재산세에 상당하는 <strong>담보를 제공</strong>하여야 한다.</p>
 <ol>
-<li>과세기준일 현재 <strong>1세대 1주택</strong>의 소유자일 것. 시가표준액이 9억원을 초과하는 주택을 포함한다.</li>
-<li>과세기준일 현재 만 <strong>60세 이상</strong>이거나 해당 주택을 <strong>5년 이상</strong> 보유하고 있을 것</li>
-<li>직전 과세기간의 총급여액이 <strong>7천만원 이하</strong>이거나 종합소득금액이 <strong>6천만원 이하</strong>일 것</li>
-<li>해당 연도의 납부유예 대상 주택에 대한 재산세의 납부세액이 <strong>100만원을 초과</strong>할 것</li>
+<li>과세<wbr>기준일 현재 <strong>1세대 1주택</strong>의 소유자일 것. 시가<wbr>표준액이 9억원을 초과하는 주택을 포함한다.</li>
+<li>과세<wbr>기준일 현재 만 <strong>60세 이상</strong>이거나 해당 주택을 <strong>5년 이상</strong> 보유하고 있을 것</li>
+<li>직전 과세<wbr>기간의 총급여액이 <strong>7천만원 이하</strong>이거나 종합<wbr>소득<wbr>금액이 <strong>6천만원 이하</strong>일 것</li>
+<li>해당 연도의 납부<wbr>유예 대상 주택에 대한 재산세의 납부<wbr>세액이 <strong>100만원을 초과</strong>할 것</li>
 <li>지방세, 국세 체납이 없을 것</li>
 </ol>
-<p>지방자치단체의 장은 주택을 타인에게 양도하거나 증여하는 경우, 상속이 개시되는 경우 등에는 허가를 취소하고 <strong>유예된 세액과 이자상당가산액</strong>을 징수한다.</p>
+<p>지방<wbr>자치<wbr>단체의 장은 주택을 타인에게 양도하거나 증여하는 경우, 상속이 개시되는 경우 등에는 허가를 취소하고 <strong>유예된 세액과 이자<wbr>상당<wbr>가산액</strong>을 징수한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세법/제117조">지방세법 제117조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>05</span><span class="ctt">감면</span></div>
 
 <h2 class="ns"><span class="st">감면</span></h2>
 <h3>1. 통칙 <span class="art">지특법 제2조~제4조</span></h3>
-<h4>(1) 직접 사용과 매각·증여 <span class="art">제2조</span></h4>
+<h4>(1) 직접 사용과 매<span class="nb">각·</span>증여 <span class="art">제2조</span></h4>
 <p><strong>직접 사용</strong>이란 부동산 등의 <strong>소유자</strong>가 해당 부동산 등을 사업 또는 업무의 목적이나 용도에 맞게 사용하는 것을 말한다. 별도의 규정이 있는 경우를 제외하면 <strong>임대하여 사용하게 하는 것은 직접 사용이 아니다</strong>.</p>
 <h4>(2) 지방세 특례의 제한 <span class="art">제3조, 제4조</span></h4>
-<p>지방자치단체는 주민의 복리 증진 등을 위하여 필요하다고 인정될 때에는 지방세심의위원회의 심의를 거쳐 <strong>3년의 기간 이내</strong>에서 <strong>조례</strong>로 감면할 수 있다.</p>
+<p>지방<wbr>자치<wbr>단체는 주민의 복리 증진 등을 위하여 필요하다고 인정될 때에는 지방세<wbr>심의<wbr>위원회의 심의를 거쳐 <strong>3년의 기간 이내</strong>에서 <strong>조례</strong>로 감면할 수 있다.</p>
 <h3>2. 감면의 제한 <span class="art">지특법 제177조~제180조의2</span></h3>
 <h4>(1) 최소납부세제 <span class="art">제177조의2</span></h4>
 <p>취득세 또는 재산세가 <strong>면제</strong>되는 경우에도 <strong>85%의 감면율</strong>을 적용한다. 다만 다음의 경우에는 그러하지 아니하다.</p>
 <ol>
 <li>세액이 다음 금액 이하인 경우: 취득세 <strong>200만원</strong>, 재산세 <strong>50만원</strong>(세부담 상한을 적용하기 이전의 산출액)</li>
-<li>300만원 한도의 생애최초 주택, 출산·양육 주택, 학교, 종교단체·향교, 토지수용 등으로 인한 대체취득 감면 등 법에서 열거한 감면</li>
+<li>300만원 한도의 생애<wbr>최초 주택, 출<span class="nb">산·</span><wbr>양육 주택, 학교, 종교<wbr>단<span class="nb">체·</span><wbr>향교, 토지<wbr>수용 등으로 인한 대체<wbr>취득 감면 등 법에서 열거한 감면</li>
 </ol>
 <h4>(2) 감면된 취득세의 추징 <span class="art">제178조</span></h4>
-<p>감면규정에서 특별히 정한 경우를 제외하고는 다음의 경우 그 해당 부분에 대하여 감면된 취득세를 추징한다.</p>
+<p>감면<wbr>규정에서 특별히 정한 경우를 제외하고는 다음의 경우 그 해당 부분에 대하여 감면된 취득세를 추징한다.</p>
 <ol>
 <li>정당한 사유 없이 그 취득일부터 <strong>1년</strong>이 경과할 때까지 해당 용도로 직접 사용하지 아니하는 경우</li>
-<li>해당 용도로 직접 사용한 기간이 <strong>2년 미만</strong>인 상태에서 매각·증여하거나 다른 용도로 사용하는 경우</li>
+<li>해당 용도로 직접 사용한 기간이 <strong>2년 미만</strong>인 상태에서 매<span class="nb">각·</span><wbr>증여하거나 다른 용도로 사용하는 경우</li>
 </ol>
 <p>둘 이상의 지방세 특례 규정이 적용되는 경우에는 그중 <strong>감면되는 세액이 큰 것 하나만</strong>을 적용한다. [제180조]</p>
 <h3>3. 주택에 대한 감면</h3>
@@ -1743,22 +1745,22 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>생애최초 주택 [제36조의3]</td>
-<td>본인 및 배우자가 주택을 소유한 사실이 없고 취득당시가액 <strong>12억원 이하</strong>의 주택을 유상거래(부담부증여 제외)로 취득</td>
-<td>산출세액 <strong>200만원</strong> 이하 면제, 초과 시 200만원 공제. 60㎡ 이하 소형 비아파트와 인구감소지역 주택은 300만원</td>
+<td>생애<wbr>최초 주택 [제36조의3]</td>
+<td>본인 및 배우자가 주택을 소유한 사실이 없고 취득<wbr>당시<wbr>가액 <strong>12억원 이하</strong>의 주택을 유상<wbr>거래<wbr>(부담부<wbr>증여 제외)로 취득</td>
+<td>산출<wbr>세액 <strong>200만원</strong> 이하 면제, 초과 시 200만원 공제. 60㎡ 이하 소형 비아파트와 인구<wbr>감소<wbr>지역 주택은 300만원</td>
 <td class="c">2028.12.31.</td>
 </tr>
 <tr>
-<td>출산·양육 주택 [제36조의5]</td>
-<td>자녀를 출산한 부모가 출산일부터 5년 이내(출산일 전 1년 이내 포함)에 상시 거주할 목적으로 취득하는 12억원 이하의 1가구 1주택</td>
-<td>산출세액 <strong>500만원</strong> 이하 면제, 초과 시 500만원 공제</td>
+<td>출<span class="nb">산·</span><wbr>양육 주택 [제36조의5]</td>
+<td>자녀를 출산한 부모가 출산일부터 5년 이내<wbr>(출산일 전 1년 이내 포함)에 상시 거주할 목적으로 취득하는 12억원 이하의 1가구 1주택</td>
+<td>산출<wbr>세액 <strong>500만원</strong> 이하 면제, 초과 시 500만원 공제</td>
 <td>2028.12.31.까지 출산</td>
 </tr>
 </tbody>
 </table></div>
-<p>두 주택 모두 취득일부터 <strong>3년</strong> 이내에 매각·증여하거나 임대 등 다른 용도로 사용하면 추징한다. 다만 배우자에게 지분을 매각·증여하는 경우는 제외한다.</p>
-<h3>4. 학교·종교단체·창업중소기업 <span class="art">지특법 제41조, 제50조, 제58조의3</span></h3>
-<p>학교의 교육용 부동산(2027년 12월 31일까지)과 종교단체가 종교행위를 목적으로 하는 사업에 직접 사용하는 부동산은 취득세·재산세를 <strong>면제</strong>한다. 2026년 12월 31일까지 <strong>과밀억제권역 외</strong>의 지역에서 창업하는 중소기업은 창업일부터 4년(청년창업기업은 5년) 이내에 취득하는 사업용 부동산의 취득세를 <strong>75%</strong> 경감한다.</p>
+<p>두 주택 모두 취득일부터 <strong>3년</strong> 이내에 매<span class="nb">각·</span><wbr>증여하거나 임대 등 다른 용도로 사용하면 추징한다. 다만 배우자에게 지분을 매<span class="nb">각·</span><wbr>증여하는 경우는 제외한다.</p>
+<h3>4. 학<span class="nb">교·</span>종교단<span class="nb">체·</span>창업중소기업 <span class="art">지특법 제41조, 제50조, 제58조의3</span></h3>
+<p>학교의 교육용 부동산<wbr>(2027년 12월 31일까지)과 종교<wbr>단체가 종교<wbr>행위를 목적으로 하는 사업에 직접 사용하는 부동산은 취득<span class="nb">세·</span><wbr>재산세를 <strong>면제</strong>한다. 2026년 12월 31일까지 <strong>과밀<wbr>억제<wbr>권역 외</strong>의 지역에서 창업하는 중소기업은 창업일부터 4년(청년<wbr>창업<wbr>기업은 5년) 이내에 취득하는 사업용 부동산의 취득세를 <strong>75%</strong> 경감한다.</p>
 <h3>5. 토지수용 등으로 인한 대체취득 <span class="art">지특법 제73조</span></h3>
 <p>부동산등이 매수, 수용 또는 철거된 자가 <strong>보상금을 마지막으로 받은 날부터 1년</strong>(농지는 2년) 이내에 대체할 부동산등을 취득하였을 때에는 취득세를 면제한다. 종전의 부동산등의 가액 합계액을 <strong>초과</strong>하는 부분과 <strong>사치성 재산</strong>을 취득하는 경우 등에는 부과한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/지방세특례제한법/제177조의2">지방세특례제한법 제177조의2</a></p></section>
@@ -1807,16 +1809,21 @@ p.law a{border-bottom:none;color:var(--mute)}
     const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
     const n = reader.clientWidth >= 690 ? 2 : 1;
     reader.classList.toggle("two", n > 1);
-    const W = flow.clientWidth;
+    flow.style.width = "";
+    const W = Math.floor(flow.getBoundingClientRect().width);
     const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.width = n * colW + (n - 1) * GAP + "px";   // 소수점 폭이면 뒤쪽으로 갈수록 글이 옆으로 밀린다
     flow.style.columnWidth = colW + "px";
     flow.style.columnGap = GAP + "px";
     ncol = n; colStep = colW + GAP;
     step = n * colStep;
-    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    const op = $("padc"); if (op) op.remove();
+    pages = Math.max(1, Math.ceil((flow.scrollWidth + GAP) / step - .02));
     // guard against trailing empty screen
     while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    // 홀수 쪽에서 끝나면 빈 면을 하나 붙인다. 없으면 끝까지 밀리지 않아 앞 장 내용이 다시 보인다
+    if (n > 1 && cols % 2) { const e = document.createElement("div"); e.id = "padc"; e.setAttribute("aria-hidden", "true"); e.style.cssText = "break-before:column;height:1px"; flow.append(e); }
     measure();
     go(Math.round(frac * (pages - 1)), true);
     pfDirty = true; texReset(); clearTimeout(pfTimer); if (!CURL.ok()) pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
@@ -1866,7 +1873,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     } else if (a === 1) F.textContent = "– " + pt + "-1 –";
     else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
     const s = secAt(b), T = $("tab");
-    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    if (s) { T.textContent = [...(sec.dataset.short || ""), s.no].join("\n"); T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
     else T.hidden = true;
   }
 

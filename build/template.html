@@ -123,6 +123,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
   padding:calc(40px + env(safe-area-inset-top)) max(var(--mx),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--mx),env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 .rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+#reader:not(.two) #tab{font-size:9.5px;padding:8px 1.5px}
 .rh{top:calc(17px + env(safe-area-inset-top));left:max(var(--mx),env(safe-area-inset-left));right:max(var(--mx),env(safe-area-inset-right));font-style:italic}
 .rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
 #rhL{text-align:left}#rhR{text-align:right}
@@ -130,7 +131,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
 #foL{left:50%}#reader.two #foL{left:25%}
-#tab{position:absolute;right:var(--iR);top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+#tab{position:absolute;right:var(--iR);top:22%;white-space:pre;text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1.25;
   padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
 #gut{display:none;position:absolute;top:var(--iT);bottom:var(--iB);left:50%;width:160px;margin-left:-80px;pointer-events:none;opacity:var(--gk);
   background:linear-gradient(to right,rgba(0,0,0,.026),rgba(0,0,0,.065) 12.5%,rgba(0,0,0,.162) 25%,rgba(0,0,0,.403) 37.5%,rgba(0,0,0,.635) 43.75%,#000 50%,rgba(0,0,0,.635) 56.25%,rgba(0,0,0,.403) 62.5%,rgba(0,0,0,.162) 75%,rgba(0,0,0,.065) 87.5%,rgba(0,0,0,.026))}
@@ -176,7 +177,8 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
 #flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
 #flow p{margin:.4em 0;text-indent:1em}
-#flow p,#flow li{text-align:left;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow p,#flow li{text-align:justify;text-justify:inter-character;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow .nb{white-space:nowrap}#flow p.nl{padding-left:1.8em;text-indent:0}#flow .nn{float:left;width:1.8em;margin-left:-1.8em;text-indent:0;white-space:nowrap}
 #flow p.law{text-align:left;word-break:keep-all;text-indent:0}
 #flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
 #flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
@@ -192,7 +194,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;text-wrap:balance;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
 blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
@@ -200,8 +202,8 @@ blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margi
 html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
 #flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
-#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
-#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .55em 2.14em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{display:inline-block;text-indent:0;font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
 #flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
 #flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
 #flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -358,16 +360,21 @@ p.law a{border-bottom:none;color:var(--mute)}
     const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
     const n = reader.clientWidth >= 690 ? 2 : 1;
     reader.classList.toggle("two", n > 1);
-    const W = flow.clientWidth;
+    flow.style.width = "";
+    const W = Math.floor(flow.getBoundingClientRect().width);
     const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.width = n * colW + (n - 1) * GAP + "px";   // 소수점 폭이면 뒤쪽으로 갈수록 글이 옆으로 밀린다
     flow.style.columnWidth = colW + "px";
     flow.style.columnGap = GAP + "px";
     ncol = n; colStep = colW + GAP;
     step = n * colStep;
-    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    const op = $("padc"); if (op) op.remove();
+    pages = Math.max(1, Math.ceil((flow.scrollWidth + GAP) / step - .02));
     // guard against trailing empty screen
     while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    // 홀수 쪽에서 끝나면 빈 면을 하나 붙인다. 없으면 끝까지 밀리지 않아 앞 장 내용이 다시 보인다
+    if (n > 1 && cols % 2) { const e = document.createElement("div"); e.id = "padc"; e.setAttribute("aria-hidden", "true"); e.style.cssText = "break-before:column;height:1px"; flow.append(e); }
     measure();
     go(Math.round(frac * (pages - 1)), true);
     pfDirty = true; texReset(); clearTimeout(pfTimer); if (!CURL.ok()) pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
@@ -417,7 +424,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     } else if (a === 1) F.textContent = "– " + pt + "-1 –";
     else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
     const s = secAt(b), T = $("tab");
-    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    if (s) { T.textContent = [...(sec.dataset.short || ""), s.no].join("\n"); T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
     else T.hidden = true;
   }
 

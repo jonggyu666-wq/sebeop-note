@@ -122,6 +122,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
   padding:calc(40px + env(safe-area-inset-top)) max(var(--mx),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--mx),env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 .rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+#reader:not(.two) #tab{font-size:9.5px;padding:8px 1.5px}
 .rh{top:calc(17px + env(safe-area-inset-top));left:max(var(--mx),env(safe-area-inset-left));right:max(var(--mx),env(safe-area-inset-right));font-style:italic}
 .rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
 #rhL{text-align:left}#rhR{text-align:right}
@@ -129,7 +130,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
 #foL{left:50%}#reader.two #foL{left:25%}
-#tab{position:absolute;right:var(--iR);top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+#tab{position:absolute;right:var(--iR);top:22%;white-space:pre;text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1.25;
   padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
 #gut{display:none;position:absolute;top:var(--iT);bottom:var(--iB);left:50%;width:160px;margin-left:-80px;pointer-events:none;opacity:var(--gk);
   background:linear-gradient(to right,rgba(0,0,0,.026),rgba(0,0,0,.065) 12.5%,rgba(0,0,0,.162) 25%,rgba(0,0,0,.403) 37.5%,rgba(0,0,0,.635) 43.75%,#000 50%,rgba(0,0,0,.635) 56.25%,rgba(0,0,0,.403) 62.5%,rgba(0,0,0,.162) 75%,rgba(0,0,0,.065) 87.5%,rgba(0,0,0,.026))}
@@ -175,7 +176,8 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
 #flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
 #flow p{margin:.4em 0;text-indent:1em}
-#flow p,#flow li{text-align:left;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow p,#flow li{text-align:justify;text-justify:inter-character;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow .nb{white-space:nowrap}#flow p.nl{padding-left:1.8em;text-indent:0}#flow .nn{float:left;width:1.8em;margin-left:-1.8em;text-indent:0;white-space:nowrap}
 #flow p.law{text-align:left;word-break:keep-all;text-indent:0}
 #flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
 #flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
@@ -191,7 +193,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;text-wrap:balance;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
 blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
@@ -199,8 +201,8 @@ blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margi
 html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
 #flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
-#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
-#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .55em 2.14em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{display:inline-block;text-indent:0;font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
 #flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
 #flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
 #flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -316,7 +318,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">민법규정</span></h2>
 <h3>1. 상속의 개시와 상속인 <span class="art">민법 제997조 이하</span></h3>
-<h4>(1) 상속의 순위 <span class="art">민법 제1000조·제1003조</span></h4>
+<h4>(1) 상속의 순위 <span class="art">민법 제1000<span class="nb">조·</span>제1003조</span></h4>
 <p>상속은 사망으로 인하여 개시된다. 상속인은 다음 순위로 정한다.</p>
 <div class="tw"><table>
 <thead>
@@ -329,31 +331,31 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>1순위</td>
-<td class="c">피상속인의 직계비속</td>
-<td class="c">직계비속과 공동상속</td>
+<td class="c">피상속인의 직계<wbr>비속</td>
+<td class="c">직계<wbr>비속과 공동<wbr>상속</td>
 </tr>
 <tr>
 <td>2순위</td>
-<td class="c">피상속인의 직계존속</td>
-<td class="c">직계존속과 공동상속</td>
+<td class="c">피상속인의 직계<wbr>존속</td>
+<td class="c">직계<wbr>존속과 공동<wbr>상속</td>
 </tr>
 <tr>
 <td>3순위</td>
 <td class="c">피상속인의 형제자매</td>
-<td>1·2순위 상속인이 없으면 배우자가 <strong>단독상속</strong></td>
+<td><span class="nb">1·</span>2순위 상속인이 없으면 배우자가 <strong>단독<wbr>상속</strong></td>
 </tr>
 <tr>
 <td>4순위</td>
-<td>피상속인의 4촌 이내의 방계혈족</td>
+<td>피상속인의 4촌 이내의 방계<wbr>혈족</td>
 <td class="c"></td>
 </tr>
 </tbody>
 </table></div>
-<p>동순위의 상속인이 여러 명이면 최근친을 선순위로 하고 동친등의 상속인이 여러 명이면 공동상속인이 된다. 태아는 상속순위에 관하여 이미 출생한 것으로 본다.</p>
-<h4>(2) 대습상속 <span class="art">민법 제1001조·제1003조 제2항</span></h4>
-<p>상속인이 될 직계비속 또는 형제자매가 상속개시 전에 사망하거나 상속결격 또는 상속권 상실로 상속인이 되지 못한 경우에 그 <strong>직계비속</strong>이 있으면 그 직계비속이 사망하거나 상속인이 되지 못한 사람을 갈음하여 상속인이 된다. 상속개시 전에 <strong>사망한</strong> 사람의 배우자도 그 직계비속과 공동으로 상속하며 직계비속이 없으면 단독으로 상속한다.</p>
+<p>동순위의 상속인이 여러 명이면 최근친을 선순위로 하고 동친등의 상속인이 여러 명이면 공동<wbr>상속인이 된다. 태아는 상속<wbr>순위에 관하여 이미 출생한 것으로 본다.</p>
+<h4>(2) 대습상속 <span class="art">민법 제1001<span class="nb">조·</span>제1003조 제2항</span></h4>
+<p>상속인이 될 직계<wbr>비속 또는 형제자매가 상속<wbr>개시 전에 사망하거나 상속결격 또는 상속권 상실로 상속인이 되지 못한 경우에 그 <strong>직계<wbr>비속</strong>이 있으면 그 직계<wbr>비속이 사망하거나 상속인이 되지 못한 사람을 갈음하여 상속인이 된다. 상속<wbr>개시 전에 <strong>사망한</strong> 사람의 배우자도 그 직계<wbr>비속과 공동으로 상속하며 직계<wbr>비속이 없으면 단독으로 상속한다.</p>
 <h3>2. 법정상속분 <span class="art">민법 제1009조</span></h3>
-<p>동순위 상속인의 상속분은 균분한다. 배우자의 상속분은 직계비속 또는 직계존속의 상속분에 <strong>5할</strong>을 가산한다.</p>
+<p>동순위 상속인의 상속분은 균분한다. 배우자의 상속분은 직계<wbr>비속 또는 직계<wbr>존속의 상속분에 <strong>5할</strong>을 가산한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/민법/제1000조">민법 제1000조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/민법/제1009조">제1009조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">상속과세의 유형</span><span class="yrs">(2차 22 기출)</span></h2>
 <h3>1. 유산세 방식과 유산취득세 방식</h3>
@@ -367,45 +369,45 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>과세단위</td>
+<td>과세<wbr>단위</td>
 <td>피상속인이 남긴 <strong>유산 전체</strong></td>
 <td>각 상속인이 <strong>취득한 재산</strong></td>
 </tr>
 <tr>
-<td>누진세율 적용</td>
-<td>분할 전 유산총액에 적용한다</td>
-<td>각자의 취득가액에 적용한다</td>
+<td>누진<wbr>세율 적용</td>
+<td>분할 전 유산<wbr>총액에 적용한다</td>
+<td>각자의 취득<wbr>가액에 적용한다</td>
 </tr>
 <tr>
-<td>유산분할의 영향</td>
+<td>유산<wbr>분할의 영향</td>
 <td>분할하여도 전체 세액이 달라지지 아니한다</td>
 <td>분할할수록 전체 세액이 줄어든다</td>
 </tr>
 <tr>
 <td>장단점</td>
-<td>위장분할을 막고 집행이 쉽다</td>
-<td>각자의 담세력에 맞으나 분할사실의 확인이 필요하다</td>
+<td>위장<wbr>분할을 막고 집행이 쉽다</td>
+<td>각자의 담세력에 맞으나 분할<wbr>사실의 확인이 필요하다</td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 현행법의 태도 <span class="art">법 제3조·제3조의2·제13조·제26조</span></h3>
+<h3>2. 현행법의 태도 <span class="art">법 제3<span class="nb"><span class="nb">조·</span></span>제3조의<span class="nb">2·</span>제13<span class="nb"><span class="nb">조·</span></span>제26조</span></h3>
 <ol>
-<li>상속세는 피상속인의 상속재산 전체를 합산한 과세표준에 세율을 적용하므로 <strong>유산세 방식</strong>이다.</li>
+<li>상속세는 피상속인의 상속<wbr>재산 전체를 합산한 과세<wbr>표준에 세율을 적용하므로 <strong>유산세 방식</strong>이다.</li>
 <li>계산한 세액은 상속인과 수유자가 각자가 받았거나 받을 재산을 기준으로 나누어 부담한다.</li>
-<li>증여세는 수증자가 증여받은 재산을 기준으로 과세하므로 <strong>취득과세형</strong>이다.</li>
+<li>증여세는 수증자가 증여받은 재산을 기준으로 과세하므로 <strong>취득<wbr>과세형</strong>이다.</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제3조">상증세법 제3조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제3조의2">제3조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제13조">제13조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">상속세 총칙</span><span class="yrs">(2차 19 기출)</span></h2>
 <h3>1. 용어의 정의 <span class="art">법 제2조</span></h3>
 <ol>
-<li>상속: 민법에 따른 상속을 말하며 유증, 사인증여, 특별연고자에 대한 상속재산의 분여, 유언대용신탁, 수익자연속신탁을 <strong>포함</strong>한다.</li>
-<li>상속개시일: 피상속인이 사망한 날. 다만 실종선고로 상속이 개시되는 경우에는 <strong>실종선고일</strong>로 한다.</li>
-<li>상속재산: 피상속인에게 귀속되는 모든 재산. 금전으로 환산할 수 있는 경제적 가치가 있는 모든 물건과 재산적 가치가 있는 법률상·사실상의 모든 권리를 포함한다. 다만 피상속인의 <strong>일신에 전속</strong>하는 것으로서 사망으로 소멸되는 것은 제외한다.</li>
-<li>상속인: 민법에 따른 상속인. <strong>상속을 포기한 사람</strong>과 특별연고자를 포함한다.</li>
-<li>수유자: 유증을 받은 자, 사인증여로 재산을 취득한 자, 유언대용신탁·수익자연속신탁으로 신탁의 수익권을 취득한 자</li>
+<li>상속: 민법에 따른 상속을 말하며 유증, 사인증여, 특별<wbr>연고자에 대한 상속<wbr>재산의 분여, 유언<wbr>대용<wbr>신탁, 수익자<wbr>연속<wbr>신탁을 <strong>포함</strong>한다.</li>
+<li>상속<wbr>개시일: 피상속인이 사망한 날. 다만 실종선고로 상속이 개시되는 경우에는 <strong>실종선고일</strong>로 한다.</li>
+<li>상속<wbr>재산: 피상속인에게 귀속되는 모든 재산. 금전으로 환산할 수 있는 경제적 가치가 있는 모든 물건과 재산적 가치가 있는 법률<span class="nb">상·</span><wbr>사실상의 모든 권리를 포함한다. 다만 피상속인의 <strong>일신에 전속</strong>하는 것으로서 사망으로 소멸되는 것은 제외한다.</li>
+<li>상속인: 민법에 따른 상속인. <strong>상속을 포기한 사람</strong>과 특별<wbr>연고자를 포함한다.</li>
+<li>수유자: 유증을 받은 자, 사인증여로 재산을 취득한 자, 유언<wbr>대용<wbr>신<span class="nb">탁·</span><wbr>수익자<wbr>연속<wbr>신탁으로 신탁의 수익권을 취득한 자</li>
 <li>거주자: 국내에 주소를 두거나 <strong>183일</strong> 이상 거소를 둔 사람.</li>
 </ol>
-<h3>2. 과세대상 <span class="art">법 제3조</span></h3>
+<h3>2. 과세<wbr>대상 <span class="art">법 제3조</span></h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -416,37 +418,37 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>거주자</td>
-<td class="c"><strong>모든</strong> 상속재산</td>
+<td class="c"><strong>모든</strong> 상속<wbr>재산</td>
 </tr>
 <tr>
 <td>비거주자</td>
-<td><strong>국내에 있는</strong> 모든 상속재산</td>
+<td><strong>국내에 있는</strong> 모든 상속<wbr>재산</td>
 </tr>
 </tbody>
 </table></div>
 <p>거주자와 비거주자의 구분은 상속인이 아니라 <strong>피상속인</strong>을 기준으로 한다.</p>
 <h3>3. 납부의무 <span class="art">법 제3조의2</span></h3>
-<h4>(1) 상속인·수유자의 납부의무 <span class="art">제1항</span></h4>
-<p>상속인(특별연고자 중 영리법인은 제외한다) 또는 수유자(영리법인은 제외한다)는 상속재산 중 각자가 받았거나 받을 재산을 기준으로 계산한 비율에 따라 상속세를 납부할 의무가 있다. 상속재산에는 상속재산에 가산하는 증여재산 중 상속인이나 수유자가 받은 증여재산을 포함한다.</p>
+<h4>(1) 상속<span class="nb">인·</span>수유자의 납부의무 <span class="art">제1항</span></h4>
+<p>상속인<wbr>(특별<wbr>연고자 중 영리<wbr>법인은 제외한다) 또는 수유자<wbr>(영리<wbr>법인은 제외한다)는 상속<wbr>재산 중 각자가 받았거나 받을 재산을 기준으로 계산한 비율에 따라 상속세를 납부할 의무가 있다. 상속<wbr>재산에는 상속<wbr>재산에 가산하는 증여<wbr>재산 중 상속인이나 수유자가 받은 증여<wbr>재산을 포함한다.</p>
 <h4>(2) 영리법인이 받은 상속재산 <span class="art">제2항, 영 제3조 제2항</span></h4>
-<p>특별연고자 또는 수유자가 영리법인인 경우 그 영리법인은 납부의무가 없다. 다만 그 주주등 중 <strong>상속인, 상속인의 배우자, 상속인의 직계비속 또는 그 직계비속의 배우자</strong>가 있으면 다음의 지분상당액을 그 사람이 납부할 의무가 있다.</p>
+<p>특별<wbr>연고자 또는 수유자가 영리<wbr>법인인 경우 그 영리<wbr>법인은 납부<wbr>의무가 없다. 다만 그 주주등 중 <strong>상속인, 상속인의 배우자, 상속인의 직계<wbr>비속 또는 그 직계<wbr>비속의 배우자</strong>가 있으면 다음의 지분<wbr>상당액을 그 사람이 납부할 의무가 있다.</p>
 <div class="fx"><div>지분상당액 = {영리법인이 받았거나 받을 상속재산에 대한 상속세 상당액 − (영리법인이 받았거나 받을 상속재산 × 10%)} × 상속인등의 주식 또는 출자지분의 비율</div></div>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>영리법인은 받은 재산에 법인세를 부담하므로 상속세를 지지 아니한다. 상속인 일가가 주주인 법인에 유증하여 상속세와 법인세의 차이만큼 이익을 얻는 것을 막기 위하여 주주에게 지분상당액을 부담시킨다.</p>
+<p>영리<wbr>법인은 받은 재산에 법인세를 부담하므로 상속세를 지지 아니한다. 상속인 일가가 주주인 법인에 유증하여 상속세와 법인세의 차이만큼 이익을 얻는 것을 막기 위하여 주주에게 지분<wbr>상당액을 부담시킨다.</p>
 </blockquote>
 <h4>(3) 연대납부의무 <span class="art">제3항</span></h4>
 <p>상속세는 상속인 또는 수유자 각자가 <strong>받았거나 받을 재산을 한도</strong>로 연대하여 납부할 의무를 진다.</p>
-<p>각자가 받았거나 받을 재산은 상속으로 얻은 자산총액(가산한 증여재산을 포함한다)에서 부채총액과 그 상속으로 부과되거나 납부할 상속세 및 가산한 증여재산에 대한 증여세를 뺀 가액으로 한다.</p>
+<p>각자가 받았거나 받을 재산은 상속으로 얻은 자산<wbr>총액<wbr>(가산한 증여<wbr>재산을 포함한다)에서 부채<wbr>총액과 그 상속으로 부과되거나 납부할 상속세 및 가산한 증여<wbr>재산에 대한 증여세를 뺀 가액으로 한다.</p>
 <h3>4. 과세관할 <span class="art">법 제6조</span></h3>
-<p>상속세는 피상속인의 <strong>주소지</strong>를 관할하는 세무서장이 과세한다. 주소지가 없거나 분명하지 아니하면 거소지로 한다. 상속개시지가 국외인 경우에는 상속재산 소재지를 관할하는 세무서장이 과세한다.</p>
+<p>상속세는 피상속인의 <strong>주소지</strong>를 관할하는 세무서장이 과세한다. 주소지가 없거나 분명하지 아니하면 거소지로 한다. 상속<wbr>개시지가 국외인 경우에는 상속<wbr>재산 소재지를 관할하는 세무서장이 과세한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제3조">상증세법 제3조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제3조의2">제3조의2</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">총상속재산가액</span></h2>
 <h3>1. 상속재산으로 보는 보험금 <span class="art">법 제8조, 영 제4조</span></h3>
-<p>피상속인의 사망으로 받는 생명보험 또는 손해보험의 보험금으로서 피상속인이 <strong>보험계약자</strong>인 보험계약에 의하여 받는 것은 상속재산으로 본다. 보험계약자가 피상속인이 아니어도 피상속인이 실질적으로 보험료를 납부하였을 때에는 피상속인을 보험계약자로 본다.</p>
+<p>피상속인의 사망으로 받는 생명<wbr>보험 또는 손해보험의 보험금으로서 피상속인이 <strong>보험<wbr>계약자</strong>인 보험<wbr>계약에 의하여 받는 것은 상속<wbr>재산으로 본다. 보험<wbr>계약자가 피상속인이 아니어도 피상속인이 실질적으로 보험료를 납부하였을 때에는 피상속인을 보험<wbr>계약자로 본다.</p>
 <h3>2. 상속재산으로 보는 퇴직금 등 <span class="art">법 제10조</span></h3>
-<p>피상속인에게 지급될 퇴직금, 퇴직수당, 공로금, 연금 또는 이와 유사한 것이 피상속인의 사망으로 인하여 지급되는 경우 그 금액은 상속재산으로 본다. 다만 국민연금법에 따른 유족연금, 산업재해보상보험법에 따른 유족보상연금 등은 제외한다.</p>
+<p>피상속인에게 지급될 퇴직금, 퇴직<wbr>수당, 공로금, 연금 또는 이와 유사한 것이 피상속인의 사망으로 인하여 지급되는 경우 그 금액은 상속<wbr>재산으로 본다. 다만 국민<wbr>연금법에 따른 유족<wbr>연금, 산업재해보상보험법에 따른 유족<wbr>보상<wbr>연금 등은 제외한다.</p>
 <h3>3. 상속개시일 전 처분재산 등의 상속추정 <span class="art">법 제15조, 영 제11조</span></h3>
-<p>피상속인이 재산을 처분하였거나 채무를 부담한 경우로서 다음에 해당하고 그 <strong>용도가 객관적으로 명백하지 아니하면</strong> 이를 상속받은 것으로 추정하여 상속세 과세가액에 산입한다.</p>
+<p>피상속인이 재산을 처분하였거나 채무를 부담한 경우로서 다음에 해당하고 그 <strong>용도가 객관적으로 명백하지 아니하면</strong> 이를 상속받은 것으로 추정하여 상속세 과세<wbr>가액에 산입한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -457,12 +459,12 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>재산의 처분·인출(현금·예금·유가증권, 부동산·부동산에 관한 권리, 그 밖의 재산으로 나누어 계산)</td>
+<td>재산의 처<span class="nb">분·</span><wbr>인출<wbr>(현<span class="nb">금·</span><wbr>예<span class="nb">금·</span><wbr>유가<wbr>증권, 부동<span class="nb">산·</span><wbr>부동산에 관한 권리, 그 밖의 재산으로 나누어 계산)</td>
 <td class="c">2억원 이상</td>
 <td class="c">5억원 이상</td>
 </tr>
 <tr>
-<td>채무의 부담(합친 금액)</td>
+<td>채무의 부담<wbr>(합친 금액)</td>
 <td class="c">2억원 이상</td>
 <td class="c">5억원 이상</td>
 </tr>
@@ -485,38 +487,38 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>총상속재산가액</td>
-<td>본래의 상속재산 + 간주상속재산(보험금·신탁재산·퇴직금등) + 추정상속재산</td>
+<td>총상속<wbr>재산<wbr>가액</td>
+<td>본래의 상속<wbr>재산 + 간주<wbr>상속<wbr>재산<wbr>(보험<span class="nb">금·</span><wbr>신탁<wbr>재<span class="nb">산·</span><wbr>퇴직금등) + 추정<wbr>상속<wbr>재산</td>
 </tr>
 <tr>
 <td>(−) 비과세</td>
-<td>전사자 등의 비과세, 비과세되는 상속재산</td>
+<td>전사자 등의 비과세, 비과세되는 상속<wbr>재산</td>
 </tr>
 <tr>
-<td>(−) 과세가액 불산입</td>
-<td>공익법인등 출연재산, 공익신탁재산</td>
+<td>(−) 과세<wbr>가액 불산입</td>
+<td>공익<wbr>법인등 출연재산, 공익<wbr>신탁<wbr>재산</td>
 </tr>
 <tr>
-<td>(−) 공과금·장례비용·채무</td>
+<td>(−) 공과<span class="nb">금·</span><wbr>장례<wbr>비<span class="nb">용·</span><wbr>채무</td>
 <td class="c">법 제14조</td>
 </tr>
 <tr>
-<td>(+) 사전증여재산</td>
+<td>(+) 사전<wbr>증여<wbr>재산</td>
 <td>상속인 10년, 상속인이 아닌 자 5년</td>
 </tr>
 <tr>
-<td>= 상속세 과세가액</td>
+<td>= 상속세 과세<wbr>가액</td>
 <td class="c"></td>
 </tr>
 </tbody>
 </table></div>
-<p>공과금·장례비용·채무가 상속재산의 가액을 초과하는 경우 그 초과액은 <strong>없는 것으로 본다</strong>.</p>
-<h3>2. 공과금·장례비용·채무 <span class="art">법 제14조</span></h3>
-<p>거주자의 사망으로 상속이 개시되면 다음 금액을 상속재산의 가액에서 뺀다.</p>
+<p>공과<span class="nb">금·</span><wbr>장례<wbr>비<span class="nb">용·</span><wbr>채무가 상속<wbr>재산의 가액을 초과하는 경우 그 초과액은 <strong>없는 것으로 본다</strong>.</p>
+<h3>2. 공과<span class="nb">금·</span>장례비<span class="nb">용·</span>채무 <span class="art">법 제14조</span></h3>
+<p>거주자의 사망으로 상속이 개시되면 다음 금액을 상속<wbr>재산의 가액에서 뺀다.</p>
 <ol>
-<li>공과금: 상속개시일 현재 피상속인이 납부할 의무가 있는 것으로서 상속인에게 승계된 조세·공공요금 등.</li>
-<li>장례비용: 아래 표에 따른 금액</li>
-<li>채무: 상속개시일 현재 피상속인이 부담한 확정된 채무로서 상속인이 실제로 부담하는 사실이 증명된 것. 다만 상속개시일 전 10년 이내에 상속인에게 진 증여채무와 5년 이내에 상속인이 아닌 자에게 진 증여채무는 <strong>제외</strong>한다.</li>
+<li>공과금: 상속<wbr>개시일 현재 피상속인이 납부할 의무가 있는 것으로서 상속인에게 승계된 조<span class="nb">세·</span><wbr>공공요금 등.</li>
+<li>장례<wbr>비용: 아래 표에 따른 금액</li>
+<li>채무: 상속<wbr>개시일 현재 피상속인이 부담한 확정된 채무로서 상속인이 실제로 부담하는 사실이 증명된 것. 다만 상속<wbr>개시일 전 10년 이내에 상속인에게 진 증여<wbr>채무와 5년 이내에 상속인이 아닌 자에게 진 증여<wbr>채무는 <strong>제외</strong>한다.</li>
 </ol>
 <div class="tw"><table>
 <thead>
@@ -527,18 +529,18 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>장례에 직접 소요된 금액(봉안시설·자연장지 비용 제외)</td>
+<td>장례에 직접 소요된 금액<wbr>(봉안<wbr>시<span class="nb">설·</span><wbr>자연장지 비용 제외)</td>
 <td>500만원 미만이면 <strong>500만원</strong>, 1천만원을 초과하면 <strong>1천만원</strong></td>
 </tr>
 <tr>
-<td>봉안시설 또는 자연장지의 사용에 소요된 금액</td>
+<td>봉안<wbr>시설 또는 자연장지의 사용에 소요된 금액</td>
 <td class="c">500만원 한도</td>
 </tr>
 </tbody>
 </table></div>
-<p>비거주자의 사망에는 <strong>장례비용</strong>을 빼지 아니하며 공과금과 채무도 해당 상속재산이나 국내 사업장과 관련된 것만 뺀다.</p>
+<p>비거주자의 사망에는 <strong>장례<wbr>비용</strong>을 빼지 아니하며 공과금과 채무도 해당 상속<wbr>재산이나 국내 사업장과 관련된 것만 뺀다.</p>
 <h3>3. 사전증여재산의 가산 <span class="art">법 제13조</span></h3>
-<h4>(1) 가산하는 재산 <span class="art">제1항·제2항</span></h4>
+<h4>(1) 가산하는 재산 <span class="art">제1<span class="nb">항·</span>제2항</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -549,32 +551,32 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>상속인</td>
-<td>상속개시일 전 <strong>10년</strong> 이내</td>
+<td>상속<wbr>개시일 전 <strong>10년</strong> 이내</td>
 </tr>
 <tr>
 <td>상속인이 아닌 자</td>
-<td>상속개시일 전 <strong>5년</strong> 이내</td>
+<td>상속<wbr>개시일 전 <strong>5년</strong> 이내</td>
 </tr>
 </tbody>
 </table></div>
-<p>피상속인이 비거주자이면 <strong>국내에 있는 재산</strong>을 증여한 경우에만 가산한다. 가산하는 증여재산의 가액은 상속개시일이 아니라 <strong>증여일 현재</strong>의 시가에 따른다.</p>
+<p>피상속인이 비거주자이면 <strong>국내에 있는 재산</strong>을 증여한 경우에만 가산한다. 가산하는 증여<wbr>재산의 가액은 상속<wbr>개시일이 아니라 <strong>증여일 현재</strong>의 시가에 따른다.</p>
 <h4>(2) 가산하지 아니하는 재산 <span class="art">제3항</span></h4>
 <ol>
-<li>비과세되는 증여재산(법 제46조)</li>
-<li>공익법인등이 출연받은 재산(법 제48조 제1항)</li>
-<li>공익신탁재산(법 제52조)과 장애인이 증여받은 재산(법 제52조의2 제1항)</li>
-<li>합산배제증여재산(법 제47조 제1항)</li>
+<li>비과세되는 증여<wbr>재산<wbr>(법 제46조)</li>
+<li>공익<wbr>법인등이 출연받은 재산<wbr>(법 제48조 제1항)</li>
+<li>공익<wbr>신탁<wbr>재산<wbr>(법 제52조)과 장애인이 증여받은 재산<wbr>(법 제52조의2 제1항)</li>
+<li>합산<wbr>배제<wbr>증여<wbr>재산<wbr>(법 제47조 제1항)</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>상속세는 유산 전체에 누진세율을 적용하므로 생전에 재산을 나누어 증여하면 낮은 세율이 적용된다. 일정 기간 안의 증여를 상속세 과세가액에 다시 합산하여 이를 막고 이미 낸 증여세는 세액공제로 조정한다.</p>
+<p>상속세는 유산 전체에 누진<wbr>세율을 적용하므로 생전에 재산을 나누어 증여하면 낮은 세율이 적용된다. 일정 기간 안의 증여를 상속세 과세<wbr>가액에 다시 합산하여 이를 막고 이미 낸 증여세는 세액<wbr>공제로 조정한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제13조">상증세법 제13조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제14조">제14조</a></p>
 <h2><span class="sn"><i>SECTION</i>06</span><span class="st">상속세 과세표준</span><span class="star">★</span><span class="yrs">(2차 16·23 기출)</span></h2>
 <h3>1. 과세표준의 계산 <span class="art">법 제25조</span></h3>
 <div class="fx"><div>상속세 과세표준 = 상속세 과세가액 − 상속공제 − 상속재산의 감정평가 수수료</div></div>
-<p>과세표준이 <strong>50만원 미만</strong>이면 상속세를 부과하지 아니한다.</p>
-<p>피상속인이 비거주자이면 상속공제 중 <strong>기초공제</strong>만 적용한다.</p>
-<h3>2. 기초공제·그 밖의 인적공제·일괄공제 <span class="art">법 제18조·제20조·제21조</span></h3>
+<p>과세<wbr>표준이 <strong>50만원 미만</strong>이면 상속세를 부과하지 아니한다.</p>
+<p>피상속인이 비거주자이면 상속<wbr>공제 중 <strong>기초<wbr>공제</strong>만 적용한다.</p>
+<h3>2. 기초공<span class="nb">제·</span>그 밖의 인적공<span class="nb">제·</span>일괄공제 <span class="art">법 제18<span class="nb">조·</span>제20<span class="nb">조·</span>제21조</span></h3>
 <h4>(1) 기초공제와 그 밖의 인적공제</h4>
 <div class="tw"><table>
 <thead>
@@ -586,57 +588,57 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>기초공제</td>
-<td class="c">거주자·비거주자의 사망</td>
+<td>기초<wbr>공제</td>
+<td class="c">거주<span class="nb">자·</span><wbr>비거주자의 사망</td>
 <td class="c"><strong>2억원</strong></td>
 </tr>
 <tr>
-<td>자녀공제</td>
-<td class="c">자녀(태아 포함)</td>
+<td>자녀<wbr>공제</td>
+<td class="c">자녀<wbr>(태아 포함)</td>
 <td class="c">1명당 <strong>5천만원</strong></td>
 </tr>
 <tr>
-<td>미성년자공제</td>
-<td>상속인(배우자 제외) 및 동거가족 중 미성년자(태아 포함)</td>
+<td>미성년자<wbr>공제</td>
+<td>상속인<wbr>(배우자 제외) 및 동거<wbr>가족 중 미성년자<wbr>(태아 포함)</td>
 <td>1천만원 × 19세가 될 때까지의 연수</td>
 </tr>
 <tr>
 <td>연로자공제</td>
-<td>상속인(배우자 제외) 및 동거가족 중 65세 이상인 사람</td>
+<td>상속인<wbr>(배우자 제외) 및 동거<wbr>가족 중 65세 이상인 사람</td>
 <td class="c">1명당 5천만원</td>
 </tr>
 <tr>
-<td>장애인공제</td>
-<td>상속인(배우자 포함) 및 동거가족 중 장애인</td>
+<td>장애인<wbr>공제</td>
+<td>상속인<wbr>(배우자 포함) 및 동거<wbr>가족 중 장애인</td>
 <td>1천만원 × 기대여명의 연수</td>
 </tr>
 </tbody>
 </table></div>
 <p>연수를 계산할 때 1년 미만의 기간은 1년으로 한다.</p>
 <h4>(2) 일괄공제 <span class="art">법 제21조</span></h4>
-<p>상속인이나 수유자는 기초공제와 그 밖의 인적공제를 합친 금액과 <strong>5억원</strong> 중 큰 금액으로 공제받을 수 있다.</p>
+<p>상속인이나 수유자는 기초<wbr>공제와 그 밖의 인적<wbr>공제를 합친 금액과 <strong>5억원</strong> 중 큰 금액으로 공제받을 수 있다.</p>
 <ol>
-<li>상속세 과세표준신고 또는 기한후신고가 없는 경우에는 5억원을 공제한다.</li>
-<li>피상속인의 <strong>배우자가 단독으로</strong> 상속받는 경우에는 일괄공제를 적용하지 아니하고 기초공제와 그 밖의 인적공제를 합친 금액으로만 공제한다.</li>
+<li>상속세 과세<wbr>표준<wbr>신고 또는 기한후<wbr>신고가 없는 경우에는 5억원을 공제한다.</li>
+<li>피상속인의 <strong>배우자가 단독으로</strong> 상속받는 경우에는 일괄<wbr>공제를 적용하지 아니하고 기초<wbr>공제와 그 밖의 인적<wbr>공제를 합친 금액으로만 공제한다.</li>
 </ol>
-<h3>3. 배우자 상속공제 <span class="art">법 제19조, 영 제17조</span></h3>
-<h4>(1) 공제액 <span class="art">제1항·제4항</span></h4>
+<h3>3. 배우자 상속<wbr>공제 <span class="art">법 제19조, 영 제17조</span></h3>
+<h4>(1) 공제액 <span class="art">제1<span class="nb"><span class="nb">항·</span></span>제4항</span></h4>
 <p>배우자가 <strong>실제 상속받은 금액</strong>을 공제하되 다음 중 작은 금액을 한도로 한다. 실제 상속받은 금액이 없거나 5억원 미만이면 <strong>5억원</strong>을 공제한다.</p>
 <ol>
-<li>다음 산식에 따른 한도금액</li>
+<li>다음 산식에 따른 한도<wbr>금액</li>
 <li><strong>30억원</strong></li>
 </ol>
-<div class="fx"><div>한도금액 = (상속재산의 가액 − 상속인이 아닌 수유자가 유증등을 받은 재산의 가액 + 상속개시일 전 10년 이내에 상속인에게 증여한 재산가액) × 배우자의 법정상속분 − 배우자가 사전증여받은 재산에 대한 증여세 과세표준</div></div>
-<p>상속재산의 가액은 상속으로 얻은 자산총액에서 비과세재산, 공과금·채무, 공익법인등 출연재산 등을 뺀 가액으로 한다. 상속을 포기한 사람이 있으면 포기하지 아니한 경우의 법정상속분으로 한다.</p>
-<h4>(2) 분할요건 <span class="art">제2항·제3항</span></h4>
-<p>상속세 과세표준신고기한의 다음 날부터 <strong>9개월</strong>이 되는 날(배우자상속재산분할기한)까지 배우자의 상속재산을 분할하고 등기·등록·명의개서 등이 필요한 재산은 이를 마쳐야 한다. 상속인은 분할사실을 그 기한까지 신고하여야 한다.</p>
-<p>상속회복청구의 소, 상속재산 분할심판의 청구 등 부득이한 사유로 그 기한까지 분할할 수 없는 경우에는 그 사유를 분할기한까지 신고하고 그 기한(소송·심판청구는 종료된 날)의 다음 날부터 <strong>6개월</strong>이 되는 날까지 분할하여 신고하면 기한까지 분할한 것으로 본다. 분할요건을 갖추지 못하여도 최소공제액 5억원은 공제한다.</p>
+<div class="fx"><div>한도<wbr>금액 = (상속<wbr>재산의 가액 − 상속인이 아닌 수유자가 유증등을 받은 재산의 가액 + 상속<wbr>개시일 전 10년 이내에 상속인에게 증여한 재산<wbr>가액) × 배우자의 법정상속분 − 배우자가 사전<wbr>증여받은 재산에 대한 증여세 과세<wbr>표준</div></div>
+<p>상속<wbr>재산의 가액은 상속으로 얻은 자산<wbr>총액에서 비과세<wbr>재산, 공과<span class="nb">금·</span><wbr>채무, 공익<wbr>법인등 출연재산 등을 뺀 가액으로 한다. 상속을 포기한 사람이 있으면 포기하지 아니한 경우의 법정상속분으로 한다.</p>
+<h4>(2) 분할요건 <span class="art">제2<span class="nb">항·</span>제3항</span></h4>
+<p>상속세 과세<wbr>표준<wbr>신고<wbr>기한의 다음 날부터 <strong>9개월</strong>이 되는 날(배우자<wbr>상속<wbr>재산<wbr>분할<wbr>기한)까지 배우자의 상속<wbr>재산을 분할하고 등<span class="nb">기·</span><wbr>등<span class="nb">록·</span><wbr>명의개서 등이 필요한 재산은 이를 마쳐야 한다. 상속인은 분할<wbr>사실을 그 기한까지 신고하여야 한다.</p>
+<p>상속<wbr>회복<wbr>청구의 소, 상속<wbr>재산 분할<wbr>심판의 청구 등 부득이한 사유로 그 기한까지 분할할 수 없는 경우에는 그 사유를 분할<wbr>기한까지 신고하고 그 기한<wbr>(소<span class="nb">송·</span><wbr>심판<wbr>청구는 종료된 날)의 다음 날부터 <strong>6개월</strong>이 되는 날까지 분할하여 신고하면 기한까지 분할한 것으로 본다. 분할<wbr>요건을 갖추지 못하여도 최소<wbr>공제액 5억원은 공제한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>배우자 사이의 상속은 같은 세대 안의 재산이전이므로 다음 세대로 넘어갈 때까지 과세를 미룬다. 실제 상속받은 금액과 법정상속분을 한도로 하여 공제만 받고 재산은 자녀가 가져가는 것을 막는다.</p>
+<p>배우자 사이의 상속은 같은 세대 안의 재산<wbr>이전이므로 다음 세대로 넘어갈 때까지 과세를 미룬다. 실제 상속받은 금액과 법정상속분을 한도로 하여 공제만 받고 재산은 자녀가 가져가는 것을 막는다.</p>
 </blockquote>
 <h3>4. 가업상속공제 <span class="art">법 제18조의2, 영 제15조</span></h3>
 <h4>(1) 가업과 공제한도 <span class="art">제1항</span></h4>
-<p>거주자의 사망으로 가업상속에 해당하는 상속이 개시되면 가업상속 재산가액에 상당하는 금액을 공제한다. 가업은 피상속인이 <strong>10년 이상</strong> 계속하여 경영한 중소기업 또는 중견기업을 말한다.</p>
+<p>거주자의 사망으로 가업<wbr>상속에 해당하는 상속이 개시되면 가업<wbr>상속 재산<wbr>가액에 상당하는 금액을 공제한다. 가업은 피상속인이 <strong>10년 이상</strong> 계속하여 경영한 중소기업 또는 중견<wbr>기업을 말한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -675,8 +677,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>규모</td>
-<td>조특법상 중소기업 요건 + 자산총액 <strong>5천억원 미만</strong></td>
-<td>조특법상 중견기업 요건 + 직전 3개 과세기간 평균매출액 <strong>5천억원 미만</strong></td>
+<td>조특법상 중소기업 요건 + 자산<wbr>총액 <strong>5천억원 미만</strong></td>
+<td>조특법상 중견기업 요건 + 직전 3개 과세<wbr>기간 평균<wbr>매출액 <strong>5천억원 미만</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -691,57 +693,57 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>피상속인</td>
-<td>① 최대주주등으로서 특수관계인과 합하여 발행주식총수등의 <strong>40%</strong>(상장법인은 20%) 이상을 10년 이상 계속 보유</td>
+<td>① 최대<wbr>주주등으로서 특수<wbr>관계인과 합하여 발행<wbr>주식<wbr>총수등의 <strong>40%</strong>(상장법인은 20%) 이상을 10년 이상 계속 보유</td>
 </tr>
 <tr>
 <td></td>
-<td>② 가업 영위기간 중 50% 이상의 기간, 10년 이상의 기간(상속인이 승계하여 상속개시일까지 계속 재직한 경우로 한정) 또는 상속개시일부터 소급하여 10년 중 5년 이상의 기간을 대표이사등으로 재직</td>
+<td>② 가업 영위<wbr>기간 중 50% 이상의 기간, 10년 이상의 기간<wbr>(상속인이 승계하여 상속<wbr>개시일까지 계속 재직한 경우로 한정) 또는 상속<wbr>개시일부터 소급하여 10년 중 5년 이상의 기간을 대표<wbr>이사등으로 재직</td>
 </tr>
 <tr>
 <td>상속인</td>
-<td>① 상속개시일 현재 <strong>18세</strong> 이상</td>
+<td>① 상속<wbr>개시일 현재 <strong>18세</strong> 이상</td>
 </tr>
 <tr>
 <td></td>
-<td>② 상속개시일 전에 <strong>2년</strong> 이상 직접 가업에 종사. 다만 피상속인이 65세 이전에 사망하거나 천재지변·인재 등 부득이한 사유로 사망한 경우는 제외</td>
+<td>② 상속<wbr>개시일 전에 <strong>2년</strong> 이상 직접 가업에 종사. 다만 피상속인이 65세 이전에 사망하거나 천재지<span class="nb">변·</span><wbr>인재 등 부득이한 사유로 사망한 경우는 제외</td>
 </tr>
 <tr>
 <td></td>
-<td>③ 신고기한까지 <strong>임원</strong>으로 취임</td>
+<td>③ 신고<wbr>기한까지 <strong>임원</strong>으로 취임</td>
 </tr>
 <tr>
 <td></td>
-<td>④ 신고기한부터 2년 이내에 <strong>대표이사등</strong>으로 취임</td>
+<td>④ 신고<wbr>기한부터 2년 이내에 <strong>대표<wbr>이사등</strong>으로 취임</td>
 </tr>
 </tbody>
 </table></div>
 <p>상속인의 <strong>배우자</strong>가 상속인의 요건을 모두 갖춘 경우에는 상속인이 그 요건을 갖춘 것으로 본다.</p>
 <h4>(3) 가업상속 재산가액 <span class="art">영 제15조 제5항</span></h4>
 <ol>
-<li>소득세법을 적용받는 가업: 가업에 직접 사용되는 토지(비사업용 토지 제외)·건축물·기계장치 등 사업용 자산의 가액에서 그 자산에 담보된 채무액을 뺀 가액</li>
-<li>법인세법을 적용받는 가업: 해당 법인의 주식등의 가액 중 <strong>사업무관자산</strong>이 총자산가액에서 차지하는 비율을 제외한 부분에 상당하는 가액</li>
+<li>소득세법을 적용받는 가업: 가업에 직접 사용되는 토지<wbr>(비사업용 토지 제외<span class="nb">)·</span>건축<span class="nb">물·</span><wbr>기계<wbr>장치 등 사업용 자산의 가액에서 그 자산에 담보된 채무액을 뺀 가액</li>
+<li>법인세법을 적용받는 가업: 해당 법인의 주식등의 가액 중 <strong>사업<wbr>무관<wbr>자산</strong>이 총자산<wbr>가액에서 차지하는 비율을 제외한 부분에 상당하는 가액</li>
 </ol>
-<h4>(4) 중견기업의 적용배제 <span class="art">법 제18조의2 제2항</span></h4>
-<p>가업이 중견기업이고 가업상속인의 가업상속재산 외의 상속재산가액이 가업상속공제를 받지 아니하였을 경우 그 상속인이 납부할 상속세액의 <strong>200%</strong>를 초과하면 가업상속공제를 적용하지 아니한다.</p>
-<h4>(5) 사후관리 <span class="art">법 제18조의2 제5항·제9항</span></h4>
-<p>상속인이 상속개시일부터 <strong>5년</strong> 이내에 정당한 사유 없이 다음에 해당하면 공제받은 금액을 상속개시 당시의 상속세 과세가액에 산입하여 상속세를 부과하고 이자상당액을 가산한다. 제1호는 자산처분비율을 곱한 금액으로 한다.</p>
+<h4>(4) 중견<wbr>기업의 적용<wbr>배제 <span class="art">법 제18조의2 제2항</span></h4>
+<p>가업이 중견<wbr>기업이고 가업<wbr>상속인의 가업<wbr>상속<wbr>재산 외의 상속<wbr>재산<wbr>가액이 가업<wbr>상속<wbr>공제를 받지 아니하였을 경우 그 상속인이 납부할 상속<wbr>세액의 <strong>200%</strong>를 초과하면 가업<wbr>상속<wbr>공제를 적용하지 아니한다.</p>
+<h4>(5) 사후관리 <span class="art">법 제18조의2 제5<span class="nb">항·</span>제9항</span></h4>
+<p>상속인이 상속<wbr>개시일부터 <strong>5년</strong> 이내에 정당한 사유 없이 다음에 해당하면 공제받은 금액을 상속<wbr>개시 당시의 상속세 과세<wbr>가액에 산입하여 상속세를 부과하고 이자<wbr>상당액을 가산한다. 제1호는 자산<wbr>처분<wbr>비율을 곱한 금액으로 한다.</p>
 <ol>
 <li>가업용 자산의 <strong>40%</strong> 이상을 처분한 경우</li>
-<li>해당 상속인이 가업에 종사하지 아니하게 된 경우. 대표이사등으로 종사하지 아니하거나 주된 업종을 변경하거나 1년 이상 휴업·폐업하는 경우를 포함한다. 다만 표준산업분류의 <strong>대분류</strong> 내에서 변경하거나 평가심의위원회의 심의를 거쳐 승인받은 업종변경은 제외한다.</li>
-<li>주식등을 상속받은 상속인의 지분이 감소한 경우. 물납으로 감소한 경우는 제외하되 최대주주등에 해당하여야 한다.</li>
-<li>5년간 정규직근로자 수의 평균과 총급여액의 평균이 <strong>모두</strong> 상속개시일이 속하는 과세기간 직전 2개 과세기간 평균의 <strong>90%</strong>에 미달하는 경우</li>
+<li>해당 상속인이 가업에 종사하지 아니하게 된 경우. 대표<wbr>이사등으로 종사하지 아니하거나 주된 업종을 변경하거나 1년 이상 휴<span class="nb">업·</span><wbr>폐업하는 경우를 포함한다. 다만 표준<wbr>산업<wbr>분류의 <strong>대분류</strong> 내에서 변경하거나 평가<wbr>심의<wbr>위원회의 심의를 거쳐 승인받은 업종<wbr>변경은 제외한다.</li>
+<li>주식등을 상속받은 상속인의 지분이 감소한 경우. 물납으로 감소한 경우는 제외하되 최대<wbr>주주등에 해당하여야 한다.</li>
+<li>5년간 정규직<wbr>근로자 수의 평균과 총급여액의 평균이 <strong>모두</strong> 상속<wbr>개시일이 속하는 과세<wbr>기간 직전 2개 과세<wbr>기간 평균의 <strong>90%</strong>에 미달하는 경우</li>
 </ol>
-<p>해당 사유가 발생한 날이 속하는 달의 말일부터 <strong>6개월</strong> 이내에 신고하고 상속세와 이자상당액을 납부하여야 한다.</p>
-<h4>(6) 조세포탈·회계부정 <span class="art">법 제18조의2 제8항</span></h4>
-<p>피상속인 또는 상속인이 상속개시일 전 10년 이내 또는 상속개시일부터 5년 이내에 가업의 경영과 관련하여 한 조세포탈 또는 회계부정 행위로 징역형 또는 일정한 벌금형이 확정된 경우에는 공제를 적용하지 아니한다. 공제를 받은 후 상속인에 대한 형이 확정된 경우에는 공제금액을 과세가액에 산입하여 상속세를 부과하고 이자상당액을 가산한다.</p>
+<p>해당 사유가 발생한 날이 속하는 달의 말일부터 <strong>6개월</strong> 이내에 신고하고 상속세와 이자<wbr>상당액을 납부하여야 한다.</p>
+<h4>(6) 조세포<span class="nb">탈·</span>회계부정 <span class="art">법 제18조의2 제8항</span></h4>
+<p>피상속인 또는 상속인이 상속<wbr>개시일 전 10년 이내 또는 상속<wbr>개시일부터 5년 이내에 가업의 경영과 관련하여 한 조세<wbr>포탈 또는 회계<wbr>부정 행위로 징역형 또는 일정한 벌금형이 확정된 경우에는 공제를 적용하지 아니한다. 공제를 받은 후 상속인에 대한 형이 확정된 경우에는 공제<wbr>금액을 과세<wbr>가액에 산입하여 상속세를 부과하고 이자<wbr>상당액을 가산한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>상속세 부담으로 기업을 처분하지 아니하고 계속 경영할 수 있도록 하는 제도이다. 공제의 대가로 자산·종사·지분·고용을 5년간 유지할 의무를 지운다.</p>
+<p>상속세 부담으로 기업을 처분하지 아니하고 계속 경영할 수 있도록 하는 제도이다. 공제의 대가로 자<span class="nb">산·</span><wbr>종<span class="nb">사·</span><wbr>지<span class="nb">분·</span><wbr>고용을 5년간 유지할 의무를 지운다.</p>
 </blockquote>
 <h3>5. 영농상속공제 <span class="art">법 제18조의3, 영 제16조</span></h3>
-<p>영농상속에 해당하면 영농상속 재산가액에 상당하는 금액을 공제한다. 한도는 <strong>30억원</strong>이다. 피상속인은 상속개시일 <strong>8년</strong> 전부터, 상속인은 <strong>2년</strong> 전부터 계속하여 직접 영농에 종사하여야 한다.</p>
-<p>동일한 상속재산에 대하여 가업상속공제와 영농상속공제를 <strong>동시에 적용하지 아니한다</strong>. [법 제18조의4]</p>
+<p>영농상속에 해당하면 영농<wbr>상속 재산<wbr>가액에 상당하는 금액을 공제한다. 한도는 <strong>30억원</strong>이다. 피상속인은 상속<wbr>개시일 <strong>8년</strong> 전부터, 상속인은 <strong>2년</strong> 전부터 계속하여 직접 영농에 종사하여야 한다.</p>
+<p>동일한 상속<wbr>재산에 대하여 가업<wbr>상속<wbr>공제와 영농<wbr>상속<wbr>공제를 <strong>동시에 적용하지 아니한다</strong>. [법 제18조의4]</p>
 <h3>6. 금융재산 상속공제 <span class="art">법 제22조</span></h3>
-<p>상속개시일 현재 금융재산의 가액에서 금융채무를 뺀 순금융재산의 가액이 있으면 다음 금액을 공제한다. 한도는 <strong>2억원</strong>이다.</p>
+<p>상속<wbr>개시일 현재 금융<wbr>재산의 가액에서 금융<wbr>채무를 뺀 순금융<wbr>재산의 가액이 있으면 다음 금액을 공제한다. 한도는 <strong>2억원</strong>이다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -752,37 +754,37 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>2천만원 이하</td>
-<td class="c">순금융재산의 가액</td>
+<td class="c">순금융<wbr>재산의 가액</td>
 </tr>
 <tr>
 <td>2천만원 초과</td>
-<td>Max(순금융재산의 가액 × <strong>20%</strong>, 2천만원)</td>
+<td>Max(순금융<wbr>재산의 가액 × <strong>20%</strong>, 2천만원)</td>
 </tr>
 </tbody>
 </table></div>
-<p>최대주주 또는 최대출자자가 보유하고 있는 주식등과 신고기한까지 신고하지 아니한 <strong>타인 명의의 금융재산</strong>은 공제대상 금융재산에 포함하지 아니한다.</p>
+<p>최대<wbr>주주 또는 최대<wbr>출자자가 보유하고 있는 주식등과 신고<wbr>기한까지 신고하지 아니한 <strong>타인 명의의 금융<wbr>재산</strong>은 공제<wbr>대상 금융<wbr>재산에 포함하지 아니한다.</p>
 <h3>7. 동거주택 상속공제 <span class="art">법 제23조의2, 영 제20조의2</span></h3>
 <h4>(1) 요건 <span class="art">제1항</span></h4>
 <ol>
-<li>피상속인과 상속인이 상속개시일부터 소급하여 <strong>10년</strong> 이상 계속하여 하나의 주택에서 동거할 것. 상속인이 <strong>미성년자인 기간은 제외</strong>한다. 상속인은 직계비속과 대습상속으로 상속인이 된 직계비속의 배우자로 한정한다.</li>
-<li>상속개시일부터 소급하여 10년 이상 계속하여 1세대를 구성하면서 <strong>1세대 1주택</strong>에 해당할 것. 무주택인 기간은 1세대 1주택에 해당하는 기간에 포함한다.</li>
-<li>상속개시일 현재 <strong>무주택자</strong>이거나 피상속인과 공동으로 1세대 1주택을 보유한 자로서 피상속인과 동거한 상속인이 상속받은 주택일 것</li>
+<li>피상속인과 상속인이 상속<wbr>개시일부터 소급하여 <strong>10년</strong> 이상 계속하여 하나의 주택에서 동거할 것. 상속인이 <strong>미성년자인 기간은 제외</strong>한다. 상속인은 직계<wbr>비속과 대습상속으로 상속인이 된 직계<wbr>비속의 배우자로 한정한다.</li>
+<li>상속<wbr>개시일부터 소급하여 10년 이상 계속하여 1세대를 구성하면서 <strong>1세대 1주택</strong>에 해당할 것. 무주택인 기간은 1세대 1주택에 해당하는 기간에 포함한다.</li>
+<li>상속<wbr>개시일 현재 <strong>무주택자</strong>이거나 피상속인과 공동으로 1세대 1주택을 보유한 자로서 피상속인과 동거한 상속인이 상속받은 주택일 것</li>
 </ol>
-<p>징집, 취학, 근무상 형편 또는 질병 요양의 사유로 동거하지 못한 경우에는 계속하여 동거한 것으로 본다. 다만 그 기간은 동거기간에 산입하지 아니한다.</p>
+<p>징집, 취학, 근무상 형편 또는 질병 요양의 사유로 동거하지 못한 경우에는 계속하여 동거한 것으로 본다. 다만 그 기간은 동거<wbr>기간에 산입하지 아니한다.</p>
 <h4>(2) 공제액</h4>
 <div class="fx"><div>공제액 = Min{(상속주택가액 − 그 주택에 담보된 피상속인의 채무액) × 100%, <strong>6억원</strong>}</div></div>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
 <p>피상속인과 오래 동거하며 봉양한 무주택 상속인이 살던 집을 처분하지 아니하고 계속 거주할 수 있도록 상속세 부담을 덜어 준다.</p>
 </blockquote>
 <h3>8. 공제 적용의 한도 <span class="art">법 제24조</span></h3>
-<p>상속공제의 합계액은 상속세 과세가액에서 다음 가액을 뺀 금액을 한도로 한다. 제3호는 과세가액이 <strong>5억원을 초과</strong>하는 경우에만 적용한다.</p>
+<p>상속<wbr>공제의 합계액은 상속세 과세<wbr>가액에서 다음 가액을 뺀 금액을 한도로 한다. 제3호는 과세<wbr>가액이 <strong>5억원을 초과</strong>하는 경우에만 적용한다.</p>
 <ol>
 <li>선순위인 상속인이 아닌 자에게 유증등을 한 재산의 가액</li>
 <li>선순위인 상속인의 상속 포기로 그 다음 순위의 상속인이 상속받은 재산의 가액</li>
-<li>상속세 과세가액에 가산한 증여재산가액. 증여재산공제, 혼인·출산 증여재산공제 또는 재해손실공제를 받은 금액이 있으면 이를 뺀 가액</li>
+<li>상속세 과세<wbr>가액에 가산한 증여<wbr>재산<wbr>가액. 증여<wbr>재산<wbr>공제, 혼<span class="nb">인·</span><wbr>출산 증여<wbr>재산<wbr>공제 또는 재해<wbr>손실<wbr>공제를 받은 금액이 있으면 이를 뺀 가액</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>상속공제는 선순위 상속인이 상속으로 받은 재산에 대한 부담을 덜기 위한 것이다. 그 밖의 재산이 공제로 과세되지 아니하는 것을 막기 위하여 한도를 둔다.</p>
+<p>상속<wbr>공제는 선순위 상속인이 상속으로 받은 재산에 대한 부담을 덜기 위한 것이다. 그 밖의 재산이 공제로 과세되지 아니하는 것을 막기 위하여 한도를 둔다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제18조의2">상증세법 제18조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제19조">제19조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제23조의2">제23조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제24조">제24조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제15조">시행령 제15조</a></p>
 <h2><span class="sn"><i>SECTION</i>07</span><span class="st">상속세 산출세액과 납부세액의 계산</span></h2>
@@ -797,38 +799,38 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>1억원 이하</td>
-<td class="c">과세표준의 <strong>10%</strong></td>
+<td class="c">과세<wbr>표준의 <strong>10%</strong></td>
 </tr>
 <tr>
 <td>1억원 초과 5억원 이하</td>
-<td>1천만원 + 1억원 초과금액의 <strong>20%</strong></td>
+<td>1천만원 + 1억원 초과<wbr>금액의 <strong>20%</strong></td>
 </tr>
 <tr>
 <td>5억원 초과 10억원 이하</td>
-<td>9천만원 + 5억원 초과금액의 <strong>30%</strong></td>
+<td>9천만원 + 5억원 초과<wbr>금액의 <strong>30%</strong></td>
 </tr>
 <tr>
 <td>10억원 초과 30억원 이하</td>
-<td>2억4천만원 + 10억원 초과금액의 <strong>40%</strong></td>
+<td>2억4천만원 + 10억원 초과<wbr>금액의 <strong>40%</strong></td>
 </tr>
 <tr>
 <td>30억원 초과</td>
-<td>10억4천만원 + 30억원 초과금액의 <strong>50%</strong></td>
+<td>10억4천만원 + 30억원 초과<wbr>금액의 <strong>50%</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 세대를 건너뛴 상속에 대한 할증과세 <span class="art">법 제27조</span></h3>
-<p>상속인이나 수유자가 피상속인의 <strong>자녀를 제외한 직계비속</strong>이면 다음 금액을 산출세액에 가산한다. 다만 <strong>대습상속</strong>의 경우에는 가산하지 아니한다.</p>
+<h3>2. 세대를 건너뛴 상속에 대한 할증<wbr>과세 <span class="art">법 제27조</span></h3>
+<p>상속인이나 수유자가 피상속인의 <strong>자녀를 제외한 직계<wbr>비속</strong>이면 다음 금액을 산출<wbr>세액에 가산한다. 다만 <strong>대습상속</strong>의 경우에는 가산하지 아니한다.</p>
 <div class="fx"><div>할증세액 = 상속세 산출세액 × (그 상속인·수유자가 받았거나 받을 재산 / 총상속재산가액) × 30%(40%)</div></div>
-<p>자녀를 제외한 직계비속이면서 <strong>미성년자</strong>인 상속인 또는 수유자가 받은 상속재산의 가액이 <strong>20억원</strong>을 초과하면 40%로 한다.</p>
-<h3>3. 세액공제 <span class="art">법 제28조~제30조·제69조</span></h3>
+<p>자녀를 제외한 직계<wbr>비속이면서 <strong>미성년자</strong>인 상속인 또는 수유자가 받은 상속<wbr>재산의 가액이 <strong>20억원</strong>을 초과하면 40%로 한다.</p>
+<h3>3. 세액공제 <span class="art">법 제28조~제30<span class="nb">조·</span>제69조</span></h3>
 <h4>(1) 증여세액 공제 <span class="art">법 제28조</span></h4>
-<p>상속재산에 가산한 증여재산에 대한 증여세액(증여 당시의 그 증여재산에 대한 증여세 산출세액)을 상속세 산출세액에서 공제한다. 다음의 경우에는 공제하지 아니한다.</p>
+<p>상속<wbr>재산에 가산한 증여<wbr>재산에 대한 증여<wbr>세액<wbr>(증여 당시의 그 증여<wbr>재산에 대한 증여세 산출<wbr>세액)을 상속세 산출<wbr>세액에서 공제한다. 다음의 경우에는 공제하지 아니한다.</p>
 <ol>
-<li>국세 부과제척기간의 만료로 증여세가 부과되지 아니하는 경우</li>
-<li>상속세 과세가액이 <strong>5억원 이하</strong>인 경우</li>
+<li>국세 부과<wbr>제척<wbr>기간의 만료로 증여세가 부과되지 아니하는 경우</li>
+<li>상속세 과세<wbr>가액이 <strong>5억원 이하</strong>인 경우</li>
 </ol>
-<p>공제한도는 다음과 같다.</p>
+<p>공제<wbr>한도는 다음과 같다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -838,25 +840,25 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>상속인·수유자가 아닌 자</td>
-<td>상속세 산출세액 × 가산한 증여재산의 과세표준 / 상속재산(가산한 증여재산 포함)의 과세표준</td>
+<td>상속<span class="nb">인·</span><wbr>수유자가 아닌 자</td>
+<td>상속세 산출<wbr>세액 × 가산한 증여<wbr>재산의 과세<wbr>표준 / 상속<wbr>재산<wbr>(가산한 증여<wbr>재산 포함)의 과세<wbr>표준</td>
 </tr>
 <tr>
-<td>상속인·수유자</td>
-<td>각자가 납부할 상속세액 × 각자의 가산한 증여재산의 과세표준 / 각자가 받았거나 받을 상속재산에 대한 과세표준 상당액</td>
+<td>상속<span class="nb">인·</span><wbr>수유자</td>
+<td>각자가 납부할 상속세액 × 각자의 가산한 증여<wbr>재산의 과세<wbr>표준 / 각자가 받았거나 받을 상속<wbr>재산에 대한 과세<wbr>표준 상당액</td>
 </tr>
 </tbody>
 </table></div>
-<h4>(2) 신고세액 공제 <span class="art">법 제69조 제1항</span></h4>
-<p>신고기한까지 상속세 과세표준을 신고한 경우에는 산출세액(할증세액을 포함한다)에서 징수유예세액과 공제·감면세액을 뺀 금액의 <strong>3%</strong>를 공제한다. 세액을 납부하지 아니하여도 신고하였으면 공제한다.</p>
+<h4>(2) 신고<wbr>세액 공제 <span class="art">법 제69조 제1항</span></h4>
+<p>신고<wbr>기한까지 상속세 과세<wbr>표준을 신고한 경우에는 산출<wbr>세액<wbr>(할증<wbr>세액을 포함한다)에서 징수<wbr>유예<wbr>세액과 공<span class="nb">제·</span><wbr>감면<wbr>세액을 뺀 금액의 <strong>3%</strong>를 공제한다. 세액을 납부하지 아니하여도 신고하였으면 공제한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제26조">상증세법 제26조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제27조">제27조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제28조">제28조</a></p>
 <h2><span class="sn"><i>SECTION</i>08</span><span class="st">상속세 과세표준신고와 자진납부</span></h2>
 <h3>1. 과세표준신고 <span class="art">법 제67조</span></h3>
-<p>상속세 납부의무가 있는 상속인 또는 수유자는 <strong>상속개시일이 속하는 달의 말일부터 6개월</strong> 이내에 상속세의 과세가액 및 과세표준을 납세지 관할세무서장에게 신고하여야 한다. 피상속인이나 상속인이 외국에 주소를 둔 경우에는 <strong>9개월</strong>로 한다.</p>
+<p>상속세 납부<wbr>의무가 있는 상속인 또는 수유자는 <strong>상속<wbr>개시일이 속하는 달의 말일부터 6개월</strong> 이내에 상속세의 과세<wbr>가액 및 과세<wbr>표준을 납세지 관할<wbr>세무서장에게 신고하여야 한다. 피상속인이나 상속인이 외국에 주소를 둔 경우에는 <strong>9개월</strong>로 한다.</p>
 <h3>2. 분할납부 <span class="art">법 제70조, 영 제66조</span></h3>
-<p>납부할 금액이 <strong>1천만원을 초과</strong>하면 그 일부를 납부기한이 지난 후 <strong>2개월</strong> 이내에 분할납부할 수 있다. 다만 연부연납을 허가받은 경우에는 분할납부할 수 없다.</p>
-<h3>3. 연부연납 <span class="art">법 제71조·제72조, 영 제67조~제69조</span></h3>
-<p>상속세 납부세액이 <strong>2천만원을 초과</strong>하면 납세의무자는 <strong>담보</strong>를 제공하고 연부연납을 신청할 수 있다. 각 회분의 분할납부 세액은 <strong>1천만원을 초과</strong>하여야 하며 기간은 다음의 범위에서 신청한 기간으로 한다.</p>
+<p>납부할 금액이 <strong>1천만원을 초과</strong>하면 그 일부를 납부<wbr>기한이 지난 후 <strong>2개월</strong> 이내에 분할<wbr>납부할 수 있다. 다만 연부연납을 허가받은 경우에는 분할<wbr>납부할 수 없다.</p>
+<h3>3. 연부연납 <span class="art">법 제71<span class="nb">조·</span>제72조, 영 제67조~제69조</span></h3>
+<p>상속세 납부<wbr>세액이 <strong>2천만원을 초과</strong>하면 납세<wbr>의무자는 <strong>담보</strong>를 제공하고 연부연납을 신청할 수 있다. 각 회분의 분할<wbr>납부 세액은 <strong>1천만원을 초과</strong>하여야 하며 기간은 다음의 범위에서 신청한 기간으로 한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -866,26 +868,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>상속세: 가업상속공제를 받았거나 요건을 갖추어 중소·중견기업을 상속받은 재산</td>
+<td>상속세: 가업<wbr>상속<wbr>공제를 받았거나 요건을 갖추어 중<span class="nb">소·</span><wbr>중견<wbr>기업을 상속받은 재산</td>
 <td>허가일부터 <strong>20년</strong> 또는 허가 후 10년이 되는 날부터 10년</td>
 </tr>
 <tr>
-<td>상속세: 그 밖의 상속재산</td>
+<td>상속세: 그 밖의 상속<wbr>재산</td>
 <td class="c">허가일부터 <strong>10년</strong></td>
 </tr>
 </tbody>
 </table></div>
 <h3>4. 물납 <span class="art">법 제73조, 영 제70조~제75조</span></h3>
-<p>다음 요건을 <strong>모두</strong> 갖추어 신청하면 물납을 허가할 수 있다. 물납은 <strong>상속세</strong>에만 적용하고 증여세에는 적용하지 아니한다. 관리·처분이 적당하지 아니한 재산은 허가하지 아니할 수 있다.</p>
+<p>다음 요건을 <strong>모두</strong> 갖추어 신청하면 물납을 허가할 수 있다. 물납은 <strong>상속세</strong>에만 적용하고 증여세에는 적용하지 아니한다. 관<span class="nb">리·</span><wbr>처분이 적당하지 아니한 재산은 허가하지 아니할 수 있다.</p>
 <ol>
-<li>상속재산(상속인 및 수유자가 받은 가산대상 증여재산을 포함한다) 중 부동산과 유가증권의 가액이 해당 상속재산가액의 <strong>2분의 1을 초과</strong>할 것</li>
-<li>상속세 납부세액이 <strong>2천만원을 초과</strong>할 것</li>
-<li>상속세 납부세액이 상속재산가액 중 <strong>금융재산의 가액을 초과</strong>할 것. 가산하는 증여재산의 가액은 포함하지 아니한다.</li>
+<li>상속<wbr>재산<wbr>(상속인 및 수유자가 받은 가산<wbr>대상 증여<wbr>재산을 포함한다) 중 부동산과 유가<wbr>증권의 가액이 해당 상속<wbr>재산<wbr>가액의 <strong>2분의 1을 초과</strong>할 것</li>
+<li>상속세 납부<wbr>세액이 <strong>2천만원을 초과</strong>할 것</li>
+<li>상속세 납부<wbr>세액이 상속<wbr>재산<wbr>가액 중 <strong>금융<wbr>재산의 가액을 초과</strong>할 것. 가산하는 증여<wbr>재산의 가액은 포함하지 아니한다.</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제67조">상증세법 제67조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제71조">제71조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제73조">제73조</a></p>
 <h2><span class="sn"><i>SECTION</i>09</span><span class="st">상속세의 결정과 경정 등</span></h2>
 <h3>1. 결정 <span class="art">법 제76조, 영 제78조</span></h3>
-<p>세무서장등은 신고에 의하여 과세표준과 세액을 <strong>결정</strong>한다. 상속세와 증여세는 정부의 결정으로 확정되며 신고에는 확정력이 없다.</p>
+<p>세무서장등은 신고에 의하여 과세<wbr>표준과 세액을 <strong>결정</strong>한다. 상속세와 증여세는 정부의 결정으로 확정되며 신고에는 확정력이 없다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -896,26 +898,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>상속세</td>
-<td>상속세 과세표준 신고기한부터 <strong>9개월</strong></td>
+<td>상속세 과세<wbr>표준 신고<wbr>기한부터 <strong>9개월</strong></td>
 </tr>
 <tr>
 <td>증여세</td>
-<td>증여세 과세표준 신고기한부터 <strong>6개월</strong></td>
+<td>증여세 과세<wbr>표준 신고<wbr>기한부터 <strong>6개월</strong></td>
 </tr>
 </tbody>
 </table></div>
 <h3>2. 경정 등의 청구 특례 <span class="art">법 제79조 제1항, 영 제81조</span></h3>
-<p>상속세를 신고하였거나 결정·경정받은 자는 다음 사유가 발생한 날부터 <strong>6개월</strong> 이내에 결정이나 경정을 청구할 수 있다.</p>
+<p>상속세를 신고하였거나 결<span class="nb">정·</span><wbr>경정받은 자는 다음 사유가 발생한 날부터 <strong>6개월</strong> 이내에 결정이나 경정을 청구할 수 있다.</p>
 <ol>
-<li>피상속인 또는 상속인과 제3자와의 분쟁으로 인한 상속회복청구소송 또는 유류분반환청구소송의 확정판결로 상속개시일 현재 상속인 간에 상속재산가액이 변동된 경우</li>
-<li>상속개시 후 <strong>1년</strong>이 되는 날까지 수용·경매·공매 등의 사유로 상속재산의 가액이 크게 하락한 경우</li>
+<li>피상속인 또는 상속인과 제3자와의 분쟁으로 인한 상속<wbr>회복<wbr>청구<wbr>소송 또는 유류분<wbr>반환<wbr>청구<wbr>소송의 확정<wbr>판결로 상속<wbr>개시일 현재 상속인 간에 상속<wbr>재산<wbr>가액이 변동된 경우</li>
+<li>상속<wbr>개시 후 <strong>1년</strong>이 되는 날까지 수<span class="nb">용·</span><wbr>경<span class="nb">매·</span><wbr>공매 등의 사유로 상속<wbr>재산의 가액이 크게 하락한 경우</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제76조">상증세법 제76조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제79조">제79조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>02</span><span class="ctt">증여세</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">우리나라의 과세체계</span><span class="yrs">(2차 25 기출)</span></h2>
-<h3>1. 완전포괄주의 <span class="art">법 제2조 제6호·제4조</span></h3>
-<p>증여란 그 행위 또는 거래의 <strong>명칭·형식·목적 등과 관계없이</strong> 직접 또는 간접적인 방법으로 타인에게 무상으로 유형·무형의 재산 또는 이익을 이전하거나 타인의 재산가치를 증가시키는 것을 말한다. 현저히 낮은 대가를 받고 이전하는 경우를 포함한다. 유증, 사인증여, 유언대용신탁 및 수익자연속신탁은 상속세가 과세되므로 <strong>제외</strong>한다.</p>
+<h3>1. 완전포괄주의 <span class="art">법 제2조 제6<span class="nb">호·</span>제4조</span></h3>
+<p>증여란 그 행위 또는 거래의 <strong>명<span class="nb">칭·</span><wbr>형<span class="nb">식·</span><wbr>목적 등과 관계없이</strong> 직접 또는 간접적인 방법으로 타인에게 무상으로 유<span class="nb">형·</span><wbr>무형의 재산 또는 이익을 이전하거나 타인의 재산<wbr>가치를 증가시키는 것을 말한다. 현저히 낮은 대가를 받고 이전하는 경우를 포함한다. 유증, 사인증여, 유언<wbr>대용<wbr>신탁 및 수익자<wbr>연속<wbr>신탁은 상속세가 과세되므로 <strong>제외</strong>한다.</p>
 <p>민법상 증여는 당사자 사이의 계약이지만 상증세법상 증여는 계약이 없어도 재산이나 이익이 무상으로 이전되면 성립한다.</p>
 <h3>2. 증여규정의 체계</h3>
 <div class="tw"><table>
@@ -935,7 +937,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tr>
 <td>예시적 규정</td>
 <td>법 제33조~제42조의3</td>
-<td>증여재산가액의 계산방법을 유형별로 정한다</td>
+<td>증여<wbr>재산<wbr>가액의 계산<wbr>방법을 유형별로 정한다</td>
 </tr>
 <tr>
 <td>유사한 경우</td>
@@ -943,41 +945,41 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td>예시적 규정과 경제적 실질이 유사하면 준용하여 과세한다</td>
 </tr>
 <tr>
-<td>증여추정</td>
-<td class="c">법 제44조·제45조</td>
+<td>증여<wbr>추정</td>
+<td class="c">법 제44<span class="nb">조·</span>제45조</td>
 <td>납세자가 <strong>반증</strong>하면 과세하지 아니한다</td>
 </tr>
 <tr>
-<td>증여의제</td>
+<td>증여<wbr>의제</td>
 <td>법 제45조의2~제45조의5</td>
 <td>증여가 아니어도 증여로 <strong>본다</strong></td>
 </tr>
 </tbody>
 </table></div>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>법에 열거한 유형에만 과세하면 새로운 형태의 무상이전에 과세할 수 없다. 증여의 개념을 포괄적으로 정하고 개별 규정은 예시로 두어 변칙적인 부의 이전에 대응한다.</p>
+<p>법에 열거한 유형에만 과세하면 새로운 형태의 무상<wbr>이전에 과세할 수 없다. 증여의 개념을 포괄적으로 정하고 개별 규정은 예시로 두어 변칙적인 부의 이전에 대응한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제2조">상증세법 제2조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제4조">제4조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">증여세의 납부의무와 과세대상</span><span class="star">★</span><span class="yrs">(2차 17·19 기출)</span></h2>
 <h3>1. 과세대상 <span class="art">법 제4조</span></h3>
-<h4>(1) 증여재산 <span class="art">제1항·제2항</span></h4>
+<h4>(1) 증여재산 <span class="art">제1<span class="nb">항·</span>제2항</span></h4>
 <ol>
 <li>무상으로 이전받은 재산 또는 이익</li>
 <li>현저히 낮은 대가를 주고 이전받거나 현저히 높은 대가를 받고 이전함으로써 발생하는 이익</li>
 <li>재산 취득 후 해당 재산의 가치가 증가한 경우의 그 이익</li>
-<li>예시적 규정(법 제33조~제42조의3)에 해당하는 재산 또는 이익</li>
-<li>증여추정 규정에 해당하는 재산 또는 이익</li>
+<li>예시적 규정<wbr>(법 제33조~제42조의3)에 해당하는 재산 또는 이익</li>
+<li>증여<wbr>추정 규정에 해당하는 재산 또는 이익</li>
 <li>제4호의 규정과 경제적 실질이 유사하여 그 규정을 준용하여 가액을 계산할 수 있는 재산 또는 이익</li>
 </ol>
-<p>제2호와 제3호는 <strong>특수관계인이 아닌 자 간의 거래</strong>이면 거래의 관행상 정당한 사유가 없는 경우로 한정한다. 증여의제 규정에 해당하면 그 재산 또는 이익을 증여받은 것으로 보아 증여세를 부과한다.</p>
+<p>제2호와 제3호는 <strong>특수<wbr>관계인이 아닌 자 간의 거래</strong>이면 거래의 관행상 정당한 사유가 없는 경우로 한정한다. 증여<wbr>의제 규정에 해당하면 그 재산 또는 이익을 증여받은 것으로 보아 증여세를 부과한다.</p>
 <h4>(2) 상속재산의 재분할 <span class="art">제3항</span></h4>
-<p>각 상속인의 상속분이 등기등으로 <strong>확정된 후</strong> 공동상속인이 협의하여 분할한 결과 특정 상속인이 당초 상속분을 초과하여 취득하는 재산은 상속분이 감소한 상속인으로부터 증여받은 것으로 본다. 다음의 경우에는 증여세를 부과하지 아니한다.</p>
+<p>각 상속인의 상속분이 등기등으로 <strong>확정된 후</strong> 공동<wbr>상속인이 협의하여 분할한 결과 특정 상속인이 당초 상속분을 초과하여 취득하는 재산은 상속분이 감소한 상속인으로부터 증여받은 것으로 본다. 다음의 경우에는 증여세를 부과하지 아니한다.</p>
 <ol>
-<li>상속세 <strong>신고기한까지</strong> 분할하여 당초 상속분을 초과하여 취득한 경우</li>
-<li>당초 분할에 무효 또는 취소 등 정당한 사유가 있는 경우. 상속회복청구의 소에 의한 법원의 확정판결로 상속인 및 상속재산에 변동이 있는 경우 등을 말한다.</li>
+<li>상속세 <strong>신고<wbr>기한까지</strong> 분할하여 당초 상속분을 초과하여 취득한 경우</li>
+<li>당초 분할에 무효 또는 취소 등 정당한 사유가 있는 경우. 상속<wbr>회복<wbr>청구의 소에 의한 법원의 확정<wbr>판결로 상속인 및 상속<wbr>재산에 변동이 있는 경우 등을 말한다.</li>
 </ol>
-<h4>(3) 증여재산의 반환 <span class="art">제4항</span></h4>
-<p>수증자가 당사자 간의 합의에 따라 증여재산을 증여자에게 반환하는 경우의 과세는 다음과 같다. <strong>금전</strong>은 시기와 관계없이 당초 증여와 반환을 모두 과세한다.</p>
+<h4>(3) 증여<wbr>재산의 반환 <span class="art">제4항</span></h4>
+<p>수증자가 당사자 간의 합의에 따라 증여<wbr>재산을 증여자에게 반환하는 경우의 과세는 다음과 같다. <strong>금전</strong>은 시기와 관계없이 당초 증여와 반환을 모두 과세한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -988,12 +990,12 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>신고기한 이내. 반환 전에 결정을 받은 경우는 제외</td>
+<td>신고<wbr>기한 이내. 반환 전에 결정을 받은 경우는 제외</td>
 <td>처음부터 증여가 <strong>없었던 것</strong>으로 본다</td>
 <td class="c">과세하지 아니한다</td>
 </tr>
 <tr>
-<td>신고기한이 지난 후 <strong>3개월</strong> 이내</td>
+<td>신고<wbr>기한이 지난 후 <strong>3개월</strong> 이내</td>
 <td class="c">과세</td>
 <td class="c">과세하지 아니한다</td>
 </tr>
@@ -1004,8 +1006,8 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<h3>2. 납부의무 <span class="art">법 제4조의2</span></h3>
-<h4>(1) 수증자의 납부의무 <span class="art">제1항</span></h4>
+<h3>2. 납부<wbr>의무 <span class="art">법 제4조의2</span></h3>
+<h4>(1) 수증자의 납부<wbr>의무 <span class="art">제1항</span></h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1015,34 +1017,34 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>거주자(국내에 본점이나 주된 사무소가 있는 비영리법인 포함)</td>
-<td>과세대상이 되는 <strong>모든</strong> 증여재산</td>
+<td>거주자<wbr>(국내에 본점이나 주된 사무소가 있는 비영리<wbr>법인 포함)</td>
+<td>과세<wbr>대상이 되는 <strong>모든</strong> 증여<wbr>재산</td>
 </tr>
 <tr>
-<td>비거주자(외국에 본점이나 주된 사무소가 있는 비영리법인 포함)</td>
-<td>과세대상이 되는 <strong>국내에 있는</strong> 모든 증여재산</td>
+<td>비거주자<wbr>(외국에 본점이나 주된 사무소가 있는 비영리<wbr>법인 포함)</td>
+<td>과세<wbr>대상이 되는 <strong>국내에 있는</strong> 모든 증여<wbr>재산</td>
 </tr>
 </tbody>
 </table></div>
-<h4>(2) 명의신탁의 납부의무자 <span class="art">제2항·제9항</span></h4>
-<p>명의신탁재산의 증여의제에서는 <strong>실제소유자</strong>가 증여세를 납부할 의무가 있다. 명의자가 영리법인인 경우를 포함한다. 실제소유자의 다른 재산에 강제징수를 하여도 징수할 금액에 미치지 못하면 명의자에게 증여한 것으로 보는 재산으로 징수할 수 있다.</p>
-<h4>(3) 소득세·법인세와의 관계 <span class="art">제3항·제4항</span></h4>
-<p>증여재산에 대하여 수증자에게 소득세 또는 법인세가 부과되는 경우에는 증여세를 부과하지 아니한다. 소득세 또는 법인세가 비과세되거나 감면되는 경우에도 같다.</p>
-<p>영리법인이 받은 재산이나 이익에 법인세가 부과되는 경우 그 주주등에게는 법 제45조의3부터 제45조의5까지의 증여의제를 제외하고 증여세를 부과하지 아니한다.</p>
+<h4>(2) 명의신탁의 납부<wbr>의무자 <span class="art">제2<span class="nb"><span class="nb">항·</span></span>제9항</span></h4>
+<p>명의<wbr>신탁<wbr>재산의 증여<wbr>의제에서는 <strong>실제<wbr>소유자</strong>가 증여세를 납부할 의무가 있다. 명의자가 영리<wbr>법인인 경우를 포함한다. 실제<wbr>소유자의 다른 재산에 강제<wbr>징수를 하여도 징수할 금액에 미치지 못하면 명의자에게 증여한 것으로 보는 재산으로 징수할 수 있다.</p>
+<h4>(3) 소득<span class="nb">세·</span>법인세와의 관계 <span class="art">제3<span class="nb">항·</span>제4항</span></h4>
+<p>증여<wbr>재산에 대하여 수증자에게 소득세 또는 법인세가 부과되는 경우에는 증여세를 부과하지 아니한다. 소득세 또는 법인세가 비과세되거나 감면되는 경우에도 같다.</p>
+<p>영리<wbr>법인이 받은 재산이나 이익에 법인세가 부과되는 경우 그 주주등에게는 법 제45조의3부터 제45조의5까지의 증여<wbr>의제를 제외하고 증여세를 부과하지 아니한다.</p>
 <h4>(4) 증여자의 연대납부의무 <span class="art">제6항</span></h4>
 <p>증여자는 다음의 경우 수증자가 납부할 증여세를 연대하여 납부할 의무가 있다.</p>
 <ol>
-<li>수증자의 주소나 거소가 분명하지 아니하여 조세채권을 확보하기 곤란한 경우</li>
-<li>수증자가 납부할 능력이 없다고 인정되고 강제징수를 하여도 조세채권을 확보하기 곤란한 경우</li>
+<li>수증자의 주소나 거소가 분명하지 아니하여 조세<wbr>채권을 확보하기 곤란한 경우</li>
+<li>수증자가 납부할 능력이 없다고 인정되고 강제<wbr>징수를 하여도 조세<wbr>채권을 확보하기 곤란한 경우</li>
 <li>수증자가 <strong>비거주자</strong>인 경우</li>
 </ol>
-<p>저가양수·고가양도, 채무면제, 부동산 무상사용, 자본거래, 초과배당, 금전 무상대출, 재산 취득자금의 증여추정, 법 제45조의3부터 제45조의5까지의 증여의제 등에 해당하는 경우에는 연대납부의무가 <strong>없다</strong>.</p>
+<p>저가양<span class="nb">수·</span><wbr>고가<wbr>양도, 채무<wbr>면제, 부동산 무상<wbr>사용, 자본<wbr>거래, 초과<wbr>배당, 금전 무상<wbr>대출, 재산 취득<wbr>자금의 증여<wbr>추정, 법 제45조의3부터 제45조의5까지의 증여<wbr>의제 등에 해당하는 경우에는 연대<wbr>납부<wbr>의무가 <strong>없다</strong>.</p>
 <h4>(5) 납부의무의 면제 <span class="art">제5항</span></h4>
-<p>저가양수·고가양도, 채무면제, 부동산 무상사용 또는 금전 무상대출에 따른 이익의 증여로서 수증자가 납부할 능력이 없다고 인정되고 강제징수를 하여도 조세채권을 확보하기 곤란하면 증여세의 전부 또는 일부를 면제한다.</p>
+<p>저가양<span class="nb">수·</span><wbr>고가<wbr>양도, 채무<wbr>면제, 부동산 무상<wbr>사용 또는 금전 무상<wbr>대출에 따른 이익의 증여로서 수증자가 납부할 능력이 없다고 인정되고 강제<wbr>징수를 하여도 조세<wbr>채권을 확보하기 곤란하면 증여세의 전부 또는 일부를 면제한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>이러한 이익의 증여는 수증자에게 현금이나 재산이 들어오지 아니하여 낼 재원이 없을 수 있다. 그래서 무자력인 수증자의 세액을 면제하고 증여자에게도 연대납부의무를 지우지 아니한다.</p>
+<p>이러한 이익의 증여는 수증자에게 현금이나 재산이 들어오지 아니하여 낼 재원이 없을 수 있다. 그래서 무자력인 수증자의 세액을 면제하고 증여자에게도 연대<wbr>납부<wbr>의무를 지우지 아니한다.</p>
 </blockquote>
-<h3>3. 이혼에 따른 위자료와 재산분할 <span class="art">민법 제806조·제839조의2·제843조</span></h3>
+<h3>3. 이혼에 따른 위자료와 재산분할 <span class="art">민법 제806<span class="nb">조·</span>제839조의2·제843조</span></h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1054,20 +1056,20 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>위자료</td>
-<td>이혼으로 인한 재산상·정신상 손해에 대한 배상</td>
+<td>이혼으로 인한 재산<span class="nb">상·</span><wbr>정신상 손해에 대한 배상</td>
 <td>무상의 이전이 아니므로 과세하지 아니한다</td>
 </tr>
 <tr>
-<td>재산분할</td>
+<td>재산<wbr>분할</td>
 <td>당사자 쌍방의 협력으로 이룩한 재산의 분할</td>
 <td>무상의 이전이 아니므로 과세하지 아니한다</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote class="case"><div class="lb"><i></i>관련판례</div><p>이혼이 가장이혼으로서 무효가 아닌 이상 재산분할은 원칙적으로 증여세 과세대상이 되지 않는다. 다만 상당하다고 할 수 없을 정도로 <strong>과대</strong>하고 <strong>조세를 회피하기 위한 수단</strong>에 불과하여 그 실질이 증여라고 평가할 만한 특별한 사정이 있으면 <strong>상당한 부분을 초과하는 부분</strong>에 한하여 증여세 과세대상이 될 수 있다(<a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=185798">대법원 2017.9.12. 2016두58901</a>).</p>
+<blockquote class="case"><div class="lb"><i></i>관련<wbr>판례</div><p>이혼이 가장이혼으로서 무효가 아닌 이상 재산<wbr>분할은 원칙적으로 증여세 과세<wbr>대상이 되지 않는다. 다만 상당하다고 할 수 없을 정도로 <strong>과대</strong>하고 <strong>조세를 회피하기 위한 수단</strong>에 불과하여 그 실질이 증여라고 평가할 만한 특별한 사정이 있으면 <strong>상당한 부분을 초과하는 부분</strong>에 한하여 증여세 과세<wbr>대상이 될 수 있다(<a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=185798">대법원 2017.9.12. 2016두58901</a>).</p>
 </blockquote>
 <h3>4. 과세관할 <span class="art">법 제6조 제2항</span></h3>
-<p>증여세는 <strong>수증자</strong>의 주소지를 관할하는 세무서장이 과세한다. 다만 수증자가 비거주자이거나 명의신탁재산의 증여의제에 해당하는 경우 등에는 <strong>증여자</strong>의 주소지를 관할하는 세무서장이 과세한다.</p>
+<p>증여세는 <strong>수증자</strong>의 주소지를 관할하는 세무서장이 과세한다. 다만 수증자가 비거주자이거나 명의<wbr>신탁<wbr>재산의 증여<wbr>의제에 해당하는 경우 등에는 <strong>증여자</strong>의 주소지를 관할하는 세무서장이 과세한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제4조">상증세법 제4조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제4조의2">제4조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/민법/제839조의2">민법 제839조의2</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">증여재산가액 계산의 일반원칙</span></h2>
 <h3>1. 증여재산가액 <span class="art">법 제31조, 영 제23조</span></h3>
@@ -1082,7 +1084,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>무상으로 이전받은 경우</td>
-<td class="c">증여재산의 시가 상당액</td>
+<td class="c">증여<wbr>재산의 시가 상당액</td>
 <td class="c">없다</td>
 </tr>
 <tr>
@@ -1092,18 +1094,18 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>재산 취득 후 가치가 증가한 경우</td>
-<td class="c">재산가치상승금액</td>
-<td>상승금액이 3억원 이상이거나 취득가액 등의 합계액의 30% 이상</td>
+<td class="c">재산<wbr>가치<wbr>상승<wbr>금액</td>
+<td>상승<wbr>금액이 3억원 이상이거나 취득<wbr>가액 등의 합계액의 30% 이상</td>
 </tr>
 </tbody>
 </table></div>
-<p>예시적 규정, 증여추정, 증여의제에 해당하면 해당 규정에 따라 증여재산가액을 계산한다.</p>
+<p>예시적 규정, 증여<wbr>추정, 증여<wbr>의제에 해당하면 해당 규정에 따라 증여<wbr>재산<wbr>가액을 계산한다.</p>
 <h3>2. 둘 이상의 규정이 적용되는 경우 <span class="art">법 제43조</span></h3>
 <p>하나의 증여에 둘 이상의 규정이 동시에 적용되면 그 중 이익이 <strong>가장 많게</strong> 계산되는 것 하나만을 적용한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제31조">상증세법 제31조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제43조">제43조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">이익의 증여로 보는 예시적 규정</span><span class="yrs">(2차 24 기출)</span></h2>
 <h3>1. 유형별 요약</h3>
-<p>대표적인 유형의 증여일과 금액기준은 다음과 같다.</p>
+<p>대표적인 유형의 증여일과 금액<wbr>기준은 다음과 같다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1114,95 +1116,95 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>부동산 무상사용</td>
-<td class="c">무상사용을 개시한 날</td>
+<td>부동산 무상<wbr>사용</td>
+<td class="c">무상<wbr>사용을 개시한 날</td>
 <td class="c">이익 ≥ <strong>1억원</strong></td>
 </tr>
 <tr>
-<td>부동산 무상담보</td>
+<td>부동산 무상<wbr>담보</td>
 <td class="c">담보 이용을 개시한 날</td>
 <td class="c">이익 ≥ <strong>1천만원</strong></td>
 </tr>
 <tr>
-<td>전환사채등의 전환</td>
+<td>전환<wbr>사채등의 전환</td>
 <td class="c">전환 등을 한 날</td>
 <td class="c">이익 ≥ 1억원</td>
 </tr>
 <tr>
 <td>상장</td>
-<td>당초 증여재산가액에 가산하여 정산</td>
-<td>이익 ≥ Min(취득가액 등의 30%, 3억원)</td>
+<td>당초 증여<wbr>재산<wbr>가액에 가산하여 정산</td>
+<td>이익 ≥ Min(취득<wbr>가액 등의 30%, 3억원)</td>
 </tr>
 <tr>
-<td>금전 무상대출</td>
+<td>금전 무상<wbr>대출</td>
 <td class="c">대출받은 날</td>
 <td class="c">이익 ≥ <strong>1천만원</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 저가양수·고가양도 <span class="art">법 제35조, 영 제26조</span></h3>
-<h4>(1) 특수관계인 간의 거래 <span class="art">제1항</span></h4>
-<p>특수관계인 간에 재산을 시가보다 낮은 가액으로 양수하거나 높은 가액으로 양도한 경우로서 대가와 시가의 차액이 기준금액 이상이면 이익을 얻은 자의 증여재산가액으로 한다. 기준금액은 시가의 <strong>30%</strong>와 <strong>3억원</strong> 중 적은 금액이다.</p>
+<h3>2. 저가양<span class="nb"><span class="nb">수·</span></span>고가<wbr>양도 <span class="art">법 제35조, 영 제26조</span></h3>
+<h4>(1) 특수<wbr>관계인 간의 거래 <span class="art">제1항</span></h4>
+<p>특수<wbr>관계인 간에 재산을 시가보다 낮은 가액으로 양수하거나 높은 가액으로 양도한 경우로서 대가와 시가의 차액이 기준<wbr>금액 이상이면 이익을 얻은 자의 증여<wbr>재산<wbr>가액으로 한다. 기준<wbr>금액은 시가의 <strong>30%</strong>와 <strong>3억원</strong> 중 적은 금액이다.</p>
 <div class="fx"><div>증여재산가액 = 대가와 시가의 차액 − Min(시가 × 30%, 3억원)</div></div>
 <h4>(2) 특수관계인이 아닌 자 간의 거래 <span class="art">제2항</span></h4>
 <p><strong>거래의 관행상 정당한 사유 없이</strong> 현저히 낮거나 높은 가액으로 거래한 경우로서 차액이 시가의 <strong>30%</strong> 이상이면 과세한다.</p>
 <div class="fx"><div>증여재산가액 = 대가와 시가의 차액 − 3억원</div></div>
-<p>전환사채등과 증권시장에서 거래된 상장주식등에는 적용하지 아니한다. 대가가 <strong>법인세법상 시가</strong>에 해당하여 부당행위계산 부인이 적용되지 아니하는 경우에도 같다. 다만 이 경우 거짓이나 그 밖의 부정한 방법으로 상속세 또는 증여세를 감소시킨 것으로 인정되면 과세한다.</p>
+<p>전환<wbr>사채등과 증권<wbr>시장에서 거래된 상장<wbr>주식등에는 적용하지 아니한다. 대가가 <strong>법인세법상 시가</strong>에 해당하여 부당<wbr>행위<wbr>계산 부인이 적용되지 아니하는 경우에도 같다. 다만 이 경우 거짓이나 그 밖의 부정한 방법으로 상속세 또는 증여세를 감소시킨 것으로 인정되면 과세한다.</p>
 <h3>3. 초과배당 <span class="art">법 제41조의2, 영 제31조의2</span></h3>
 <h4>(1) 요건 <span class="art">제1항</span></h4>
-<p>최대주주등이 배당등의 전부 또는 일부를 포기하거나 불균등한 조건으로 배당등을 받아 그 <strong>특수관계인</strong>이 보유주식등에 비하여 높은 배당등을 받은 경우에 과세한다. 소득세가 부과되어도 증여세를 부과한다. 증여일은 법인이 배당등을 <strong>지급한 날</strong>로 한다.</p>
+<p>최대<wbr>주주등이 배당등의 전부 또는 일부를 포기하거나 불균등한 조건으로 배당등을 받아 그 <strong>특수<wbr>관계인</strong>이 보유<wbr>주식등에 비하여 높은 배당등을 받은 경우에 과세한다. 소득세가 부과되어도 증여세를 부과한다. 증여일은 법인이 배당등을 <strong>지급한 날</strong>로 한다.</p>
 <h4>(2) 증여재산가액 <span class="art">제1항, 영 제31조의2 제2항</span></h4>
 <div class="fx"><div>증여재산가액 = 초과배당금액 − 초과배당금액에 대한 소득세 상당액</div><div>초과배당금액 = (특수관계인이 받은 배당등의 금액 − 보유주식등에 비례하여 받을 배당등의 금액) × 최대주주등의 과소배당금액 / 과소배당금액의 합계액</div></div>
-<p>과소배당금액은 보유주식등에 비하여 낮은 금액의 배당등을 받은 주주등이 비례하여 받을 경우에 비하여 적게 받은 금액을 말한다.</p>
-<h4>(3) 정산 <span class="art">제2항·제3항</span></h4>
-<p>초과배당금액에 대한 소득세를 납부할 때 실제 소득세액을 반영한 정산증여재산가액으로 증여세를 다시 계산하여 차액을 납부하거나 환급받는다. 정산분의 신고기한은 초과배당금액이 발생한 연도의 다음 연도 <strong>5월 1일부터 5월 31일</strong>까지로 하고 성실신고확인대상사업자는 6월 30일까지로 한다.</p>
+<p>과소<wbr>배당<wbr>금액은 보유<wbr>주식등에 비하여 낮은 금액의 배당등을 받은 주주등이 비례하여 받을 경우에 비하여 적게 받은 금액을 말한다.</p>
+<h4>(3) 정산 <span class="art">제2<span class="nb">항·</span>제3항</span></h4>
+<p>초과<wbr>배당<wbr>금액에 대한 소득세를 납부할 때 실제 소득<wbr>세액을 반영한 정산<wbr>증여<wbr>재산<wbr>가액으로 증여세를 다시 계산하여 차액을 납부하거나 환급받는다. 정산분의 신고<wbr>기한은 초과<wbr>배당<wbr>금액이 발생한 연도의 다음 연도 <strong>5월 1일부터 5월 31일</strong>까지로 하고 성실<wbr>신고<wbr>확인<wbr>대상<wbr>사업자는 6월 30일까지로 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>최대주주등이 배당을 포기하여 특수관계인에게 소득을 넘기는 방법으로 증여세를 피하는 것을 막는다. 초과배당금액에서 소득세 상당액을 빼고 증여세를 부과하여 같은 이익에 소득세와 증여세가 겹치는 부담을 조정한다.</p>
+<p>최대<wbr>주주등이 배당을 포기하여 특수<wbr>관계인에게 소득을 넘기는 방법으로 증여세를 피하는 것을 막는다. 초과<wbr>배당<wbr>금액에서 소득세 상당액을 빼고 증여세를 부과하여 같은 이익에 소득세와 증여세가 겹치는 부담을 조정한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제35조">상증세법 제35조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제41조의2">제41조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제26조">시행령 제26조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제31조의2">제31조의2</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">증여추정</span><span class="yrs">(2차 20 기출)</span></h2>
 <h3>1. 배우자 등에게 양도한 재산 <span class="art">법 제44조, 영 제33조</span></h3>
 <h4>(1) 직접 양도 <span class="art">제1항</span></h4>
-<p><strong>배우자 또는 직계존비속</strong>에게 양도한 재산은 양도자가 그 재산을 양도한 때에 그 재산의 가액을 배우자등이 증여받은 것으로 추정한다.</p>
+<p><strong>배우자 또는 직계<wbr>존비속</strong>에게 양도한 재산은 양도자가 그 재산을 양도한 때에 그 재산의 가액을 배우자등이 증여받은 것으로 추정한다.</p>
 <h4>(2) 특수관계인을 통한 우회양도 <span class="art">제2항</span></h4>
-<p>특수관계인에게 양도한 재산을 그 양수자가 양수일부터 <strong>3년</strong> 이내에 당초 양도자의 배우자등에게 다시 양도한 경우에는 양수자가 <strong>양도한 당시</strong>의 재산가액을 배우자등이 증여받은 것으로 추정한다.</p>
-<p>당초 양도자 및 양수자가 부담한 <strong>소득세 결정세액의 합계</strong>가 증여받은 것으로 추정할 경우의 증여세액보다 크면 추정하지 아니한다. 이 규정으로 증여세가 부과되면 당초 양도자 및 양수자에게 그 양도에 따른 소득세를 부과하지 아니한다.</p>
+<p>특수<wbr>관계인에게 양도한 재산을 그 양수자가 양수일부터 <strong>3년</strong> 이내에 당초 양도자의 배우자등에게 다시 양도한 경우에는 양수자가 <strong>양도한 당시</strong>의 재산<wbr>가액을 배우자등이 증여받은 것으로 추정한다.</p>
+<p>당초 양도자 및 양수자가 부담한 <strong>소득세 결정<wbr>세액의 합계</strong>가 증여받은 것으로 추정할 경우의 증여<wbr>세액보다 크면 추정하지 아니한다. 이 규정으로 증여세가 부과되면 당초 양도자 및 양수자에게 그 양도에 따른 소득세를 부과하지 아니한다.</p>
 <h4>(3) 추정의 배제 <span class="art">제3항</span></h4>
 <ol>
-<li>법원의 결정으로 경매절차에 따라 처분된 경우</li>
-<li>파산선고로 인하여 처분된 경우</li>
-<li>국세징수법에 따라 공매된 경우</li>
-<li>증권시장을 통하여 유가증권이 처분된 경우. 불특정 다수인 간의 거래로 볼 수 없는 시간외시장 거래 등은 제외한다.</li>
-<li>배우자등에게 대가를 받고 양도한 사실이 명백히 인정되는 경우. 등기 또는 등록을 요하는 재산을 서로 교환한 경우, 신고한 소득금액 등으로 대가를 지급한 사실이 입증되는 경우 등을 말한다.</li>
+<li>법원의 결정으로 경매<wbr>절차에 따라 처분된 경우</li>
+<li>파산<wbr>선고로 인하여 처분된 경우</li>
+<li>국세<wbr>징수법에 따라 공매된 경우</li>
+<li>증권<wbr>시장을 통하여 유가<wbr>증권이 처분된 경우. 불특정 다수인 간의 거래로 볼 수 없는 시간외시장 거래 등은 제외한다.</li>
+<li>배우자등에게 대가를 받고 양도한 사실이 명백히 인정되는 경우. 등기 또는 등록을 요하는 재산을 서로 교환한 경우, 신고한 소득<wbr>금액 등으로 대가를 지급한 사실이 입증되는 경우 등을 말한다.</li>
 </ol>
-<h3>2. 재산 취득자금 등 <span class="art">법 제45조, 영 제34조</span></h3>
-<h4>(1) 추정의 요건 <span class="art">제1항·제2항</span></h4>
-<p>재산 취득자의 직업·연령·소득 및 재산 상태 등으로 볼 때 재산을 <strong>자력으로 취득</strong>하였다고 인정하기 어려운 경우에는 취득한 때에 취득자금을 증여받은 것으로 추정한다. 채무를 자력으로 상환하였다고 인정하기 어려운 경우에도 상환한 때에 상환자금을 증여받은 것으로 추정한다.</p>
-<p>입증된 금액의 합계액이 취득재산의 가액 또는 채무의 상환금액에 미달하는 경우에 적용한다. 다음은 입증된 금액에 해당한다.</p>
+<h3>2. 재산 취득<wbr>자금 등 <span class="art">법 제45조, 영 제34조</span></h3>
+<h4>(1) 추정의 요건 <span class="art">제1<span class="nb"><span class="nb">항·</span></span>제2항</span></h4>
+<p>재산 취득자의 직<span class="nb">업·</span><wbr>연<span class="nb">령·</span><wbr>소득 및 재산 상태 등으로 볼 때 재산을 <strong>자력으로 취득</strong>하였다고 인정하기 어려운 경우에는 취득한 때에 취득<wbr>자금을 증여받은 것으로 추정한다. 채무를 자력으로 상환하였다고 인정하기 어려운 경우에도 상환한 때에 상환<wbr>자금을 증여받은 것으로 추정한다.</p>
+<p>입증된 금액의 합계액이 취득<wbr>재산의 가액 또는 채무의 상환<wbr>금액에 미달하는 경우에 적용한다. 다음은 입증된 금액에 해당한다.</p>
 <ol>
-<li>신고하였거나 과세받은 소득금액</li>
+<li>신고하였거나 과세받은 소득<wbr>금액</li>
 <li>신고하였거나 과세받은 상속 또는 수증재산의 가액</li>
 <li>재산을 처분한 대가로 받은 금전이나 부채를 부담하고 받은 금전으로 취득 또는 상환에 직접 사용한 금액</li>
 </ol>
-<h4>(2) 추정의 배제 <span class="art">제3항, 영 제34조 제1항·제2항</span></h4>
+<h4>(2) 추정의 배제 <span class="art">제3항, 영 제34조 제1<span class="nb"><span class="nb">항·</span></span>제2항</span></h4>
 <ol>
-<li>입증되지 아니한 금액이 취득재산의 가액 또는 상환금액의 <strong>20%</strong>와 <strong>2억원</strong> 중 적은 금액에 미달하는 경우</li>
-<li>취득일 또는 상환일 전 10년 이내의 자금의 합계액이 <strong>5천만원 이상</strong>으로서 연령·직업 등을 고려하여 국세청장이 정하는 금액 이하인 경우</li>
+<li>입증되지 아니한 금액이 취득<wbr>재산의 가액 또는 상환<wbr>금액의 <strong>20%</strong>와 <strong>2억원</strong> 중 적은 금액에 미달하는 경우</li>
+<li>취득일 또는 상환일 전 10년 이내의 자금의 합계액이 <strong>5천만원 이상</strong>으로서 연<span class="nb">령·</span><wbr>직업 등을 고려하여 국세청장이 정하는 금액 이하인 경우</li>
 <li>자금의 출처에 관한 충분한 <strong>소명</strong>이 있는 경우</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>참고</div>
-<p>상속추정은 미입증금액에서 Min(20%, 2억원)을 <strong>뺀</strong> 금액을 과세가액에 산입한다. 취득자금의 증여추정은 기준에 미달하면 과세하지 아니하지만 기준 이상이면 미입증금액 <strong>전부</strong>를 증여재산가액으로 한다.</p>
+<p>상속<wbr>추정은 미입증<wbr>금액에서 Min(20%, 2억원)을 <strong>뺀</strong> 금액을 과세<wbr>가액에 산입한다. 취득<wbr>자금의 증여<wbr>추정은 기준에 미달하면 과세하지 아니하지만 기준 이상이면 미입증<wbr>금액 <strong>전부</strong>를 증여<wbr>재산<wbr>가액으로 한다.</p>
 </blockquote>
 <h4>(3) 실명확인계좌 <span class="art">제4항</span></h4>
 <p>실명이 확인된 계좌에 보유하고 있는 재산은 <strong>명의자</strong>가 그 재산을 취득한 것으로 추정하여 제1항을 적용한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>특수한 관계에 있는 사람 사이의 양도나 자력이 부족한 사람의 재산취득은 증여를 감춘 것일 수 있으나 과세관청이 이를 증명하기 어렵다. 그래서 증명책임을 납세자에게 넘긴다. 증여추정은 납세자의 반증으로 번복되지만 증여의제는 법이 정한 적용배제 사유가 없으면 번복되지 아니한다.</p>
+<p>특수한 관계에 있는 사람 사이의 양도나 자력이 부족한 사람의 재산<wbr>취득은 증여를 감춘 것일 수 있으나 과세<wbr>관청이 이를 증명하기 어렵다. 그래서 증명책임을 납세자에게 넘긴다. 증여<wbr>추정은 납세자의 반증으로 번복되지만 증여<wbr>의제는 법이 정한 적용<wbr>배제 사유가 없으면 번복되지 아니한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제44조">상증세법 제44조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제45조">제45조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제34조">시행령 제34조</a></p>
 <h2><span class="sn"><i>SECTION</i>06</span><span class="st">증여의제</span><span class="star">★</span><span class="yrs">(2차 20·25 기출)</span></h2>
 <h3>1. 명의신탁재산 <span class="art">법 제45조의2</span></h3>
 <h4>(1) 요건과 효과 <span class="art">제1항</span></h4>
-<p>권리의 이전이나 그 행사에 <strong>등기등이 필요한 재산</strong>의 실제소유자와 명의자가 다른 경우에는 실질과세원칙에도 불구하고 그 재산의 가액을 실제소유자가 명의자에게 증여한 것으로 본다. <strong>토지와 건물은 제외</strong>한다.</p>
+<p>권리의 이전이나 그 행사에 <strong>등기등이 필요한 재산</strong>의 실제<wbr>소유자와 명의자가 다른 경우에는 실질<wbr>과세<wbr>원칙에도 불구하고 그 재산의 가액을 실제<wbr>소유자가 명의자에게 증여한 것으로 본다. <strong>토지와 건물은 제외</strong>한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1219,31 +1221,31 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>명의개서를 하여야 하는 재산을 명의개서하지 아니한 경우</td>
-<td>소유권취득일이 속하는 해의 <strong>다음 해 말일의 다음 날</strong></td>
-<td class="c">소유권취득일</td>
+<td>소유권<wbr>취득일이 속하는 해의 <strong>다음 해 말일의 다음 날</strong></td>
+<td class="c">소유권<wbr>취득일</td>
 </tr>
 </tbody>
 </table></div>
-<p>증여세는 <strong>실제소유자</strong>가 납부한다. 합산배제증여재산에 해당하므로 다른 증여재산과 합산하지 아니하고 증여재산공제도 적용하지 아니한다.</p>
+<p>증여세는 <strong>실제<wbr>소유자</strong>가 납부한다. 합산<wbr>배제<wbr>증여<wbr>재산에 해당하므로 다른 증여<wbr>재산과 합산하지 아니하고 증여<wbr>재산<wbr>공제도 적용하지 아니한다.</p>
 <h4>(2) 적용의 배제 <span class="art">제1항 단서</span></h4>
 <ol>
-<li><strong>조세 회피의 목적 없이</strong> 타인의 명의로 등기등을 하거나 실제소유자 명의로 명의개서를 하지 아니한 경우</li>
-<li>자본시장법에 따른 신탁재산인 사실의 등기등을 한 경우</li>
-<li>비거주자가 법정대리인 또는 재산관리인의 명의로 등기등을 한 경우</li>
+<li><strong>조세 회피의 목적 없이</strong> 타인의 명의로 등기등을 하거나 실제<wbr>소유자 명의로 명의개서를 하지 아니한 경우</li>
+<li>자본<wbr>시장법에 따른 신탁<wbr>재산인 사실의 등기등을 한 경우</li>
+<li>비거주자가 법정<wbr>대리인 또는 재산관리인의 명의로 등기등을 한 경우</li>
 </ol>
 <h4>(3) 조세 회피 목적의 추정 <span class="art">제3항</span></h4>
-<p>타인의 명의로 등기등을 하거나 실제소유자 명의로 명의개서를 하지 아니한 경우에는 조세 회피 목적이 있는 것으로 <strong>추정</strong>한다. 조세는 국세·지방세 및 관세를 말하므로 증여세에 한정하지 아니한다. 명의개서를 하지 아니한 경우로서 다음에 해당하면 추정하지 아니한다.</p>
+<p>타인의 명의로 등기등을 하거나 실제<wbr>소유자 명의로 명의개서를 하지 아니한 경우에는 조세 회피 목적이 있는 것으로 <strong>추정</strong>한다. 조세는 국<span class="nb">세·</span><wbr>지방세 및 관세를 말하므로 증여세에 한정하지 아니한다. 명의개서를 하지 아니한 경우로서 다음에 해당하면 추정하지 아니한다.</p>
 <ol>
-<li>매매로 취득한 경우로서 종전 소유자가 양도소득 과세표준신고 또는 증권거래세 신고와 함께 소유권 변경 내용을 신고하는 경우</li>
-<li>상속으로 취득한 경우로서 상속인이 상속세 과세표준신고·수정신고·기한후신고와 함께 해당 재산을 상속세 과세가액에 포함하여 신고한 경우. 결정 또는 경정할 것을 미리 알고 수정신고·기한후신고를 하는 경우는 제외한다.</li>
+<li>매매로 취득한 경우로서 종전 소유자가 양도<wbr>소득 과세<wbr>표준<wbr>신고 또는 증권<wbr>거래세 신고와 함께 소유권 변경 내용을 신고하는 경우</li>
+<li>상속으로 취득한 경우로서 상속인이 상속세 과세<wbr>표준<wbr>신<span class="nb">고·</span><wbr>수정<wbr>신<span class="nb">고·</span><wbr>기한후<wbr>신고와 함께 해당 재산을 상속세 과세<wbr>가액에 포함하여 신고한 경우. 결정 또는 경정할 것을 미리 알고 수정<wbr>신<span class="nb">고·</span><wbr>기한후<wbr>신고를 하는 경우는 제외한다.</li>
 </ol>
-<p>주주명부 또는 사원명부가 작성되지 아니한 경우에는 관할세무서장에게 제출한 주주등에 관한 서류 및 <strong>주식등변동상황명세서</strong>에 의하여 명의개서 여부를 판정한다. [제4항]</p>
+<p>주주명부 또는 사원<wbr>명부가 작성되지 아니한 경우에는 관할<wbr>세무서장에게 제출한 주주등에 관한 서류 및 <strong>주식등변동<wbr>상황<wbr>명세서</strong>에 의하여 명의개서 여부를 판정한다. [제4항]</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>명의신탁은 실제로 증여한 것이 아니지만 명의를 빌려 조세를 회피하는 것을 막기 위하여 증여로 의제한다. 재산을 취득하고도 명의개서를 하지 아니하여 종전 소유자의 명의로 두는 것도 실제소유자와 명의자가 달라지는 점에서 같으므로 함께 의제한다. 조세 회피의 목적이 없음을 증명하면 적용하지 아니한다.</p>
+<p>명의신탁은 실제로 증여한 것이 아니지만 명의를 빌려 조세를 회피하는 것을 막기 위하여 증여로 의제한다. 재산을 취득하고도 명의개서를 하지 아니하여 종전 소유자의 명의로 두는 것도 실제<wbr>소유자와 명의자가 달라지는 점에서 같으므로 함께 의제한다. 조세 회피의 목적이 없음을 증명하면 적용하지 아니한다.</p>
 </blockquote>
 <h3>2. 특수관계법인과의 거래를 통한 이익 <span class="art">법 제45조의3, 영 제34조의3</span></h3>
 <h4>(1) 요건 <span class="art">제1항 제1호</span></h4>
-<p>수혜법인의 <strong>특수관계법인거래비율</strong>이 정상거래비율을 초과하면 수혜법인의 지배주주와 그 친족 중 주식보유비율이 <strong>한계보유비율</strong>을 초과하는 주주가 이익을 증여받은 것으로 본다.</p>
+<p>수혜<wbr>법인의 <strong>특수<wbr>관계<wbr>법인<wbr>거래<wbr>비율</strong>이 정상<wbr>거래<wbr>비율을 초과하면 수혜<wbr>법인의 지배<wbr>주주와 그 친족 중 주식<wbr>보유<wbr>비율이 <strong>한계<wbr>보유<wbr>비율</strong>을 초과하는 주주가 이익을 증여받은 것으로 본다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1270,7 +1272,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 </tbody>
 </table></div>
-<p>그 밖의 법인은 특수관계법인거래비율이 정상거래비율의 3분의 2를 초과하고 특수관계법인에 대한 매출액이 <strong>1천억원</strong>을 초과하는 경우에도 적용한다.</p>
+<p>그 밖의 법인은 특수<wbr>관계<wbr>법인<wbr>거래<wbr>비율이 정상<wbr>거래<wbr>비율의 3분의 2를 초과하고 특수<wbr>관계<wbr>법인에 대한 매출액이 <strong>1천억원</strong>을 초과하는 경우에도 적용한다.</p>
 <h4>(2) 증여의제이익 <span class="art">제1항 제2호</span></h4>
 <div class="tw"><table>
 <thead>
@@ -1282,64 +1284,64 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>중소기업</td>
-<td>(거래비율 − 50%) × (주식보유비율 − 10%)</td>
+<td>(거래<wbr>비율 − 50%) × (주식<wbr>보유<wbr>비율 − 10%)</td>
 </tr>
 <tr>
 <td>중견기업</td>
-<td>(거래비율 − 20%) × (주식보유비율 − 5%)</td>
+<td>(거래<wbr>비율 − 20%) × (주식<wbr>보유<wbr>비율 − 5%)</td>
 </tr>
 <tr>
 <td>그 밖의 법인</td>
-<td>(거래비율 − 5%) × 주식보유비율</td>
+<td>(거래<wbr>비율 − 5%) × 주식<wbr>보유<wbr>비율</td>
 </tr>
 </tbody>
 </table></div>
-<p>중소기업인 수혜법인이 중소기업인 특수관계법인과 거래한 매출액 등은 특수관계법인거래비율을 계산할 때 제외한다. 증여시기는 수혜법인의 해당 <strong>사업연도 종료일</strong>로 한다.</p>
+<p>중소기업인 수혜<wbr>법인이 중소기업인 특수<wbr>관계<wbr>법인과 거래한 매출액 등은 특수<wbr>관계<wbr>법인<wbr>거래<wbr>비율을 계산할 때 제외한다. 증여<wbr>시기는 수혜<wbr>법인의 해당 <strong>사업<wbr>연도 종료일</strong>로 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>계열사가 일감을 몰아주면 재산을 직접 증여하지 아니하여도 지배주주 일가가 가진 수혜법인의 주식가치가 오른다. 이 이익을 증여로 의제하여 과세한다.</p>
+<p>계열사가 일감을 몰아주면 재산을 직접 증여하지 아니하여도 지배<wbr>주주 일가가 가진 수혜<wbr>법인의 주식<wbr>가치가 오른다. 이 이익을 증여로 의제하여 과세한다.</p>
 </blockquote>
 <h3>3. 특수관계법인으로부터 제공받은 사업기회 <span class="art">법 제45조의4, 영 제34조의4</span></h3>
-<p>지배주주와 그 친족의 주식보유비율이 <strong>30% 이상</strong>인 수혜법인이 지배주주와 특수관계에 있는 법인으로부터 임대차계약·입점계약 등의 방법으로 <strong>사업기회</strong>를 제공받은 경우에 적용한다. 개시사업연도의 종료일에 지배주주등이 그 사업기회로 발생한 이익을 기준으로 계산한 <strong>3년분</strong>의 이익을 증여받은 것으로 보고, 사업기회제공일 이후 <strong>2년</strong>이 지난 날이 속하는 사업연도까지 발생한 실제 이익으로 다시 계산하여 정산한다. 중소기업인 법인과 수혜법인의 주식보유비율이 50% 이상인 법인이 제공하는 경우는 제외한다.</p>
+<p>지배<wbr>주주와 그 친족의 주식<wbr>보유<wbr>비율이 <strong>30% 이상</strong>인 수혜<wbr>법인이 지배<wbr>주주와 특수<wbr>관계에 있는 법인으로부터 임대차<wbr>계<span class="nb">약·</span><wbr>입점<wbr>계약 등의 방법으로 <strong>사업<wbr>기회</strong>를 제공받은 경우에 적용한다. 개시<wbr>사업<wbr>연도의 종료일에 지배<wbr>주주등이 그 사업<wbr>기회로 발생한 이익을 기준으로 계산한 <strong>3년분</strong>의 이익을 증여받은 것으로 보고, 사업<wbr>기회<wbr>제공일 이후 <strong>2년</strong>이 지난 날이 속하는 사업<wbr>연도까지 발생한 실제 이익으로 다시 계산하여 정산한다. 중소기업인 법인과 수혜<wbr>법인의 주식<wbr>보유<wbr>비율이 50% 이상인 법인이 제공하는 경우는 제외한다.</p>
 <h3>4. 특정법인과의 거래를 통한 이익 <span class="art">법 제45조의5, 영 제34조의5</span></h3>
 <h4>(1) 요건 <span class="art">제1항</span></h4>
-<p>지배주주등의 주식보유비율이 <strong>30% 이상</strong>인 특정법인이 지배주주 및 그 특수관계인과 다음 거래를 하는 경우에 적용한다. 증여일은 거래한 날로 한다.</p>
+<p>지배<wbr>주주등의 주식<wbr>보유<wbr>비율이 <strong>30% 이상</strong>인 특정<wbr>법인이 지배<wbr>주주 및 그 특수<wbr>관계인과 다음 거래를 하는 경우에 적용한다. 증여일은 거래한 날로 한다.</p>
 <ol>
 <li>재산 또는 용역을 무상으로 제공받는 것</li>
-<li>재산 또는 용역을 현저히 낮은 대가로 양도·제공받는 것</li>
-<li>재산 또는 용역을 현저히 높은 대가로 양도·제공하는 것</li>
-<li>불공정한 비율의 합병, 저가·고가의 증자, 불균등 감자, 현물출자, 전환사채등의 거래, 초과배당 등 자본거래를 통하여 이익을 분여받는 것</li>
-<li>특정법인의 채무를 면제·인수 또는 변제하는 것</li>
+<li>재산 또는 용역을 현저히 낮은 대가로 양<span class="nb">도·</span><wbr>제공받는 것</li>
+<li>재산 또는 용역을 현저히 높은 대가로 양<span class="nb">도·</span><wbr>제공하는 것</li>
+<li>불공정한 비율의 합병, 저<span class="nb">가·</span><wbr>고가의 증자, 불균등 감자, 현물<wbr>출자, 전환<wbr>사채등의 거래, 초과<wbr>배당 등 자본<wbr>거래를 통하여 이익을 분여받는 것</li>
+<li>특정<wbr>법인의 채무를 면<span class="nb">제·</span><wbr>인수 또는 변제하는 것</li>
 </ol>
 <p>현저히 낮거나 높은 대가는 시가와 대가의 차액이 시가의 <strong>30% 이상</strong>이거나 <strong>3억원 이상</strong>인 경우를 말한다.</p>
-<h4>(2) 증여의제이익 <span class="art">제1항·제2항</span></h4>
+<h4>(2) 증여의제이익 <span class="art">제1<span class="nb">항·</span>제2항</span></h4>
 <div class="fx"><div>증여의제이익 = (증여재산가액 등 특정법인이 얻은 이익 − 그 이익에 대한 법인세 상당액) × 지배주주등의 주식보유비율</div></div>
 <ol>
-<li>증여의제이익이 <strong>1억원 이상</strong>인 경우에만 적용한다.</li>
-<li>증여세액이 지배주주등이 직접 증여받은 경우의 증여세 상당액에서 특정법인이 부담한 법인세 상당액을 뺀 금액을 초과하면 그 <strong>초과액은 없는 것</strong>으로 본다.</li>
+<li>증여<wbr>의제<wbr>이익이 <strong>1억원 이상</strong>인 경우에만 적용한다.</li>
+<li>증여<wbr>세액이 지배<wbr>주주등이 직접 증여받은 경우의 증여세 상당액에서 특정<wbr>법인이 부담한 법인세 상당액을 뺀 금액을 초과하면 그 <strong>초과액은 없는 것</strong>으로 본다.</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>자녀가 지배하는 법인에 재산을 넘기면 법인세만 내고 자녀의 주식가치를 높일 수 있다. 증여세와 법인세의 차이를 이용한 우회증여를 과세하되 직접 증여한 경우보다 무거워지지 아니하도록 한도를 둔다.</p>
+<p>자녀가 지배하는 법인에 재산을 넘기면 법인세만 내고 자녀의 주식<wbr>가치를 높일 수 있다. 증여세와 법인세의 차이를 이용한 우회<wbr>증여를 과세하되 직접 증여한 경우보다 무거워지지 아니하도록 한도를 둔다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제45조의2">상증세법 제45조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제45조의3">제45조의3</a></p>
 <h2><span class="sn"><i>SECTION</i>07</span><span class="st">증여세의 과세가액</span></h2>
 <h3>1. 과세가액의 계산 <span class="art">법 제47조</span></h3>
 <div class="fx"><div>증여세 과세가액 = 증여재산가액 − 비과세 − 과세가액 불산입 − 수증자가 인수한 채무 + 10년 이내 동일인으로부터 받은 증여재산가액</div></div>
-<h4>(1) 부담부증여의 채무 <span class="art">제1항·제3항</span></h4>
-<p>증여재산에 담보된 채무와 증여자가 해당 재산을 타인에게 임대한 경우의 <strong>임대보증금</strong>으로서 수증자가 인수한 금액을 뺀다.</p>
-<p><strong>배우자 간 또는 직계존비속 간</strong>의 부담부증여는 수증자가 채무를 인수한 경우에도 인수되지 아니한 것으로 <strong>추정</strong>한다. 다만 국가·지방자치단체·금융회사등의 채무임을 확인하는 서류나 채무부담계약서·이자지급 증빙 등으로 객관적으로 인정되면 채무를 뺀다.</p>
+<h4>(1) 부담부증여의 채무 <span class="art">제1<span class="nb">항·</span>제3항</span></h4>
+<p>증여<wbr>재산에 담보된 채무와 증여자가 해당 재산을 타인에게 임대한 경우의 <strong>임대<wbr>보증금</strong>으로서 수증자가 인수한 금액을 뺀다.</p>
+<p><strong>배우자 간 또는 직계<wbr>존비속 간</strong>의 부담부<wbr>증여는 수증자가 채무를 인수한 경우에도 인수되지 아니한 것으로 <strong>추정</strong>한다. 다만 국<span class="nb">가·</span><wbr>지방<wbr>자치<wbr>단<span class="nb">체·</span><wbr>금융<wbr>회사등의 채무임을 확인하는 서류나 채무<wbr>부담<wbr>계약<span class="nb">서·</span><wbr>이자<wbr>지급 증빙 등으로 객관적으로 인정되면 채무를 뺀다.</p>
 <h4>(2) 동일인 재차증여의 합산 <span class="art">제2항</span></h4>
-<p>해당 증여일 전 <strong>10년</strong> 이내에 <strong>동일인</strong>으로부터 받은 증여재산가액의 합계액이 <strong>1천만원 이상</strong>이면 과세가액에 가산한다. 증여자가 직계존속이면 그 직계존속의 <strong>배우자</strong>를 동일인에 포함한다. 합산배제증여재산은 가산하지 아니한다.</p>
+<p>해당 증여일 전 <strong>10년</strong> 이내에 <strong>동일인</strong>으로부터 받은 증여<wbr>재산<wbr>가액의 합계액이 <strong>1천만원 이상</strong>이면 과세<wbr>가액에 가산한다. 증여자가 직계<wbr>존속이면 그 직계<wbr>존속의 <strong>배우자</strong>를 동일인에 포함한다. 합산<wbr>배제<wbr>증여<wbr>재산은 가산하지 아니한다.</p>
 <h3>2. 합산배제증여재산 <span class="art">법 제47조 제1항</span></h3>
 <ol>
-<li>재산 취득 후 해당 재산의 가치가 증가한 경우의 그 이익(법 제31조 제1항 제3호)</li>
-<li>전환사채등의 주식전환 등과 양도에 따른 이익(법 제40조 제1항 제2호·제3호)</li>
-<li>주식등의 상장 및 합병에 따른 상장 등에 따른 이익(법 제41조의3·제41조의5)</li>
-<li>재산 취득 후 재산가치 증가에 따른 이익(법 제42조의3)</li>
-<li>재산 취득자금 등의 증여추정(법 제45조)</li>
-<li>명의신탁재산의 증여의제(법 제45조의2)</li>
-<li>특수관계법인과의 거래, 특수관계법인으로부터 제공받은 사업기회에 따른 증여의제(법 제45조의3·제45조의4)</li>
+<li>재산 취득 후 해당 재산의 가치가 증가한 경우의 그 이익<wbr>(법 제31조 제1항 제3호)</li>
+<li>전환<wbr>사채등의 주식<wbr>전환 등과 양도에 따른 이익<wbr>(법 제40조 제1항 제2<span class="nb">호·</span>제3호)</li>
+<li>주식등의 상장 및 합병에 따른 상장 등에 따른 이익<wbr>(법 제41조의<span class="nb">3·</span>제41조의5)</li>
+<li>재산 취득 후 재산<wbr>가치 증가에 따른 이익<wbr>(법 제42조의3)</li>
+<li>재산 취득<wbr>자금 등의 증여<wbr>추정<wbr>(법 제45조)</li>
+<li>명의<wbr>신탁<wbr>재산의 증여<wbr>의제<wbr>(법 제45조의2)</li>
+<li>특수<wbr>관계<wbr>법인과의 거래, 특수<wbr>관계<wbr>법인으로부터 제공받은 사업<wbr>기회에 따른 증여<wbr>의제<wbr>(법 제45조의<span class="nb">3·</span>제45조의4)</li>
 </ol>
-<p><strong>특정법인과의 거래</strong>를 통한 이익의 증여의제(법 제45조의5)는 합산배제증여재산이 아니다.</p>
+<p><strong>특정<wbr>법인과의 거래</strong>를 통한 이익의 증여<wbr>의제<wbr>(법 제45조의5)는 합산<wbr>배제<wbr>증여<wbr>재산이 아니다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제47조">상증세법 제47조</a></p>
 <h2><span class="sn"><i>SECTION</i>08</span><span class="st">증여세 과세표준</span></h2>
 <h3>1. 과세표준의 계산 <span class="art">법 제55조</span></h3>
@@ -1352,24 +1354,24 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>명의신탁재산의 증여의제</td>
-<td class="c">그 명의신탁재산의 금액</td>
+<td>명의<wbr>신탁<wbr>재산의 증여<wbr>의제</td>
+<td class="c">그 명의<wbr>신탁<wbr>재산의 금액</td>
 </tr>
 <tr>
-<td>특수관계법인과의 거래, 사업기회 제공에 따른 증여의제</td>
-<td class="c">증여의제이익</td>
+<td>특수<wbr>관계<wbr>법인과의 거래, 사업<wbr>기회 제공에 따른 증여<wbr>의제</td>
+<td class="c">증여<wbr>의제<wbr>이익</td>
 </tr>
 <tr>
-<td>그 밖의 합산배제증여재산</td>
-<td>증여재산가액 − <strong>3천만원</strong></td>
+<td>그 밖의 합산<wbr>배제<wbr>증여<wbr>재산</td>
+<td>증여<wbr>재산<wbr>가액 − <strong>3천만원</strong></td>
 </tr>
 <tr>
 <td>그 밖의 경우</td>
-<td>과세가액 − 증여재산 공제 − 혼인·출산 증여재산 공제 − 재해손실 공제</td>
+<td>과세<wbr>가액 − 증여<wbr>재산 공제 − 혼<span class="nb">인·</span><wbr>출산 증여<wbr>재산 공제 − 재해<wbr>손실 공제</td>
 </tr>
 </tbody>
 </table></div>
-<p>과세표준이 <strong>50만원 미만</strong>이면 증여세를 부과하지 아니한다.</p>
+<p>과세<wbr>표준이 <strong>50만원 미만</strong>이면 증여세를 부과하지 아니한다.</p>
 <h3>2. 증여재산 공제 <span class="art">법 제53조, 영 제46조</span></h3>
 <p>수증자가 <strong>거주자</strong>인 경우에만 공제한다. 수증자가 증여받기 전 <strong>10년</strong> 이내에 공제받은 금액과 합하여 다음 금액을 한도로 한다.</p>
 <div class="tw"><table>
@@ -1385,11 +1387,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c"><strong>6억원</strong></td>
 </tr>
 <tr>
-<td>직계존속(직계존속과 혼인 중인 배우자 포함. 사실혼 제외)</td>
+<td>직계<wbr>존속<wbr>(직계<wbr>존속과 혼인 중인 배우자 포함. 사실혼 제외)</td>
 <td><strong>5천만원</strong>. 수증자가 미성년자이면 <strong>2천만원</strong></td>
 </tr>
 <tr>
-<td>직계비속(수증자와 혼인 중인 배우자의 직계비속 포함)</td>
+<td>직계<wbr>비속<wbr>(수증자와 혼인 중인 배우자의 직계<wbr>비속 포함)</td>
 <td class="c"><strong>5천만원</strong></td>
 </tr>
 <tr>
@@ -1399,19 +1401,19 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tbody>
 </table></div>
 <p>공제액은 증여자별이 아니라 위 증여자의 <strong>그룹별</strong>로 적용한다.</p>
-<h3>3. 혼인·출산 증여재산 공제 <span class="art">법 제53조의2</span></h3>
-<p>거주자가 <strong>직계존속</strong>으로부터 혼인일(혼인신고일) <strong>전후 2년</strong> 이내에 증여받으면 혼인 공제를, 자녀의 출생일 또는 입양일부터 <strong>2년 이내</strong>에 증여받으면 출산 공제를 적용한다. 공제액은 다음에 따른다.</p>
+<h3>3. 혼<span class="nb">인·</span>출산 증여재산 공제 <span class="art">법 제53조의2</span></h3>
+<p>거주자가 <strong>직계<wbr>존속</strong>으로부터 혼인일<wbr>(혼인<wbr>신고일) <strong>전후 2년</strong> 이내에 증여받으면 혼인 공제를, 자녀의 출생일 또는 입양일부터 <strong>2년 이내</strong>에 증여받으면 출산 공제를 적용한다. 공제액은 다음에 따른다.</p>
 <ol>
-<li>직계존속으로부터의 증여재산 공제 5천만원과 <strong>별개로</strong> 공제한다.</li>
+<li>직계<wbr>존속으로부터의 증여<wbr>재산 공제 5천만원과 <strong>별개로</strong> 공제한다.</li>
 <li>혼인 공제와 출산 공제를 합하여 <strong>1억원</strong>을 한도로 한다.</li>
-<li>이익의 증여로 보는 예시적 규정, 증여추정 및 증여의제에 따른 증여재산에는 적용하지 아니한다.</li>
+<li>이익의 증여로 보는 예시적 규정, 증여<wbr>추정 및 증여<wbr>의제에 따른 증여<wbr>재산에는 적용하지 아니한다.</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제53조">상증세법 제53조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제53조의2">제53조의2</a></p>
 <h2><span class="sn"><i>SECTION</i>09</span><span class="st">증여세액의 계산</span></h2>
 <h3>1. 산출세액 <span class="art">법 제56조</span></h3>
-<p>과세표준에 상속세의 세율(10%~50%의 5단계 초과누진세율)을 적용한다.</p>
+<p>과세<wbr>표준에 상속세의 세율<wbr>(10%~50%의 5단계 초과<wbr>누진<wbr>세율)을 적용한다.</p>
 <h3>2. 직계비속에 대한 증여의 할증과세 <span class="art">법 제57조, 영 제46조의3</span></h3>
-<p>수증자가 증여자의 <strong>자녀가 아닌 직계비속</strong>이면 산출세액에 다음 비율에 상당하는 금액을 가산한다.</p>
+<p>수증자가 증여자의 <strong>자녀가 아닌 직계<wbr>비속</strong>이면 산출<wbr>세액에 다음 비율에 상당하는 금액을 가산한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1425,30 +1427,30 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c"><strong>30%</strong></td>
 </tr>
 <tr>
-<td>수증자가 미성년자이고 증여재산가액이 <strong>20억원</strong>을 초과하는 경우</td>
+<td>수증자가 미성년자이고 증여<wbr>재산<wbr>가액이 <strong>20억원</strong>을 초과하는 경우</td>
 <td class="c"><strong>40%</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>증여자의 최근친인 직계비속이 <strong>사망</strong>하여 그 사망자의 최근친인 직계비속이 증여받은 경우에는 할증하지 아니한다.</p>
-<h3>3. 세액공제 <span class="art">법 제58조·제69조</span></h3>
-<p>과세가액에 가산한 증여재산에 대한 증여세액(증여 당시의 증여세 산출세액)을 공제한다. 부과제척기간의 만료로 증여세가 부과되지 아니하는 경우에는 공제하지 아니한다.</p>
-<p>신고기한까지 신고한 경우 산출세액(할증세액을 포함한다)에서 징수유예세액과 공제·감면세액을 뺀 금액의 <strong>3%</strong>를 공제한다.</p>
+<p>증여자의 최근친인 직계<wbr>비속이 <strong>사망</strong>하여 그 사망자의 최근친인 직계<wbr>비속이 증여받은 경우에는 할증하지 아니한다.</p>
+<h3>3. 세액공제 <span class="art">법 제58<span class="nb">조·</span>제69조</span></h3>
+<p>과세<wbr>가액에 가산한 증여<wbr>재산에 대한 증여<wbr>세액<wbr>(증여 당시의 증여세 산출<wbr>세액)을 공제한다. 부과<wbr>제척<wbr>기간의 만료로 증여세가 부과되지 아니하는 경우에는 공제하지 아니한다.</p>
+<p>신고<wbr>기한까지 신고한 경우 산출<wbr>세액<wbr>(할증<wbr>세액을 포함한다)에서 징수<wbr>유예<wbr>세액과 공<span class="nb">제·</span><wbr>감면<wbr>세액을 뺀 금액의 <strong>3%</strong>를 공제한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제56조">상증세법 제56조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제57조">제57조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제58조">제58조</a></p>
 <h2><span class="sn"><i>SECTION</i>10</span><span class="st">증여세 납세절차</span></h2>
 <h3>1. 과세표준신고 <span class="art">법 제68조</span></h3>
-<p>증여세 납부의무가 있는 자는 <strong>증여받은 날이 속하는 달의 말일부터 3개월</strong> 이내에 과세가액 및 과세표준을 신고하여야 한다. 다만 상장에 따른 이익의 정산과 특수관계법인·특정법인과의 거래에 따른 증여의제 등은 신고기한의 기산점을 따로 정한다.</p>
-<h3>2. 납부 <span class="art">법 제70조·제71조</span></h3>
-<p>분할납부는 상속세와 같다. 연부연납은 납부세액이 2천만원을 초과하면 담보를 제공하고 신청할 수 있으며 기간은 허가일부터 <strong>5년</strong>(조특법 제30조의6의 과세특례를 적용받은 재산은 <strong>15년</strong>)으로 한다.</p>
+<p>증여세 납부<wbr>의무가 있는 자는 <strong>증여받은 날이 속하는 달의 말일부터 3개월</strong> 이내에 과세<wbr>가액 및 과세<wbr>표준을 신고하여야 한다. 다만 상장에 따른 이익의 정산과 특수<wbr>관계<wbr>법<span class="nb">인·</span><wbr>특정<wbr>법인과의 거래에 따른 증여<wbr>의제 등은 신고<wbr>기한의 기산점을 따로 정한다.</p>
+<h3>2. 납부 <span class="art">법 제70<span class="nb">조·</span>제71조</span></h3>
+<p>분할<wbr>납부는 상속세와 같다. 연부연납은 납부<wbr>세액이 2천만원을 초과하면 담보를 제공하고 신청할 수 있으며 기간은 허가일부터 <strong>5년</strong>(조특법 제30조의6의 과세<wbr>특례를 적용받은 재산은 <strong>15년</strong>)으로 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제68조">상증세법 제68조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제71조">제71조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>03</span><span class="ctt">상속세와 증여세의 공통적 사항</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">재산의 평가</span><span class="star">★</span><span class="yrs">(2차 18·21 기출)</span></h2>
 <h3>1. 평가의 원칙 <span class="art">법 제60조, 영 제49조</span></h3>
-<h4>(1) 시가주의 <span class="art">법 제60조 제1항·제2항</span></h4>
-<p>상속세나 증여세가 부과되는 재산의 가액은 상속개시일 또는 증여일(평가기준일) 현재의 <strong>시가</strong>에 따른다. 시가는 불특정 다수인 사이에 자유롭게 거래가 이루어지는 경우에 통상적으로 성립된다고 인정되는 가액으로 한다.</p>
-<h4>(2) 시가로 인정되는 가액 <span class="art">영 제49조 제1항·제2항</span></h4>
-<p>평가기간 이내에 매매·감정·수용·경매·공매가 있는 경우 그 가액을 시가로 인정한다.</p>
+<h4>(1) 시가주의 <span class="art">법 제60조 제1<span class="nb">항·</span>제2항</span></h4>
+<p>상속세나 증여세가 부과되는 재산의 가액은 상속<wbr>개시일 또는 증여일<wbr>(평가<wbr>기준일) 현재의 <strong>시가</strong>에 따른다. 시가는 불특정 다수인 사이에 자유롭게 거래가 이루어지는 경우에 통상적으로 성립된다고 인정되는 가액으로 한다.</p>
+<h4>(2) 시가로 인정되는 가액 <span class="art">영 제49조 제1<span class="nb">항·</span>제2항</span></h4>
+<p>평가<wbr>기간 이내에 매<span class="nb">매·</span><wbr>감<span class="nb">정·</span><wbr>수<span class="nb">용·</span><wbr>경<span class="nb">매·</span><wbr>공매가 있는 경우 그 가액을 시가로 인정한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1459,11 +1461,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>상속세</td>
-<td class="c">평가기준일 <strong>전후 6개월</strong></td>
+<td class="c">평가<wbr>기준일 <strong>전후 6개월</strong></td>
 </tr>
 <tr>
 <td>증여세</td>
-<td>평가기준일 <strong>전 6개월부터 후 3개월</strong>까지</td>
+<td>평가<wbr>기준일 <strong>전 6개월부터 후 3개월</strong>까지</td>
 </tr>
 </tbody>
 </table></div>
@@ -1478,32 +1480,32 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>매매</td>
-<td>거래가액. 특수관계인과의 거래 등으로 객관적으로 부당한 경우는 제외</td>
-<td class="c"><strong>매매계약일</strong></td>
+<td>거래가액. 특수<wbr>관계인과의 거래 등으로 객관적으로 부당한 경우는 제외</td>
+<td class="c"><strong>매매<wbr>계약일</strong></td>
 </tr>
 <tr>
 <td>감정</td>
-<td>둘 이상의 감정기관이 평가한 감정가액의 <strong>평균액</strong>. 주식등은 제외</td>
-<td>가격산정기준일과 감정가액평가서 작성일</td>
+<td>둘 이상의 감정<wbr>기관이 평가한 감정<wbr>가액의 <strong>평균액</strong>. 주식등은 제외</td>
+<td>가격<wbr>산정<wbr>기준일과 감정<wbr>가액<wbr>평가서 작성일</td>
 </tr>
 <tr>
-<td>수용·경매·공매</td>
-<td>보상가액·경매가액·공매가액</td>
+<td>수<span class="nb">용·</span><wbr>경<span class="nb">매·</span><wbr>공매</td>
+<td>보상<wbr>가<span class="nb">액·</span><wbr>경매<wbr>가<span class="nb">액·</span><wbr>공매<wbr>가액</td>
 <td class="c">가액이 결정된 날</td>
 </tr>
 </tbody>
 </table></div>
-<p>시가로 보는 가액이 둘 이상이면 평가기준일에 <strong>가장 가까운 날</strong>의 가액을 적용한다. 부동산 중 기준시가 <strong>10억원 이하</strong>인 것은 하나 이상의 감정기관의 감정가액으로 할 수 있다.</p>
+<p>시가로 보는 가액이 둘 이상이면 평가<wbr>기준일에 <strong>가장 가까운 날</strong>의 가액을 적용한다. 부동산 중 기준<wbr>시가 <strong>10억원 이하</strong>인 것은 하나 이상의 감정<wbr>기관의 감정<wbr>가액으로 할 수 있다.</p>
 <h4>(3) 평가기간 밖의 매매등 <span class="art">영 제49조 제1항 단서</span></h4>
-<p>평가기준일 전 <strong>2년</strong> 이내의 기간 중에 매매등이 있거나 평가기간이 지난 후부터 <strong>법정결정기한</strong>까지의 기간 중에 매매등이 있는 경우에도 가격변동의 특별한 사정이 없다고 보아 납세자나 과세관청이 신청하면 <strong>평가심의위원회의 심의</strong>를 거쳐 시가에 포함시킬 수 있다.</p>
+<p>평가<wbr>기준일 전 <strong>2년</strong> 이내의 기간 중에 매매등이 있거나 평가<wbr>기간이 지난 후부터 <strong>법정<wbr>결정<wbr>기한</strong>까지의 기간 중에 매매등이 있는 경우에도 가격<wbr>변동의 특별한 사정이 없다고 보아 납세자나 과세<wbr>관청이 신청하면 <strong>평가<wbr>심의<wbr>위원회의 심의</strong>를 거쳐 시가에 포함시킬 수 있다.</p>
 <h4>(4) 유사재산의 가액 <span class="art">영 제49조 제4항</span></h4>
-<p>해당 재산과 면적·위치·용도·종목 및 기준시가가 동일하거나 유사한 다른 재산의 매매등의 가액이 있으면 시가로 본다. 과세표준을 신고한 경우에는 평가기준일 전 6개월부터 평가기간 이내의 <strong>신고일까지</strong>의 가액으로 한정한다. 해당 재산의 매매등의 가액이 있으면 유사재산의 가액을 적용하지 아니한다.</p>
+<p>해당 재산과 면<span class="nb">적·</span><wbr>위<span class="nb">치·</span><wbr>용<span class="nb">도·</span><wbr>종목 및 기준<wbr>시가가 동일하거나 유사한 다른 재산의 매매등의 가액이 있으면 시가로 본다. 과세<wbr>표준을 신고한 경우에는 평가<wbr>기준일 전 6개월부터 평가<wbr>기간 이내의 <strong>신고일까지</strong>의 가액으로 한정한다. 해당 재산의 매매등의 가액이 있으면 유사<wbr>재산의 가액을 적용하지 아니한다.</p>
 <h4>(5) 보충적 평가방법 <span class="art">법 제60조 제3항</span></h4>
 <p>시가를 산정하기 어려운 경우에는 법 제61조부터 제65조까지의 방법으로 평가한 가액을 시가로 본다.</p>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>무상이전은 거래가액이 없으므로 시가를 원칙으로 하되 시가를 알 수 없을 때를 대비하여 재산의 종류별로 평가방법을 법에 정하였다.</p>
+<p>무상<wbr>이전은 거래가액이 없으므로 시가를 원칙으로 하되 시가를 알 수 없을 때를 대비하여 재산의 종류별로 평가<wbr>방법을 법에 정하였다.</p>
 </blockquote>
-<h3>2. 부동산 등 <span class="art">법 제61조, 영 제50조·제51조</span></h3>
+<h3>2. 부동산 등 <span class="art">법 제61조, 영 제50<span class="nb">조·</span>제51조</span></h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1514,56 +1516,56 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>토지</td>
-<td>개별공시지가. 국세청장이 지정한 지가급등지역은 배율방법</td>
+<td>개별<wbr>공시<wbr>지가. 국세청장이 지정한 지가<wbr>급등<wbr>지역은 배율<wbr>방법</td>
 </tr>
 <tr>
 <td>건물</td>
-<td>국세청장이 산정·고시하는 가액</td>
+<td>국세청장이 산<span class="nb">정·</span><wbr>고시하는 가액</td>
 </tr>
 <tr>
 <td>주택</td>
-<td>개별주택가격 및 공동주택가격</td>
+<td>개별<wbr>주택<wbr>가격 및 공동<wbr>주택<wbr>가격</td>
 </tr>
 <tr>
 <td>부동산을 취득할 수 있는 권리</td>
-<td>평가기준일까지 납입한 금액과 평가기준일 현재의 프리미엄에 상당하는 금액을 합한 금액</td>
+<td>평가<wbr>기준일까지 납입한 금액과 평가<wbr>기준일 현재의 프리미엄에 상당하는 금액을 합한 금액</td>
 </tr>
 <tr>
-<td>임대차계약이 체결되거나 임차권이 등기된 재산</td>
-<td>Max(임대료 등의 환산가액, 위 방법에 따른 평가액)</td>
+<td>임대차<wbr>계약이 체결되거나 임차권이 등기된 재산</td>
+<td>Max(임대료 등의 환산<wbr>가액, 위 방법에 따른 평가액)</td>
 </tr>
 </tbody>
 </table></div>
-<div class="fx"><div>임대료 등의 환산가액 = 1년간의 임대료 ÷ <strong>12%</strong>(규칙 제15조의2) + 임대보증금</div></div>
-<h3>3. 가상자산 <span class="art">법 제65조, 영 제60조</span></h3>
-<p>국세청장이 고시하는 사업자의 가상자산은 평가기준일 전·이후 각 <strong>1개월</strong> 동안 공시된 일평균가액의 평균액으로 평가한다.</p>
+<div class="fx"><div>임대료 등의 환산<wbr>가액 = 1년간의 임대료 ÷ <strong>12%</strong>(규칙 제15조의2) + 임대<wbr>보증금</div></div>
+<h3>3. 가상<wbr>자산 <span class="art">법 제65조, 영 제60조</span></h3>
+<p>국세청장이 고시하는 사업자의 가상<wbr>자산은 평가<wbr>기준일 <span class="nb">전·</span><wbr>이후 각 <strong>1개월</strong> 동안 공시된 일평균<wbr>가액의 평균액으로 평가한다.</p>
 <h3>4. 상장주식 <span class="art">법 제63조 제1항 제1호 가목</span></h3>
-<p>평가기준일 <strong>이전·이후 각 2개월</strong> 동안 공표된 매일의 거래소 <strong>최종 시세가액의 평균액</strong>으로 한다. 평가기준일이 공휴일 등 매매가 없는 날이면 그 전일을 기준으로 한다.</p>
+<p>평가<wbr>기준일 <strong>이<span class="nb">전·</span><wbr>이후 각 2개월</strong> 동안 공표된 매일의 거래소 <strong>최종 시세<wbr>가액의 평균액</strong>으로 한다. 평가<wbr>기준일이 공휴일 등 매매가 없는 날이면 그 전일을 기준으로 한다.</p>
 <h3>5. 비상장주식 <span class="art">법 제63조 제1항 제1호 나목, 영 제54조~제56조</span></h3>
 <h4>(1) 원칙 <span class="art">영 제54조 제1항</span></h4>
 <div class="fx"><div>1주당 평가액 = Max{(1주당 순손익가치 × 3 + 1주당 순자산가치 × 2) ÷ 5, 1주당 순자산가치 × <strong>80%</strong>}</div></div>
-<p>부동산과다보유법인은 순손익가치와 순자산가치를 <strong>2와 3</strong>의 비율로 가중평균한다.</p>
+<p>부동산<wbr>과다<wbr>보유<wbr>법인은 순손익<wbr>가치와 순자산<wbr>가치를 <strong>2와 3</strong>의 비율로 가중<wbr>평균한다.</p>
 <div class="fx"><div>1주당 순손익가치 = 1주당 최근 3년간의 순손익액의 가중평균액 ÷ 연 <strong>10%</strong>(규칙 제17조)</div><div>1주당 최근 3년간의 순손익액의 가중평균액 = (직전 1년 × 3 + 직전 2년 × 2 + 직전 3년 × 1) ÷ 6</div><div>1주당 순자산가치 = 당해 법인의 순자산가액 ÷ 발행주식총수</div></div>
-<p>가중평균액이 음수이면 0으로 한다. 순자산가액은 평가기준일 현재의 자산을 평가한 가액에서 부채를 뺀 가액으로 하고 0원 이하이면 0원으로 한다. 순자산가액에는 영업권 평가액을 합산한다.</p>
+<p>가중<wbr>평균액이 음수이면 0으로 한다. 순자산<wbr>가액은 평가<wbr>기준일 현재의 자산을 평가한 가액에서 부채를 뺀 가액으로 하고 0원 이하이면 0원으로 한다. 순자산<wbr>가액에는 영업권 평가액을 합산한다.</p>
 <h4>(2) 순자산가치로만 평가하는 경우 <span class="art">영 제54조 제4항</span></h4>
 <ol>
-<li>신고기한 이내에 청산절차가 진행 중이거나 사업자의 사망 등으로 사업의 계속이 곤란하다고 인정되는 법인</li>
-<li>사업개시 전의 법인, 사업개시 후 <strong>3년 미만</strong>의 법인 또는 휴업·폐업 중인 법인</li>
-<li>자산총액 중 부동산 등의 가액이 차지하는 비율이 <strong>80% 이상</strong>인 법인</li>
-<li>자산총액 중 주식등의 가액의 합계액이 차지하는 비율이 <strong>80% 이상</strong>인 법인</li>
-<li>정관에 존속기한이 확정된 법인으로서 잔여 존속기한이 <strong>3년 이내</strong>인 법인</li>
+<li>신고<wbr>기한 이내에 청산<wbr>절차가 진행 중이거나 사업자의 사망 등으로 사업의 계속이 곤란하다고 인정되는 법인</li>
+<li>사업<wbr>개시 전의 법인, 사업<wbr>개시 후 <strong>3년 미만</strong>의 법인 또는 휴<span class="nb">업·</span><wbr>폐업 중인 법인</li>
+<li>자산<wbr>총액 중 부동산 등의 가액이 차지하는 비율이 <strong>80% 이상</strong>인 법인</li>
+<li>자산<wbr>총액 중 주식등의 가액의 합계액이 차지하는 비율이 <strong>80% 이상</strong>인 법인</li>
+<li>정관에 존속<wbr>기한이 확정된 법인으로서 잔여 존속<wbr>기한이 <strong>3년 이내</strong>인 법인</li>
 </ol>
-<p>제3호와 제4호는 원칙에 따라 평가한 가액이 순자산가치보다 <strong>낮은 경우로 한정</strong>한다.</p>
+<p>제3호와 제4호는 원칙에 따라 평가한 가액이 순자산<wbr>가치보다 <strong>낮은 경우로 한정</strong>한다.</p>
 <h3>6. 최대주주등의 주식에 대한 할증평가 <span class="art">법 제63조 제3항, 영 제53조</span></h3>
-<p>최대주주 또는 최대출자자 및 그의 특수관계인에 해당하는 주주등의 주식등은 평가액에 그 가액의 <strong>20%</strong>를 가산한다. 시가로 인정되는 가액에도 가산한다. 다음에 해당하는 경우 등에는 할증하지 아니한다.</p>
+<p>최대<wbr>주주 또는 최대<wbr>출자자 및 그의 특수<wbr>관계인에 해당하는 주주등의 주식등은 평가액에 그 가액의 <strong>20%</strong>를 가산한다. 시가로 인정되는 가액에도 가산한다. 다음에 해당하는 경우 등에는 할증하지 아니한다.</p>
 <ol>
-<li><strong>중소기업</strong>이 발행한 주식등과 직전 3개 사업연도 매출액의 평균이 <strong>5천억원 미만</strong>인 <strong>중견기업</strong>이 발행한 주식등</li>
-<li>평가기준일이 속하는 사업연도 전 3년 이내의 사업연도부터 계속하여 결손금이 있는 법인의 주식등</li>
-<li>합병·증자·감자·현물출자·전환사채등의 이익을 계산하는 경우</li>
-<li>명의신탁재산의 증여의제에 해당하는 주식등</li>
+<li><strong>중소기업</strong>이 발행한 주식등과 직전 3개 사업<wbr>연도 매출액의 평균이 <strong>5천억원 미만</strong>인 <strong>중견기업</strong>이 발행한 주식등</li>
+<li>평가<wbr>기준일이 속하는 사업<wbr>연도 전 3년 이내의 사업<wbr>연도부터 계속하여 결손금이 있는 법인의 주식등</li>
+<li>합<span class="nb">병·</span><wbr>증<span class="nb">자·</span><wbr>감<span class="nb">자·</span><wbr>현물<wbr>출<span class="nb">자·</span><wbr>전환<wbr>사채등의 이익을 계산하는 경우</li>
+<li>명의<wbr>신탁<wbr>재산의 증여<wbr>의제에 해당하는 주식등</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>제도의 취지</div>
-<p>최대주주의 주식에는 경영권의 가치가 붙어 있어 일반 주주의 주식보다 비싸게 거래된다. 이 경영권 프리미엄을 평가액에 반영하는 것이다.</p>
+<p>최대<wbr>주주의 주식에는 경영권의 가치가 붙어 있어 일반 주주의 주식보다 비싸게 거래된다. 이 경영권 프리미엄을 평가액에 반영하는 것이다.</p>
 </blockquote>
 <h3>7. 저당권 등이 설정된 재산의 평가 특례 <span class="art">법 제66조, 영 제63조</span></h3>
 <p>다음의 재산은 그 재산이 담보하는 채권액 등을 기준으로 평가한 가액과 시가 또는 보충적 평가액 중 <strong>큰 금액</strong>으로 한다.</p>
@@ -1576,26 +1578,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>저당권·질권·담보권이 설정된 재산, 양도담보재산</td>
+<td>저당<span class="nb">권·</span><wbr>질<span class="nb">권·</span><wbr>담보권이 설정된 재산, 양도<wbr>담보<wbr>재산</td>
 <td>당해 재산이 담보하는 채권액</td>
 </tr>
 <tr>
 <td>근저당권이 설정된 재산</td>
-<td>평가기준일 현재 담보하는 채권액. 채권최고액이 더 적으면 채권최고액</td>
+<td>평가<wbr>기준일 현재 담보하는 채권액. 채권<wbr>최고액이 더 적으면 채권<wbr>최고액</td>
 </tr>
 <tr>
 <td>전세권이 등기된 재산, 보증금을 받고 임대한 재산</td>
-<td class="c">전세금 또는 임대보증금</td>
+<td class="c">전세금 또는 임대<wbr>보증금</td>
 </tr>
 </tbody>
 </table></div>
 <p>동일한 재산이 다수의 채권의 담보로 되어 있으면 그 채권액의 <strong>합계액</strong>으로 한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제60조">상증세법 제60조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제63조">제63조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제66조">제66조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제49조">시행령 제49조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">공익목적 출연재산 등의 과세가액불산입</span></h2>
-<h3>1. 과세가액 불산입 <span class="art">법 제16조 제1항·제48조 제1항, 영 제13조</span></h3>
-<p>상속재산 중 피상속인이나 상속인이 공익법인등에게 상속세 <strong>신고기한까지</strong> 출연한 재산의 가액은 상속세 과세가액에 산입하지 아니한다. 상속인이 출연하는 경우에는 상속인이 이사 현원의 <strong>5분의 1을 초과</strong>하여 이사가 되지 아니하는 등의 요건을 갖추어야 한다. 공익법인등이 출연받은 재산의 가액은 증여세 과세가액에도 산입하지 아니한다.</p>
+<h3>1. 과세가액 불산입 <span class="art">법 제16조 제1<span class="nb">항·</span>제48조 제1항, 영 제13조</span></h3>
+<p>상속<wbr>재산 중 피상속인이나 상속인이 공익<wbr>법인등에게 상속세 <strong>신고<wbr>기한까지</strong> 출연한 재산의 가액은 상속세 과세<wbr>가액에 산입하지 아니한다. 상속인이 출연하는 경우에는 상속인이 이사 현원의 <strong>5분의 1을 초과</strong>하여 이사가 되지 아니하는 등의 요건을 갖추어야 한다. 공익<wbr>법인등이 출연받은 재산의 가액은 증여세 과세<wbr>가액에도 산입하지 아니한다.</p>
 <h3>2. 주식등을 출연하는 경우의 한도 <span class="art">법 제16조 제2항, 제48조 제1항 단서</span></h3>
-<p>내국법인의 <strong>의결권 있는</strong> 주식등을 출연하는 경우 출연하는 주식등과 해당 공익법인등이 보유하고 있는 동일한 내국법인의 주식등 등을 합한 것이 발행주식총수등(자기주식 제외)의 한도비율을 초과하면 그 <strong>초과하는 가액</strong>을 과세가액에 산입한다.</p>
+<p>내국<wbr>법인의 <strong>의결권 있는</strong> 주식등을 출연하는 경우 출연하는 주식등과 해당 공익<wbr>법인등이 보유하고 있는 동일한 내국<wbr>법인의 주식등 등을 합한 것이 발행<wbr>주식<wbr>총수등<wbr>(자기주식 제외)의 한도<wbr>비율을 초과하면 그 <strong>초과하는 가액</strong>을 과세<wbr>가액에 산입한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1609,15 +1611,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c"><strong>10%</strong></td>
 </tr>
 <tr>
-<td>출연받은 주식등의 <strong>의결권을 행사하지 아니하고</strong> 자선·장학 또는 사회복지를 목적으로 하는 공익법인등</td>
+<td>출연받은 주식등의 <strong>의결권을 행사하지 아니하고</strong> 자<span class="nb">선·</span><wbr>장학 또는 사회<wbr>복지를 목적으로 하는 공익<wbr>법인등</td>
 <td class="c"><strong>20%</strong></td>
 </tr>
 <tr>
-<td>상호출자제한기업집단과 특수관계에 있는 공익법인등</td>
+<td>상호출자제한기업집단과 특수<wbr>관계에 있는 공익<wbr>법인등</td>
 <td class="c"><strong>5%</strong></td>
 </tr>
 <tr>
-<td>법 제48조 제11항의 요건을 충족하지 못하는 공익법인등</td>
+<td>법 제48조 제11항의 요건을 충족하지 못하는 공익<wbr>법인등</td>
 <td class="c"><strong>5%</strong></td>
 </tr>
 </tbody>
@@ -1634,20 +1636,20 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>출연받은 재산을 직접 공익목적사업 등의 용도 외에 사용</td>
+<td>출연받은 재산을 직접 공익<wbr>목적<wbr>사업 등의 용도 외에 사용</td>
 <td class="c">증여세</td>
 </tr>
 <tr>
-<td>출연받은 날부터 <strong>3년</strong> 이내에 직접 공익목적사업 등에 사용하지 아니하거나 그 후 계속하여 사용하지 아니함</td>
+<td>출연받은 날부터 <strong>3년</strong> 이내에 직접 공익<wbr>목적<wbr>사업 등에 사용하지 아니하거나 그 후 계속하여 사용하지 아니함</td>
 <td class="c">증여세</td>
 </tr>
 <tr>
-<td>운용소득 또는 매각대금을 기준금액에 미달하게 사용</td>
+<td>운용<wbr>소득 또는 매각<wbr>대금을 기준<wbr>금액에 미달하게 사용</td>
 <td class="c"><strong>가산세</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>증여세를 부과하는 경우에는 그 사유가 발생한 날에 공익법인등이 증여받은 것으로 보아 <strong>즉시</strong> 부과한다. 다만 부득이한 사유가 있어 보고한 경우 등은 제외한다.</p>
+<p>증여세를 부과하는 경우에는 그 사유가 발생한 날에 공익<wbr>법인등이 증여받은 것으로 보아 <strong>즉시</strong> 부과한다. 다만 부득이한 사유가 있어 보고한 경우 등은 제외한다.</p>
 <h3>2. 사용기준금액 <span class="art">영 제38조 제4항~제7항</span></h3>
 <div class="tw"><table>
 <thead>
@@ -1658,21 +1660,21 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>운용소득</td>
-<td>운용소득의 <strong>80%</strong> 이상을 소득이 발생한 사업연도 종료일부터 <strong>1년</strong> 이내에 사용</td>
+<td>운용<wbr>소득</td>
+<td>운용<wbr>소득의 <strong>80%</strong> 이상을 소득이 발생한 사업<wbr>연도 종료일부터 <strong>1년</strong> 이내에 사용</td>
 </tr>
 <tr>
-<td>매각대금</td>
-<td>매각한 사업연도 종료일부터 <strong>1년 이내 30%</strong>, <strong>2년 이내 60%</strong>, <strong>3년 이내 90%</strong> 이상 사용</td>
+<td>매각<wbr>대금</td>
+<td>매각한 사업<wbr>연도 종료일부터 <strong>1년 이내 30%</strong>, <strong>2년 이내 60%</strong>, <strong>3년 이내 90%</strong> 이상 사용</td>
 </tr>
 </tbody>
 </table></div>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/상속세및증여세법/제48조">상증세법 제48조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">공익법인을 통한 계열기업지배 또는 계열기업지원 등의 방지</span></h2>
-<h3>1. 동일 내국법인 주식등의 취득·보유 제한 <span class="art">법 제48조 제1항 단서·제2항 제2호</span></h3>
-<p>공익법인등이 출연받은 재산·운용소득·매각대금으로 한도비율(10%·20%·5%)을 초과하여 내국법인의 주식등을 취득하면 초과부분을 취득하는 데 사용한 재산의 가액에 증여세를 부과한다.</p>
+<h3>1. 동일 내국법인 주식등의 취<span class="nb">득·</span>보유 제한 <span class="art">법 제48조 제1항 단<span class="nb">서·</span>제2항 제2호</span></h3>
+<p>공익<wbr>법인등이 출연받은 재<span class="nb">산·</span><wbr>운용<wbr>소<span class="nb">득·</span><wbr>매각<wbr>대금으로 한도<wbr>비율<wbr>(10%·20%·5%)을 초과하여 내국<wbr>법인의 주식등을 취득하면 초과<wbr>부분을 취득하는 데 사용한 재산의 가액에 증여세를 부과한다.</p>
 <h3>2. 계열기업 주식등의 보유한도 <span class="art">법 제48조 제9항, 제78조 제7항</span></h3>
-<p>공익법인등이 <strong>특수관계에 있는 내국법인</strong>의 주식등을 보유하는 경우 그 가액이 총 재산가액의 다음 비율을 초과하면 매 사업연도 말 현재 초과분 시가의 <strong>5%</strong>에 상당하는 가산세를 부과한다. 국가나 지방자치단체가 설립한 공익법인등에는 적용하지 아니하는 등의 예외가 있다.</p>
+<p>공익<wbr>법인등이 <strong>특수<wbr>관계에 있는 내국<wbr>법인</strong>의 주식등을 보유하는 경우 그 가액이 총 재산<wbr>가액의 다음 비율을 초과하면 매 사업<wbr>연도 말 현재 초과분 시가의 <strong>5%</strong>에 상당하는 가산세를 부과한다. 국가나 지방<wbr>자치<wbr>단체가 설립한 공익<wbr>법인등에는 적용하지 아니하는 등의 예외가 있다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1683,11 +1685,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>원칙</td>
-<td class="c">총 재산가액의 <strong>30%</strong></td>
+<td class="c">총 재산<wbr>가액의 <strong>30%</strong></td>
 </tr>
 <tr>
-<td>회계감사, 전용계좌 개설·사용, 결산서류등의 공시를 이행하는 경우</td>
-<td class="c">총 재산가액의 <strong>50%</strong></td>
+<td>회계<wbr>감사, 전용<wbr>계좌 개<span class="nb">설·</span><wbr>사용, 결산<wbr>서류등의 공시를 이행하는 경우</td>
+<td class="c">총 재산<wbr>가액의 <strong>50%</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -1737,16 +1739,21 @@ p.law a{border-bottom:none;color:var(--mute)}
     const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
     const n = reader.clientWidth >= 690 ? 2 : 1;
     reader.classList.toggle("two", n > 1);
-    const W = flow.clientWidth;
+    flow.style.width = "";
+    const W = Math.floor(flow.getBoundingClientRect().width);
     const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.width = n * colW + (n - 1) * GAP + "px";   // 소수점 폭이면 뒤쪽으로 갈수록 글이 옆으로 밀린다
     flow.style.columnWidth = colW + "px";
     flow.style.columnGap = GAP + "px";
     ncol = n; colStep = colW + GAP;
     step = n * colStep;
-    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    const op = $("padc"); if (op) op.remove();
+    pages = Math.max(1, Math.ceil((flow.scrollWidth + GAP) / step - .02));
     // guard against trailing empty screen
     while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    // 홀수 쪽에서 끝나면 빈 면을 하나 붙인다. 없으면 끝까지 밀리지 않아 앞 장 내용이 다시 보인다
+    if (n > 1 && cols % 2) { const e = document.createElement("div"); e.id = "padc"; e.setAttribute("aria-hidden", "true"); e.style.cssText = "break-before:column;height:1px"; flow.append(e); }
     measure();
     go(Math.round(frac * (pages - 1)), true);
     pfDirty = true; texReset(); clearTimeout(pfTimer); if (!CURL.ok()) pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
@@ -1796,7 +1803,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     } else if (a === 1) F.textContent = "– " + pt + "-1 –";
     else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
     const s = secAt(b), T = $("tab");
-    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    if (s) { T.textContent = [...(sec.dataset.short || ""), s.no].join("\n"); T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
     else T.hidden = true;
   }
 

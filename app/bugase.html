@@ -122,6 +122,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
   padding:calc(40px + env(safe-area-inset-top)) max(var(--mx),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--mx),env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 .rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+#reader:not(.two) #tab{font-size:9.5px;padding:8px 1.5px}
 .rh{top:calc(17px + env(safe-area-inset-top));left:max(var(--mx),env(safe-area-inset-left));right:max(var(--mx),env(safe-area-inset-right));font-style:italic}
 .rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
 #rhL{text-align:left}#rhR{text-align:right}
@@ -129,7 +130,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
 #foL{left:50%}#reader.two #foL{left:25%}
-#tab{position:absolute;right:var(--iR);top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+#tab{position:absolute;right:var(--iR);top:22%;white-space:pre;text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1.25;
   padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
 #gut{display:none;position:absolute;top:var(--iT);bottom:var(--iB);left:50%;width:160px;margin-left:-80px;pointer-events:none;opacity:var(--gk);
   background:linear-gradient(to right,rgba(0,0,0,.026),rgba(0,0,0,.065) 12.5%,rgba(0,0,0,.162) 25%,rgba(0,0,0,.403) 37.5%,rgba(0,0,0,.635) 43.75%,#000 50%,rgba(0,0,0,.635) 56.25%,rgba(0,0,0,.403) 62.5%,rgba(0,0,0,.162) 75%,rgba(0,0,0,.065) 87.5%,rgba(0,0,0,.026))}
@@ -175,7 +176,8 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 #flow h4{font-family:var(--sans);font-size:.98em;line-height:1.45;margin:1em 0 .35em .6em;color:var(--accent);font-weight:500;break-after:avoid;word-break:keep-all}
 #flow h5{font-family:var(--sans);font-size:.94em;line-height:1.45;margin:.8em 0 .3em 1.1em;color:var(--accent);font-weight:400;break-after:avoid;word-break:keep-all}
 #flow p{margin:.4em 0;text-indent:1em}
-#flow p,#flow li{text-align:left;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow p,#flow li{text-align:justify;text-justify:inter-character;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#flow .nb{white-space:nowrap}#flow p.nl{padding-left:1.8em;text-indent:0}#flow .nn{float:left;width:1.8em;margin-left:-1.8em;text-indent:0;white-space:nowrap}
 #flow p.law{text-align:left;word-break:keep-all;text-indent:0}
 #flow ol{list-style:circ;margin:.55em 0 .7em;padding:.6em .8em .6em 2.2em;background:var(--box)}
 #flow ol ol{background:none;padding:.1em 0 .1em 1.5em;margin:.1em 0;list-style:hcirc}
@@ -191,7 +193,7 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag{display:inline-block;font-family:var(--sans);font-size:.7em;line-height:1.4;padding:0 .45em;border-radius:3px;font-weight:700;vertical-align:.1em;border:1px solid currentColor;text-indent:0}
 .tag.kai{color:var(--kai)}
 .tag.y27{color:var(--y27)}
-.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
+.fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;text-wrap:balance;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
 blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
@@ -199,8 +201,8 @@ blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margi
 html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
 #flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
-#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
-#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .55em 2.14em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{display:inline-block;text-indent:0;font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
 #flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
 #flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
 #flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -316,9 +318,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">부가가치세의 과세유형 및 과세방법 등</span></h2>
 <h3>1. 부가가치세의 과세유형</h3>
-<p><strong>소비형</strong>이므로 사업설비를 취득한 때 그 매입세액을 전액 공제한다(법 제38조).</p>
+<p><strong>소비형</strong>이므로 사업<wbr>설비를 취득한 때 그 매입<wbr>세액을 전액 공제한다<wbr>(법 제38조).</p>
 <h3>2. 부가가치세의 과세방법</h3>
-<p><strong>전단계세액공제법</strong>을 쓰며 세금계산서 등으로 확인되는 매입세액만 공제한다(법 제37조).</p>
+<p><strong>전단계<wbr>세액<wbr>공제법</strong>을 쓰며 세금<wbr>계산서 등으로 확인되는 매입<wbr>세액만 공제한다<wbr>(법 제37조).</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제37조">부가세법 제37조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>02</span><span class="ctt">부가가치세법 총칙</span></div>
 
@@ -332,52 +334,52 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제2조">부가세법 제2조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">납세의무자</span><span class="yrs">(18·23 / 2차 23 기출)</span></h2>
 <h3>1. 납세의무자 <span class="art">법 제3조 제1항</span></h3>
-<p>다음에 해당하는 개인, 법인(<strong>국가·지방자치단체와 지방자치단체조합을 포함한다</strong>), 단체는 부가가치세를 납부할 의무가 있다.</p>
+<p>다음에 해당하는 개인, 법인(<strong>국<span class="nb">가·</span><wbr>지방<wbr>자치<wbr>단체와 지방<wbr>자치<wbr>단체<wbr>조합을 포함한다</strong>), 단체는 부가<wbr>가치세를 납부할 의무가 있다.</p>
 <ol>
-<li><strong>사업자</strong>. 사업자등록을 하지 아니하여도 납세의무가 있다.</li>
-<li><strong>재화를 수입하는 자</strong>. 사업자가 <strong>아니어도</strong> 납세의무가 있다.</li>
+<li><strong>사업자</strong>. 사업자<wbr>등록을 하지 아니하여도 납세<wbr>의무가 있다.</li>
+<li><strong>재화를 수입하는 자</strong>. 사업자가 <strong>아니어도</strong> 납세<wbr>의무가 있다.</li>
 </ol>
-<h3>2. 과세기간 <span class="art">법 제5조</span></h3>
-<p>일반과세자는 제1기 <strong>1월 1일 ~ 6월 30일</strong>, 제2기 <strong>7월 1일 ~ 12월 31일</strong>이고 간이과세자는 <strong>1월 1일 ~ 12월 31일</strong>이다.</p>
+<h3>2. 과세<wbr>기간 <span class="art">법 제5조</span></h3>
+<p>일반<wbr>과세자는 제1기 <strong>1월 1일 ~ 6월 30일</strong>, 제2기 <strong>7월 1일 ~ 12월 31일</strong>이고 간이<wbr>과세자는 <strong>1월 1일 ~ 12월 31일</strong>이다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 사업 개시일 전에 등록을 신청하면 최초 과세기간은 <strong>신청한 날</strong>(사업 개시일이 아니다)부터 시작한다. (18)</p>
-<p class="gq x"><span class="gs">18년 71번 ②</span><b class="ox">X</b>신규로 사업을 시작하는 자가 사업개시일 이전에 사업자등록을 신청한 경우의 최초의 과세기간은 <strong>사업개시일로부터 신청일이</strong> 속하는 과세기간의 종료일까지로 한다.</p>
-<p>(2) 농민이 자기농지의 확장·개량작업에서 생긴 토사석을 <strong>일시적으로</strong> 판매하면 납세의무가 없다. (23)</p>
-<p class="gq x"><span class="gs">23년 74번 ①</span><b class="ox">X</b><span class="gw">[납세의무가 있는 것]</span> 농민이 자기농지의 확장 또는 농지개량작업에서 생긴 토사석을 <strong>일시적으로</strong> 판매하는 경우</p>
-<p>(3) 농어민이 부업으로 하는 민박·음식물 판매·특산물 제조는 소득세가 비과세되어도 납세의무가 <strong>있다</strong>. (23)</p>
-<p class="gq o"><span class="gs">23년 74번 ⑤</span><b class="ox">O</b><span class="gw">[납세의무가 있는 것]</span> 농ㆍ어민이 부업으로 소득세가 과세되지 아니하는 민박, 음식물 판매, 특산물 제조, 전통차 제조 및 그 밖에 이와 유사한 활동을 하는 경우</p>
-<p>(4) 청산 중인 내국법인도 사실상 사업을 계속하면 납세의무가 <strong>있다</strong>. (23)</p>
-<p class="gq o"><span class="gs">23년 74번 ②</span><b class="ox">O</b><span class="gw">[납세의무가 있는 것]</span> 청산 중에 있는 내국법인이 「상법」에 따른 계속등기 여부에 불구하고 사실상 사업을 계속하는 경우</p>
+<p class="nl"><span class="nn">(1)</span>사업 개시일 전에 등록을 신청하면 최초 과세기간은 <strong>신청한 날</strong>(사업 개시일이 아니다)부터 시작한다. (18)</p>
+<p class="gq x"><span class="gs">18년 71번 ②</span><b class="ox">X</b>신규로 사업을 시작하는 자가 사업<wbr>개시일 이전에 사업자<wbr>등록을 신청한 경우의 최초의 과세<wbr>기간은 <strong>사업<wbr>개시일로부터 신청일이</strong> 속하는 과세<wbr>기간의 종료일까지로 한다.</p>
+<p class="nl"><span class="nn">(2)</span>농민이 자기농지의 확장·개량작업에서 생긴 토사석을 <strong>일시적으로</strong> 판매하면 납세의무가 없다. (23)</p>
+<p class="gq x"><span class="gs">23년 74번 ①</span><b class="ox">X</b><span class="gw">[납세<wbr>의무가 있는 것]</span> 농민이 자기농지의 확장 또는 농지<wbr>개량<wbr>작업에서 생긴 토사석을 <strong>일시적으로</strong> 판매하는 경우</p>
+<p class="nl"><span class="nn">(3)</span>농어민이 부업으로 하는 민박·음식물 판매·특산물 제조는 소득세가 비과세되어도 납세의무가 <strong>있다</strong>. (23)</p>
+<p class="gq o"><span class="gs">23년 74번 ⑤</span><b class="ox">O</b><span class="gw">[납세<wbr>의무가 있는 것]</span> 농ㆍ어민이 부업으로 소득세가 과세되지 아니하는 민박, 음식물 판매, 특산물 제조, 전통차 제조 및 그 밖에 이와 유사한 활동을 하는 경우</p>
+<p class="nl"><span class="nn">(4)</span>청산 중인 내국법인도 사실상 사업을 계속하면 납세의무가 <strong>있다</strong>. (23)</p>
+<p class="gq o"><span class="gs">23년 74번 ②</span><b class="ox">O</b><span class="gw">[납세<wbr>의무가 있는 것]</span> 청산 중에 있는 내국<wbr>법인이 「상법」에 따른 계속등기 여부에 불구하고 사실상 사업을 계속하는 경우</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제3조">부가세법 제3조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">과세대상</span></h2>
 <h3>1. 과세대상 <span class="art">법 제4조</span></h3>
-<p>부가가치세는 <strong>사업자</strong>가 행하는 재화 또는 용역의 공급과 <strong>재화의 수입</strong>에 대하여 과세한다. 재화의 수입은 외국에서 도착하여 수입신고가 <strong>수리되기 전</strong>의 물품을 국내에 반입하는 것 등을 말한다(법 제13조).</p>
+<p>부가<wbr>가치세는 <strong>사업자</strong>가 행하는 재화 또는 용역의 공급과 <strong>재화의 수입</strong>에 대하여 과세한다. 재화의 수입은 외국에서 도착하여 수입<wbr>신고가 <strong>수리되기 전</strong>의 물품을 국내에 반입하는 것 등을 말한다<wbr>(법 제13조).</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제4조">부가세법 제4조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">신탁관련 납세의무 등</span><span class="yrs">(2차 20 기출)</span></h2>
-<h3>1. 신탁재산과 납세의무자 <span class="art">법 제3조 제2항~제4항·영 제5조의2</span></h3>
-<p>신탁재산과 관련된 재화 또는 용역은 <strong>수탁자</strong>가 <strong>신탁재산별로</strong> 각각 별도의 납세의무자로서 부가가치세를 납부할 의무가 있다.</p>
-<p>다음의 경우에는 <strong>위탁자</strong>가 부가가치세를 납부할 의무가 있다.</p>
+<h3>1. 신탁재산과 납세의무자 <span class="art">법 제3조 제2항~제4<span class="nb">항·</span>영 제5조의2</span></h3>
+<p>신탁<wbr>재산과 관련된 재화 또는 용역은 <strong>수탁자</strong>가 <strong>신탁<wbr>재산별로</strong> 각각 별도의 납세<wbr>의무자로서 부가<wbr>가치세를 납부할 의무가 있다.</p>
+<p>다음의 경우에는 <strong>위탁자</strong>가 부가<wbr>가치세를 납부할 의무가 있다.</p>
 <ol>
-<li>신탁재산과 관련된 재화 또는 용역을 <strong>위탁자 명의</strong>로 공급하는 경우</li>
-<li>위탁자가 신탁재산을 <strong>실질적으로 지배·통제</strong>하는 다음의 경우<ul>
-<li>부동산개발사업 목적의 신탁에서 수탁자가 개발사업비의 조달의무를 부담하지 아니하는 경우. 수탁자가 재개발사업 등의 <strong>사업시행자</strong>이면 제외한다.</li>
-<li>수탁자가 재개발사업 등의 <strong>사업대행자</strong>인 경우</li>
-<li>수탁자가 위탁자의 지시로 위탁자의 <strong>특수관계인</strong>에게 신탁재산과 관련된 재화 또는 용역을 공급하는 경우</li>
-<li>자본시장법에 따른 <strong>투자신탁</strong>의 경우</li>
+<li>신탁<wbr>재산과 관련된 재화 또는 용역을 <strong>위탁자 명의</strong>로 공급하는 경우</li>
+<li>위탁자가 신탁<wbr>재산을 <strong>실질적으로 지<span class="nb">배·</span><wbr>통제</strong>하는 다음의 경우<ul>
+<li>부동산<wbr>개발<wbr>사업 목적의 신탁에서 수탁자가 개발<wbr>사업비의 조달<wbr>의무를 부담하지 아니하는 경우. 수탁자가 재개발<wbr>사업 등의 <strong>사업<wbr>시행자</strong>이면 제외한다.</li>
+<li>수탁자가 재개발<wbr>사업 등의 <strong>사업<wbr>대행자</strong>인 경우</li>
+<li>수탁자가 위탁자의 지시로 위탁자의 <strong>특수<wbr>관계인</strong>에게 신탁<wbr>재산과 관련된 재화 또는 용역을 공급하는 경우</li>
+<li>자본<wbr>시장법에 따른 <strong>투자신탁</strong>의 경우</li>
 </ul>
 </li>
 </ol>
-<p>공동수탁자는 부가가치세를 <strong>연대하여</strong> 납부할 의무가 있고 <strong>대표수탁자</strong>가 신고·납부하여야 한다.</p>
+<p>공동<wbr>수탁자는 부가<wbr>가치세를 <strong>연대하여</strong> 납부할 의무가 있고 <strong>대표<wbr>수탁자</strong>가 신<span class="nb">고·</span><wbr>납부하여야 한다.</p>
 <h3>2. 수익자의 제2차 납세의무 <span class="art">법 제3조의2 제1항</span></h3>
-<p>수탁자가 납부하여야 하는 부가가치세등을 신탁재산으로 충당하여도 부족하면 신탁의 <strong>수익자</strong>가 <strong>지급받은 수익</strong>과 <strong>귀속된 재산의 가액</strong>을 합한 금액을 한도로 제2차 납세의무를 진다.</p>
+<p>수탁자가 납부하여야 하는 부가<wbr>가치세등을 신탁<wbr>재산으로 충당하여도 부족하면 신탁의 <strong>수익자</strong>가 <strong>지급받은 수익</strong>과 <strong>귀속된 재산의 가액</strong>을 합한 금액을 한도로 제2차 납세<wbr>의무를 진다.</p>
 <h3>3. 수탁자의 물적납세의무 <span class="art">법 제3조의2 제2항</span></h3>
-<p>위탁자가 부가가치세등을 체납하고 위탁자의 <strong>다른 재산</strong>에 강제징수를 하여도 부족하면 수탁자가 그 <strong>신탁재산으로써</strong> 납부할 의무가 있다.</p>
+<p>위탁자가 부가<wbr>가치세등을 체납하고 위탁자의 <strong>다른 재산</strong>에 강제<wbr>징수를 하여도 부족하면 수탁자가 그 <strong>신탁<wbr>재산으로써</strong> 납부할 의무가 있다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제3조">부가세법 제3조</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">납세지</span><span class="yrs">(18·19·21 기출)</span></h2>
 <h3>1. 납세지 <span class="art">법 제6조</span></h3>
 <p>납세지는 각 사업장의 소재지로 한다. 사업장을 두지 아니하면 사업자의 <strong>주소 또는 거소</strong>를 사업장으로 한다.</p>
-<p>신고된 <strong>하치장</strong>과 <strong>임시사업장</strong>은 사업장으로 보지 아니한다.</p>
+<p>신고된 <strong>하치장</strong>과 <strong>임시<wbr>사업장</strong>은 사업장으로 보지 아니한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -388,14 +390,14 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>제조업</td>
-<td>최종제품을 완성하는 장소. 따로 포장·충전만 하는 장소와 저유소는 <strong>제외</strong>한다.</td>
+<td>최종<wbr>제품을 완성하는 장소. 따로 포<span class="nb">장·</span><wbr>충전만 하는 장소와 저유소는 <strong>제외</strong>한다.</td>
 </tr>
 <tr>
-<td>건설업·운수업·부동산매매업</td>
+<td>건설<span class="nb">업·</span><wbr>운수<span class="nb">업·</span><wbr>부동산<wbr>매매업</td>
 <td>법인은 등기부상 소재지, 개인은 업무를 총괄하는 장소</td>
 </tr>
 <tr>
-<td>부동산임대업</td>
+<td>부동산<wbr>임대업</td>
 <td>부동산의 등기부상 소재지</td>
 </tr>
 </tbody>
@@ -405,55 +407,55 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h3>2. 주사업장 총괄 납부 <span class="art">법 제51조</span></h3>
 <p>사업장이 둘 이상인 사업자가 신청하면 주된 사업장에서 총괄하여 납부할 수 있다. 총괄하는 것은 <strong>납부</strong>뿐이고 신고는 <strong>각 사업장</strong>별로 하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 부동산상의 <strong>권리만을 대여</strong>하면 업무를 총괄하는 장소(등기부상 소재지가 아니다)를 사업장으로 한다. (19)</p>
-<p class="gq x"><span class="gs">19년 76번 ⑤</span><b class="ox">X</b>부동산상의 권리만 대여하는 부동산임대업의 경우에는 <strong>부동산의 등기부상 소재지</strong>를 사업장으로 하여야 한다.</p>
-<p>(2) 무인자동판매기 사업은 업무를 총괄하는 장소 외의 장소를 추가로 사업장으로 등록할 수 <strong>없다</strong>. (21)</p>
-<p class="gq x"><span class="gs">21년 71번 ④</span><b class="ox">X</b>무인자동판매기를 통하여 재화ㆍ용역을 공급하는 사업의 경우에는 사업에 관한 업무를 총괄하는 장소 외의 장소를 추가로 사업장으로 <strong>등록할 수 있다</strong>.</p>
-<p>(3) 개인 명의로 등록된 차량을 다른 개인이 운용하면 그 <strong>등록된 개인</strong>이 업무를 총괄하는 장소를 사업장으로 한다. (21)</p>
+<p class="nl"><span class="nn">(1)</span>부동산상의 <strong>권리만을 대여</strong>하면 업무를 총괄하는 장소(등기부상 소재지가 아니다)를 사업장으로 한다. (19)</p>
+<p class="gq x"><span class="gs">19년 76번 ⑤</span><b class="ox">X</b>부동산상의 권리만 대여하는 부동산<wbr>임대업의 경우에는 <strong>부동산의 등기부상 소재지</strong>를 사업장으로 하여야 한다.</p>
+<p class="nl"><span class="nn">(2)</span>무인자동판매기 사업은 업무를 총괄하는 장소 외의 장소를 추가로 사업장으로 등록할 수 <strong>없다</strong>. (21)</p>
+<p class="gq x"><span class="gs">21년 71번 ④</span><b class="ox">X</b>무인<wbr>자동판매기를 통하여 재화ㆍ용역을 공급하는 사업의 경우에는 사업에 관한 업무를 총괄하는 장소 외의 장소를 추가로 사업장으로 <strong>등록할 수 있다</strong>.</p>
+<p class="nl"><span class="nn">(3)</span>개인 명의로 등록된 차량을 다른 개인이 운용하면 그 <strong>등록된 개인</strong>이 업무를 총괄하는 장소를 사업장으로 한다. (21)</p>
 <p class="gq o"><span class="gs">21년 71번 ③</span><b class="ox">O</b>운수업의 사업장은 개인의 명의로 등록된 차량을 다른 개인이 운용하는 경우 그 등록된 개인이 업무를 총괄하는 장소이다.</p>
-<p>(4) 사업장도 등록도 없으면 세액을 <strong>결정하거나 경정할 당시</strong>의 주소 또는 거소를 사업장으로 한다. (19·21)</p>
-<p class="gq o"><span class="gs">19년 76번 ②</span><b class="ox">O</b>사업장을 설치하지 아니하고 사업자등록도 하지 아니한 경우에는 과세표준 및 세액을 결정하거나 경정할 당시의 사업자의 주소 또는 거소를 사업장으로 한다.</p>
-<p class="gq o"><span class="gs">21년 71번 ②</span><b class="ox">O</b>사업자가 사업장을 설치하지 아니하고 사업자등록도 하지 아니한 경우에는 과세표준 및 세액을 결정하거나 경정할 당시의 사업자의 주소 또는 거소를 사업장으로 한다.</p>
-<p>(5) 광업사무소가 광구 밖에 있으면 <strong>가장 가까운 광구</strong>의 광업 원부에 맨 처음 등록된 광구 소재지를 사업장으로 한다. (19)</p>
-<p class="gq o"><span class="gs">19년 76번 ③</span><b class="ox">O</b>광업의 경우 광업사무소의 소재지로 하되, 광업사무소가 광구(鑛區) 밖에 있을 때에는 그 광업사무소에서 가장 가까운 광구에 대하여 작성한 광업 원부의 맨 처음에 등록된 광구 소재지에 광업사무소가 있는 것으로 본다.</p>
-<p>(6) 이동통신역무를 제공하는 법인의 사업장은 법인의 <strong>본점</strong> 소재지로 한다. (21)</p>
-<p class="gq o"><span class="gs">21년 71번 ①</span><b class="ox">O</b>기획재정부령으로 정하는 이동통신역무를 제공하는 전기통신사업의 사업장은 사업자가 법인인 경우에는 그 법인의 본점소재지이다.</p>
-<p>(7) 재화를 수입하는 자의 납세지는 수입을 신고하는 <strong>세관</strong>의 소재지이다. (18)</p>
-<p class="gq o"><span class="gs">18년 71번 ⑤</span><b class="ox">O</b>재화를 수입하는 자의 부가가치세 납세지는 「관세법」에 따라 수입을 신고하는 세관의 소재지로 한다.</p>
+<p class="nl"><span class="nn">(4)</span>사업장도 등록도 없으면 세액을 <strong>결정하거나 경정할 당시</strong>의 주소 또는 거소를 사업장으로 한다. (19·21)</p>
+<p class="gq o"><span class="gs">19년 76번 ②</span><b class="ox">O</b>사업장을 설치하지 아니하고 사업자<wbr>등록도 하지 아니한 경우에는 과세<wbr>표준 및 세액을 결정하거나 경정할 당시의 사업자의 주소 또는 거소를 사업장으로 한다.</p>
+<p class="gq o"><span class="gs">21년 71번 ②</span><b class="ox">O</b>사업자가 사업장을 설치하지 아니하고 사업자<wbr>등록도 하지 아니한 경우에는 과세<wbr>표준 및 세액을 결정하거나 경정할 당시의 사업자의 주소 또는 거소를 사업장으로 한다.</p>
+<p class="nl"><span class="nn">(5)</span>광업사무소가 광구 밖에 있으면 <strong>가장 가까운 광구</strong>의 광업 원부에 맨 처음 등록된 광구 소재지를 사업장으로 한다. (19)</p>
+<p class="gq o"><span class="gs">19년 76번 ③</span><b class="ox">O</b>광업의 경우 광업<wbr>사무소의 소재지로 하되, 광업<wbr>사무소가 광구(鑛區) 밖에 있을 때에는 그 광업<wbr>사무소에서 가장 가까운 광구에 대하여 작성한 광업 원부의 맨 처음에 등록된 광구 소재지에 광업<wbr>사무소가 있는 것으로 본다.</p>
+<p class="nl"><span class="nn">(6)</span>이동통신역무를 제공하는 법인의 사업장은 법인의 <strong>본점</strong> 소재지로 한다. (21)</p>
+<p class="gq o"><span class="gs">21년 71번 ①</span><b class="ox">O</b>기획<wbr>재정부령으로 정하는 이동<wbr>통신<wbr>역무를 제공하는 전기<wbr>통신<wbr>사업의 사업장은 사업자가 법인인 경우에는 그 법인의 본점<wbr>소재지이다.</p>
+<p class="nl"><span class="nn">(7)</span>재화를 수입하는 자의 납세지는 수입을 신고하는 <strong>세관</strong>의 소재지이다. (18)</p>
+<p class="gq o"><span class="gs">18년 71번 ⑤</span><b class="ox">O</b>재화를 수입하는 자의 부가<wbr>가치세 납세지는 「관세법」에 따라 수입을 신고하는 세관의 소재지로 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제6조">부가세법 제6조</a></p>
 <h2><span class="sn"><i>SECTION</i>06</span><span class="st">사업자등록</span><span class="yrs">(18·22·24 기출)</span></h2>
 <h3>1. 사업자등록 <span class="art">법 제8조</span></h3>
-<p>사업자는 사업장마다 사업 개시일부터 <strong>20일</strong> 이내에 사업자등록을 신청하여야 하고 신규사업자는 사업 개시일 이전에도 신청할 수 있다.</p>
+<p>사업자는 사업장마다 사업 개시일부터 <strong>20일</strong> 이내에 사업자<wbr>등록을 신청하여야 하고 신규<wbr>사업자는 사업 개시일 이전에도 신청할 수 있다.</p>
 <p>사업장 관할이 <strong>아닌</strong> 다른 세무서장에게도 신청할 수 있다.</p>
-<p>관할 세무서장은 신청일부터 <strong>2일</strong> 이내에 사업자등록증을 발급하여야 한다.</p>
+<p>관할 세무서장은 신청일부터 <strong>2일</strong> 이내에 사업자<wbr>등록증을 발급하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 사업자 단위 과세 사업자로 변경하려면 과세기간 개시 <strong>20일 전</strong>까지 <strong>본점 또는 주사무소</strong> 관할 세무서장에게 변경등록을 신청하여야 한다. (18·22)</p>
-<p class="gq o"><span class="gs">18년 71번 ③</span><b class="ox">O</b>사업장 단위로 등록한 사업자가 사업자 단위 과세 사업자로 변경하려면 사업자 단위 과세 사업자로 적용받으려는 과세기간 개시 20일 전까지 사업자의 본점 또는 주사무소 관할 세무서장에게 변경등록을 신청하여야 한다.</p>
-<p class="gq x"><span class="gs">22년 71번 ③</span><b class="ox">X</b>사업장 단위로 등록한 사업자가 사업자 단위 과세 사업자로 변경하려면 사업자 단위 과세 사업자로 적용받으려는 과세기간 개시 20일 전까지 <strong>사업장 관할 세무서장</strong>에게 변경등록을 신청하여야 한다.</p>
-<p>(2) 사업자 단위로 등록하면 <strong>한 개</strong>의 등록번호를 부여한다. (22)</p>
-<p class="gq o"><span class="gs">22년 71번 ④</span><b class="ox">O</b>사업자 단위로 등록신청을 한 사업자에게는 사업자 단위 과세 적용 사업장에 한 개의 등록번호를 부여한다.</p>
-<p>(3) 제조업의 사업 개시일은 재화의 <strong>제조를 시작하는 날</strong>이다. (22)</p>
-<p class="gq o"><span class="gs">22년 71번 ②</span><b class="ox">O</b>신규로 제조업을 시작하려는 자는 제조장별로 재화의 제조를 시작하는 날 이전이라도 사업자등록을 신청할 수 있다.</p>
-<p>(4) 상호·업종·사업장의 변경, <strong>상속</strong>으로 인한 명의 변경, 공동사업자 구성원·출자지분의 변경은 등록 정정사유이고 사업의 <strong>포괄양도</strong>로 인한 명의 변경은 아니다. (24)</p>
-<p class="gq o"><span class="gs">24년 72번 ①</span><b class="ox">O</b><span class="gw">[등록 정정사유에 해당하는 것]</span> 상호를 변경하는 경우</p>
-<p class="gq o"><span class="gs">24년 72번 ②</span><b class="ox">O</b><span class="gw">[등록 정정사유에 해당하는 것]</span> 새로운 사업의 종류를 추가하거나 사업의 종류 중 일부를 폐지한 경우</p>
-<p class="gq o"><span class="gs">24년 72번 ③</span><b class="ox">O</b><span class="gw">[등록 정정사유에 해당하는 것]</span> 사업장(사업자단위과세 사업자의 경우에는 사업자단위과세 적용 사업장을 말함)을 이전하는 경우</p>
-<p class="gq x"><span class="gs">24년 72번 ④</span><b class="ox">X</b><span class="gw">[등록 정정사유에 해당하는 것]</span> <strong>사업의 포괄양도</strong>에 따라 사업자의 명의가 변경되는 경우</p>
-<p class="gq o"><span class="gs">24년 72번 ⑤</span><b class="ox">O</b><span class="gw">[등록 정정사유에 해당하는 것]</span> 공동사업자의 구성원 또는 출자지분이 변경되는 경우</p>
-<p>(5) 등록 정정신고서는 관할 세무서장이나 편의에 따라 <strong>선택한 세무서장</strong>에게 제출할 수 있다. (22)</p>
-<p class="gq o"><span class="gs">22년 71번 ⑤</span><b class="ox">O</b>사업자가 상호를 변경하는 경우에는 지체 없이 사업자의 인적사항, 사업자등록의 변경 사항 및 그 밖의 필요한 사항을 적은 사업자등록 정정신고서를 관할 세무서장이나 그 밖에 신고인의 편의에 따라 선택한 세무서장에게 제출해야 한다.</p>
-<p>(6) 휴업·폐업을 하거나 등록사항이 변경되면 <strong>지체 없이</strong> 신고하여야 한다. (18·22)</p>
-<p class="gq o"><span class="gs">18년 71번 ④</span><b class="ox">O</b>사업자등록증을 발급받은 사업자는 휴업 또는 폐업을 하거나 등록사항이 변경되면 지체 없이 사업장 관할 세무서장에게 신고하여야 한다.</p>
-<p class="gq o"><span class="gs">22년 71번 ⑤</span><b class="ox">O</b>사업자가 상호를 변경하는 경우에는 지체 없이 사업자의 인적사항, 사업자등록의 변경 사항 및 그 밖의 필요한 사항을 적은 사업자등록 정정신고서를 관할 세무서장이나 그 밖에 신고인의 편의에 따라 선택한 세무서장에게 제출해야 한다.</p>
+<p class="nl"><span class="nn">(1)</span>사업자 단위 과세 사업자로 변경하려면 과세기간 개시 <strong>20일 전</strong>까지 <strong>본점 또는 주사무소</strong> 관할 세무서장에게 변경등록을 신청하여야 한다. (18·22)</p>
+<p class="gq o"><span class="gs">18년 71번 ③</span><b class="ox">O</b>사업장 단위로 등록한 사업자가 사업자 단위 과세 사업자로 변경하려면 사업자 단위 과세 사업자로 적용받으려는 과세<wbr>기간 개시 20일 전까지 사업자의 본점 또는 주사무소 관할 세무서장에게 변경<wbr>등록을 신청하여야 한다.</p>
+<p class="gq x"><span class="gs">22년 71번 ③</span><b class="ox">X</b>사업장 단위로 등록한 사업자가 사업자 단위 과세 사업자로 변경하려면 사업자 단위 과세 사업자로 적용받으려는 과세<wbr>기간 개시 20일 전까지 <strong>사업장 관할 세무서장</strong>에게 변경<wbr>등록을 신청하여야 한다.</p>
+<p class="nl"><span class="nn">(2)</span>사업자 단위로 등록하면 <strong>한 개</strong>의 등록번호를 부여한다. (22)</p>
+<p class="gq o"><span class="gs">22년 71번 ④</span><b class="ox">O</b>사업자 단위로 등록<wbr>신청을 한 사업자에게는 사업자 단위 과세 적용 사업장에 한 개의 등록<wbr>번호를 부여한다.</p>
+<p class="nl"><span class="nn">(3)</span>제조업의 사업 개시일은 재화의 <strong>제조를 시작하는 날</strong>이다. (22)</p>
+<p class="gq o"><span class="gs">22년 71번 ②</span><b class="ox">O</b>신규로 제조업을 시작하려는 자는 제조장별로 재화의 제조를 시작하는 날 이전이라도 사업자<wbr>등록을 신청할 수 있다.</p>
+<p class="nl"><span class="nn">(4)</span>상호·업종·사업장의 변경, <strong>상속</strong>으로 인한 명의 변경, 공동사업자 구성원·출자지분의 변경은 등록 정정사유이고 사업의 <strong>포괄양도</strong>로 인한 명의 변경은 아니다. (24)</p>
+<p class="gq o"><span class="gs">24년 72번 ①</span><b class="ox">O</b><span class="gw">[등록 정정<wbr>사유에 해당하는 것]</span> 상호를 변경하는 경우</p>
+<p class="gq o"><span class="gs">24년 72번 ②</span><b class="ox">O</b><span class="gw">[등록 정정<wbr>사유에 해당하는 것]</span> 새로운 사업의 종류를 추가하거나 사업의 종류 중 일부를 폐지한 경우</p>
+<p class="gq o"><span class="gs">24년 72번 ③</span><b class="ox">O</b><span class="gw">[등록 정정<wbr>사유에 해당하는 것]</span> 사업장<wbr>(사업자<wbr>단위<wbr>과세 사업자의 경우에는 사업자<wbr>단위<wbr>과세 적용 사업장을 말함)을 이전하는 경우</p>
+<p class="gq x"><span class="gs">24년 72번 ④</span><b class="ox">X</b><span class="gw">[등록 정정<wbr>사유에 해당하는 것]</span> <strong>사업의 포괄<wbr>양도</strong>에 따라 사업자의 명의가 변경되는 경우</p>
+<p class="gq o"><span class="gs">24년 72번 ⑤</span><b class="ox">O</b><span class="gw">[등록 정정<wbr>사유에 해당하는 것]</span> 공동<wbr>사업자의 구성원 또는 출자<wbr>지분이 변경되는 경우</p>
+<p class="nl"><span class="nn">(5)</span>등록 정정신고서는 관할 세무서장이나 편의에 따라 <strong>선택한 세무서장</strong>에게 제출할 수 있다. (22)</p>
+<p class="gq o"><span class="gs">22년 71번 ⑤</span><b class="ox">O</b>사업자가 상호를 변경하는 경우에는 지체 없이 사업자의 인적<wbr>사항, 사업자<wbr>등록의 변경 사항 및 그 밖의 필요한 사항을 적은 사업자<wbr>등록 정정<wbr>신고서를 관할 세무서장이나 그 밖에 신고인의 편의에 따라 선택한 세무서장에게 제출해야 한다.</p>
+<p class="nl"><span class="nn">(6)</span>휴업·폐업을 하거나 등록사항이 변경되면 <strong>지체 없이</strong> 신고하여야 한다. (18·22)</p>
+<p class="gq o"><span class="gs">18년 71번 ④</span><b class="ox">O</b>사업자<wbr>등록증을 발급받은 사업자는 휴업 또는 폐업을 하거나 등록<wbr>사항이 변경되면 지체 없이 사업장 관할 세무서장에게 신고하여야 한다.</p>
+<p class="gq o"><span class="gs">22년 71번 ⑤</span><b class="ox">O</b>사업자가 상호를 변경하는 경우에는 지체 없이 사업자의 인적<wbr>사항, 사업자<wbr>등록의 변경 사항 및 그 밖의 필요한 사항을 적은 사업자<wbr>등록 정정<wbr>신고서를 관할 세무서장이나 그 밖에 신고인의 편의에 따라 선택한 세무서장에게 제출해야 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제8조">부가세법 제8조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>03</span><span class="ctt">과세거래</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">과세대상 거래</span><span class="star">★</span><span class="yrs">(17·18·19·20·21·22·23·24·26 / 2차 16·17·22 기출)</span></h2>
 <h3>1. 재화의 공급 <span class="art">법 제9조</span></h3>
-<p>계약상 또는 법률상의 모든 원인에 따라 재화를 인도하거나 양도하는 것으로 한다. 교환계약과 <strong>현물출자</strong>를 포함한다.</p>
-<p>주요자재의 전부 또는 <strong>일부</strong>를 부담하고 가공하여 새로운 재화를 인도하는 것은 재화의 공급이다.</p>
+<p>계약상 또는 법률상의 모든 원인에 따라 재화를 인도하거나 양도하는 것으로 한다. 교환<wbr>계약과 <strong>현물<wbr>출자</strong>를 포함한다.</p>
+<p>주요<wbr>자재의 전부 또는 <strong>일부</strong>를 부담하고 가공하여 새로운 재화를 인도하는 것은 재화의 공급이다.</p>
 <h3>2. 재화 공급의 특례 <span class="art">법 제10조</span></h3>
 <h4>(1) 재화의 공급으로 보는 6가지 <span class="art">제1항~제6항</span></h4>
 <div class="tw"><table>
@@ -465,97 +467,97 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>면세사업 전용</td>
-<td>자기의 면세사업등을 위하여 직접 사용하거나 소비하는 것</td>
+<td>면세<wbr>사업 전용</td>
+<td>자기의 면세<wbr>사업등을 위하여 직접 사용하거나 소비하는 것</td>
 </tr>
 <tr>
 <td>승용차 전용</td>
-<td>매입세액이 공제되지 아니하는 자동차나 그 유지에 사용·소비하는 것</td>
+<td>매입<wbr>세액이 공제되지 아니하는 자동차나 그 유지에 사<span class="nb">용·</span><wbr>소비하는 것</td>
 </tr>
 <tr>
-<td>판매목적 반출</td>
+<td>판매<wbr>목적 반출</td>
 <td>판매할 목적으로 자기의 다른 사업장에 반출하는 것</td>
 </tr>
 <tr>
 <td>개인적 공급</td>
-<td>자기의 개인적인 목적으로 사용·소비하거나 사용인에게 무상이나 저가로 사용·소비하게 하는 것</td>
+<td>자기의 개인적인 목적으로 사<span class="nb">용·</span><wbr>소비하거나 사용인에게 무상이나 저가로 사<span class="nb">용·</span><wbr>소비하게 하는 것</td>
 </tr>
 <tr>
 <td>사업상 증여</td>
 <td>고객이나 불특정 다수에게 증여하는 것(견본품 등은 제외한다)</td>
 </tr>
 <tr>
-<td>폐업 시 잔존재화</td>
-<td>폐업할 때 남아 있는 자기생산·취득재화</td>
+<td>폐업 시 잔존<wbr>재화</td>
+<td>폐업할 때 남아 있는 자기생<span class="nb">산·</span><wbr>취득<wbr>재화</td>
 </tr>
 </tbody>
 </table></div>
-<p>판매목적 반출을 제외하고는 <strong>자기생산·취득재화</strong>(매입세액이 <strong>공제된</strong> 재화 또는 내국신용장 등으로 <strong>영세율</strong>을 적용받아 취득한 재화)인 경우에만 공급으로 본다.</p>
+<p>판매<wbr>목적 반출을 제외하고는 <strong>자기생<span class="nb">산·</span><wbr>취득<wbr>재화</strong>(매입<wbr>세액이 <strong>공제된</strong> 재화 또는 내국<wbr>신용장 등으로 <strong>영세율</strong>을 적용받아 취득한 재화)인 경우에만 공급으로 본다.</p>
 <h4>(2) 판매목적 반출 <span class="art">제3항</span></h4>
-<p><strong>사업자 단위 과세</strong>나 <strong>주사업장 총괄 납부</strong>의 적용을 받는 과세기간에 반출하는 경우는 재화의 공급으로 보지 아니한다. 다만 총괄 납부 사업자가 세금계산서를 발급하고 신고한 경우는 공급으로 본다.</p>
-<h4>(3) 개인적 공급으로 보지 아니하는 것 <span class="art">제4항 후단·영 제19조의2</span></h4>
-<p>작업복·작업모·작업화, 직장 연예 및 직장 문화와 관련된 재화를 제공하는 것은 재화의 공급이 아니다. 경조사, 설날·추석, 창립기념일·생일 등과 관련된 재화는 각각 사용인 1명당 연간 <strong>10만원</strong>을 <strong>초과하는 금액</strong>(전액이 아니다)만 재화의 공급으로 본다.</p>
-<h4>(4) 재화의 공급으로 보지 아니하는 것 <span class="art">제9항·영 제18조 제3항</span></h4>
+<p><strong>사업자 단위 과세</strong>나 <strong>주사업장 총괄 납부</strong>의 적용을 받는 과세<wbr>기간에 반출하는 경우는 재화의 공급으로 보지 아니한다. 다만 총괄 납부 사업자가 세금<wbr>계산서를 발급하고 신고한 경우는 공급으로 본다.</p>
+<h4>(3) 개인적 공급으로 보지 아니하는 것 <span class="art">제4항 후<span class="nb">단·</span>영 제19조의2</span></h4>
+<p>작업<span class="nb">복·</span><wbr>작업<span class="nb">모·</span><wbr>작업화, 직장 연예 및 직장 문화와 관련된 재화를 제공하는 것은 재화의 공급이 아니다. 경조사, 설<span class="nb">날·</span><wbr>추석, 창립<wbr>기념<span class="nb">일·</span><wbr>생일 등과 관련된 재화는 각각 사용인 1명당 연간 <strong>10만원</strong>을 <strong>초과하는 금액</strong>(전액이 아니다)만 재화의 공급으로 본다.</p>
+<h4>(4) 재화의 공급으로 보지 아니하는 것 <span class="art">제9<span class="nb">항·</span>영 제18조 제3항</span></h4>
 <p>다음의 것 등은 재화의 공급으로 보지 아니한다.</p>
 <ol>
 <li>질권, 저당권 또는 <strong>양도담보</strong>의 목적으로 재화를 제공하는 것</li>
-<li>사업을 양도하는 것. 다만 양수받는 자가 부가가치세를 <strong>대리납부</strong>한 경우는 제외한다.</li>
+<li>사업을 양도하는 것. 다만 양수받는 자가 부가<wbr>가치세를 <strong>대리<wbr>납부</strong>한 경우는 제외한다.</li>
 <li>법률에 따라 조세를 물납하는 것</li>
-<li>신탁의 설정·종료 또는 수탁자의 변경으로 <strong>신탁재산의 소유권을 이전</strong>하는 것</li>
-<li>국세징수법에 따른 <strong>공매</strong>(수의계약을 포함한다)와 민사집행법에 따른 <strong>경매</strong></li>
-<li>수용대상 재화의 소유자가 수용된 재화에 대한 <strong>대가를 받는 것</strong></li>
+<li>신탁의 설<span class="nb">정·</span><wbr>종료 또는 수탁자의 변경으로 <strong>신탁<wbr>재산의 소유권을 이전</strong>하는 것</li>
+<li>국세<wbr>징수법에 따른 <strong>공매</strong>(수의<wbr>계약을 포함한다)와 민사<wbr>집행법에 따른 <strong>경매</strong></li>
+<li>수용<wbr>대상 재화의 소유자가 수용된 재화에 대한 <strong>대가를 받는 것</strong></li>
 </ol>
-<h4>(5) 사업 양도의 요건 <span class="art">제9항 제2호·영 제23조</span></h4>
+<h4>(5) 사업 양도의 요건 <span class="art">제9항 제2<span class="nb"><span class="nb">호·</span></span>영 제23조</span></h4>
 <p>사업장별로 모든 권리와 의무를 <strong>포괄적으로 승계</strong>시키는 것이라야 한다. 양수자가 사업의 종류를 추가하거나 변경한 경우를 포함한다.</p>
-<p>미수금, 미지급금과 사업에 무관한 토지·건물 등을 빼고 승계시켜도 같다.</p>
+<p>미수금, 미지급금과 사업에 무관한 토<span class="nb">지·</span><wbr>건물 등을 빼고 승계시켜도 같다.</p>
 <h3>3. 용역의 공급 <span class="art">법 제11조</span></h3>
-<p>계약상 또는 법률상의 모든 원인에 따라 <strong>역무를 제공</strong>하거나 <strong>재화·권리 등을 사용하게 하는 것</strong>으로 한다.</p>
-<p>주요자재를 <strong>전혀 부담하지 아니하고</strong> 단순히 가공만 하는 것은 용역의 공급이다. 건설업은 건설자재를 부담하여도 <strong>용역</strong>의 공급이다.</p>
+<p>계약상 또는 법률상의 모든 원인에 따라 <strong>역무를 제공</strong>하거나 <strong>재<span class="nb">화·</span><wbr>권리 등을 사용하게 하는 것</strong>으로 한다.</p>
+<p>주요<wbr>자재를 <strong>전혀 부담하지 아니하고</strong> 단순히 가공만 하는 것은 용역의 공급이다. 건설업은 건설<wbr>자재를 부담하여도 <strong>용역</strong>의 공급이다.</p>
 <h3>4. 용역 공급의 특례 <span class="art">법 제12조</span></h3>
 <p>대가를 받지 아니하고 타인에게 용역을 공급하는 것은 용역의 공급으로 보지 아니한다.</p>
-<p>다만 <strong>특수관계인</strong>에게 <strong>사업용 부동산의 임대용역</strong>을 무상으로 공급하는 것은 용역의 공급으로 본다. 대학이 산학협력단에 임대하는 것은 <strong>제외</strong>한다(영 제26조).</p>
+<p>다만 <strong>특수<wbr>관계인</strong>에게 <strong>사업용 부동산의 임대<wbr>용역</strong>을 무상으로 공급하는 것은 용역의 공급으로 본다. 대학이 산학<wbr>협력단에 임대하는 것은 <strong>제외</strong>한다<wbr>(영 제26조).</p>
 <h3>5. 부수 재화 및 부수 용역의 공급 <span class="art">법 제14조</span></h3>
 <p>통상적으로 주된 공급의 대가에 포함되거나 주된 공급에 부수하여 공급되는 것은 주된 공급에 <strong>포함되는 것으로 본다</strong>(제1항).</p>
-<p>주된 사업과 관련하여 <strong>우연히 또는 일시적으로</strong> 공급되는 것과 <strong>필연적으로</strong> 생기는 재화는 <strong>별도의 공급</strong>으로 보되 과세·면세 여부는 <strong>주된 사업</strong>을 따른다(제2항).</p>
+<p>주된 사업과 관련하여 <strong>우연히 또는 일시적으로</strong> 공급되는 것과 <strong>필연적으로</strong> 생기는 재화는 <strong>별도의 공급</strong>으로 보되 과<span class="nb">세·</span><wbr>면세 여부는 <strong>주된 사업</strong>을 따른다(제2항).</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) <strong>자기적립마일리지등</strong>으로만 전부를 결제받고 공급하는 재화는 사업상 증여로 보지 <strong>아니한다</strong>. (17·20)</p>
-<p class="gq x"><span class="gs">17년 71번 ⑤</span><b class="ox">X</b>사업자가 자기가 생산한 재화를 자기의 고객에게 사업을 위하여 증여한 것으로서 법령에 따른 자기적립마일리지로만 전부를 결제 받은 경우 <strong>재화의 공급으로 본다</strong>.</p>
-<p class="gq x"><span class="gs">20년 74번 </span><b class="ox">X</b><span class="gw">[과세되는 경우는 모두 몇 개인가(정답 2개)]</span> 사업자가 자기 생산ㆍ취득재화를 고객에게 증여하는 경우로서 <strong>자가 적립 마일리지 등으로만 전부를 결제받고</strong> 공급하는 경우</p>
-<p>(2) 추첨에 당첨된 고객에게 <strong>경품</strong>으로 제공하는 재화는 공급으로 본다. (23)</p>
-<p class="gq o"><span class="gs">23년 71번 ⑤</span><b class="ox">O</b><span class="gw">[과세대상에 해당하는 것]</span> 사업자가 자기의 고객 중 추첨을 통하여 당첨된 자에게 자기생산ㆍ취득재화를 경품으로 제공하는 경우</p>
-<p>(3) 취득한 재화를 자기 과세사업의 <strong>수선비 등에 대체</strong>하거나 사후 무료서비스에 사용하는 것은 공급이 아니다. (23·26)</p>
-<p class="gq x"><span class="gs">23년 71번 ④</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것]</span> 사업자가 자기의 사업과 관련하여 생산하거나 취득한 재화를 <strong>자기의 과세사업과 관련한 사후 무료서비스</strong>를 제공하기 위하여 사용ㆍ소비하는 경우</p>
-<p class="gq x"><span class="gs">26년 72번 ④</span><b class="ox">X</b><span class="gw">[재화의 공급에 포함되는 것]</span> 사업자가 자기의 과세사업과 관련하여 취득한 재화(매입세액을 공제받음)를 자기의 과세사업을 위하여 <strong>수선비 등에 대체</strong>하여 사용ㆍ소비하는 것</p>
-<p>(4) <strong>소비대차</strong>에 따른 재화의 차용과 반환은 모두 재화의 공급이다. (21·26)</p>
+<p class="nl"><span class="nn">(1)</span><strong>자기적립마일리지등</strong>으로만 전부를 결제받고 공급하는 재화는 사업상 증여로 보지 <strong>아니한다</strong>. (17·20)</p>
+<p class="gq x"><span class="gs">17년 71번 ⑤</span><b class="ox">X</b>사업자가 자기가 생산한 재화를 자기의 고객에게 사업을 위하여 증여한 것으로서 법령에 따른 자기적립<wbr>마일리지로만 전부를 결제 받은 경우 <strong>재화의 공급으로 본다</strong>.</p>
+<p class="gq x"><span class="gs">20년 74번 </span><b class="ox">X</b><span class="gw">[과세되는 경우는 모두 몇 개인가<wbr>(정답 2개)]</span> 사업자가 자기 생산ㆍ취득<wbr>재화를 고객에게 증여하는 경우로서 <strong>자가 적립 마일리지 등으로만 전부를 결제받고</strong> 공급하는 경우</p>
+<p class="nl"><span class="nn">(2)</span>추첨에 당첨된 고객에게 <strong>경품</strong>으로 제공하는 재화는 공급으로 본다. (23)</p>
+<p class="gq o"><span class="gs">23년 71번 ⑤</span><b class="ox">O</b><span class="gw">[과세<wbr>대상에 해당하는 것]</span> 사업자가 자기의 고객 중 추첨을 통하여 당첨된 자에게 자기생산ㆍ취득<wbr>재화를 경품으로 제공하는 경우</p>
+<p class="nl"><span class="nn">(3)</span>취득한 재화를 자기 과세사업의 <strong>수선비 등에 대체</strong>하거나 사후 무료서비스에 사용하는 것은 공급이 아니다. (23·26)</p>
+<p class="gq x"><span class="gs">23년 71번 ④</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것]</span> 사업자가 자기의 사업과 관련하여 생산하거나 취득한 재화를 <strong>자기의 과세<wbr>사업과 관련한 사후 무료<wbr>서비스</strong>를 제공하기 위하여 사용ㆍ소비하는 경우</p>
+<p class="gq x"><span class="gs">26년 72번 ④</span><b class="ox">X</b><span class="gw">[재화의 공급에 포함되는 것]</span> 사업자가 자기의 과세<wbr>사업과 관련하여 취득한 재화<wbr>(매입<wbr>세액을 공제받음)를 자기의 과세<wbr>사업을 위하여 <strong>수선비 등에 대체</strong>하여 사용ㆍ소비하는 것</p>
+<p class="nl"><span class="nn">(4)</span><strong>소비대차</strong>에 따른 재화의 차용과 반환은 모두 재화의 공급이다. (21·26)</p>
 <p class="gq o"><span class="gs">21년 72번 ②</span><b class="ox">O</b><span class="gw">[재화의 공급에 해당하는 것]</span> 사업자간에 상품ㆍ제품 등의 재화를 차용하여 사용하거나 소비하고 동종 또는 이종의 재화를 반환하는 소비대차의 경우의 해당 재화의 차용 또는 반환</p>
 <p class="gq o"><span class="gs">26년 72번 ⑤</span><b class="ox">O</b><span class="gw">[재화의 공급에 포함되는 것]</span> 사업자가 다른 사업자로부터 원재료를 차용하여 사용ㆍ소비하고 동종의 원재료를 반환하는 소비대차의 경우에 해당 원재료를 차용하거나 반환하는 것</p>
-<p>(5) 출자지분을 <strong>현물</strong>로 반환하거나 공동사업용 건물을 구성원별로 <strong>분할등기</strong>하면 재화의 공급이고, 출자지분을 <strong>현금</strong>으로 반환하거나 양도·상속·증여하면 아니다. (19·21·26)</p>
-<p class="gq o"><span class="gs">19년 77번 ㄷ</span><b class="ox">O</b><span class="gw">[과세대상에 해당하는 것은 모두 몇 개인가(정답 2개)]</span> 공동사업자 구성원이 각각 독립적으로 사업을 영위하기 위하여 공동사업용 건물의 분할등기(출자지분의 현물 반환)로 소유권이 이전되는 건축물</p>
-<p class="gq o"><span class="gs">21년 72번 ①</span><b class="ox">O</b><span class="gw">[재화의 공급에 해당하는 것]</span> 공동사업자 구성원이 각각 독립적으로 사업을 영위하기 위하여 공동사업의 사업용 고정자산인 건축물을 분할등기하는 경우 해당 건축물의 이전</p>
-<p class="gq x"><span class="gs">21년 72번 ⑤</span><b class="ox">X</b><span class="gw">[재화의 공급에 해당하는 것]</span> 출자자가 자기의 출자지분을 타인에게 양도ㆍ상속ㆍ증여하거나 법인 또는 공동사업자가 출자지분을 <strong>현금으로 반환</strong>하는 경우</p>
-<p class="gq o"><span class="gs">26년 72번 ②</span><b class="ox">O</b><span class="gw">[재화의 공급에 포함되는 것]</span> 법인 또는 공동사업자가 출자지분을 현물로 반환하는 것</p>
-<p>(6) 위탁자가 신탁재산을 수탁자의 명의로 <strong>매매</strong>하면 재화의 공급이다. (19)</p>
-<p class="gq o"><span class="gs">19년 75번 ④</span><b class="ox">O</b><span class="gw">[재화의 공급으로 보는 경우에 해당하는 것]</span> 「신탁법」에 따른 위탁자가 신탁재산을 수탁자의 명의로 매매하는 경우</p>
-<p>(7) 손해배상금·위약금·체선료·이주보상비와 대가관계 없는 협회비는 과세하지 <strong>아니한다</strong>. (19·20·23·24)</p>
-<p class="gq x"><span class="gs">19년 77번 ㄱ</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것은 모두 몇 개인가(정답 2개)]</span> 소유재화의 파손, 훼손, 도난 등으로 인하여 가해자로부터 받는 <strong>손해배상금</strong></p>
-<p class="gq x"><span class="gs">19년 77번 ㅂ</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것은 모두 몇 개인가(정답 2개)]</span> 재화 또는 용역에 대한 대가 관계가 없이 잔여 임대기간에 대한 보상으로서 받는 <strong>이주보상비</strong></p>
-<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[과세표준금액. 손해배상금은 제외]</span> (3) 12월 15일: (주)A는 D사의 해약으로 인하여 제품의 공급없이 받은 손해배상금 3,000,000원을 수령하였다. → 당시 정답 ⑤ 16,000,000원</p>
-<p class="gq x"><span class="gs">23년 71번 ②</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것]</span> 공급받을 자의 해약으로 인하여 공급할 자가 재화 또는 용역의 <strong>공급없이 위약금 또는 이와 유사한 손해배상금</strong>을 받는 경우</p>
-<p class="gq x"><span class="gs">23년 71번 ③</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것]</span> 선주와 하역회사 간의 계약으로 하역회사의 선적지연으로 인하여 선주가 하역회사로부터 <strong>체선료</strong>를 받는 경우</p>
-<p class="gq x"><span class="gs">24년 71번 ㄱ</span><b class="ox">X</b><span class="gw">[과세대상인 것]</span> 협회 등 단체가 재화의 공급 또는 용역의 제공에 따른 <strong>대가관계 없이</strong> 회원으로부터 협회비 및 찬조비를 받은 경우</p>
-<p>(8) 외상매출채권·수표·어음의 양도는 과세하지 아니하고 게임머니의 <strong>계속적·반복적</strong> 판매는 과세한다. (19)</p>
-<p class="gq x"><span class="gs">19년 77번 ㄴ</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것은 모두 몇 개인가(정답 2개)]</span> <strong>외상매출채권</strong>의 양도</p>
-<p class="gq x"><span class="gs">19년 77번 ㄹ</span><b class="ox">X</b><span class="gw">[과세대상에 해당하는 것은 모두 몇 개인가(정답 2개)]</span> 수표ㆍ어음 등의 <strong>화폐 대용증권</strong></p>
-<p class="gq o"><span class="gs">19년 77번 ㅁ</span><b class="ox">O</b><span class="gw">[과세대상에 해당하는 것은 모두 몇 개인가(정답 2개)]</span> 온라인 게임에 필요한 사이버 화폐인 게임머니를 계속적ㆍ반복적으로 판매하는 것</p>
-<p>(9) 반환하지 아니하는 골프장 입회금, 면세재화의 <strong>운반용역</strong>, 명도소송 중 계속 임대하고 받은 임대료 상당액은 과세한다. (24)</p>
-<p class="gq o"><span class="gs">24년 71번 ㄴ</span><b class="ox">O</b><span class="gw">[과세대상인 것]</span> 사업자가 면세재화를 운반하는 용역을 제공하고 그 대가를 받는 경우</p>
-<p class="gq o"><span class="gs">24년 71번 ㄷ</span><b class="ox">O</b><span class="gw">[과세대상인 것]</span> 골프장 경영자가 골프장이용자로부터 받는 입회금으로 일정기간 거치 후 반환하지 않는 입회금인 경우</p>
-<p class="gq o"><span class="gs">24년 71번 ㄹ</span><b class="ox">O</b><span class="gw">[과세대상인 것]</span> 부동산임대업을 영위하는 사업자가 부동산임대차 계약기간이 만료되었음에도 불구하고 임차인으로부터 임대한 부동산을 반환받지 못하여 소송을 제기한 경우로서 그 소송이 종료될 때까지 실질적으로 계속하여 임대용역을 제공하고 해당 소송에서 승소하여 임차인으로부터 임대료 상당액을 받은 경우</p>
+<p class="nl"><span class="nn">(5)</span>출자지분을 <strong>현물</strong>로 반환하거나 공동사업용 건물을 구성원별로 <strong>분할등기</strong>하면 재화의 공급이고, 출자지분을 <strong>현금</strong>으로 반환하거나 양도·상속·증여하면 아니다. (19·21·26)</p>
+<p class="gq o"><span class="gs">19년 77번 ㄷ</span><b class="ox">O</b><span class="gw">[과세<wbr>대상에 해당하는 것은 모두 몇 개인가<wbr>(정답 2개)]</span> 공동<wbr>사업자 구성원이 각각 독립적으로 사업을 영위하기 위하여 공동<wbr>사업용 건물의 분할<wbr>등기<wbr>(출자<wbr>지분의 현물 반환)로 소유권이 이전되는 건축물</p>
+<p class="gq o"><span class="gs">21년 72번 ①</span><b class="ox">O</b><span class="gw">[재화의 공급에 해당하는 것]</span> 공동<wbr>사업자 구성원이 각각 독립적으로 사업을 영위하기 위하여 공동<wbr>사업의 사업용 고정<wbr>자산인 건축물을 분할<wbr>등기하는 경우 해당 건축물의 이전</p>
+<p class="gq x"><span class="gs">21년 72번 ⑤</span><b class="ox">X</b><span class="gw">[재화의 공급에 해당하는 것]</span> 출자자가 자기의 출자<wbr>지분을 타인에게 양도ㆍ상속ㆍ증여하거나 법인 또는 공동<wbr>사업자가 출자<wbr>지분을 <strong>현금으로 반환</strong>하는 경우</p>
+<p class="gq o"><span class="gs">26년 72번 ②</span><b class="ox">O</b><span class="gw">[재화의 공급에 포함되는 것]</span> 법인 또는 공동<wbr>사업자가 출자<wbr>지분을 현물로 반환하는 것</p>
+<p class="nl"><span class="nn">(6)</span>위탁자가 신탁재산을 수탁자의 명의로 <strong>매매</strong>하면 재화의 공급이다. (19)</p>
+<p class="gq o"><span class="gs">19년 75번 ④</span><b class="ox">O</b><span class="gw">[재화의 공급으로 보는 경우에 해당하는 것]</span> 「신탁법」에 따른 위탁자가 신탁<wbr>재산을 수탁자의 명의로 매매하는 경우</p>
+<p class="nl"><span class="nn">(7)</span>손해배상금·위약금·체선료·이주보상비와 대가관계 없는 협회비는 과세하지 <strong>아니한다</strong>. (19·20·23·24)</p>
+<p class="gq x"><span class="gs">19년 77번 ㄱ</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것은 모두 몇 개인가<wbr>(정답 2개)]</span> 소유<wbr>재화의 파손, 훼손, 도난 등으로 인하여 가해자로부터 받는 <strong>손해<wbr>배상금</strong></p>
+<p class="gq x"><span class="gs">19년 77번 ㅂ</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것은 모두 몇 개인가<wbr>(정답 2개)]</span> 재화 또는 용역에 대한 대가 관계가 없이 잔여 임대<wbr>기간에 대한 보상으로서 받는 <strong>이주<wbr>보상비</strong></p>
+<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[과세<wbr>표준<wbr>금액. 손해<wbr>배상금은 제외]</span> (3) 12월 15일: (주)A는 D사의 해약으로 인하여 제품의 공급없이 받은 손해<wbr>배상금 3,000,000원을 수령하였다. → 당시 정답 ⑤ 16,000,000원</p>
+<p class="gq x"><span class="gs">23년 71번 ②</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것]</span> 공급받을 자의 해약으로 인하여 공급할 자가 재화 또는 용역의 <strong>공급없이 위약금 또는 이와 유사한 손해<wbr>배상금</strong>을 받는 경우</p>
+<p class="gq x"><span class="gs">23년 71번 ③</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것]</span> 선주와 하역<wbr>회사 간의 계약으로 하역<wbr>회사의 선적<wbr>지연으로 인하여 선주가 하역<wbr>회사로부터 <strong>체선료</strong>를 받는 경우</p>
+<p class="gq x"><span class="gs">24년 71번 ㄱ</span><b class="ox">X</b><span class="gw">[과세<wbr>대상인 것]</span> 협회 등 단체가 재화의 공급 또는 용역의 제공에 따른 <strong>대가<wbr>관계 없이</strong> 회원으로부터 협회비 및 찬조비를 받은 경우</p>
+<p class="nl"><span class="nn">(8)</span>외상매출채권·수표·어음의 양도는 과세하지 아니하고 게임머니의 <strong>계속적·반복적</strong> 판매는 과세한다. (19)</p>
+<p class="gq x"><span class="gs">19년 77번 ㄴ</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것은 모두 몇 개인가<wbr>(정답 2개)]</span> <strong>외상<wbr>매출<wbr>채권</strong>의 양도</p>
+<p class="gq x"><span class="gs">19년 77번 ㄹ</span><b class="ox">X</b><span class="gw">[과세<wbr>대상에 해당하는 것은 모두 몇 개인가<wbr>(정답 2개)]</span> 수표ㆍ어음 등의 <strong>화폐 대용증권</strong></p>
+<p class="gq o"><span class="gs">19년 77번 ㅁ</span><b class="ox">O</b><span class="gw">[과세<wbr>대상에 해당하는 것은 모두 몇 개인가<wbr>(정답 2개)]</span> 온라인 게임에 필요한 사이버 화폐인 게임머니를 계속적ㆍ반복적으로 판매하는 것</p>
+<p class="nl"><span class="nn">(9)</span>반환하지 아니하는 골프장 입회금, 면세재화의 <strong>운반용역</strong>, 명도소송 중 계속 임대하고 받은 임대료 상당액은 과세한다. (24)</p>
+<p class="gq o"><span class="gs">24년 71번 ㄴ</span><b class="ox">O</b><span class="gw">[과세<wbr>대상인 것]</span> 사업자가 면세<wbr>재화를 운반하는 용역을 제공하고 그 대가를 받는 경우</p>
+<p class="gq o"><span class="gs">24년 71번 ㄷ</span><b class="ox">O</b><span class="gw">[과세<wbr>대상인 것]</span> 골프장 경영자가 골프장<wbr>이용자로부터 받는 입회금으로 일정<wbr>기간 거치 후 반환하지 않는 입회금인 경우</p>
+<p class="gq o"><span class="gs">24년 71번 ㄹ</span><b class="ox">O</b><span class="gw">[과세<wbr>대상인 것]</span> 부동산<wbr>임대업을 영위하는 사업자가 부동산<wbr>임대차 계약<wbr>기간이 만료되었음에도 불구하고 임차인으로부터 임대한 부동산을 반환받지 못하여 소송을 제기한 경우로서 그 소송이 종료될 때까지 실질적으로 계속하여 임대<wbr>용역을 제공하고 해당 소송에서 승소하여 임차인으로부터 임대료 상당액을 받은 경우</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제9조">부가세법 제9조~제14조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">공급시기와 공급장소</span><span class="star">★</span><span class="yrs">(17·18·19·20·22·23·25·26 기출)</span></h2>
-<h3>1. 재화의 공급시기 <span class="art">법 제15조·영 제28조</span></h3>
-<p>재화가 <strong>인도되는 때</strong>, 이동이 필요하지 아니하면 <strong>이용가능하게 되는 때</strong>를 공급시기로 한다.</p>
+<h3>1. 재화의 공급시기 <span class="art">법 제15<span class="nb">조·</span>영 제28조</span></h3>
+<p>재화가 <strong>인도되는 때</strong>, 이동이 필요하지 아니하면 <strong>이용<wbr>가능하게 되는 때</strong>를 공급<wbr>시기로 한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -565,15 +567,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>장기할부판매</td>
+<td>장기<wbr>할부<wbr>판매</td>
 <td>대가의 각 부분을 받기로 한 때</td>
 </tr>
 <tr>
-<td>중간지급조건부·완성도기준지급조건부</td>
+<td>중간<wbr>지급<wbr>조건<span class="nb">부·</span><wbr>완성도<wbr>기준<wbr>지급<wbr>조건부</td>
 <td>대가의 각 부분을 받기로 한 때. 인도일 이후에 받기로 한 부분은 그 <strong>인도일</strong></td>
 </tr>
 <tr>
-<td>동의조건부 판매</td>
+<td>동의<wbr>조건부 판매</td>
 <td>동의하여 판매가 <strong>확정되는 때</strong></td>
 </tr>
 <tr>
@@ -582,20 +584,20 @@ p.law a{border-bottom:none;color:var(--mute)}
 </tr>
 <tr>
 <td>재화의 수출</td>
-<td>수출재화의 선적일 또는 기적일. 위탁판매수출은 <strong>공급가액이 확정되는 때</strong></td>
+<td>수출<wbr>재화의 선적일 또는 기적일. 위탁<wbr>판매<wbr>수출은 <strong>공급<wbr>가액이 확정되는 때</strong></td>
 </tr>
 <tr>
-<td>보세구역에서 국내로의 공급이 재화의 수입에 해당하는 경우</td>
-<td class="c"><strong>수입신고 수리일</strong></td>
+<td>보세<wbr>구역에서 국내로의 공급이 재화의 수입에 해당하는 경우</td>
+<td class="c"><strong>수입<wbr>신고 수리일</strong></td>
 </tr>
 <tr>
-<td>폐업 시 잔존재화</td>
+<td>폐업 시 잔존<wbr>재화</td>
 <td class="c">폐업일</td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 용역의 공급시기 <span class="art">법 제16조·영 제29조</span></h3>
-<p><strong>역무의 제공이 완료되는 때</strong> 또는 <strong>재화가 사용되는 때</strong>를 공급시기로 한다.</p>
+<h3>2. 용역의 공급<wbr>시기 <span class="art">법 제16<span class="nb"><span class="nb">조·</span></span>영 제29조</span></h3>
+<p><strong>역무의 제공이 완료되는 때</strong> 또는 <strong>재화가 사용되는 때</strong>를 공급<wbr>시기로 한다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -609,79 +611,79 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td>대가의 각 부분을 받기로 한 때</td>
 </tr>
 <tr>
-<td>부동산 임대용역의 간주임대료, 둘 이상의 과세기간에 걸친 상표권 사용대가·스포츠센터 연회비의 <strong>선불</strong></td>
-<td><strong>예정신고기간 또는 과세기간의 종료일</strong></td>
+<td>부동산 임대<wbr>용역의 간주<wbr>임대료, 둘 이상의 과세<wbr>기간에 걸친 상표권 사용<wbr>대<span class="nb">가·</span><wbr>스포츠<wbr>센터 연회비의 <strong>선불</strong></td>
+<td><strong>예정<wbr>신고<wbr>기간 또는 과세<wbr>기간의 종료일</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>3. 재화 및 용역의 공급시기의 특례 <span class="art">법 제17조 제1항~제3항</span></h3>
-<p>공급시기가 되기 전에 대가를 받고 그에 대한 세금계산서를 발급하면 그 발급하는 때를 공급시기로 본다.</p>
-<p>대가를 받기 전에 세금계산서를 발급하고 발급일부터 <strong>7일</strong> 이내에 대가를 받아도 발급한 때를 공급시기로 본다.</p>
-<p><strong>7일</strong>이 지나도 계약서 등에 따로 적은 청구시기와 지급시기의 사이가 <strong>30일</strong> 이내이거나 공급시기가 발급일이 속하는 <strong>과세기간</strong> 내에 도래하면 같다.</p>
-<h3>4. 재화와 용역의 공급장소 <span class="art">법 제19조·제20조</span></h3>
-<p>재화는 <strong>이동이 시작되는 장소</strong>, 이동이 필요하지 아니하면 공급시기에 재화가 <strong>있는 장소</strong>를 공급장소로 한다.</p>
-<p>용역은 역무의 제공 장소나 재화의 사용 장소로 하되 전자적 용역은 <strong>공급받는 자</strong>의 사업장·주소·거소로 한다.</p>
+<h3>3. 재화 및 용역의 공급<wbr>시기의 특례 <span class="art">법 제17조 제1항~제3항</span></h3>
+<p>공급<wbr>시기가 되기 전에 대가를 받고 그에 대한 세금<wbr>계산서를 발급하면 그 발급하는 때를 공급<wbr>시기로 본다.</p>
+<p>대가를 받기 전에 세금<wbr>계산서를 발급하고 발급일부터 <strong>7일</strong> 이내에 대가를 받아도 발급한 때를 공급<wbr>시기로 본다.</p>
+<p><strong>7일</strong>이 지나도 계약서 등에 따로 적은 청구<wbr>시기와 지급<wbr>시기의 사이가 <strong>30일</strong> 이내이거나 공급<wbr>시기가 발급일이 속하는 <strong>과세<wbr>기간</strong> 내에 도래하면 같다.</p>
+<h3>4. 재화와 용역의 공급장소 <span class="art">법 제19<span class="nb">조·</span>제20조</span></h3>
+<p>재화는 <strong>이동이 시작되는 장소</strong>, 이동이 필요하지 아니하면 공급<wbr>시기에 재화가 <strong>있는 장소</strong>를 공급<wbr>장소로 한다.</p>
+<p>용역은 역무의 제공 장소나 재화의 사용 장소로 하되 전자적 용역은 <strong>공급받는 자</strong>의 사업<span class="nb">장·</span><wbr>주<span class="nb">소·</span><wbr>거소로 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 장기할부판매는 대가를 <strong>2회 이상</strong> 나누어 받고 인도일 다음 날부터 최종 지급기일까지 <strong>1년 이상</strong>인 것이며, 그 밖의 할부판매는 인도되는 때에 전액을 공급가액으로 한다. (17·18·19·23·26)</p>
-<p class="gq c"><span class="gs">17년 77번 </span><b class="ox">계산</b><span class="gw">[제2기 과세표준]</span> (1) 7월 20일: 기계를 15,000,000원에 판매하고 7월 20일부터 15개월 간 매달 20일에 1,000,000원씩 받기로 하였다. → 당시 정답 ③ 8,700,000원</p>
-<p class="gq c"><span class="gs">18년 78번 </span><b class="ox">계산</b><span class="gw">[제2기 공급가액의 합계]</span> (2) 2018.9.1.에 할부판매 조건으로 재화를 인도하고, 공급가액 1,000,000원은 10월 말부터 2개월마다 4번에 걸쳐 받기로 하였다. → 당시 정답 ③ 2,000,000원</p>
-<p class="gq c"><span class="gs">19년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 과세표준]</span> (1) 1월 1일 국내거래처에 AA제품을 20,000,000원에 장기할부로 매출하고 대금회수는 매년말 10,000,000원씩 2년 동안 회수하기로 하였다. → 당시 정답 ③ 2,300,000원</p>
-<p class="gq c"><span class="gs">23년 78번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고기간의 과세표준]</span> 2023.1.10.: 제품B를 120,000,000원에 판매하고 그 대금은 1월 말일부터 매월 말일에 10,000,000원씩 12회로 나누어 받기로 하였다. → 당시 정답 ④ 170,000,000원</p>
-<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고 과세표준]</span> (3) 2026.3.1.: 제품을 12,000,000원에 판매하고 그 대금은 2026.3.31.부터 매 2개월마다 6회에 걸쳐 2,000,000원씩 받기로 하였다. → 당시 정답 ⑤ 38,000,000원</p>
-<p>(2) 중간지급조건부는 계약금을 받기로 한 날의 다음 날부터 인도일까지 <strong>6개월 이상</strong>이고 그 기간에 <strong>계약금 외의 대가를 분할</strong>하여 받는 것이다. (26)</p>
-<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고 과세표준(계약일 2026.3.30.)]</span> 제품인도는 2026.9.30.에 하기로 하고, 그 대금 9,000,000원은 계약일에 3,000,000원, 2026.6.30.에 3,000,000원, 2026.9.30.에 3,000,000원을 각각 받기로 하였다. → 당시 정답 ⑤ 38,000,000원</p>
-<p>(3) 계약금과 인도 시의 잔금만 받으면 중간지급조건부가 <strong>아니므로</strong> 인도되는 때가 공급시기이다. (23)</p>
-<p class="gq c"><span class="gs">23년 78번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고기간의 과세표준(계약일 2023.3.10.)]</span> 계약상 대금은 계약시 20,000,000원을 받고 잔금 80,000,000원은 2023.9.30.에 제품D를 인도하면서 받기로 하였다. → 당시 정답 ④ 170,000,000원</p>
-<p>(4) 장기할부판매는 대가를 받지 아니하고 세금계산서를 발급하여도 그 <strong>발급한 때</strong>를 공급시기로 본다. (26)</p>
-<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고 과세표준(6개월마다 5,000,000원씩 받는 할부판매)]</span> 2026.1.1.에 1회 할부금 5,000,000원을 수령하면서 거래상대방의 요청으로 거래대금 20,000,000원에 대한 전자세금계산서를 발급하였다. → 당시 정답 ⑤ 38,000,000원</p>
-<p>(5) 수출대금을 나누어 받아도 <strong>선적일</strong>에 전액을 공급가액으로 한다. (20)</p>
-<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세표준금액(8월 20일 선적)]</span> 해당 제품의 총공급가액은 $10,000로 선적일의 기준환율은 1,000원이다. … 계약금 $1,000: 2020년 8월 20일 지급 … 중도금 $5,000: 2020년 12월 20일 지급 … 잔금 $4,000: 2021년 9월 30일 지급 → 당시 정답 ⑤ 16,000,000원</p>
-<p>(6) <strong>장기할부조건부</strong> 용역은 완료 후에 받기로 한 부분도 받기로 한 때(완료일이 아니다)가 공급시기이다. (25)</p>
-<p class="gq x"><span class="gs">25년 77번 ④</span><b class="ox">X</b>장기할부조건부로 용역을 공급하는 경우 역무의 제공이 완료되는 날 이후 받기로 한 대가의 부분에 대해서는 <strong>역무의 제공이 완료되는 날</strong>을 그 용역의 공급시기로 본다.</p>
+<p class="nl"><span class="nn">(1)</span>장기할부판매는 대가를 <strong>2회 이상</strong> 나누어 받고 인도일 다음 날부터 최종 지급기일까지 <strong>1년 이상</strong>인 것이며, 그 밖의 할부판매는 인도되는 때에 전액을 공급가액으로 한다. (17·18·19·23·26)</p>
+<p class="gq c"><span class="gs">17년 77번 </span><b class="ox">계산</b><span class="gw">[제2기 과세<wbr>표준]</span> (1) 7월 20일: 기계를 15,000,000원에 판매하고 7월 20일부터 15개월 간 매달 20일에 1,000,000원씩 받기로 하였다. → 당시 정답 ③ 8,700,000원</p>
+<p class="gq c"><span class="gs">18년 78번 </span><b class="ox">계산</b><span class="gw">[제2기 공급<wbr>가액의 합계]</span> (2) 2018.9.1.에 할부<wbr>판매 조건으로 재화를 인도하고, 공급<wbr>가액 1,000,000원은 10월 말부터 2개월마다 4번에 걸쳐 받기로 하였다. → 당시 정답 ③ 2,000,000원</p>
+<p class="gq c"><span class="gs">19년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 과세<wbr>표준]</span> (1) 1월 1일 국내<wbr>거래처에 AA제품을 20,000,000원에 장기<wbr>할부로 매출하고 대금<wbr>회수는 매년말 10,000,000원씩 2년 동안 회수하기로 하였다. → 당시 정답 ③ 2,300,000원</p>
+<p class="gq c"><span class="gs">23년 78번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고<wbr>기간의 과세<wbr>표준]</span> 2023.1.10.: 제품B를 120,000,000원에 판매하고 그 대금은 1월 말일부터 매월 말일에 10,000,000원씩 12회로 나누어 받기로 하였다. → 당시 정답 ④ 170,000,000원</p>
+<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고 과세<wbr>표준]</span> (3) 2026.3.1.: 제품을 12,000,000원에 판매하고 그 대금은 2026.3.31.부터 매 2개월마다 6회에 걸쳐 2,000,000원씩 받기로 하였다. → 당시 정답 ⑤ 38,000,000원</p>
+<p class="nl"><span class="nn">(2)</span>중간지급조건부는 계약금을 받기로 한 날의 다음 날부터 인도일까지 <strong>6개월 이상</strong>이고 그 기간에 <strong>계약금 외의 대가를 분할</strong>하여 받는 것이다. (26)</p>
+<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고 과세<wbr>표준<wbr>(계약일 2026.3.30.)]</span> 제품<wbr>인도는 2026.9.30.에 하기로 하고, 그 대금 9,000,000원은 계약일에 3,000,000원, 2026.6.30.에 3,000,000원, 2026.9.30.에 3,000,000원을 각각 받기로 하였다. → 당시 정답 ⑤ 38,000,000원</p>
+<p class="nl"><span class="nn">(3)</span>계약금과 인도 시의 잔금만 받으면 중간지급조건부가 <strong>아니므로</strong> 인도되는 때가 공급시기이다. (23)</p>
+<p class="gq c"><span class="gs">23년 78번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고<wbr>기간의 과세<wbr>표준<wbr>(계약일 2023.3.10.)]</span> 계약상 대금은 계약시 20,000,000원을 받고 잔금 80,000,000원은 2023.9.30.에 제품D를 인도하면서 받기로 하였다. → 당시 정답 ④ 170,000,000원</p>
+<p class="nl"><span class="nn">(4)</span>장기할부판매는 대가를 받지 아니하고 세금계산서를 발급하여도 그 <strong>발급한 때</strong>를 공급시기로 본다. (26)</p>
+<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고 과세<wbr>표준<wbr>(6개월마다 5,000,000원씩 받는 할부<wbr>판매)]</span> 2026.1.1.에 1회 할부금 5,000,000원을 수령하면서 거래<wbr>상대방의 요청으로 거래<wbr>대금 20,000,000원에 대한 전자<wbr>세금<wbr>계산서를 발급하였다. → 당시 정답 ⑤ 38,000,000원</p>
+<p class="nl"><span class="nn">(5)</span>수출대금을 나누어 받아도 <strong>선적일</strong>에 전액을 공급가액으로 한다. (20)</p>
+<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세<wbr>표준<wbr>금액<wbr>(8월 20일 선적)]</span> 해당 제품의 총공급<wbr>가액은 $10,000로 선적일의 기준<wbr>환율은 1,000원이다. … 계약금 $1,000: 2020년 8월 20일 지급 … 중도금 $5,000: 2020년 12월 20일 지급 … 잔금 $4,000: 2021년 9월 30일 지급 → 당시 정답 ⑤ 16,000,000원</p>
+<p class="nl"><span class="nn">(6)</span><strong>장기할부조건부</strong> 용역은 완료 후에 받기로 한 부분도 받기로 한 때(완료일이 아니다)가 공급시기이다. (25)</p>
+<p class="gq x"><span class="gs">25년 77번 ④</span><b class="ox">X</b>장기<wbr>할부<wbr>조건부로 용역을 공급하는 경우 역무의 제공이 완료되는 날 이후 받기로 한 대가의 부분에 대해서는 <strong>역무의 제공이 완료되는 날</strong>을 그 용역의 공급<wbr>시기로 본다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제15조">부가세법 제15조~제20조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>04</span><span class="ctt">영세율과 면세</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">영세율</span><span class="star">★</span><span class="yrs">(19·20·22·24·25·26 기출)</span></h2>
 <h3>1. 영세율의 적용 <span class="art">법 제21조~제24조</span></h3>
-<p>재화의 수출, 국외에서 공급하는 용역, 외국항행용역과 그 밖의 외화 획득 재화·용역의 공급에 적용한다.</p>
+<p>재화의 수출, 국외에서 공급하는 용역, 외국<wbr>항행<wbr>용역과 그 밖의 외화 획득 재<span class="nb">화·</span><wbr>용역의 공급에 적용한다.</p>
 <h3>2. 재화의 수출 <span class="art">법 제21조</span></h3>
-<p>수출은 내국물품을 외국으로 반출하는 것과 내국신용장 또는 구매확인서에 의한 공급을 포함한다. 다만 <strong>금지금</strong>의 공급은 제외한다.</p>
+<p>수출은 내국<wbr>물품을 외국으로 반출하는 것과 내국<wbr>신용장 또는 구매<wbr>확인서에 의한 공급을 포함한다. 다만 <strong>금지금</strong>의 공급은 제외한다.</p>
 <h3>3. 영세율에 대한 상호주의 적용 <span class="art">법 제25조</span></h3>
-<p>비거주자 또는 외국법인에는 그 국가가 대한민국의 거주자 또는 내국법인에 동일하게 면세하는 경우에만 영세율을 적용한다(<strong>상호주의</strong>).</p>
+<p>비거주자 또는 외국<wbr>법인에는 그 국가가 대한민국의 거주자 또는 내국<wbr>법인에 동일하게 면세하는 경우에만 영세율을 적용한다(<strong>상호주의</strong>).</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 국외에서 공급하는 용역은 대금의 <strong>수령방법에 관계없이</strong> 영세율을 적용한다. (19·24)</p>
-<p class="gq x"><span class="gs">19년 78번 ③</span><b class="ox">X</b>국내사업장을 둔 사업자가 해외에서 도로건설 용역을 제공하는 경우 <strong>외화로 대금을 수령할 경우에만</strong> 영세율을 적용받는다.</p>
-<p class="gq x"><span class="gs">24년 73번 ①</span><b class="ox">X</b>사업자가 국외에서 건설용역을 제공하는 경우 해당 용역을 제공받는 자로부터 그 대가를 <strong>외국환은행에서 원화로 받는 경우에 한하여</strong> 영세율이 적용된다.</p>
-<p>(2) 내국신용장·구매확인서는 과세기간이 끝난 후 <strong>25일</strong> 이내에 개설·발급된 것이어야 한다. (19·20)</p>
-<p class="gq o"><span class="gs">19년 78번 ②</span><b class="ox">O</b>수출용 완제품을 공급한 후라도 내국신용장이 그 공급시기가 속하는 과세기간이 끝난 후 25일 이내에 개설된 경우에는 영세율이 적용된다.</p>
-<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세표준금액]</span> (4) 12월 20일: (주)A는 국내에서 수출물품의 원자재(공급가액 4,000,000원)를 수출업자인 E사에 공급하였는데 그 구매확인서가 2021년 1월 31일에 발급되었다. → 당시 정답 ⑤ 16,000,000원</p>
-<p>(3) 수입신고 수리 <strong>전</strong>의 보세구역 물품을 외국으로 반출하는 것과 외국인도수출·위탁판매수출은 국내에서 계약과 대가 수령이 이루어지면 수출이다. (19·20·22·25·26)</p>
-<p class="gq o"><span class="gs">19년 78번 ①</span><b class="ox">O</b>「관세법」에 따른 수입신고 수리 전의 물품으로서 보세구역에 보관하는 물품을 외국으로 반출할 경우(국내 사업장에서 계약과 대가 수령 등 거래가 이루어짐) 영세율 적용이 된다.</p>
-<p class="gq o"><span class="gs">20년 77번 ③</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 수출대금은 국내에서 영수(領收)하지만 국내에서 통관되지 아니한 수출물품 등을 외국으로 인도하거나 제공하는 수출</p>
-<p class="gq o"><span class="gs">20년 77번 ④</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 「관세법」에 따른 수입신고 수리 전의 물품으로서 보세구역에 보관하는 물품의 외국으로의 반출</p>
+<p class="nl"><span class="nn">(1)</span>국외에서 공급하는 용역은 대금의 <strong>수령방법에 관계없이</strong> 영세율을 적용한다. (19·24)</p>
+<p class="gq x"><span class="gs">19년 78번 ③</span><b class="ox">X</b>국내<wbr>사업장을 둔 사업자가 해외에서 도로<wbr>건설 용역을 제공하는 경우 <strong>외화로 대금을 수령할 경우에만</strong> 영세율을 적용받는다.</p>
+<p class="gq x"><span class="gs">24년 73번 ①</span><b class="ox">X</b>사업자가 국외에서 건설<wbr>용역을 제공하는 경우 해당 용역을 제공받는 자로부터 그 대가를 <strong>외국환<wbr>은행에서 원화로 받는 경우에 한하여</strong> 영세율이 적용된다.</p>
+<p class="nl"><span class="nn">(2)</span>내국신용장·구매확인서는 과세기간이 끝난 후 <strong>25일</strong> 이내에 개설·발급된 것이어야 한다. (19·20)</p>
+<p class="gq o"><span class="gs">19년 78번 ②</span><b class="ox">O</b>수출용 완제품을 공급한 후라도 내국<wbr>신용장이 그 공급<wbr>시기가 속하는 과세<wbr>기간이 끝난 후 25일 이내에 개설된 경우에는 영세율이 적용된다.</p>
+<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세<wbr>표준<wbr>금액]</span> (4) 12월 20일: (주)A는 국내에서 수출<wbr>물품의 원자재<wbr>(공급<wbr>가액 4,000,000원)를 수출<wbr>업자인 E사에 공급하였는데 그 구매<wbr>확인서가 2021년 1월 31일에 발급되었다. → 당시 정답 ⑤ 16,000,000원</p>
+<p class="nl"><span class="nn">(3)</span>수입신고 수리 <strong>전</strong>의 보세구역 물품을 외국으로 반출하는 것과 외국인도수출·위탁판매수출은 국내에서 계약과 대가 수령이 이루어지면 수출이다. (19·20·22·25·26)</p>
+<p class="gq o"><span class="gs">19년 78번 ①</span><b class="ox">O</b>「관세법」에 따른 수입<wbr>신고 수리 전의 물품으로서 보세<wbr>구역에 보관하는 물품을 외국으로 반출할 경우<wbr>(국내 사업장에서 계약과 대가 수령 등 거래가 이루어짐) 영세율 적용이 된다.</p>
+<p class="gq o"><span class="gs">20년 77번 ③</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 수출<wbr>대금은 국내에서 영수(領收)하지만 국내에서 통관되지 아니한 수출<wbr>물품 등을 외국으로 인도하거나 제공하는 수출</p>
+<p class="gq o"><span class="gs">20년 77번 ④</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 「관세법」에 따른 수입<wbr>신고 수리 전의 물품으로서 보세<wbr>구역에 보관하는 물품의 외국으로의 반출</p>
 <p class="gq o"><span class="gs">20년 77번 ⑤</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 물품 등을 무환(無換)으로 수출하여 해당 물품이 판매된 범위에서 대금을 결제하는 계약에 의한 수출</p>
 <p class="gq o"><span class="gs">22년 74번 ①</span><b class="ox">O</b>외국인도수출로서 국내 사업장에서 계약과 대가 수령 등 거래가 이루어지는 것은 영세율을 적용한다.</p>
 <p class="gq o"><span class="gs">25년 75번 ①</span><b class="ox">O</b>외국인도수출로 국내 사업장에서 계약과 대가 수령 등 거래가 이루어지는 것에 대해서는 영세율을 적용한다.</p>
-<p class="gq o"><span class="gs">26년 73번 ①</span><b class="ox">O</b><span class="gw">[영세율 적용대상에 해당하는 것]</span> ｢관세법｣에 따른 수입신고 수리 전의 물품으로서 보세구역에 보관하는 물품의 외국으로의 반출로서 국내 사업장에서 계약과 대가 수령 등 거래가 이루어지는 경우</p>
-<p>(4) 국외의 수탁가공 사업자에게 가공할 원료를 <strong>대가 없이</strong> 반출하는 것은 수출에 포함한다. (20)</p>
-<p class="gq o"><span class="gs">20년 77번 ②</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 원료를 대가 없이 국외의 수탁가공 사업자에게 반출하여 가공한 재화를 양도하는 경우에 그 원료의 반출</p>
-<p>(5) 외국항행용역은 국외에서 <strong>국외로</strong> 수송하는 것과 자기의 승객만이 <strong>전용</strong>하는 호텔에 투숙하게 하는 것을 포함한다. (19·24)</p>
-<p class="gq o"><span class="gs">19년 78번 ④</span><b class="ox">O</b>이 때, 외국항행용역에는 선박 또는 항공기에 의하여 여객이나 화물을 국내에서 국외로, 국외에서 국내로 또는 국외에서 국외로 수송하는 것을 포함한다.</p>
-<p class="gq x"><span class="gs">24년 73번 ③</span><b class="ox">X</b>선박 또는 항공기에 의한 외국항행용역의 공급에 부수하여 외국항행사업자가 <strong>자기의 승객전용 여부에 관계없이</strong> 호텔에 투숙하는 것에 대하여 영세율을 적용한다.</p>
-<p>(6) <strong>간이과세자</strong>도 영세율을 적용받을 수 있다. (24)</p>
-<p class="gq x"><span class="gs">24년 73번 ④</span><b class="ox">X</b>간이과세자는 간이과세를 포기하지 않는 한 <strong>영세율을 적용받을 수 없다</strong>.</p>
-<p>(7) 국내사업장이 없는 비거주자·외국법인에 대한 <strong>상품중개</strong>·교육지원 용역과 외국인 관광알선용역은 대가를 외국환은행에서 원화로 받으면 영세율을 적용하고 <strong>건물 임대용역</strong>은 과세한다. (19·24·25·26)</p>
-<p class="gq o"><span class="gs">19년 78번 ⑤</span><b class="ox">O</b>「관광진흥법」 시행령에 따른 일반여행업자가 외국인 관광객에게 공급하는 관광알선용역(그 대가를 외국환은행에서 원화로 받았다)에는 영세율을 적용한다.</p>
-<p class="gq o"><span class="gs">24년 73번 ⑤</span><b class="ox">O</b>상품중개업을 영위하고 있는 내국법인이 국내에서 국내사업장이 없는 비거주자 또는 외국법인에게 상품중개용역을 제공하고 그 대가를 외국환은행에서 원화로 받는 경우에는 영세율을 적용한다.</p>
-<p class="gq o"><span class="gs">25년 75번 ②</span><b class="ox">O</b>교육지원 서비스업을 영위하고 있는 내국법인이 국내에서 국내사업장이 없는 외국법인에 교육지원 서비스 용역을 제공하고 그 대가를 외국환은행에서 원화로 받는 경우에는 영세율을 적용한다.</p>
-<p class="gq x"><span class="gs">26년 73번 ②</span><b class="ox">X</b><span class="gw">[영세율 적용대상에 해당하는 것]</span> 국내에서 사업자가 국내사업장이 없는 비거주자에게 <strong>건물을 임대</strong>하고 임대료를 외국환은행에서 원화로 받는 경우</p>
-<p>(8) 비거주자가 지정하는 국내사업자에게 인도하는 재화는 그 사업자의 <strong>과세사업</strong>에 사용되어야 영세율을 적용한다. (26)</p>
-<p class="gq x"><span class="gs">26년 73번 ④</span><b class="ox">X</b><span class="gw">[영세율 적용대상에 해당하는 것]</span> 국내에서 국내사업장이 없는 외국법인이 지정하는 국내사업자에게 인도되어 해당 사업자의 <strong>면세사업</strong>에 사용되는 재화로서 그 대금을 해당 외국법인으로부터 외국환은행에서 원화로 받는 경우</p>
-<p>(9) 수출재화임가공용역은 <strong>수출업자와 직접</strong> 도급계약을 하여야 영세율을 적용한다. (26)</p>
-<p class="gq x"><span class="gs">26년 73번 ③</span><b class="ox">X</b><span class="gw">[영세율 적용대상에 해당하는 것]</span> 내국신용장에 의하여 수출재화를 <strong>수출업자에게 공급하는 사업자와 직접 도급계약</strong>을 맺은 수출재화임가공 사업자가 수출재화임가공용역을 제공하는 경우</p>
-<p>(10) 외국항행 선박에 공급하는 재화는 부가가치세를 별도로 적은 <strong>세금계산서를 발급</strong>하면 영세율을 적용하지 아니한다. (26)</p>
-<p class="gq x"><span class="gs">26년 73번 ⑤</span><b class="ox">X</b><span class="gw">[영세율 적용대상에 해당하는 것]</span> 사업자가 외국을 항행하는 선박에 재화를 공급하고 <strong>부가가치세를 별도로 적은 세금계산서</strong>를 발급한 경우</p>
+<p class="gq o"><span class="gs">26년 73번 ①</span><b class="ox">O</b><span class="gw">[영세율 적용<wbr>대상에 해당하는 것]</span> ｢관세법｣에 따른 수입<wbr>신고 수리 전의 물품으로서 보세<wbr>구역에 보관하는 물품의 외국으로의 반출로서 국내 사업장에서 계약과 대가 수령 등 거래가 이루어지는 경우</p>
+<p class="nl"><span class="nn">(4)</span>국외의 수탁가공 사업자에게 가공할 원료를 <strong>대가 없이</strong> 반출하는 것은 수출에 포함한다. (20)</p>
+<p class="gq o"><span class="gs">20년 77번 ②</span><b class="ox">O</b><span class="gw">[재화의 수출에 포함되는 것]</span> 원료를 대가 없이 국외의 수탁<wbr>가공 사업자에게 반출하여 가공한 재화를 양도하는 경우에 그 원료의 반출</p>
+<p class="nl"><span class="nn">(5)</span>외국항행용역은 국외에서 <strong>국외로</strong> 수송하는 것과 자기의 승객만이 <strong>전용</strong>하는 호텔에 투숙하게 하는 것을 포함한다. (19·24)</p>
+<p class="gq o"><span class="gs">19년 78번 ④</span><b class="ox">O</b>이 때, 외국<wbr>항행<wbr>용역에는 선박 또는 항공기에 의하여 여객이나 화물을 국내에서 국외로, 국외에서 국내로 또는 국외에서 국외로 수송하는 것을 포함한다.</p>
+<p class="gq x"><span class="gs">24년 73번 ③</span><b class="ox">X</b>선박 또는 항공기에 의한 외국항행용역의 공급에 부수하여 외국<wbr>항행<wbr>사업자가 <strong>자기의 승객<wbr>전용 여부에 관계없이</strong> 호텔에 투숙하는 것에 대하여 영세율을 적용한다.</p>
+<p class="nl"><span class="nn">(6)</span><strong>간이과세자</strong>도 영세율을 적용받을 수 있다. (24)</p>
+<p class="gq x"><span class="gs">24년 73번 ④</span><b class="ox">X</b>간이<wbr>과세자는 간이<wbr>과세를 포기하지 않는 한 <strong>영세율을 적용받을 수 없다</strong>.</p>
+<p class="nl"><span class="nn">(7)</span>국내사업장이 없는 비거주자·외국법인에 대한 <strong>상품중개</strong>&#8288;·교육지원 용역과 외국인 관광알선용역은 대가를 외국환은행에서 원화로 받으면 영세율을 적용하고 <strong>건물 임대용역</strong>은 과세한다. (19·24·25·26)</p>
+<p class="gq o"><span class="gs">19년 78번 ⑤</span><b class="ox">O</b>「관광<wbr>진흥법」 시행령에 따른 일반<wbr>여행<wbr>업자가 외국인 관광객에게 공급하는 관광<wbr>알선<wbr>용역<wbr>(그 대가를 외국환<wbr>은행에서 원화로 받았다)에는 영세율을 적용한다.</p>
+<p class="gq o"><span class="gs">24년 73번 ⑤</span><b class="ox">O</b>상품<wbr>중개업을 영위하고 있는 내국<wbr>법인이 국내에서 국내<wbr>사업장이 없는 비거주자 또는 외국<wbr>법인에게 상품<wbr>중개<wbr>용역을 제공하고 그 대가를 외국환<wbr>은행에서 원화로 받는 경우에는 영세율을 적용한다.</p>
+<p class="gq o"><span class="gs">25년 75번 ②</span><b class="ox">O</b>교육<wbr>지원 서비스업을 영위하고 있는 내국<wbr>법인이 국내에서 국내<wbr>사업장이 없는 외국<wbr>법인에 교육<wbr>지원 서비스 용역을 제공하고 그 대가를 외국환<wbr>은행에서 원화로 받는 경우에는 영세율을 적용한다.</p>
+<p class="gq x"><span class="gs">26년 73번 ②</span><b class="ox">X</b><span class="gw">[영세율 적용<wbr>대상에 해당하는 것]</span> 국내에서 사업자가 국내<wbr>사업장이 없는 비거주자에게 <strong>건물을 임대</strong>하고 임대료를 외국환<wbr>은행에서 원화로 받는 경우</p>
+<p class="nl"><span class="nn">(8)</span>비거주자가 지정하는 국내사업자에게 인도하는 재화는 그 사업자의 <strong>과세사업</strong>에 사용되어야 영세율을 적용한다. (26)</p>
+<p class="gq x"><span class="gs">26년 73번 ④</span><b class="ox">X</b><span class="gw">[영세율 적용<wbr>대상에 해당하는 것]</span> 국내에서 국내<wbr>사업장이 없는 외국<wbr>법인이 지정하는 국내<wbr>사업자에게 인도되어 해당 사업자의 <strong>면세<wbr>사업</strong>에 사용되는 재화로서 그 대금을 해당 외국<wbr>법인으로부터 외국환<wbr>은행에서 원화로 받는 경우</p>
+<p class="nl"><span class="nn">(9)</span>수출재화임가공용역은 <strong>수출업자와 직접</strong> 도급계약을 하여야 영세율을 적용한다. (26)</p>
+<p class="gq x"><span class="gs">26년 73번 ③</span><b class="ox">X</b><span class="gw">[영세율 적용<wbr>대상에 해당하는 것]</span> 내국<wbr>신용장에 의하여 수출<wbr>재화를 <strong>수출업자에게 공급하는 사업자와 직접 도급<wbr>계약</strong>을 맺은 수출<wbr>재화임가공 사업자가 수출<wbr>재화임가공<wbr>용역을 제공하는 경우</p>
+<p class="nl"><span class="nn">(10)</span>외국항행 선박에 공급하는 재화는 부가가치세를 별도로 적은 <strong>세금계산서를 발급</strong>하면 영세율을 적용하지 아니한다. (26)</p>
+<p class="gq x"><span class="gs">26년 73번 ⑤</span><b class="ox">X</b><span class="gw">[영세율 적용<wbr>대상에 해당하는 것]</span> 사업자가 외국을 항행하는 선박에 재화를 공급하고 <strong>부가<wbr>가치세를 별도로 적은 세금<wbr>계산서</strong>를 발급한 경우</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제21조">부가세법 제21조~제25조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">면세</span><span class="yrs">(17·21·22·25 기출)</span></h2>
@@ -695,157 +697,157 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>가공되지 아니한 식료품(국산·외국산)</td>
+<td>가공되지 아니한 식료품<wbr>(국<span class="nb">산·</span><wbr>외국산)</td>
 <td>판매용으로 <strong>독립 포장</strong>한 김치</td>
 </tr>
 <tr>
-<td>식용이 아닌 미가공 농·축·수·임산물(관상용 새 등)</td>
+<td>식용이 아닌 미가공 <span class="nb">농·</span><span class="nb">축·</span><span class="nb">수·</span><wbr>임산물<wbr>(관상용 새 등)</td>
 <td><strong>외국산</strong>(수입할 때에도 과세)</td>
 </tr>
 <tr>
-<td>수돗물 · 연탄과 무연탄 · 금융·보험 용역 · 토지의 공급 · 주택과 이에 부수되는 토지의 임대 용역</td>
+<td>수돗물 · 연탄과 무연탄 · 금<span class="nb">융·</span><wbr>보험 용역 · 토지의 공급 · 주택과 이에 부수되는 토지의 임대 용역</td>
 <td class="c"></td>
 </tr>
 <tr>
-<td>여객운송 용역(차도선형여객선 포함)</td>
-<td>항공기·고속버스·전세버스·택시·고속철도·유람선</td>
+<td>여객<wbr>운송 용역<wbr>(차도선형<wbr>여객선 포함)</td>
+<td>항공<span class="nb">기·</span><wbr>고속버<span class="nb">스·</span><wbr>전세<wbr>버<span class="nb">스·</span><wbr>택<span class="nb">시·</span><wbr>고속<wbr>철<span class="nb">도·</span><wbr>유람선</td>
 </tr>
 <tr>
-<td>의료보건 용역</td>
-<td>미용 목적 성형수술, 피부관리실의 피부관리</td>
+<td>의료<wbr>보건 용역</td>
+<td>미용 목적 성형<wbr>수술, 피부<wbr>관리실의 피부<wbr>관리</td>
 </tr>
 <tr>
-<td>도서관·미술창작품·지방자치단체 금고대행</td>
-<td>집합투자업자가 부동산·실물자산·<strong>어업권</strong>에 운용하는 용역</td>
+<td>도서<span class="nb">관·</span><wbr>미술<wbr>창작<span class="nb">품·</span><wbr>지방<wbr>자치<wbr>단체 금고<wbr>대행</td>
+<td>집합<wbr>투자<wbr>업자가 부동<span class="nb">산·</span><wbr>실물<wbr>자<span class="nb">산·</span><strong>어업권</strong>에 운용하는 용역</td>
 </tr>
 <tr>
 <td>교육 용역</td>
-<td class="c">무도학원·자동차운전학원</td>
+<td class="c">무도<wbr>학<span class="nb">원·</span><wbr>자동차<wbr>운전<wbr>학원</td>
 </tr>
 <tr>
-<td>도서·신문·잡지</td>
-<td>광고, 도서의 인쇄·제본 용역, <strong>음악산업법</strong> 적용 전자출판물</td>
+<td>도<span class="nb">서·</span><wbr>신<span class="nb">문·</span><wbr>잡지</td>
+<td>광고, 도서의 인<span class="nb">쇄·</span><wbr>제본 용역, <strong>음악<wbr>산업법</strong> 적용 전자<wbr>출판물</td>
 </tr>
 </tbody>
 </table></div>
-<p><span class="tag kai">개정</span> 2024년: 주택 부수토지의 한도는 주택의 연면적과 정착면적의 <strong>5배</strong>(도시지역 밖은 <strong>10배</strong>) 중 넓은 면적으로 한다.</p>
+<p><span class="tag kai">개정</span> 2024년: 주택 부수<wbr>토지의 한도는 주택의 연면적과 정착<wbr>면적의 <strong>5배</strong>(도시<wbr>지역 밖은 <strong>10배</strong>) 중 넓은 면적으로 한다.</p>
 <h3>2. 면세의 포기 <span class="art">법 제28조</span></h3>
 <p>영세율의 적용 대상 등은 면세의 포기를 신고할 수 있다.</p>
-<p>신고한 날부터 <strong>3년간</strong> 부가가치세를 면제받지 못하고 그 뒤 면제받으려면 면세적용신고서를 제출하여야 한다.</p>
+<p>신고한 날부터 <strong>3년간</strong> 부가<wbr>가치세를 면제받지 못하고 그 뒤 면제받으려면 면세<wbr>적용<wbr>신고서를 제출하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 관세가 면제되는 상품의 <strong>견본과 광고용 물품</strong>의 수입은 면세한다. (22·25)</p>
+<p class="nl"><span class="nn">(1)</span>관세가 면제되는 상품의 <strong>견본과 광고용 물품</strong>의 수입은 면세한다. (22·25)</p>
 <p class="gq o"><span class="gs">22년 74번 ④</span><b class="ox">O</b>수입하는 상품의 견본과 광고용 물품으로서 관세가 면제되는 재화의 수입에 대해서는 면세를 적용한다.</p>
-<p class="gq o"><span class="gs">25년 75번 ⑤</span><b class="ox">O</b>간이과세자가 수입하는 상품의 견본과 광고용 물품으로서 관세가 면제되는 재화의 수입에 대해서는 부가가치세를 면제한다.</p>
-<p>(2) 주택 면적이 사업용 건물 면적보다 <strong>크면</strong> 전부를 주택으로 보고, 같거나 작으면 주택 부분과 그 면적비율의 토지만 주택으로 본다. (17·22)</p>
-<p class="gq c"><span class="gs">17년 76번 </span><b class="ox">계산</b><span class="gw">[1층 겸용건물 임대의 예정신고기간 과세표준]</span> (4) 임대현황 … 건물 상가 300m2 주택 100m2 토지 1,200m2 → 당시 정답 ④ 4,230,000원</p>
-<p class="gq c"><span class="gs">22년 77번 </span><b class="ox">계산</b><span class="gw">[3층 겸용건물 임대의 제1기 과세표준]</span> 건물 1층 상가 100m2, 건물 2층 주택 100m2, 건물 3층 주택 100m2, 부수토지 1,500m2 → 당시 정답 ① 15,215,000원</p>
+<p class="gq o"><span class="gs">25년 75번 ⑤</span><b class="ox">O</b>간이<wbr>과세자가 수입하는 상품의 견본과 광고용 물품으로서 관세가 면제되는 재화의 수입에 대해서는 부가<wbr>가치세를 면제한다.</p>
+<p class="nl"><span class="nn">(2)</span>주택 면적이 사업용 건물 면적보다 <strong>크면</strong> 전부를 주택으로 보고, 같거나 작으면 주택 부분과 그 면적비율의 토지만 주택으로 본다. (17·22)</p>
+<p class="gq c"><span class="gs">17년 76번 </span><b class="ox">계산</b><span class="gw">[1층 겸용<wbr>건물 임대의 예정<wbr>신고<wbr>기간 과세<wbr>표준]</span> (4) 임대<wbr>현황 … 건물 상가 300m2 주택 100m2 토지 1,200m2 → 당시 정답 ④ 4,230,000원</p>
+<p class="gq c"><span class="gs">22년 77번 </span><b class="ox">계산</b><span class="gw">[3층 겸용<wbr>건물 임대의 제1기 과세<wbr>표준]</span> 건물 1층 상가 100m2, 건물 2층 주택 100m2, 건물 3층 주택 100m2, 부수<wbr>토지 1,500m2 → 당시 정답 ① 15,215,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제26조">부가세법 제26조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>05</span><span class="ctt">과세표준과 세율</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">과세표준</span><span class="star">★</span><span class="yrs">(17·18·19·20·21·22·23·24·25·26 / 2차 22·23·24 기출)</span></h2>
 <h3>1. 과세표준 <span class="art">법 제29조</span></h3>
-<p>과세표준은 해당 과세기간의 공급가액을 합한 금액으로 한다. 공급가액은 공급받는 자로부터 받는 금전적 가치 있는 모든 것을 포함하되 부가가치세는 제외한다.</p>
-<p>금전 외의 대가를 받으면 <strong>자기가 공급한</strong> 재화 또는 용역의 시가를 공급가액으로 한다.</p>
-<p>시가는 <strong>특수관계인이 아닌 자</strong>와 거래한 가격이나 <strong>제3자 간</strong> 일반 거래가격, 대가로 <strong>받은</strong> 재화·용역의 가격, 부당행위계산 규정에 따른 가격의 순서로 적용한다(영 제62조).</p>
-<p>공급의제의 경우에도 자기가 공급한 재화의 시가로 하되 판매목적 반출은 <strong>취득가액</strong>으로 한다.</p>
+<p>과세<wbr>표준은 해당 과세<wbr>기간의 공급<wbr>가액을 합한 금액으로 한다. 공급<wbr>가액은 공급받는 자로부터 받는 금전적 가치 있는 모든 것을 포함하되 부가<wbr>가치세는 제외한다.</p>
+<p>금전 외의 대가를 받으면 <strong>자기가 공급한</strong> 재화 또는 용역의 시가를 공급<wbr>가액으로 한다.</p>
+<p>시가는 <strong>특수<wbr>관계인이 아닌 자</strong>와 거래한 가격이나 <strong>제3자 간</strong> 일반 거래<wbr>가격, 대가로 <strong>받은</strong> 재<span class="nb">화·</span><wbr>용역의 가격, 부당<wbr>행위<wbr>계산 규정에 따른 가격의 순서로 적용한다<wbr>(영 제62조).</p>
+<p>공급<wbr>의제의 경우에도 자기가 공급한 재화의 시가로 하되 판매<wbr>목적 반출은 <strong>취득<wbr>가액</strong>으로 한다.</p>
 <h4>(1) 특수관계인에 대한 공급(부당행위계산) <span class="art">제4항</span></h4>
-<p>특수관계인에게 재화를 <strong>부당하게 낮은 대가</strong>나 <strong>무상</strong>으로 공급하거나 용역을 <strong>부당하게 낮은 대가</strong>로 공급하거나 사업용 부동산의 임대용역을 <strong>무상</strong>으로 공급하여 조세의 부담을 부당하게 감소시킬 것으로 인정되면 공급한 재화 또는 용역의 시가를 공급가액으로 본다.</p>
-<h4>(2) 공급가액에 포함하지 아니하는 것 <span class="art">제5항·제6항</span></h4>
+<p>특수<wbr>관계인에게 재화를 <strong>부당하게 낮은 대가</strong>나 <strong>무상</strong>으로 공급하거나 용역을 <strong>부당하게 낮은 대가</strong>로 공급하거나 사업용 부동산의 임대<wbr>용역을 <strong>무상</strong>으로 공급하여 조세의 부담을 부당하게 감소시킬 것으로 인정되면 공급한 재화 또는 용역의 시가를 공급<wbr>가액으로 본다.</p>
+<h4>(2) 공급가액에 포함하지 아니하는 것 <span class="art">제5<span class="nb">항·</span>제6항</span></h4>
 <ol>
-<li>공급조건에 따라 통상의 대가에서 직접 깎아 주는 금액(매출에누리)</li>
+<li>공급<wbr>조건에 따라 통상의 대가에서 직접 깎아 주는 금액<wbr>(매출<wbr>에누리)</li>
 <li>환입된 재화의 가액</li>
-<li>공급과 <strong>직접 관련되지 아니하는</strong> 국고보조금과 공공보조금(직접 관련된 것은 공급가액에 포함한다)</li>
-<li>대가의 지급이 지체되어 받는 <strong>연체이자</strong></li>
-<li>대가를 약정기일 전에 받아 할인해 준 금액(매출할인)</li>
+<li>공급과 <strong>직접 관련되지 아니하는</strong> 국고<wbr>보조금과 공공<wbr>보조금<wbr>(직접 관련된 것은 공급<wbr>가액에 포함한다)</li>
+<li>대가의 지급이 지체되어 받는 <strong>연체<wbr>이자</strong></li>
+<li>대가를 약정<wbr>기일 전에 받아 할인해 준 금액<wbr>(매출<wbr>할인)</li>
 </ol>
-<p>장려금과 대손금액은 과세표준에서 공제하지 아니한다.</p>
+<p>장려금과 대손<wbr>금액은 과세<wbr>표준에서 공제하지 아니한다.</p>
 <h4>(3) 부가가치세 포함 여부가 분명하지 아니한 경우 <span class="art">제7항</span></h4>
-<p>대가에 부가가치세가 포함되어 있는지가 분명하지 아니하면 그 금액에 <strong>110분의 100</strong>을 곱한 금액을 공급가액으로 한다.</p>
-<h4>(4) 공통사용재화의 공급 <span class="art">제8항·영 제63조</span></h4>
+<p>대가에 부가<wbr>가치세가 포함되어 있는지가 분명하지 아니하면 그 금액에 <strong>110분의 100</strong>을 곱한 금액을 공급<wbr>가액으로 한다.</p>
+<h4>(4) 공통사용재화의 공급 <span class="art">제8<span class="nb">항·</span>영 제63조</span></h4>
 <div class="fx"><div>과세표준 = 공급가액 × <strong>직전</strong> 과세기간 과세공급가액/총공급가액</div></div>
-<p>직전 과세기간의 면세비율이 <strong>5퍼센트 미만</strong>(공급가액 5천만원 이상은 제외)이거나 공급가액이 <strong>50만원 미만</strong>이거나 신규사업자로서 직전 과세기간이 <strong>없으면</strong> 전액을 과세표준으로 한다.</p>
-<h4>(5) 토지와 건물 등을 함께 공급하는 경우 <span class="art">제9항·영 제64조</span></h4>
-<p>건물 등의 실지거래가액을 공급가액으로 한다. 다만 다음의 경우에는 안분계산한다.</p>
+<p>직전 과세<wbr>기간의 면세<wbr>비율이 <strong>5퍼센트 미만</strong>(공급<wbr>가액 5천만원 이상은 제외)이거나 공급<wbr>가액이 <strong>50만원 미만</strong>이거나 신규<wbr>사업자로서 직전 과세<wbr>기간이 <strong>없으면</strong> 전액을 과세<wbr>표준으로 한다.</p>
+<h4>(5) 토지와 건물 등을 함께 공급하는 경우 <span class="art">제9<span class="nb">항·</span>영 제64조</span></h4>
+<p>건물 등의 실지<wbr>거래가액을 공급<wbr>가액으로 한다. 다만 다음의 경우에는 안분<wbr>계산한다.</p>
 <ol>
 <li>토지의 가액과 건물 등의 가액의 구분이 불분명한 경우</li>
-<li>사업자가 구분한 가액이 안분계산한 금액과 <strong>100분의 30 이상</strong> 차이가 있는 경우. 다만 다른 법령에 따라 구분하거나 건물등을 철거하고 토지만 사용하는 경우는 제외한다.</li>
+<li>사업자가 구분한 가액이 안분<wbr>계산한 금액과 <strong>100분의 30 이상</strong> 차이가 있는 경우. 다만 다른 법령에 따라 구분하거나 건물등을 철거하고 토지만 사용하는 경우는 제외한다.</li>
 </ol>
-<p>안분은 <strong>감정평가가액</strong>, 없으면 <strong>기준시가</strong>에 비례하여 한다.</p>
-<h4>(6) 부동산 임대용역 <span class="art">제10항·영 제65조</span></h4>
+<p>안분은 <strong>감정<wbr>평가<wbr>가액</strong>, 없으면 <strong>기준<wbr>시가</strong>에 비례하여 한다.</p>
+<h4>(6) 부동산 임대용역 <span class="art">제10<span class="nb">항·</span>영 제65조</span></h4>
 <div class="fx"><div>간주임대료 = 보증금 × 일수 × 정기예금이자율(과세기간 <strong>종료일</strong> 현재)/<strong>365</strong>(윤년 366)</div><div>겸용건물의 과세표준 = (임대료 + 간주임대료) × (건물 기준시가비율 × 과세 건물면적비율 + 토지 기준시가비율 × 과세 토지면적비율)</div></div>
-<h4>(7) 감가상각자산의 공급의제 <span class="art">제11항·영 제66조</span></h4>
+<h4>(7) 감가상각자산의 공급의제 <span class="art">제11<span class="nb">항·</span>영 제66조</span></h4>
 <div class="fx"><div>공급가액 = 취득가액 × (1 − 체감률 × 경과된 과세기간의 수)</div></div>
-<p>체감률은 건물·구축물 <strong>5%</strong>, 그 밖의 감가상각자산 <strong>25%</strong>이다. 경과된 과세기간의 수는 취득한 과세기간을 <strong>넣고</strong> 공급으로 보는 날이 속하는 과세기간을 <strong>빼고</strong> 센다.</p>
+<p>체감률은 건<span class="nb">물·</span><wbr>구축물 <strong>5%</strong>, 그 밖의 감가상각<wbr>자산 <strong>25%</strong>이다. 경과된 과세<wbr>기간의 수는 취득한 과세<wbr>기간을 <strong>넣고</strong> 공급으로 보는 날이 속하는 과세<wbr>기간을 <strong>빼고</strong> 센다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 자기적립마일리지로 결제받은 금액은 공급가액에서 <strong>제외</strong>한다. (21·25)</p>
-<p class="gq c"><span class="gs">21년 73번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고기간의 과세표준금액]</span> (3) 3월 5일: 시가 4,000,000원의 제품을 판매하여 현금 3,800,000원과 자기적립마일리지 200,000원으로 결제 받았다. → 당시 정답 ② 14,300,000원</p>
-<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이과세자의 차가감 납부세액]</span> 4 자기적립 마일리지 결제분 공급대가: 1,000,000원 → 당시 정답 ② 366,000원</p>
-<p>(2) 외화는 공급시기 <strong>전</strong>에 환가하면 환가한 금액, 공급시기 <strong>이후</strong>에 보유하거나 지급받으면 공급시기의 <strong>기준환율</strong>로 계산한 금액으로 한다. (19·20·21)</p>
-<p class="gq c"><span class="gs">19년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 과세표준(기준환율 4월 4일 1,000원, 4월 10일 1,010원, 4월 12일 1,020원)]</span> (4) 4월 4일 미국거래처에 CC제품을 수출하고 대금 $1,000는 4월 10일에 수령하였으며 환전은 4월 12일에 하였다. → 당시 정답 ③ 2,300,000원</p>
-<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세표준금액(대금은 선적일 이후 나누어 받음)]</span> 해당 제품의 총공급가액은 $10,000로 선적일의 기준환율은 1,000원이다. → 당시 정답 ⑤ 16,000,000원</p>
-<p class="gq c"><span class="gs">21년 73번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고기간의 과세표준금액(2월 15일 선적, 그날 기준환율 1,200원)]</span> 2월 10일에 선수금 ＄2,000를 수령하여 2월 12일에 2,000,000원으로 환가하였으며, 나머지 금액인 ＄3,000은 2월 15일에 수령하여 2월 20일에 환가하였다. → 당시 정답 ② 14,300,000원</p>
-<p>(3) 거래처에 무상으로 준 장려<strong>물품</strong>은 <strong>시가</strong>(제조원가가 아니다)를 과세표준에 더한다. (17·19·20·26)</p>
-<p class="gq c"><span class="gs">17년 77번 </span><b class="ox">계산</b><span class="gw">[제2기 과세표준]</span> (4) 10월 14일: 당사가 생산한 제품(매입세액공제분)을 거래처에 판매장려물품(제조원가: 800,000원, 시가: 1,000,000원)으로 기증하였다. → 당시 정답 ③ 8,700,000원</p>
-<p class="gq c"><span class="gs">19년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 과세표준]</span> (2) 2월 2일 국내거래처에 그 동안 실적에 따라 장려금 300,000원과 BB제품(원가 1,000,000원, 시가 1,500,000원)을 장려품으로 지급하였다. → 당시 정답 ③ 2,300,000원</p>
-<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세표준금액]</span> (주)A의 제품을 거래처 C사에 판매장려 목적으로 무상 제공하였다. 해당 제품의 제조원가(적법하게 매입세액공제 받았음)는 1,000,000원이고 시가는 2,000,000원이다. → 당시 정답 ⑤ 16,000,000원</p>
-<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정신고 과세표준]</span> (2) 2026.2.1.: 거래처에 판매장려 목적으로 원가 2,000,000원(시가 3,000,000원)의 제품(매입세액 공제를 받음)을 무상으로 제공하고 전자세금계산서는 발급하지 않았다. → 당시 정답 ⑤ 38,000,000원</p>
-<p>(4) 기부채납은 법률에 따라 기부채납된 가액, 위탁가공무역 수출은 완성된 제품의 <strong>인도가액</strong>을 공급가액으로 한다. (17)</p>
-<p class="gq o"><span class="gs">17년 73번 ③</span><b class="ox">O</b>위탁가공무역 방식으로 수출하는 경우 완성된 제품의 인도가액을 과세표준으로 한다.</p>
-<p class="gq o"><span class="gs">17년 73번 ④</span><b class="ox">O</b>기부채납의 경우 해당 기부채납의 근거가 되는 법률에 따라 기부채납된 가액을 과세표준으로 하되 기부채납된 가액에 부가가치세가 포함된 경우 그 부가가치세는 제외한다.</p>
-<p>(5) 폐업 시 잔존재화 중 토지와 매입세액이 공제되지 아니한 승용차는 제외하고 원재료는 <strong>시가</strong>로 한다. (20)</p>
-<p class="gq c"><span class="gs">20년 72번 </span><b class="ox">계산</b><span class="gw">[폐업 시 남은 재화의 과세표준금액(원재료는 취득일, 취득가액, 시가 순)]</span> 원재료 2019.12.1. 70,000,000원 80,000,000원 … (주2) 차량은 … 취득 시 매입세액을 공제받지 아니하였음 → 당시 정답 ② 160,000,000원</p>
-<p>(6) 감정평가가액이 없고 일부 자산에 기준시가가 없으면 <strong>장부가액</strong>(없으면 취득가액)으로 먼저 안분하고, 기준시가가 있는 자산끼리는 기준시가로 다시 안분한다. (21)</p>
-<p class="gq c"><span class="gs">21년 74번 </span><b class="ox">계산</b><span class="gw">[69,480,000원 일괄양도 시 건물의 과세표준금액(금액은 건물, 기계장치, 토지 순)]</span> 취득가액 55,000,000원 11,000,000원 15,000,000원 장부가액 33,000,000원 9,900,000원 15,000,000원 기준시가 22,000,000원 - 14,000,000원 → 당시 정답 ① 35,200,000원</p>
-<p>(7) 일괄가액에 부가가치세가 포함되어 있으면 건물의 공급가액은 총액 × 건물가액/(건물가액 × <strong>1.1</strong> + 토지가액)이다. (25)</p>
-<p class="gq c"><span class="gs">25년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 재계산에 따라 납부세액에 가산할 세액]</span> 건물과 토지를 762,600,000원(부가가치세 포함)에 일괄 매입하였다. … 감정평가가액은 건물 432,000,000원, 토지 244,800,000원이었다. → 당시 정답 ③ 2,059,020원</p>
-<p>(8) 청소비 등 관리비는 임대료에 <strong>포함</strong>하고, 임대건물의 건설비상당액은 보증금에서 <strong>빼지 아니한다</strong>. (17·24)</p>
-<p class="gq c"><span class="gs">17년 76번 </span><b class="ox">계산</b><span class="gw">[1층 겸용건물 임대의 예정신고기간 과세표준]</span> 관리비 월 100,000원(청소비 30,000원 포함)은 매월 말일 수령 → 당시 정답 ④ 4,230,000원</p>
-<p class="gq c"><span class="gs">24년 75번 </span><b class="ox">계산</b><span class="gw">[부동산임대업의 제2기 과세표준]</span> (1) K빌딩 임대현황(소재지: 서울특별시 강남구, 임대건물 건설비 상당액: 183,000,000원) → 당시 정답 ④ 52,546,250원</p>
-<p>(9) 둘 이상의 과세기간에 걸친 임대료를 선불로 받으면 <strong>월수</strong>로 나눈 해당 월분만 과세표준에 넣는다. (17)</p>
-<p class="gq c"><span class="gs">17년 76번 </span><b class="ox">계산</b><span class="gw">[2017.1.1.∼3.31. 예정신고기간의 과세표준]</span> 임대료 1년분 4,800,000원은 2016.7.1.에 모두 수령 → 당시 정답 ④ 4,230,000원</p>
+<p class="nl"><span class="nn">(1)</span>자기적립마일리지로 결제받은 금액은 공급가액에서 <strong>제외</strong>한다. (21·25)</p>
+<p class="gq c"><span class="gs">21년 73번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고<wbr>기간의 과세<wbr>표준<wbr>금액]</span> (3) 3월 5일: 시가 4,000,000원의 제품을 판매하여 현금 3,800,000원과 자기적립<wbr>마일리지 200,000원으로 결제 받았다. → 당시 정답 ② 14,300,000원</p>
+<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이<wbr>과세자의 차가감 납부<wbr>세액]</span> 4 자기적립 마일리지 결제분 공급대가: 1,000,000원 → 당시 정답 ② 366,000원</p>
+<p class="nl"><span class="nn">(2)</span>외화는 공급시기 <strong>전</strong>에 환가하면 환가한 금액, 공급시기 <strong>이후</strong>에 보유하거나 지급받으면 공급시기의 <strong>기준환율</strong>로 계산한 금액으로 한다. (19·20·21)</p>
+<p class="gq c"><span class="gs">19년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 과세<wbr>표준<wbr>(기준<wbr>환율 4월 4일 1,000원, 4월 10일 1,010원, 4월 12일 1,020원)]</span> (4) 4월 4일 미국<wbr>거래처에 CC제품을 수출하고 대금 $1,000는 4월 10일에 수령하였으며 환전은 4월 12일에 하였다. → 당시 정답 ③ 2,300,000원</p>
+<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세<wbr>표준<wbr>금액<wbr>(대금은 선적일 이후 나누어 받음)]</span> 해당 제품의 총공급<wbr>가액은 $10,000로 선적일의 기준<wbr>환율은 1,000원이다. → 당시 정답 ⑤ 16,000,000원</p>
+<p class="gq c"><span class="gs">21년 73번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고<wbr>기간의 과세<wbr>표준<wbr>금액<wbr>(2월 15일 선적, 그날 기준<wbr>환율 1,200원)]</span> 2월 10일에 선수금 ＄2,000를 수령하여 2월 12일에 2,000,000원으로 환가하였으며, 나머지 금액인 ＄3,000은 2월 15일에 수령하여 2월 20일에 환가하였다. → 당시 정답 ② 14,300,000원</p>
+<p class="nl"><span class="nn">(3)</span>거래처에 무상으로 준 장려<strong>물품</strong>은 <strong>시가</strong>(제조원가가 아니다)를 과세표준에 더한다. (17·19·20·26)</p>
+<p class="gq c"><span class="gs">17년 77번 </span><b class="ox">계산</b><span class="gw">[제2기 과세<wbr>표준]</span> (4) 10월 14일: 당사가 생산한 제품<wbr>(매입<wbr>세액<wbr>공제분)을 거래처에 판매<wbr>장려<wbr>물품<wbr>(제조<wbr>원가: 800,000원, 시가: 1,000,000원)으로 기증하였다. → 당시 정답 ③ 8,700,000원</p>
+<p class="gq c"><span class="gs">19년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 과세<wbr>표준]</span> (2) 2월 2일 국내<wbr>거래처에 그 동안 실적에 따라 장려금 300,000원과 BB제품<wbr>(원가 1,000,000원, 시가 1,500,000원)을 장려품으로 지급하였다. → 당시 정답 ③ 2,300,000원</p>
+<p class="gq c"><span class="gs">20년 71번 </span><b class="ox">계산</b><span class="gw">[2020년 제2기 과세<wbr>표준<wbr>금액]</span> (주)A의 제품을 거래처 C사에 판매<wbr>장려 목적으로 무상 제공하였다. 해당 제품의 제조<wbr>원가<wbr>(적법하게 매입<wbr>세액<wbr>공제 받았음)는 1,000,000원이고 시가는 2,000,000원이다. → 당시 정답 ⑤ 16,000,000원</p>
+<p class="gq c"><span class="gs">26년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 예정<wbr>신고 과세<wbr>표준]</span> (2) 2026.2.1.: 거래처에 판매<wbr>장려 목적으로 원가 2,000,000원(시가 3,000,000원)의 제품<wbr>(매입<wbr>세액 공제를 받음)을 무상으로 제공하고 전자<wbr>세금<wbr>계산서는 발급하지 않았다. → 당시 정답 ⑤ 38,000,000원</p>
+<p class="nl"><span class="nn">(4)</span>기부채납은 법률에 따라 기부채납된 가액, 위탁가공무역 수출은 완성된 제품의 <strong>인도가액</strong>을 공급가액으로 한다. (17)</p>
+<p class="gq o"><span class="gs">17년 73번 ③</span><b class="ox">O</b>위탁<wbr>가공<wbr>무역 방식으로 수출하는 경우 완성된 제품의 인도<wbr>가액을 과세<wbr>표준으로 한다.</p>
+<p class="gq o"><span class="gs">17년 73번 ④</span><b class="ox">O</b>기부<wbr>채납의 경우 해당 기부<wbr>채납의 근거가 되는 법률에 따라 기부<wbr>채납된 가액을 과세<wbr>표준으로 하되 기부<wbr>채납된 가액에 부가<wbr>가치세가 포함된 경우 그 부가<wbr>가치세는 제외한다.</p>
+<p class="nl"><span class="nn">(5)</span>폐업 시 잔존재화 중 토지와 매입세액이 공제되지 아니한 승용차는 제외하고 원재료는 <strong>시가</strong>로 한다. (20)</p>
+<p class="gq c"><span class="gs">20년 72번 </span><b class="ox">계산</b><span class="gw">[폐업 시 남은 재화의 과세<wbr>표준<wbr>금액<wbr>(원재료는 취득일, 취득<wbr>가액, 시가 순)]</span> 원재료 2019.12.1. 70,000,000원 80,000,000원 … (주2) 차량은 … 취득 시 매입<wbr>세액을 공제받지 아니하였음 → 당시 정답 ② 160,000,000원</p>
+<p class="nl"><span class="nn">(6)</span>감정평가가액이 없고 일부 자산에 기준시가가 없으면 <strong>장부가액</strong>(없으면 취득가액)으로 먼저 안분하고, 기준시가가 있는 자산끼리는 기준시가로 다시 안분한다. (21)</p>
+<p class="gq c"><span class="gs">21년 74번 </span><b class="ox">계산</b><span class="gw">[69,480,000원 일괄<wbr>양도 시 건물의 과세<wbr>표준<wbr>금액<wbr>(금액은 건물, 기계<wbr>장치, 토지 순)]</span> 취득<wbr>가액 55,000,000원 11,000,000원 15,000,000원 장부<wbr>가액 33,000,000원 9,900,000원 15,000,000원 기준<wbr>시가 22,000,000원 - 14,000,000원 → 당시 정답 ① 35,200,000원</p>
+<p class="nl"><span class="nn">(7)</span>일괄가액에 부가가치세가 포함되어 있으면 건물의 공급가액은 총액 × 건물가액/(건물가액 × <strong>1.1</strong> + 토지가액)이다. (25)</p>
+<p class="gq c"><span class="gs">25년 71번 </span><b class="ox">계산</b><span class="gw">[제1기 재계산에 따라 납부<wbr>세액에 가산할 세액]</span> 건물과 토지를 762,600,000원(부가<wbr>가치세 포함)에 일괄 매입하였다. … 감정<wbr>평가<wbr>가액은 건물 432,000,000원, 토지 244,800,000원이었다. → 당시 정답 ③ 2,059,020원</p>
+<p class="nl"><span class="nn">(8)</span>청소비 등 관리비는 임대료에 <strong>포함</strong>하고, 임대건물의 건설비상당액은 보증금에서 <strong>빼지 아니한다</strong>. (17·24)</p>
+<p class="gq c"><span class="gs">17년 76번 </span><b class="ox">계산</b><span class="gw">[1층 겸용<wbr>건물 임대의 예정<wbr>신고<wbr>기간 과세<wbr>표준]</span> 관리비 월 100,000원(청소비 30,000원 포함)은 매월 말일 수령 → 당시 정답 ④ 4,230,000원</p>
+<p class="gq c"><span class="gs">24년 75번 </span><b class="ox">계산</b><span class="gw">[부동산<wbr>임대업의 제2기 과세<wbr>표준]</span> (1) K빌딩 임대<wbr>현황<wbr>(소재지: 서울<wbr>특별시 강남구, 임대<wbr>건물 건설비 상당액: 183,000,000원) → 당시 정답 ④ 52,546,250원</p>
+<p class="nl"><span class="nn">(9)</span>둘 이상의 과세기간에 걸친 임대료를 선불로 받으면 <strong>월수</strong>로 나눈 해당 월분만 과세표준에 넣는다. (17)</p>
+<p class="gq c"><span class="gs">17년 76번 </span><b class="ox">계산</b><span class="gw">[2017.1.1.∼3.31. 예정<wbr>신고<wbr>기간의 과세<wbr>표준]</span> 임대료 1년분 4,800,000원은 2016.7.1.에 모두 수령 → 당시 정답 ④ 4,230,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제29조">부가세법 제29조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">대손세액공제특례</span><span class="star">★</span><span class="yrs">(17·22·26 / 2차 18·25 기출)</span></h2>
-<h3>1. 대손세액의 공제특례 <span class="art">법 제45조·영 제87조</span></h3>
-<p>공급받은 자의 파산·강제집행 등으로 매출채권을 회수할 수 없으면 대손세액을 대손이 <strong>확정된 날</strong>이 속하는 과세기간의 <strong>매출세액</strong>에서 뺄 수 있다.</p>
+<h3>1. 대손세액의 공제특례 <span class="art">법 제45<span class="nb">조·</span>영 제87조</span></h3>
+<p>공급받은 자의 파<span class="nb">산·</span><wbr>강제<wbr>집행 등으로 매출<wbr>채권을 회수할 수 없으면 대손<wbr>세액을 대손이 <strong>확정된 날</strong>이 속하는 과세<wbr>기간의 <strong>매출<wbr>세액</strong>에서 뺄 수 있다.</p>
 <div class="fx"><div>대손세액 = 대손금액(부가가치세 포함) × <strong>110분의 10</strong></div></div>
-<p>회수한 대손금액에 관련된 대손세액은 회수한 날이 속하는 과세기간의 <strong>매출세액에 더한다</strong>.</p>
-<p>공급받은 사업자는 매입세액으로 공제받은 대손세액을 대손이 확정된 날이 속하는 과세기간의 <strong>매입세액</strong>에서 뺀다. 그 후 대손금액을 <strong>변제</strong>하면 변제한 날이 속하는 과세기간의 <strong>매입세액에 더한다</strong>.</p>
-<p>공급일부터 <strong>10년</strong>이 지난 날이 속하는 과세기간의 확정신고기한까지 대손이 확정되어야 한다.</p>
+<p>회수한 대손<wbr>금액에 관련된 대손<wbr>세액은 회수한 날이 속하는 과세<wbr>기간의 <strong>매출<wbr>세액에 더한다</strong>.</p>
+<p>공급받은 사업자는 매입<wbr>세액으로 공제받은 대손<wbr>세액을 대손이 확정된 날이 속하는 과세<wbr>기간의 <strong>매입<wbr>세액</strong>에서 뺀다. 그 후 대손<wbr>금액을 <strong>변제</strong>하면 변제한 날이 속하는 과세<wbr>기간의 <strong>매입<wbr>세액에 더한다</strong>.</p>
+<p>공급일부터 <strong>10년</strong>이 지난 날이 속하는 과세<wbr>기간의 확정<wbr>신고<wbr>기한까지 대손이 확정되어야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 간이과세자는 대손세액공제를 적용받지 <strong>못한다</strong>. (26)</p>
-<p class="gq c"><span class="gs">26년 78번 </span><b class="ox">계산</b><span class="gw">[간이과세자의 차가감납부세액]</span> (4) 2026년 음식점의 매출로 인한 매출채권 2,200,000원(부가가치세 포함)이 있는 거래처가 2026.10.30.에 파산하여 대손이 확정되었다. → 당시 정답 ⑤ 납부세액 310,000원</p>
+<p class="nl"><span class="nn">(1)</span>간이과세자는 대손세액공제를 적용받지 <strong>못한다</strong>. (26)</p>
+<p class="gq c"><span class="gs">26년 78번 </span><b class="ox">계산</b><span class="gw">[간이<wbr>과세자의 차가감납부<wbr>세액]</span> (4) 2026년 음식점의 매출로 인한 매출<wbr>채권 2,200,000원(부가<wbr>가치세 포함)이 있는 거래처가 2026.10.30.에 파산하여 대손이 확정되었다. → 당시 정답 ⑤ 납부<wbr>세액 310,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제45조">부가세법 제45조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">역진성을 완화하기 위한 제도</span></h2>
 <h3>1. 부가가치세의 역진성</h3>
-<p>소비한 금액에 <strong>단일세율 10퍼센트</strong>로 과세하므로 소득에 대한 세부담률이 저소득층에서 더 높다.</p>
+<p>소비한 금액에 <strong>단일<wbr>세율 10퍼센트</strong>로 과세하므로 소득에 대한 세부담률이 저소득층에서 더 높다.</p>
 <h3>2. 역진성을 완화하는 제도</h3>
 <ol>
-<li><strong>면세</strong>: 기초생활에 필요한 재화와 용역에 부가가치세를 면제한다.</li>
-<li><strong>의제매입세액공제</strong>: 면세농산물등의 가액에 매입세액이 있는 것으로 보아 공제한다.</li>
+<li><strong>면세</strong>: 기초<wbr>생활에 필요한 재화와 용역에 부가<wbr>가치세를 면제한다.</li>
+<li><strong>의제<wbr>매입<wbr>세액<wbr>공제</strong>: 면세<wbr>농산물등의 가액에 매입<wbr>세액이 있는 것으로 보아 공제한다.</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제26조">부가세법 제26조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">납부세액 등</span><span class="star">★</span><span class="yrs">(17·18·20·22·23·24·25·26 / 2차 18 기출)</span></h2>
 <h3>1. 공제하는 매입세액 <span class="art">법 제38조</span></h3>
-<p>자기의 사업을 위하여 공급받은 재화 또는 용역과 수입하는 재화에 대한 부가가치세액을 공제한다.</p>
+<p>자기의 사업을 위하여 공급받은 재화 또는 용역과 수입하는 재화에 대한 부가<wbr>가치<wbr>세액을 공제한다.</p>
 <h3>2. 공제하지 아니하는 매입세액 <span class="art">법 제39조</span></h3>
 <ol>
-<li>매입처별 세금계산서합계표를 제출하지 아니하거나 사실과 다르게 적은 것</li>
-<li>세금계산서를 발급받지 아니하거나 <strong>필요적 기재사항</strong>이 누락되거나 사실과 다른 것</li>
+<li>매입처별 세금<wbr>계산서<wbr>합계표를 제출하지 아니하거나 사실과 다르게 적은 것</li>
+<li>세금<wbr>계산서를 발급받지 아니하거나 <strong>필요적 기재<wbr>사항</strong>이 누락되거나 사실과 다른 것</li>
 <li>사업과 직접 관련이 없는 지출에 대한 것</li>
-<li>개별소비세 과세대상 자동차의 구입·임차·유지에 관한 것. 운수업 등에 <strong>직접 영업</strong>으로 사용되는 자동차는 제외한다.</li>
-<li>기업업무추진비에 관련된 것</li>
-<li>면세사업등에 관련된 것</li>
-<li>토지의 취득·형질변경·조성 등에 관련된 것. 건축물이 있는 토지를 취득하여 토지만 사용하는 경우 철거한 건축물의 <strong>취득 및 철거 비용</strong>에 관련된 것을 포함한다.</li>
-<li>사업자등록을 신청하기 전의 것. 다만 과세기간이 끝난 후 <strong>20일</strong> 이내에 등록을 신청하면 그 과세기간 <strong>기산일</strong>부터의 매입세액은 공제한다.</li>
+<li>개별<wbr>소비세 과세<wbr>대상 자동차의 구<span class="nb">입·</span><wbr>임<span class="nb">차·</span><wbr>유지에 관한 것. 운수업 등에 <strong>직접 영업</strong>으로 사용되는 자동차는 제외한다.</li>
+<li>기업<wbr>업무<wbr>추진비에 관련된 것</li>
+<li>면세<wbr>사업등에 관련된 것</li>
+<li>토지의 취<span class="nb">득·</span><wbr>형질<wbr>변<span class="nb">경·</span><wbr>조성 등에 관련된 것. 건축물이 있는 토지를 취득하여 토지만 사용하는 경우 철거한 건축물의 <strong>취득 및 철거 비용</strong>에 관련된 것을 포함한다.</li>
+<li>사업자<wbr>등록을 신청하기 전의 것. 다만 과세<wbr>기간이 끝난 후 <strong>20일</strong> 이내에 등록을 신청하면 그 과세<wbr>기간 <strong>기산일</strong>부터의 매입<wbr>세액은 공제한다.</li>
 </ol>
-<h4>(1) 세금계산서가 사실과 다르더라도 공제하는 경우 <span class="art">제1항 제2호 단서·영 제75조</span></h4>
-<p>필요적 기재사항의 일부가 <strong>착오</strong>로 사실과 다르게 적혔으나 나머지 기재사항으로 보아 거래사실이 확인되면 공제한다.</p>
-<p>공급시기 이후에 발급받았더라도 그 과세기간의 <strong>확정신고기한</strong>까지 발급받으면 공제한다. 그 기한 다음 날부터 <strong>1년</strong> 이내에 발급받고 수정신고서·경정청구서와 함께 제출하는 경우 등에도 공제한다.</p>
+<h4>(1) 세금<wbr>계산서가 사실과 다르더라도 공제하는 경우 <span class="art">제1항 제2호 단<span class="nb"><span class="nb">서·</span></span>영 제75조</span></h4>
+<p>필요적 기재<wbr>사항의 일부가 <strong>착오</strong>로 사실과 다르게 적혔으나 나머지 기재<wbr>사항으로 보아 거래<wbr>사실이 확인되면 공제한다.</p>
+<p>공급<wbr>시기 이후에 발급받았더라도 그 과세<wbr>기간의 <strong>확정<wbr>신고<wbr>기한</strong>까지 발급받으면 공제한다. 그 기한 다음 날부터 <strong>1년</strong> 이내에 발급받고 수정<wbr>신고<span class="nb">서·</span><wbr>경정<wbr>청구서와 함께 제출하는 경우 등에도 공제한다.</p>
 <h3>3. 면세농산물등 의제매입세액 공제특례 <span class="art">법 제42조</span></h3>
-<p>면세로 공급받거나 수입한 농산물·축산물·수산물·임산물을 원재료로 하여 <strong>과세</strong>되는 재화 또는 용역을 공급하면 그 가액에 공제율을 곱한 금액을 매입세액으로 공제할 수 있다.</p>
+<p>면세로 공급받거나 수입한 농산<span class="nb">물·</span><wbr>축산<span class="nb">물·</span><wbr>수산<span class="nb">물·</span><wbr>임산물을 원재료로 하여 <strong>과세</strong>되는 재화 또는 용역을 공급하면 그 가액에 공제율을 곱한 금액을 매입<wbr>세액으로 공제할 수 있다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -855,80 +857,80 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>음식점업 개인사업자</td>
+<td>음식점업 개인<wbr>사업자</td>
 <td class="c"><strong>8/108</strong></td>
 </tr>
 <tr>
-<td>음식점업 개인사업자(과세표준 2억원 이하)</td>
+<td>음식점업 개인<wbr>사업자<wbr>(과세<wbr>표준 2억원 이하)</td>
 <td><strong>9/109</strong> (2026.12.31까지)</td>
 </tr>
 <tr>
-<td>음식점업 법인사업자, 과자점업·도정업·제분업·떡방앗간을 경영하는 개인사업자</td>
+<td>음식점업 법인<wbr>사업자, 과자점<span class="nb">업·</span><wbr>도정<span class="nb">업·</span><wbr>제분<span class="nb">업·</span><wbr>떡방앗간을 경영하는 개인<wbr>사업자</td>
 <td class="c"><strong>6/106</strong></td>
 </tr>
 <tr>
-<td>그 밖의 제조업을 경영하는 중소기업·개인사업자</td>
+<td>그 밖의 제조업을 경영하는 중소기<span class="nb">업·</span><wbr>개인<wbr>사업자</td>
 <td class="c"><strong>4/104</strong></td>
 </tr>
 <tr>
-<td>과세유흥장소의 경영자, 그 밖의 사업자</td>
+<td>과세<wbr>유흥<wbr>장소의 경영자, 그 밖의 사업자</td>
 <td class="c"><strong>2/102</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>공제 한도(2027.12.31까지): 과세표준에 다음 율을 곱한 매입가액까지 공제한다(영 제84조). 법인 <strong>50%</strong>, 음식점업 개인은 1억원 이하 <strong>75%</strong> · 2억원 이하 <strong>70%</strong> · 초과 <strong>60%</strong>, 그 밖의 개인은 2억원 이하 <strong>65%</strong> · 초과 <strong>55%</strong></p>
-<h3>4. 일반과세자로 변경 시 재고매입세액 <span class="art">법 제44조·영 제86조</span></h3>
+<p>공제 한도<wbr>(2027.12.31까지): 과세<wbr>표준에 다음 율을 곱한 매입<wbr>가액까지 공제한다<wbr>(영 제84조). 법인 <strong>50%</strong>, 음식점업 개인은 1억원 이하 <strong>75%</strong> · 2억원 이하 <strong>70%</strong> · 초과 <strong>60%</strong>, 그 밖의 개인은 2억원 이하 <strong>65%</strong> · 초과 <strong>55%</strong></p>
+<h3>4. 일반과세자로 변경 시 재고매입세액 <span class="art">법 제44<span class="nb">조·</span>영 제86조</span></h3>
 <div class="fx"><div>재고매입세액 = 취득가액 × (1 − 체감률 × 경과된 과세기간의 수) × <strong>10/110</strong> × (1 − 0.5% × 110/10)</div></div>
-<p>체감률은 건물·구축물 <strong>10%</strong>, 그 밖의 감가상각자산 <strong>50%</strong>이고 재고품은 체감하지 아니한다.</p>
+<p>체감률은 건<span class="nb">물·</span><wbr>구축물 <strong>10%</strong>, 그 밖의 감가상각<wbr>자산 <strong>50%</strong>이고 재고품은 체감하지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 신용카드매출전표등 수령명세서를 <strong>기한후과세표준신고서</strong>와 함께 제출한 매입세액도 공제한다. (18)</p>
-<p class="gq o"><span class="gs">18년 72번 ②</span><b class="ox">O</b>신용카드매출전표등 수령명세서를 「국세기본법」에 따른 기한후과세표준신고서와 함께 제출하여 관할 세무서장이 결정하는 경우의 해당 매입세액은 매출세액에서 공제한다.</p>
-<p>(2) 전자세금계산서 의무발급자에게서 <strong>종이 세금계산서</strong>를 받아도 확정신고기한까지 발급받고 거래사실이 확인되면 공제한다. (22·24)</p>
-<p class="gq c"><span class="gs">22년 75번 </span><b class="ox">계산</b><span class="gw">[제1기 확정신고 때 공제되는 매입세액]</span> 법인사업자로부터 과세사업에 사용되는 재화를 매입하고 전자세금계산서 외의 세금계산서를 2022.7.5.에 발급받았고, 그 거래사실이 확인되는 것의 부가가치세 매입세액은 2,000,000원이다. → 당시 정답 ④ 5,500,000원</p>
-<p class="gq o"><span class="gs">24년 78번 ⑤</span><b class="ox">O</b>부가가치세법상 전자세금계산서 의무발급 사업자로부터 재화 또는 용역의 공급시기가 속하는 과세기간에 대한 확정신고기한까지 전자세금계산서 외의 세금계산서를 발급받았더라도 그 거래사실이 확인된 경우라면 매입세액공제를 받을 수 있다.</p>
-<p>(3) 예정신고 때 누락한 매입세액은 <strong>확정신고</strong> 때 공제한다. (17)</p>
-<p class="gq c"><span class="gs">17년 75번 </span><b class="ox">계산</b><span class="gw">[제1기 확정신고 때 공제가능한 매입세액]</span> (4) 2017년 제1기 예정신고시 매입세액 500,000원이 신고누락되었다. → 당시 정답 ③ 2,200,000원</p>
-<p>(4) 거래처에 줄 기념품의 매입세액은 불공제하고 직원의 작업복·명절선물의 매입세액은 <strong>공제한다</strong>. (23)</p>
-<p class="gq c"><span class="gs">23년 75번 </span><b class="ox">계산</b><span class="gw">[제2기 확정신고 때 공제하는 매입세액]</span> (2) 기념품을 구입하여 거래처의 창사기념일에 증정하였다. … (3) 생산직 직원들의 작업복을 구입하고 … (4) 종업원 명절선물을 구입하고 세금계산서(공급가액 4,000,000원, 부가가치세 400,000원)를 발급받았다. → 당시 정답 ④ 6,900,000원</p>
-<p>(5) 사업과 관련하여 취득한 재화를 국가·지방자치단체에 <strong>무상으로 공급</strong>하여도 매입세액을 공제한다. (26)</p>
-<p class="gq o"><span class="gs">26년 74번 ①</span><b class="ox">O</b>사업자가 자기의 사업과 관련하여 취득한 재화를 국가ㆍ지방자치단체에 무상으로 공급하는 경우 해당 재화의 매입세액은 매출세액에서 공제할 수 있다.</p>
-<p>(6) 면세를 포기하고 <strong>영세율</strong>을 적용받으면 의제매입세액을 공제하지 <strong>아니한다</strong>. (17·25·26)</p>
-<p class="gq x"><span class="gs">17년 72번 ④</span><b class="ox">X</b>면세 농산물을 수출하는 사업자가 면세포기를 하여 해당 농산물에 대하여 영세율이 적용되는 경우 수출을 위하여 당초 매입한 면세 농산물에 대하여 <strong>의제매입세액공제가 가능하다</strong>.</p>
-<p class="gq c"><span class="gs">25년 73번 </span><b class="ox">계산</b><span class="gw">[차가감 납부할 세액. 수출분 농산물은 의제매입세액 제외]</span> * 2025년 초 (주)A는 면세 농산물의 수출에 대해 면세의 포기를 적법하게 신청하였음 → 당시 정답 ③ 18,218,000원</p>
-<p class="gq x"><span class="gs">26년 74번 ⑤</span><b class="ox">X</b>면세를 포기하고 영세율을 적용받는 경우에는 의제매입세액을 <strong>공제할 수 있다</strong>.</p>
-<p>(7) 의제매입세액은 운임 등 매입부대비용을 <strong>빼고</strong>, 수입분은 관세의 <strong>과세가격</strong>(관세 제외)으로 계산한다. (20·26)</p>
-<p class="gq c"><span class="gs">20년 76번 </span><b class="ox">계산</b><span class="gw">[의제매입세액 공제액]</span> 국내 수산물 매입액: 80,000,000원(매입부대비용 6,000,000원을 포함함) … 국외 수산물 수입액: 30,000,000원(관세의 과세가격은 28,000,000원이며 관세는 2,000,000원으로 함) → 당시 정답 ① 1,520,000원</p>
-<p class="gq c"><span class="gs">26년 76번 </span><b class="ox">계산</b><span class="gw">[의제매입세액 공제액]</span> 돼지고기 구입액 … 127,500,000원* … * 운송업자의 운반비 5,100,000원이 포함되어 있음 → 당시 정답 ④ 1,860,000원</p>
-<p>(8) 귀속을 알 수 없는 면세농산물등의 <strong>기말재고</strong>도 과세공급가액 비율로 안분하여 공제대상에 넣는다. (20·25·26)</p>
-<p class="gq c"><span class="gs">20년 76번 </span><b class="ox">계산</b><span class="gw">[의제매입세액 공제액]</span> (3) 2020년 제1기분 수산물 사용명세 … 수산물 판매분 통조림 제조 사용분 기말재고 합계 3,000kg 9,000kg 3,000kg 15,000kg → 당시 정답 ① 1,520,000원</p>
-<p class="gq c"><span class="gs">25년 73번 </span><b class="ox">계산</b><span class="gw">[차가감 납부할 세액]</span> 기간 말일 면세 농산물 재고액* 18,000,000원 20,000,000원 … *수출사업과 과세사업에 대한 실지귀속을 확인할 수 없음 → 당시 정답 ③ 18,218,000원</p>
-<p class="gq c"><span class="gs">26년 76번 </span><b class="ox">계산</b><span class="gw">[의제매입세액 공제액]</span> 2026.3.31. 재고액 … 12,750,000원 …  면세사업과 과세사업에 대한 실지귀속을 확인할 수 없음 → 당시 정답 ④ 1,860,000원</p>
-<p>(9) 재고매입세액은 <strong>부가가치세를 포함한 취득가액</strong>(장부가액·시가가 아니다)으로 계산한다. (18)</p>
-<p class="gq c"><span class="gs">18년 75번 </span><b class="ox">계산</b><span class="gw">[재고매입세액]</span> (1) 2018.1.1. 현재 보유자산 현황(취득가액은 모두 부가가치세 포함) … 상품 2017.12.20. 22,000,000원 22,000,000원 → 당시 정답 ② 12,600,000원</p>
+<p class="nl"><span class="nn">(1)</span>신용카드매출전표등 수령명세서를 <strong>기한후과세표준신고서</strong>와 함께 제출한 매입세액도 공제한다. (18)</p>
+<p class="gq o"><span class="gs">18년 72번 ②</span><b class="ox">O</b>신용<wbr>카드<wbr>매출<wbr>전표등 수령<wbr>명세서를 「국세<wbr>기본법」에 따른 기한후<wbr>과세<wbr>표준<wbr>신고서와 함께 제출하여 관할 세무서장이 결정하는 경우의 해당 매입<wbr>세액은 매출<wbr>세액에서 공제한다.</p>
+<p class="nl"><span class="nn">(2)</span>전자세금계산서 의무발급자에게서 <strong>종이 세금계산서</strong>를 받아도 확정신고기한까지 발급받고 거래사실이 확인되면 공제한다. (22·24)</p>
+<p class="gq c"><span class="gs">22년 75번 </span><b class="ox">계산</b><span class="gw">[제1기 확정<wbr>신고 때 공제되는 매입<wbr>세액]</span> 법인<wbr>사업자로부터 과세<wbr>사업에 사용되는 재화를 매입하고 전자<wbr>세금<wbr>계산서 외의 세금<wbr>계산서를 2022.7.5.에 발급받았고, 그 거래<wbr>사실이 확인되는 것의 부가<wbr>가치세 매입<wbr>세액은 2,000,000원이다. → 당시 정답 ④ 5,500,000원</p>
+<p class="gq o"><span class="gs">24년 78번 ⑤</span><b class="ox">O</b>부가<wbr>가치세법상 전자<wbr>세금<wbr>계산서 의무<wbr>발급 사업자로부터 재화 또는 용역의 공급<wbr>시기가 속하는 과세<wbr>기간에 대한 확정<wbr>신고<wbr>기한까지 전자<wbr>세금<wbr>계산서 외의 세금<wbr>계산서를 발급받았더라도 그 거래<wbr>사실이 확인된 경우라면 매입<wbr>세액<wbr>공제를 받을 수 있다.</p>
+<p class="nl"><span class="nn">(3)</span>예정신고 때 누락한 매입세액은 <strong>확정신고</strong> 때 공제한다. (17)</p>
+<p class="gq c"><span class="gs">17년 75번 </span><b class="ox">계산</b><span class="gw">[제1기 확정<wbr>신고 때 공제<wbr>가능한 매입<wbr>세액]</span> (4) 2017년 제1기 예정<wbr>신고시 매입<wbr>세액 500,000원이 신고<wbr>누락되었다. → 당시 정답 ③ 2,200,000원</p>
+<p class="nl"><span class="nn">(4)</span>거래처에 줄 기념품의 매입세액은 불공제하고 직원의 작업복·명절선물의 매입세액은 <strong>공제한다</strong>. (23)</p>
+<p class="gq c"><span class="gs">23년 75번 </span><b class="ox">계산</b><span class="gw">[제2기 확정<wbr>신고 때 공제하는 매입<wbr>세액]</span> (2) 기념품을 구입하여 거래처의 창사<wbr>기념일에 증정하였다. … (3) 생산직 직원들의 작업복을 구입하고 … (4) 종업원 명절<wbr>선물을 구입하고 세금<wbr>계산서<wbr>(공급<wbr>가액 4,000,000원, 부가<wbr>가치세 400,000원)를 발급받았다. → 당시 정답 ④ 6,900,000원</p>
+<p class="nl"><span class="nn">(5)</span>사업과 관련하여 취득한 재화를 국가·지방자치단체에 <strong>무상으로 공급</strong>하여도 매입세액을 공제한다. (26)</p>
+<p class="gq o"><span class="gs">26년 74번 ①</span><b class="ox">O</b>사업자가 자기의 사업과 관련하여 취득한 재화를 국가ㆍ지방<wbr>자치<wbr>단체에 무상으로 공급하는 경우 해당 재화의 매입<wbr>세액은 매출<wbr>세액에서 공제할 수 있다.</p>
+<p class="nl"><span class="nn">(6)</span>면세를 포기하고 <strong>영세율</strong>을 적용받으면 의제매입세액을 공제하지 <strong>아니한다</strong>. (17·25·26)</p>
+<p class="gq x"><span class="gs">17년 72번 ④</span><b class="ox">X</b>면세 농산물을 수출하는 사업자가 면세<wbr>포기를 하여 해당 농산물에 대하여 영세율이 적용되는 경우 수출을 위하여 당초 매입한 면세 농산물에 대하여 <strong>의제<wbr>매입<wbr>세액<wbr>공제가 가능하다</strong>.</p>
+<p class="gq c"><span class="gs">25년 73번 </span><b class="ox">계산</b><span class="gw">[차가감 납부할 세액. 수출분 농산물은 의제<wbr>매입<wbr>세액 제외]</span> 2025년 초 (주)A는 면세 농산물의 수출에 대해 면세의 포기를 적법하게 신청하였음 → 당시 정답 ③ 18,218,000원</p>
+<p class="gq x"><span class="gs">26년 74번 ⑤</span><b class="ox">X</b>면세를 포기하고 영세율을 적용받는 경우에는 의제<wbr>매입<wbr>세액을 <strong>공제할 수 있다</strong>.</p>
+<p class="nl"><span class="nn">(7)</span>의제매입세액은 운임 등 매입부대비용을 <strong>빼고</strong>, 수입분은 관세의 <strong>과세가격</strong>(관세 제외)으로 계산한다. (20·26)</p>
+<p class="gq c"><span class="gs">20년 76번 </span><b class="ox">계산</b><span class="gw">[의제<wbr>매입<wbr>세액 공제액]</span> 국내 수산물 매입액: 80,000,000원(매입<wbr>부대<wbr>비용 6,000,000원을 포함함) … 국외 수산물 수입액: 30,000,000원(관세의 과세<wbr>가격은 28,000,000원이며 관세는 2,000,000원으로 함) → 당시 정답 ① 1,520,000원</p>
+<p class="gq c"><span class="gs">26년 76번 </span><b class="ox">계산</b><span class="gw">[의제<wbr>매입<wbr>세액 공제액]</span> 돼지고기 구입액 … 127,500,000원* … * 운송<wbr>업자의 운반비 5,100,000원이 포함되어 있음 → 당시 정답 ④ 1,860,000원</p>
+<p class="nl"><span class="nn">(8)</span>귀속을 알 수 없는 면세농산물등의 <strong>기말재고</strong>도 과세공급가액 비율로 안분하여 공제대상에 넣는다. (20·25·26)</p>
+<p class="gq c"><span class="gs">20년 76번 </span><b class="ox">계산</b><span class="gw">[의제<wbr>매입<wbr>세액 공제액]</span> (3) 2020년 제1기분 수산물 사용<wbr>명세 … 수산물 판매분 통조림 제조 사용분 기말<wbr>재고 합계 3,000kg 9,000kg 3,000kg 15,000kg → 당시 정답 ① 1,520,000원</p>
+<p class="gq c"><span class="gs">25년 73번 </span><b class="ox">계산</b><span class="gw">[차가감 납부할 세액]</span> 기간 말일 면세 농산물 재고액* 18,000,000원 20,000,000원 … *수출<wbr>사업과 과세<wbr>사업에 대한 실지<wbr>귀속을 확인할 수 없음 → 당시 정답 ③ 18,218,000원</p>
+<p class="gq c"><span class="gs">26년 76번 </span><b class="ox">계산</b><span class="gw">[의제<wbr>매입<wbr>세액 공제액]</span> 2026.3.31. 재고액 … 12,750,000원 …  면세<wbr>사업과 과세<wbr>사업에 대한 실지<wbr>귀속을 확인할 수 없음 → 당시 정답 ④ 1,860,000원</p>
+<p class="nl"><span class="nn">(9)</span>재고매입세액은 <strong>부가가치세를 포함한 취득가액</strong>(장부가액·시가가 아니다)으로 계산한다. (18)</p>
+<p class="gq c"><span class="gs">18년 75번 </span><b class="ox">계산</b><span class="gw">[재고<wbr>매입<wbr>세액]</span> (1) 2018.1.1. 현재 보유<wbr>자산 현황<wbr>(취득<wbr>가액은 모두 부가<wbr>가치세 포함) … 상품 2017.12.20. 22,000,000원 22,000,000원 → 당시 정답 ② 12,600,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제38조">부가세법 제38조~제42조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>06</span><span class="ctt">거래징수·세금계산서</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">거래징수의 법적 성격</span><span class="yrs">(법률관계)</span></h2>
 <h3>1. 거래징수 <span class="art">법 제31조</span></h3>
-<p>사업자는 공급가액에 세율을 적용한 부가가치세를 <strong>공급받는 자로부터</strong> 징수하여야 한다.</p>
-<p>납세의무자는 공급받는 자가 아니라 <strong>공급하는 사업자</strong>이다.</p>
+<p>사업자는 공급<wbr>가액에 세율을 적용한 부가<wbr>가치세를 <strong>공급받는 자로부터</strong> 징수하여야 한다.</p>
+<p>납세<wbr>의무자는 공급받는 자가 아니라 <strong>공급하는 사업자</strong>이다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제31조">부가세법 제31조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">세금계산서</span><span class="star">★</span><span class="yrs">(17·18·20·22·23·25·26 / 2차 18·21·23·24 기출)</span></h2>
 <h3>1. 세금계산서 등 <span class="art">법 제32조</span></h3>
 <h4>(1) 필요적 기재사항 <span class="art">제1항</span></h4>
-<p>과세되는 재화 또는 용역을 공급하면 다음의 사항을 적은 세금계산서를 공급받는 자에게 발급하여야 한다.</p>
+<p>과세되는 재화 또는 용역을 공급하면 다음의 사항을 적은 세금<wbr>계산서를 공급받는 자에게 발급하여야 한다.</p>
 <ol>
-<li>공급하는 사업자의 <strong>등록번호와 성명 또는 명칭</strong></li>
-<li>공급받는 자의 <strong>등록번호</strong>(사업자가 아니면 고유번호 또는 주민등록번호)</li>
-<li><strong>공급가액과 부가가치세액</strong></li>
+<li>공급하는 사업자의 <strong>등록<wbr>번호와 성명 또는 명칭</strong></li>
+<li>공급받는 자의 <strong>등록<wbr>번호</strong>(사업자가 아니면 고유<wbr>번호 또는 주민<wbr>등록<wbr>번호)</li>
+<li><strong>공급<wbr>가액과 부가<wbr>가치<wbr>세액</strong></li>
 <li><strong>작성 연월일</strong></li>
 </ol>
-<h4>(2) 전자세금계산서의 발급 <span class="art">제2항·제3항·영 제68조</span></h4>
-<p><strong>법인사업자</strong>는 전자세금계산서를 발급하여야 한다.</p>
-<p>직전 연도의 사업장별 공급가액(면세공급가액을 포함한다)이 <strong>8천만원</strong> 이상인 개인사업자도 같다.</p>
-<p>발급일의 <strong>다음 날</strong>까지 발급명세를 국세청장에게 전송하여야 한다.</p>
-<h4>(3) 수정세금계산서 <span class="art">제7항·영 제70조</span></h4>
+<h4>(2) 전자<wbr>세금<wbr>계산서의 발급 <span class="art">제2<span class="nb"><span class="nb">항·</span></span>제3<span class="nb"><span class="nb">항·</span></span>영 제68조</span></h4>
+<p><strong>법인<wbr>사업자</strong>는 전자<wbr>세금<wbr>계산서를 발급하여야 한다.</p>
+<p>직전 연도의 사업장별 공급<wbr>가액<wbr>(면세<wbr>공급<wbr>가액을 포함한다)이 <strong>8천만원</strong> 이상인 개인<wbr>사업자도 같다.</p>
+<p>발급일의 <strong>다음 날</strong>까지 발급<wbr>명세를 국세청장에게 전송하여야 한다.</p>
+<h4>(3) 수정세금계산서 <span class="art">제7<span class="nb">항·</span>영 제70조</span></h4>
 <p>다음의 사유 등이 있으면 발급한다.</p>
 <div class="tw"><table>
 <thead>
@@ -940,178 +942,178 @@ p.law a{border-bottom:none;color:var(--mute)}
 <tbody>
 <tr>
 <td>처음 공급한 재화가 환입된 경우</td>
-<td>재화가 <strong>환입된 날</strong>. 비고란에 <strong>처음 세금계산서 작성일</strong>(처음 공급일이 아니다)을 적는다.</td>
+<td>재화가 <strong>환입된 날</strong>. 비고란에 <strong>처음 세금<wbr>계산서 작성일</strong>(처음 공급일이 아니다)을 적는다.</td>
 </tr>
 <tr>
 <td>계약의 해제로 공급되지 아니한 경우</td>
-<td><strong>계약해제일</strong>. 비고란에 <strong>처음 세금계산서 작성일</strong>을 적는다.</td>
+<td><strong>계약<wbr>해제일</strong>. 비고란에 <strong>처음 세금<wbr>계산서 작성일</strong>을 적는다.</td>
 </tr>
 <tr>
-<td>계약의 해지 등으로 공급가액이 추가되거나 차감되는 경우</td>
+<td>계약의 해지 등으로 공급<wbr>가액이 추가되거나 차감되는 경우</td>
 <td class="c"><strong>증감 사유가 발생한 날</strong></td>
 </tr>
 <tr>
-<td>과세기간 종료 후 <strong>25일</strong> 이내에 내국신용장·구매확인서가 개설·발급된 경우</td>
-<td class="c"><strong>처음 세금계산서 작성일</strong></td>
+<td>과세<wbr>기간 종료 후 <strong>25일</strong> 이내에 내국<wbr>신용<span class="nb">장·</span><wbr>구매<wbr>확인서가 개<span class="nb">설·</span><wbr>발급된 경우</td>
+<td class="c"><strong>처음 세금<wbr>계산서 작성일</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3>2. 세금계산서 발급의무의 면제 등 <span class="art">법 제33조·영 제71조</span></h3>
-<p>다음의 경우 등에는 세금계산서를 발급하지 아니할 수 있다.</p>
+<h3>2. 세금<wbr>계산서 발급<wbr>의무의 면제 등 <span class="art">법 제33<span class="nb"><span class="nb">조·</span></span>영 제71조</span></h3>
+<p>다음의 경우 등에는 세금<wbr>계산서를 발급하지 아니할 수 있다.</p>
 <ol>
 <li>소매업. 다만 공급받는 자가 발급을 요구하지 아니하는 경우로 한정한다.</li>
-<li>공급의제. 다만 판매목적 반출은 세금계산서를 <strong>발급하여야 한다</strong>.</li>
-<li>수출하는 재화. 다만 내국신용장 또는 구매확인서에 의한 공급은 세금계산서를 <strong>발급하여야 한다</strong>.</li>
+<li>공급의제. 다만 판매<wbr>목적 반출은 세금<wbr>계산서를 <strong>발급하여야 한다</strong>.</li>
+<li>수출하는 재화. 다만 내국<wbr>신용장 또는 구매<wbr>확인서에 의한 공급은 세금<wbr>계산서를 <strong>발급하여야 한다</strong>.</li>
 </ol>
-<h3>3. 세금계산서 발급시기 <span class="art">법 제34조</span></h3>
-<p>공급시기에 발급하되 1개월의 공급가액을 합하여 말일자로 발급하는 경우에는 다음 달 <strong>10일</strong>까지 발급할 수 있다.</p>
+<h3>3. 세금<wbr>계산서 발급<wbr>시기 <span class="art">법 제34조</span></h3>
+<p>공급<wbr>시기에 발급하되 1개월의 공급<wbr>가액을 합하여 말일자로 발급하는 경우에는 다음 달 <strong>10일</strong>까지 발급할 수 있다.</p>
 <h3>4. 매입자발행세금계산서에 따른 매입세액 공제 특례 <span class="art">법 제34조의2·영 제71조의2</span></h3>
-<p>공급자가 세금계산서를 발급하지 아니하거나 소재불명·<strong>연락두절</strong>로 수정세금계산서를 발급하지 아니하면 공급받은 자는 관할 세무서장의 확인을 받아 발행할 수 있다.</p>
-<p>그 부가가치세액은 공제받을 수 있는 <strong>매입세액으로 본다</strong>.</p>
-<p>건당 공급대가가 <strong>5만원</strong> 이상이어야 하고 과세기간의 종료일부터 <strong>1년</strong> 이내에 거래사실의 확인을 신청하여야 한다.</p>
-<p>거래사실에 대한 입증책임은 <strong>신청인</strong>에게 있다.</p>
+<p>공급자가 세금<wbr>계산서를 발급하지 아니하거나 소재<wbr>불<span class="nb">명·</span><strong>연락<wbr>두절</strong>로 수정<wbr>세금<wbr>계산서를 발급하지 아니하면 공급받은 자는 관할 세무서장의 확인을 받아 발행할 수 있다.</p>
+<p>그 부가<wbr>가치<wbr>세액은 공제받을 수 있는 <strong>매입<wbr>세액으로 본다</strong>.</p>
+<p>건당 공급<wbr>대가가 <strong>5만원</strong> 이상이어야 하고 과세<wbr>기간의 종료일부터 <strong>1년</strong> 이내에 거래<wbr>사실의 확인을 신청하여야 한다.</p>
+<p>거래<wbr>사실에 대한 입증<wbr>책임은 <strong>신청인</strong>에게 있다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 세율을 착오로 잘못 적용하였어도 <strong>세무조사의 통지</strong>로 경정할 것을 미리 알고 있으면 수정 발급할 수 없다. (17)</p>
-<p class="gq x"><span class="gs">17년 74번 ㄱ</span><b class="ox">X</b><span class="gw">[수정세금계산서를 발급할 수 있는 경우]</span> 세율을 잘못 적용하여 세금계산서를 발급하였으나 세무조사의 통지를 받은 경우로서 과세표준을 <strong>경정할 것을 미리 알고 있는</strong> 경우</p>
-<p>(2) 발급대상이 아닌 거래에 발급하거나 <strong>이중으로 발급</strong>하면 처음에 발급한 내용대로 음(陰)의 표시를 하여 수정 발급한다. (17·18·26)</p>
-<p class="gq o"><span class="gs">17년 74번 ㄹ</span><b class="ox">O</b><span class="gw">[수정세금계산서를 발급할 수 있는 경우]</span> 면세 등 발급대상이 아닌 거래에 대하여 발급한 경우</p>
-<p class="gq o"><span class="gs">18년 74번 ㄱ</span><b class="ox">O</b>착오로 전자세금계산서를 이중으로 발급한 경우에는 처음에 발급한 세금계산서의 내용대로 음(陰)의 표시를 하여 수정 전자세금계산서를 발급한다.</p>
-<p class="gq o"><span class="gs">26년 75번 ②</span><b class="ox">O</b>착오로 전자세금계산서를 이중으로 발급한 경우에는 처음에 발급한 세금계산서의 내용대로 음(陰)의 표시를 하여 수정전자세금계산서를 발급할 수 있다.</p>
-<p>(3) 과세유형 <strong>전환 전에 공급한 재화</strong>가 환입되면 <strong>처음 세금계산서 작성일</strong>(환입된 날이 아니다)을 작성일로 적는다. (25)</p>
-<p class="gq x"><span class="gs">25년 72번 ②</span><b class="ox">X</b>간이과세자에서 일반과세자로 과세유형이 전환된 후 과세유형전환 전에 공급한 재화가 환입되어 수정세금계산서를 발급하는 경우에는 <strong>재화가 환입된 날</strong>을 수정세금계산서의 작성일로 적어야 한다.</p>
-<p>(4) 세무서장은 전자세금계산서 의무발급 사실을 시작일 <strong>1개월 전</strong>까지 개인사업자에게 통지하여야 한다. (18·23)</p>
-<p class="gq o"><span class="gs">18년 74번 ㄷ</span><b class="ox">O</b>관할 세무서장은 개인사업자가 전자세금계산서 의무발급 개인사업자에 해당하는 경우에는 전자세금계산서를 발급하여야 하는 기간이 시작되기 1개월 전까지 그 사실을 해당 개인사업자에게 통지하여야 한다.</p>
-<p class="gq x"><span class="gs">23년 72번 ②</span><b class="ox">X</b>관할 세무서장은 개인사업자가 전자세금계산서 의무발급 개인사업자에 해당하는 경우에는 전자세금계산서를 발급하여야 하는 <strong>기간이 시작되기 전까지</strong> 그 사실을 해당 개인사업자에게 통지하여야 한다.</p>
-<p>(5) 의무발급자가 아닌 사업자도 전자세금계산서를 발급할 수 <strong>있고</strong>, 공급받는 자의 수신함이 없으면 <strong>국세청</strong> 전자세금계산서 발급 시스템을 수신함으로 지정한 것으로 본다. (22·25)</p>
-<p class="gq x"><span class="gs">22년 78번 ②</span><b class="ox">X</b>전자세금계산서를 발급하여야 하는 사업자가 아닌 사업자는 전자세금계산서를 발급하거나 전자세금계산서 발급명세를 <strong>전송할 수 없다</strong>.</p>
-<p class="gq o"><span class="gs">25년 72번 ①</span><b class="ox">O</b>재화 또는 용역을 공급받는 자가 전자세금계산서를 발급받을 수신함을 지정하지 아니한 경우에는 국세청장이 구축한 전자세금계산서 발급 시스템을 이용하는 방법에 따른 전자세금계산서 발급 시스템을 수신함으로 지정한 것으로 본다.</p>
-<p>(6) 위탁매입은 <strong>위탁자</strong>를 공급받는 자로 하여 발급하고 수탁자의 등록번호를 덧붙여 적는다. (26)</p>
-<p class="gq o"><span class="gs">26년 75번 ③</span><b class="ox">O</b>위탁매입의 경우에는 공급자가 위탁자를 공급받는 자로 하여 세금계산서를 발급한다. 이 경우 수탁자의 등록번호를 덧붙여 적어야 한다.</p>
-<p>(7) <strong>간주임대료</strong>는 누가 부담하든 세금계산서를 발급하거나 발급받을 수 없다. (26)</p>
-<p class="gq o"><span class="gs">26년 75번 ①</span><b class="ox">O</b>부동산 임대에 따른 간주임대료에 대한 부가가치세를 임대인과 임차인 중 누가 부담하는 지에 관계없이 세금계산서를 발급하거나 발급받을 수 없다.</p>
-<p>(8) 자동차운전학원이나 수의사는 상대방이 요구하면 <strong>감가상각자산</strong>의 공급에만 세금계산서를 발급하고 교습·진료용역에는 발급하지 아니한다. (23·26)</p>
-<p class="gq o"><span class="gs">23년 72번 ③</span><b class="ox">O</b>자동차운전학원 사업을 하는 일반과세자가 감가상각자산을 공급하는 경우에 그 공급받는 사업자가 사업자등록증을 제시하고 세금계산서의 발급을 요구하면 세금계산서를 발급해야 한다.</p>
-<p class="gq x"><span class="gs">26년 75번 ④</span><b class="ox">X</b>부가가치세가 과세되는 동물의 진료용역을 공급하는 수의사(일반과세자)는 그 과세되는 진료용역을 공급받는 사업자가 사업자등록증을 제시하고 세금계산서의 발급을 요구하면 <strong>세금계산서를 발급해야 한다</strong>.</p>
-<p>(9) 도로 및 관련시설 운영용역은 상대방이 요구한 경우 <strong>외에는</strong> 발급의무를 면제한다. (25)</p>
-<p class="gq o"><span class="gs">25년 72번 ③</span><b class="ox">O</b>도로 및 관련시설 운영용역을 공급하는 자는 공급받는 자로부터 세금계산서 발급을 요구받은 경우를 제외하고 세금계산서를 발급하지 아니할 수 있다.</p>
-<p>(10) 세관장은 납부를 <strong>유예하는 때</strong>에도 수입세금계산서를 발급하여야 한다. (22)</p>
-<p class="gq o"><span class="gs">22년 78번 ⑤</span><b class="ox">O</b>세관장은 수입되는 재화에 대하여 부가가치세를 징수할 때(부가가치세법 제50조의2에 따라 부가가치세의 납부가 유예되는 때를 포함)에는 수입된 재화에 대한 세금계산서를 법령으로 정하는 바에 따라 수입하는 자에게 발급하여야 한다.</p>
+<p class="nl"><span class="nn">(1)</span>세율을 착오로 잘못 적용하였어도 <strong>세무조사의 통지</strong>로 경정할 것을 미리 알고 있으면 수정 발급할 수 없다. (17)</p>
+<p class="gq x"><span class="gs">17년 74번 ㄱ</span><b class="ox">X</b><span class="gw">[수정<wbr>세금<wbr>계산서를 발급할 수 있는 경우]</span> 세율을 잘못 적용하여 세금<wbr>계산서를 발급하였으나 세무<wbr>조사의 통지를 받은 경우로서 과세<wbr>표준을 <strong>경정할 것을 미리 알고 있는</strong> 경우</p>
+<p class="nl"><span class="nn">(2)</span>발급대상이 아닌 거래에 발급하거나 <strong>이중으로 발급</strong>하면 처음에 발급한 내용대로 음(陰)의 표시를 하여 수정 발급한다. (17·18·26)</p>
+<p class="gq o"><span class="gs">17년 74번 ㄹ</span><b class="ox">O</b><span class="gw">[수정<wbr>세금<wbr>계산서를 발급할 수 있는 경우]</span> 면세 등 발급<wbr>대상이 아닌 거래에 대하여 발급한 경우</p>
+<p class="gq o"><span class="gs">18년 74번 ㄱ</span><b class="ox">O</b>착오로 전자<wbr>세금<wbr>계산서를 이중으로 발급한 경우에는 처음에 발급한 세금<wbr>계산서의 내용대로 음(陰)의 표시를 하여 수정 전자<wbr>세금<wbr>계산서를 발급한다.</p>
+<p class="gq o"><span class="gs">26년 75번 ②</span><b class="ox">O</b>착오로 전자<wbr>세금<wbr>계산서를 이중으로 발급한 경우에는 처음에 발급한 세금<wbr>계산서의 내용대로 음(陰)의 표시를 하여 수정<wbr>전자<wbr>세금<wbr>계산서를 발급할 수 있다.</p>
+<p class="nl"><span class="nn">(3)</span>과세유형 <strong>전환 전에 공급한 재화</strong>가 환입되면 <strong>처음 세금계산서 작성일</strong>(환입된 날이 아니다)을 작성일로 적는다. (25)</p>
+<p class="gq x"><span class="gs">25년 72번 ②</span><b class="ox">X</b>간이<wbr>과세자에서 일반<wbr>과세자로 과세<wbr>유형이 전환된 후 과세<wbr>유형<wbr>전환 전에 공급한 재화가 환입되어 수정<wbr>세금<wbr>계산서를 발급하는 경우에는 <strong>재화가 환입된 날</strong>을 수정<wbr>세금<wbr>계산서의 작성일로 적어야 한다.</p>
+<p class="nl"><span class="nn">(4)</span>세무서장은 전자세금계산서 의무발급 사실을 시작일 <strong>1개월 전</strong>까지 개인사업자에게 통지하여야 한다. (18·23)</p>
+<p class="gq o"><span class="gs">18년 74번 ㄷ</span><b class="ox">O</b>관할 세무서장은 개인<wbr>사업자가 전자<wbr>세금<wbr>계산서 의무<wbr>발급 개인<wbr>사업자에 해당하는 경우에는 전자<wbr>세금<wbr>계산서를 발급하여야 하는 기간이 시작되기 1개월 전까지 그 사실을 해당 개인<wbr>사업자에게 통지하여야 한다.</p>
+<p class="gq x"><span class="gs">23년 72번 ②</span><b class="ox">X</b>관할 세무서장은 개인<wbr>사업자가 전자<wbr>세금<wbr>계산서 의무<wbr>발급 개인<wbr>사업자에 해당하는 경우에는 전자<wbr>세금<wbr>계산서를 발급하여야 하는 <strong>기간이 시작되기 전까지</strong> 그 사실을 해당 개인<wbr>사업자에게 통지하여야 한다.</p>
+<p class="nl"><span class="nn">(5)</span>의무발급자가 아닌 사업자도 전자세금계산서를 발급할 수 <strong>있고</strong>, 공급받는 자의 수신함이 없으면 <strong>국세청</strong> 전자세금계산서 발급 시스템을 수신함으로 지정한 것으로 본다. (22·25)</p>
+<p class="gq x"><span class="gs">22년 78번 ②</span><b class="ox">X</b>전자<wbr>세금<wbr>계산서를 발급하여야 하는 사업자가 아닌 사업자는 전자<wbr>세금<wbr>계산서를 발급하거나 전자<wbr>세금<wbr>계산서 발급<wbr>명세를 <strong>전송할 수 없다</strong>.</p>
+<p class="gq o"><span class="gs">25년 72번 ①</span><b class="ox">O</b>재화 또는 용역을 공급받는 자가 전자<wbr>세금<wbr>계산서를 발급받을 수신함을 지정하지 아니한 경우에는 국세청장이 구축한 전자<wbr>세금<wbr>계산서 발급 시스템을 이용하는 방법에 따른 전자<wbr>세금<wbr>계산서 발급 시스템을 수신함으로 지정한 것으로 본다.</p>
+<p class="nl"><span class="nn">(6)</span>위탁매입은 <strong>위탁자</strong>를 공급받는 자로 하여 발급하고 수탁자의 등록번호를 덧붙여 적는다. (26)</p>
+<p class="gq o"><span class="gs">26년 75번 ③</span><b class="ox">O</b>위탁<wbr>매입의 경우에는 공급자가 위탁자를 공급받는 자로 하여 세금<wbr>계산서를 발급한다. 이 경우 수탁자의 등록<wbr>번호를 덧붙여 적어야 한다.</p>
+<p class="nl"><span class="nn">(7)</span><strong>간주임대료</strong>는 누가 부담하든 세금계산서를 발급하거나 발급받을 수 없다. (26)</p>
+<p class="gq o"><span class="gs">26년 75번 ①</span><b class="ox">O</b>부동산 임대에 따른 간주<wbr>임대료에 대한 부가<wbr>가치세를 임대인과 임차인 중 누가 부담하는 지에 관계없이 세금<wbr>계산서를 발급하거나 발급받을 수 없다.</p>
+<p class="nl"><span class="nn">(8)</span>자동차운전학원이나 수의사는 상대방이 요구하면 <strong>감가상각자산</strong>의 공급에만 세금계산서를 발급하고 교습·진료용역에는 발급하지 아니한다. (23·26)</p>
+<p class="gq o"><span class="gs">23년 72번 ③</span><b class="ox">O</b>자동차<wbr>운전<wbr>학원 사업을 하는 일반<wbr>과세자가 감가상각<wbr>자산을 공급하는 경우에 그 공급받는 사업자가 사업자<wbr>등록증을 제시하고 세금<wbr>계산서의 발급을 요구하면 세금<wbr>계산서를 발급해야 한다.</p>
+<p class="gq x"><span class="gs">26년 75번 ④</span><b class="ox">X</b>부가<wbr>가치세가 과세되는 동물의 진료<wbr>용역을 공급하는 수의사<wbr>(일반<wbr>과세자)는 그 과세되는 진료<wbr>용역을 공급받는 사업자가 사업자<wbr>등록증을 제시하고 세금<wbr>계산서의 발급을 요구하면 <strong>세금<wbr>계산서를 발급해야 한다</strong>.</p>
+<p class="nl"><span class="nn">(9)</span>도로 및 관련시설 운영용역은 상대방이 요구한 경우 <strong>외에는</strong> 발급의무를 면제한다. (25)</p>
+<p class="gq o"><span class="gs">25년 72번 ③</span><b class="ox">O</b>도로 및 관련<wbr>시설 운영<wbr>용역을 공급하는 자는 공급받는 자로부터 세금<wbr>계산서 발급을 요구받은 경우를 제외하고 세금<wbr>계산서를 발급하지 아니할 수 있다.</p>
+<p class="nl"><span class="nn">(10)</span>세관장은 납부를 <strong>유예하는 때</strong>에도 수입세금계산서를 발급하여야 한다. (22)</p>
+<p class="gq o"><span class="gs">22년 78번 ⑤</span><b class="ox">O</b>세관장은 수입되는 재화에 대하여 부가<wbr>가치세를 징수할 때(부가<wbr>가치세법 제50조의2에 따라 부가<wbr>가치세의 납부가 유예되는 때를 포함)에는 수입된 재화에 대한 세금<wbr>계산서를 법령으로 정하는 바에 따라 수입하는 자에게 발급하여야 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제32조">부가세법 제32조~제34조의2</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>07</span><span class="ctt">세액공제</span></div>
 
 <h2 class="ns"><span class="st">신용카드 등의 사용에 따른 세액공제</span><span class="star">★</span><span class="yrs">(17·18·24·25·26 기출)</span></h2>
 <h3>1. 신용카드 등의 사용에 따른 세액공제 등 <span class="art">법 제46조</span></h3>
-<p>주로 사업자가 아닌 자에게 공급하는 개인사업자(직전 연도 공급가액이 <strong>10억원</strong>을 초과하는 사업장은 제외한다)가 신용카드매출전표등을 발급하면 납부세액에서 공제한다.</p>
-<p>공제금액은 발급금액의 <strong>1퍼센트</strong>(연간 <strong>500만원</strong> 한도)로 한다.</p>
+<p>주로 사업자가 아닌 자에게 공급하는 개인<wbr>사업자<wbr>(직전 연도 공급<wbr>가액이 <strong>10억원</strong>을 초과하는 사업장은 제외한다)가 신용<wbr>카드<wbr>매출<wbr>전표등을 발급하면 납부<wbr>세액에서 공제한다.</p>
+<p>공제<wbr>금액은 발급<wbr>금액의 <strong>1퍼센트</strong>(연간 <strong>500만원</strong> 한도)로 한다.</p>
 <p>2026년 12월 31일까지는 <strong>1.3퍼센트</strong>(연간 <strong>1천만원</strong> 한도)로 한다.</p>
-<p><span class="tag y27">2027</span> 2026.12.2. 국회 본회의를 통과한 개정안은 이 우대 적용기한을 <strong>2027년 12월 31일</strong>까지 1년 연장한다.</p>
+<p><span class="tag y27">2027</span> 2026.12.2. 국회 본회의를 통과한 개정안은 이 우대 적용<wbr>기한을 <strong>2027년 12월 31일</strong>까지 1년 연장한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 신용카드매출전표와 <strong>현금영수증</strong>의 발급금액(부가가치세 포함)을 합하고 일반 영수증 발급분은 뺀다. (24·25)</p>
-<p class="gq c"><span class="gs">24년 77번 </span><b class="ox">계산</b><span class="gw">[음식점업 일반과세자의 차가감납부할 세액]</span> 신용카드매출전표 발급분 공급대가: 132,000,000원 … 현금영수증 발급분 공급대가: 1,650,000원 … 영수증 발급분 공급대가: 110,000원 → 당시 정답 ② 2,562,550원</p>
-<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이과세자의 차가감 납부세액]</span> 신용카드매출전표 발급분 공급대가: 55,000,000원 … 현금영수증 발급분 공급대가: 25,000,000원 … 영수증 발급분 공급대가: 18,500,000원 → 당시 정답 ② 366,000원</p>
-<p>(2) 음식점업 등을 경영하는 <strong>간이과세자</strong>도 이 세액공제를 적용받는다. (18·25·26)</p>
-<p class="gq c"><span class="gs">18년 76번 </span><b class="ox">계산</b><span class="gw">[음식점업 간이과세자의 차감 납부세액]</span> (2) 공급대가 중 신용카드매출전표 발급금액은 8,000,000원이다. → 당시 정답 ② 52,000원</p>
-<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[음식점업 간이과세자의 차가감 납부세액]</span> 신용카드매출전표 발급분 공급대가: 55,000,000원 … 현금영수증 발급분 공급대가: 25,000,000원 → 당시 정답 ② 366,000원</p>
-<p class="gq c"><span class="gs">26년 78번 </span><b class="ox">계산</b><span class="gw">[음식점업 간이과세자의 차가감납부세액]</span> (1) 공급대가 75,000,000원(부가가치세가 포함된 금액이며, 이 중 신용카드매출전표 발행분은 50,000,000원임) → 당시 정답 ⑤ 납부세액 310,000원</p>
-<p>(3) 세액이 별도로 구분되는 신용카드매출전표등을 받고 수령명세서를 제출하면 <strong>매입세액으로 공제</strong>한다. (17)</p>
-<p class="gq c"><span class="gs">17년 75번 </span><b class="ox">계산</b><span class="gw">[제1기 확정신고 때 공제가능한 매입세액]</span> 일반과세자로부터 사업용 냉장고를 2,200,000원(공급대가)에 구입하고 부가가치세가 별도로 구분되는 신용카드매출전표를 수령하였다. → 당시 정답 ③ 2,200,000원</p>
+<p class="nl"><span class="nn">(1)</span>신용카드매출전표와 <strong>현금영수증</strong>의 발급금액(부가가치세 포함)을 합하고 일반 영수증 발급분은 뺀다. (24·25)</p>
+<p class="gq c"><span class="gs">24년 77번 </span><b class="ox">계산</b><span class="gw">[음식점업 일반<wbr>과세자의 차가감납부할 세액]</span> 신용<wbr>카드<wbr>매출<wbr>전표 발급분 공급대가: 132,000,000원 … 현금<wbr>영수증 발급분 공급대가: 1,650,000원 … 영수증 발급분 공급대가: 110,000원 → 당시 정답 ② 2,562,550원</p>
+<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이<wbr>과세자의 차가감 납부<wbr>세액]</span> 신용<wbr>카드<wbr>매출<wbr>전표 발급분 공급대가: 55,000,000원 … 현금<wbr>영수증 발급분 공급대가: 25,000,000원 … 영수증 발급분 공급대가: 18,500,000원 → 당시 정답 ② 366,000원</p>
+<p class="nl"><span class="nn">(2)</span>음식점업 등을 경영하는 <strong>간이과세자</strong>도 이 세액공제를 적용받는다. (18·25·26)</p>
+<p class="gq c"><span class="gs">18년 76번 </span><b class="ox">계산</b><span class="gw">[음식점업 간이<wbr>과세자의 차감 납부<wbr>세액]</span> (2) 공급대가 중 신용<wbr>카드<wbr>매출<wbr>전표 발급<wbr>금액은 8,000,000원이다. → 당시 정답 ② 52,000원</p>
+<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[음식점업 간이<wbr>과세자의 차가감 납부<wbr>세액]</span> 신용<wbr>카드<wbr>매출<wbr>전표 발급분 공급대가: 55,000,000원 … 현금<wbr>영수증 발급분 공급대가: 25,000,000원 → 당시 정답 ② 366,000원</p>
+<p class="gq c"><span class="gs">26년 78번 </span><b class="ox">계산</b><span class="gw">[음식점업 간이<wbr>과세자의 차가감납부<wbr>세액]</span> (1) 공급대가 75,000,000원(부가<wbr>가치세가 포함된 금액이며, 이 중 신용<wbr>카드<wbr>매출<wbr>전표 발행분은 50,000,000원임) → 당시 정답 ⑤ 납부<wbr>세액 310,000원</p>
+<p class="nl"><span class="nn">(3)</span>세액이 별도로 구분되는 신용카드매출전표등을 받고 수령명세서를 제출하면 <strong>매입세액으로 공제</strong>한다. (17)</p>
+<p class="gq c"><span class="gs">17년 75번 </span><b class="ox">계산</b><span class="gw">[제1기 확정<wbr>신고 때 공제<wbr>가능한 매입<wbr>세액]</span> 일반<wbr>과세자로부터 사업용 냉장고를 2,200,000원(공급대가)에 구입하고 부가<wbr>가치세가 별도로 구분되는 신용<wbr>카드<wbr>매출<wbr>전표를 수령하였다. → 당시 정답 ③ 2,200,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제46조">부가세법 제46조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>08</span><span class="ctt">겸영사업자</span></div>
 
-<h2 class="ns"><span class="st">공통매입세액 안분·재계산과 과세사업 전환</span><span class="star">★</span><span class="yrs">(17·21·22·23·24·25·26 / 2차 19 기출)</span></h2>
+<h2 class="ns"><span class="st">공통매입세액 안<span class="nb">분·</span>재계산과 과세사업 전환</span><span class="star">★</span><span class="yrs">(17·21·22·23·24·25·26 / 2차 19 기출)</span></h2>
 <h3>1. 공통매입세액의 안분 <span class="art">법 제40조</span></h3>
-<p>매입세액의 계산은 <strong>실지귀속</strong>에 따라 하고 실지귀속을 구분할 수 없는 공통매입세액은 면세공급가액의 비율로 안분한다.</p>
+<p>매입<wbr>세액의 계산은 <strong>실지<wbr>귀속</strong>에 따라 하고 실지<wbr>귀속을 구분할 수 없는 공통<wbr>매입<wbr>세액은 면세<wbr>공급<wbr>가액의 비율로 안분한다.</p>
 <h4>(1) 안분 계산 <span class="art">영 제81조 제1항</span></h4>
 <div class="fx"><div>면세사업등에 관련된 매입세액 = 공통매입세액 × <strong>해당</strong> 과세기간 면세공급가액/총공급가액</div></div>
-<p>예정신고 때에는 예정신고기간의 비율로 안분하고 확정신고 때 <strong>정산</strong>한다.</p>
+<p>예정<wbr>신고 때에는 예정<wbr>신고<wbr>기간의 비율로 안분하고 확정<wbr>신고 때 <strong>정산</strong>한다.</p>
 <div class="fx"><div>확정신고 때 공제액 = 총공통매입세액 × (1 − 과세기간 <strong>전체</strong>의 면세비율) − 예정신고 때 공제한 세액</div></div>
 <h4>(2) 안분하지 아니하고 전액 공제하는 경우 <span class="art">영 제81조 제2항</span></h4>
 <ol>
-<li>면세비율이 <strong>5퍼센트 미만</strong>인 과세기간의 공통매입세액. 다만 <strong>5백만원 이상</strong>인 경우는 제외한다.</li>
-<li>해당 과세기간의 공통매입세액이 <strong>5만원 미만</strong>인 경우의 매입세액</li>
+<li>면세<wbr>비율이 <strong>5퍼센트 미만</strong>인 과세<wbr>기간의 공통<wbr>매입<wbr>세액. 다만 <strong>5백만원 이상</strong>인 경우는 제외한다.</li>
+<li>해당 과세<wbr>기간의 공통<wbr>매입<wbr>세액이 <strong>5만원 미만</strong>인 경우의 매입<wbr>세액</li>
 </ol>
-<h3>2. 공통매입세액 재계산 <span class="art">법 제41조·영 제83조</span></h3>
-<p><strong>감가상각자산</strong>의 매입세액을 공제한 후 면세비율이 취득일이 속하는 과세기간(그 후 재계산하였으면 <strong>그 재계산한 과세기간</strong>)의 비율과 <strong>5퍼센트 이상</strong> 차이가 나면 납부세액 또는 환급세액을 다시 계산한다.</p>
+<h3>2. 공통<wbr>매입<wbr>세액 재계산 <span class="art">법 제41<span class="nb"><span class="nb">조·</span></span>영 제83조</span></h3>
+<p><strong>감가상각<wbr>자산</strong>의 매입<wbr>세액을 공제한 후 면세<wbr>비율이 취득일이 속하는 과세<wbr>기간<wbr>(그 후 재계산하였으면 <strong>그 재계산한 과세<wbr>기간</strong>)의 비율과 <strong>5퍼센트 이상</strong> 차이가 나면 납부<wbr>세액 또는 환급<wbr>세액을 다시 계산한다.</p>
 <div class="fx"><div>재계산 세액 = 매입세액 × (1 − 체감률 × 경과된 과세기간의 수) × 증가되거나 감소된 면세비율</div></div>
-<p>체감률은 건물·구축물 <strong>5%</strong>, 그 밖의 감가상각자산 <strong>25%</strong>이다. 면세비율이 증가하면 납부세액에 <strong>가산</strong>하고 감소하면 <strong>공제</strong>한다.</p>
-<h3>3. 면세사업등을 위한 감가상각자산의 과세사업 전환 시 매입세액공제 특례 <span class="art">법 제43조·영 제85조</span></h3>
-<p>매입세액이 공제되지 아니한 면세사업등의 감가상각자산을 과세사업에 사용하면 다음 금액을 그 과세기간의 매입세액으로 공제할 수 있다.</p>
+<p>체감률은 건<span class="nb">물·</span><wbr>구축물 <strong>5%</strong>, 그 밖의 감가상각<wbr>자산 <strong>25%</strong>이다. 면세<wbr>비율이 증가하면 납부<wbr>세액에 <strong>가산</strong>하고 감소하면 <strong>공제</strong>한다.</p>
+<h3>3. 면세사업등을 위한 감가상각자산의 과세사업 전환 시 매입세액공제 특례 <span class="art">법 제43<span class="nb">조·</span>영 제85조</span></h3>
+<p>매입<wbr>세액이 공제되지 아니한 면세<wbr>사업등의 감가상각<wbr>자산을 과세<wbr>사업에 사용하면 다음 금액을 그 과세<wbr>기간의 매입<wbr>세액으로 공제할 수 있다.</p>
 <div class="fx"><div>전부 전환: 공제되지 아니한 매입세액 × (1 − 체감률 × 경과된 과세기간의 수)</div><div>일부 전환: 위 금액 × <strong>그 과세기간</strong>의 과세공급가액/총공급가액</div></div>
-<p>체감률은 재계산할 때와 같다. 과세비율이 <strong>5퍼센트 미만</strong>이면 공제하지 아니한다.</p>
+<p>체감률은 재계산할 때와 같다. 과세<wbr>비율이 <strong>5퍼센트 미만</strong>이면 공제하지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 재계산은 <strong>확정신고</strong> 때에만 한다. (17·21·25·26)</p>
-<p class="gq c"><span class="gs">17년 78번 </span><b class="ox">계산</b>2017년 제2기 과세기간 확정신고시 납부ㆍ환급세액을 재계산하여 ㉡납부세액에 가산(또는 공제)하거나 환급세액에 가산(또는 공제)할 금액은 얼마인가? → 당시 정답 ① ㉠ 120,000,000원 ㉡ (-)42,750,000원</p>
-<p class="gq c"><span class="gs">21년 78번 </span><b class="ox">계산</b>2021년 제1기의 납부 및 환급세액 재계산으로 인하여 가산하거나 차감할 세액은? → 당시 정답 ① 없음</p>
-<p class="gq c"><span class="gs">25년 71번 </span><b class="ox">계산</b>2025년 제1기(2025.1.1.~6.30.)의 납부 및 환급세액 재계산에 따라 납부세액에 가산할 세액은? → 당시 정답 ③ 2,059,020원</p>
-<p class="gq c"><span class="gs">26년 77번 </span><b class="ox">계산</b>법령에 의한 공통매입세액의 정산과 납부세액 또는 환급세액의 재계산을 반영한 (주)A의 2026년 제1기 확정신고시 부가가치세 납부세액(지방소비세 포함)은? → 당시 정답 ⑤ 3,562,500원</p>
-<p>(2) 과세사업 전환에 따른 공제는 <strong>감가상각자산</strong>에만 적용하고 원재료에는 적용하지 아니한다. (21)</p>
-<p class="gq c"><span class="gs">21년 77번 </span><b class="ox">계산</b><span class="gw">[면세사업에만 쓰던 재화를 공통사용할 때 매입세액으로 공제할 수 있는 금액]</span> 기계장치 2020.7.5. 40,000,000원 건물 2018.4.15. 300,000,000원 원재료 2020.9.9. 100,000,000원 → 당시 정답 ② 14,400,000원</p>
-<p>(3) 신규사업자가 같은 과세기간에 취득하여 공급한 공통사용재화는 매입세액을 전액 공제하고 공급가액도 <strong>전액</strong> 과세한다. (23)</p>
-<p class="gq c"><span class="gs">23년 77번 </span><b class="ox">계산</b><span class="gw">[2023.10.1. 신규 개업한 겸영사업자의 납부세액]</span> 공통사용재화(기계C) … 12,000,000원 … 기계C 3,000,000원 (2023년 제2기 과세기간 중 처분) → 당시 정답 ① 9,700,000원</p>
-<p>(4) 배송 횟수처럼 사용처를 구분할 수 있으면 <strong>실지귀속</strong>에 따르고 구분할 수 없는 비용만 안분한다. (24)</p>
-<p class="gq c"><span class="gs">24년 76번 </span><b class="ox">계산</b><span class="gw">[매입세액으로 공제할 수 있는 금액]</span> 배송료 1,000,000원 [=10,000원(회당)×100회] 음식점업: 70회 정육점업: 30회 → 당시 정답 ③ 1,030,000원</p>
+<p class="nl"><span class="nn">(1)</span>재계산은 <strong>확정신고</strong> 때에만 한다. (17·21·25·26)</p>
+<p class="gq c"><span class="gs">17년 78번 </span><b class="ox">계산</b>2017년 제2기 과세<wbr>기간 확정<wbr>신고시 납부ㆍ환급<wbr>세액을 재계산하여 ㉡납부<wbr>세액에 가산<wbr>(또는 공제)하거나 환급<wbr>세액에 가산<wbr>(또는 공제)할 금액은 얼마인가? → 당시 정답 ① ㉠ 120,000,000원 ㉡ (-)42,750,000원</p>
+<p class="gq c"><span class="gs">21년 78번 </span><b class="ox">계산</b>2021년 제1기의 납부 및 환급<wbr>세액 재계산으로 인하여 가산하거나 차감할 세액은? → 당시 정답 ① 없음</p>
+<p class="gq c"><span class="gs">25년 71번 </span><b class="ox">계산</b>2025년 제1기(2025.1.1.~6.30.)의 납부 및 환급<wbr>세액 재계산에 따라 납부<wbr>세액에 가산할 세액은? → 당시 정답 ③ 2,059,020원</p>
+<p class="gq c"><span class="gs">26년 77번 </span><b class="ox">계산</b>법령에 의한 공통<wbr>매입<wbr>세액의 정산과 납부<wbr>세액 또는 환급<wbr>세액의 재계산을 반영한 (주)A의 2026년 제1기 확정<wbr>신고시 부가<wbr>가치세 납부<wbr>세액<wbr>(지방소비세 포함)은? → 당시 정답 ⑤ 3,562,500원</p>
+<p class="nl"><span class="nn">(2)</span>과세사업 전환에 따른 공제는 <strong>감가상각자산</strong>에만 적용하고 원재료에는 적용하지 아니한다. (21)</p>
+<p class="gq c"><span class="gs">21년 77번 </span><b class="ox">계산</b><span class="gw">[면세<wbr>사업에만 쓰던 재화를 공통<wbr>사용할 때 매입<wbr>세액으로 공제할 수 있는 금액]</span> 기계<wbr>장치 2020.7.5. 40,000,000원 건물 2018.4.15. 300,000,000원 원재료 2020.9.9. 100,000,000원 → 당시 정답 ② 14,400,000원</p>
+<p class="nl"><span class="nn">(3)</span>신규사업자가 같은 과세기간에 취득하여 공급한 공통사용재화는 매입세액을 전액 공제하고 공급가액도 <strong>전액</strong> 과세한다. (23)</p>
+<p class="gq c"><span class="gs">23년 77번 </span><b class="ox">계산</b><span class="gw">[2023.10.1. 신규 개업한 겸영<wbr>사업자의 납부<wbr>세액]</span> 공통<wbr>사용<wbr>재화(기계C) … 12,000,000원 … 기계C 3,000,000원 (2023년 제2기 과세<wbr>기간 중 처분) → 당시 정답 ① 9,700,000원</p>
+<p class="nl"><span class="nn">(4)</span>배송 횟수처럼 사용처를 구분할 수 있으면 <strong>실지귀속</strong>에 따르고 구분할 수 없는 비용만 안분한다. (24)</p>
+<p class="gq c"><span class="gs">24년 76번 </span><b class="ox">계산</b><span class="gw">[매입<wbr>세액으로 공제할 수 있는 금액]</span> 배송료 1,000,000원 [=10,000원(회당)×100회] 음식점업: 70회 정육점업: 30회 → 당시 정답 ③ 1,030,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제40조">부가세법 제40조~제43조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>09</span><span class="ctt">신고와 납부 등</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">신고와 납부</span><span class="star">★</span><span class="yrs">(20·21·25 / 2차 18·23·24 기출)</span></h2>
 <h3>1. 예정신고와 납부 <span class="art">법 제48조</span></h3>
-<p>예정신고기간이 끝난 후 <strong>25일</strong> 이내에 신고하여야 한다(4월 25일, 10월 25일).</p>
-<p>개인사업자와 직전 과세기간 공급가액이 <strong>1억 5천만원</strong> 미만인 법인사업자에 대하여는 직전 과세기간 납부세액의 <strong>50퍼센트</strong>를 25일까지 징수한다. <strong>50만원</strong> 미만이면 징수하지 아니한다.</p>
+<p>예정<wbr>신고<wbr>기간이 끝난 후 <strong>25일</strong> 이내에 신고하여야 한다<wbr>(4월 25일, 10월 25일).</p>
+<p>개인<wbr>사업자와 직전 과세<wbr>기간 공급<wbr>가액이 <strong>1억 5천만원</strong> 미만인 법인<wbr>사업자에 대하여는 직전 과세<wbr>기간 납부<wbr>세액의 <strong>50퍼센트</strong>를 25일까지 징수한다. <strong>50만원</strong> 미만이면 징수하지 아니한다.</p>
 <h3>2. 확정신고와 납부 <span class="art">법 제49조</span></h3>
-<p>과세기간이 끝난 후 <strong>25일</strong> 이내에 신고하여야 한다(7월 25일, 1월 25일).</p>
+<p>과세<wbr>기간이 끝난 후 <strong>25일</strong> 이내에 신고하여야 한다<wbr>(7월 25일, 1월 25일).</p>
 <p>폐업하면 폐업일이 속한 달의 다음 달 <strong>25일</strong> 이내에 신고한다.</p>
 <h3>3. 대리납부 <span class="art">법 제52조</span></h3>
-<p>비거주자 또는 외국법인(국내사업장이 없거나, 있더라도 그 사업장과 관련없이 공급하는 일정한 경우)으로부터 국내에서 <strong>용역 또는 권리</strong>를 공급받는 자는 그 <strong>대가를 지급하는 때</strong>(공급시기와 관계없다)에 그 대가를 받은 자로부터 부가가치세를 징수하여야 한다. 대가의 <strong>10%</strong>를 징수한다.</p>
-<p>공급받은 용역등을 과세사업에 제공하면 대리납부의무가 없다. 다만 <strong>매입세액이 공제되지 아니하는</strong> 용역등은 대리납부한다.</p>
-<p><span class="tag y27">2027</span> 2026년 세제개편안은 외국법인 등의 국내사업장이 세금계산서를 발급한 거래를 그 국내사업장과 관련된 것으로 보도록 한다. 이 경우 공급받는 자는 대리납부하지 아니한다.</p>
+<p>비거주자 또는 외국<wbr>법인<wbr>(국내<wbr>사업장이 없거나, 있더라도 그 사업장과 관련없이 공급하는 일정한 경우)으로부터 국내에서 <strong>용역 또는 권리</strong>를 공급받는 자는 그 <strong>대가를 지급하는 때</strong>(공급<wbr>시기와 관계없다)에 그 대가를 받은 자로부터 부가<wbr>가치세를 징수하여야 한다. 대가의 <strong>10%</strong>를 징수한다.</p>
+<p>공급받은 용역등을 과세<wbr>사업에 제공하면 대리<wbr>납부<wbr>의무가 없다. 다만 <strong>매입<wbr>세액이 공제되지 아니하는</strong> 용역등은 대리<wbr>납부한다.</p>
+<p><span class="tag y27">2027</span> 2026년 세제<wbr>개편안은 외국<wbr>법인 등의 국내<wbr>사업장이 세금<wbr>계산서를 발급한 거래를 그 국내<wbr>사업장과 관련된 것으로 보도록 한다. 이 경우 공급받는 자는 대리<wbr>납부하지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>개정취지</div>
-<p>세금계산서를 발급한 국내사업장이 직접 신고·납부하게 하여 누가 납부하는지를 분명히 하려는 것이다. 개정 시행령의 공포는 확인하지 못하였다(<a target="_blank" rel="noopener" href="https://www.bkl.co.kr/newsLetter/itemUrl.do?itemNo=6798">태평양 분석, 2026.10.15.</a>).</p>
+<p>세금<wbr>계산서를 발급한 국내<wbr>사업장이 직접 신<span class="nb">고·</span><wbr>납부하게 하여 누가 납부하는지를 분명히 하려는 것이다. 개정 시행령의 공포는 확인하지 못하였다(<a target="_blank" rel="noopener" href="https://www.bkl.co.kr/newsLetter/itemUrl.do?itemNo=6798">태평양 분석, 2026.10.15.</a>).</p>
 </blockquote>
-<p><strong>사업을 양수받는 자</strong>는 대가를 지급하는 때에 부가가치세를 징수하여 다음 달 <strong>25일</strong>까지 납부할 수 있다(제4항).</p>
+<p><strong>사업을 양수받는 자</strong>는 대가를 지급하는 때에 부가<wbr>가치세를 징수하여 다음 달 <strong>25일</strong>까지 납부할 수 있다(제4항).</p>
 <h3>4. 재화의 수입에 대한 부가가치세 납부의 유예 <span class="art">법 제50조의2·영 제91조의2</span></h3>
-<p><strong>세관장</strong>은 다음 요건을 모두 갖춘 중소·중견사업자가 과세사업에 사용할 재화를 수입할 때 신청을 받아 부가가치세의 납부를 <strong>1년</strong>간 유예할 수 있다. 매입세액이 불공제되는 재화는 제외한다.</p>
+<p><strong>세관장</strong>은 다음 요건을 모두 갖춘 중<span class="nb">소·</span><wbr>중견<wbr>사업자가 과세<wbr>사업에 사용할 재화를 수입할 때 신청을 받아 부가<wbr>가치세의 납부를 <strong>1년</strong>간 유예할 수 있다. 매입<wbr>세액이 불공제되는 재화는 제외한다.</p>
 <ol>
-<li><strong>제조업</strong>을 주된 사업으로 하는 중소기업 또는 중견기업인 법인일 것</li>
-<li>직전 사업연도의 수출액 비율이 <strong>30%</strong> 이상일 것. 중소기업은 수출액이 <strong>50억원</strong> 이상이어도 된다.</li>
+<li><strong>제조업</strong>을 주된 사업으로 하는 중소기업 또는 중견<wbr>기업인 법인일 것</li>
+<li>직전 사업<wbr>연도의 수출액 비율이 <strong>30%</strong> 이상일 것. 중소기업은 수출액이 <strong>50억원</strong> 이상이어도 된다.</li>
 <li>최근 <strong>3년</strong>간 계속하여 사업을 경영하였을 것</li>
-<li>최근 <strong>2년</strong>간 국세 체납, 조세범처벌법·관세법 위반 처벌, 납부유예 취소 사실이 없을 것</li>
+<li>최근 <strong>2년</strong>간 국세 체납, 조세범<wbr>처벌<span class="nb">법·</span><wbr>관세법 위반 처벌, 납부<wbr>유예 취소 사실이 없을 것</li>
 </ol>
-<p>유예된 세액은 예정신고 또는 확정신고 때 매입세액과 <strong>정산</strong>하여 납부한다. 유예받은 사업자가 국세를 체납하는 등의 사유가 생기면 세관장은 유예를 <strong>취소할 수 있다</strong>.</p>
+<p>유예된 세액은 예정<wbr>신고 또는 확정<wbr>신고 때 매입<wbr>세액과 <strong>정산</strong>하여 납부한다. 유예받은 사업자가 국세를 체납하는 등의 사유가 생기면 세관장은 유예를 <strong>취소할 수 있다</strong>.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 공통으로 사용하는 용역의 대리납부 과세표준은 대가 × <strong>지급일이 속하는 과세기간</strong>의 면세공급가액/총공급가액이다. (25)</p>
-<p class="gq c"><span class="gs">25년 74번 </span><b class="ox">계산</b><span class="gw">[징수할 대리납부세액]</span> 공급받은 권리는 과세사업과 면세사업에 공통으로 사용되어 그 실지귀속을 구분할 수 없다. → 당시 정답 ④ 1,596,000원</p>
-<p>(2) 대가를 보유 외화로 지급하면 <strong>기준환율</strong>, 원화로 외화를 매입하여 지급하면 <strong>대고객외국환매도율</strong>로 환산한다. (25)</p>
-<p class="gq c"><span class="gs">25년 74번 </span><b class="ox">계산</b><span class="gw">[징수할 대리납부세액]</span> 그 대가 20,000달러 중 10,000달러는 보유중인 외화로 지급하였으며 10,000달러는 원화로 매입하여 지급하였다. → 당시 정답 ④ 1,596,000원</p>
-<p>(3) 예정신고 때 내지 못한 세금계산서합계표는 <strong>확정신고</strong> 때 제출할 수 있다. (21)</p>
-<p class="gq o"><span class="gs">21년 76번 ①</span><b class="ox">O</b>예정신고를 하는 사업자가 예정신고와 함께 매출ㆍ매입처별 세금계산서합계표를 제출하지 못하는 경우 해당 예정신고기간이 속하는 과세기간의 확정신고를 할 때 함께 제출할 수 있다.</p>
-<p>(4) 제1기 예정고지의 납부고지서는 <strong>4월 1일부터 4월 10일</strong>까지(4월 25일이 아니다) 발부한다. (21)</p>
-<p class="gq x"><span class="gs">21년 76번 ③</span><b class="ox">X</b>개인사업자의 경우 관할세무서장은 제1기 예정신고기간분 예정고지세액에 대해서 4월 1일부터 <strong>4월 25일</strong>까지의 기간 이내에 납부고지서를 발부해야 한다.</p>
-<p>(5) 과세기간 개시일에 간이과세자에서 <strong>일반과세자로 변경</strong>된 자에게는 예정고지세액을 징수하지 아니한다. (21)</p>
-<p class="gq o"><span class="gs">21년 76번 ④</span><b class="ox">O</b>간이과세자에서 해당 과세기간 개시일 현재 일반과세자로 변경된 경우에는 「부가가치세법」 제48조제3항에 의한 예정고지세액을 징수하지 않는다.</p>
-<p>(6) 예정고지 대상인 개인도 <strong>조기환급</strong>을 받으려면 예정신고를 할 수 있다. (21)</p>
-<p class="gq o"><span class="gs">21년 76번 ⑤</span><b class="ox">O</b>개인사업자의 경우 각 예정신고기간분에 대해 조기환급을 받으려는 자는 예정신고할 수 있다.</p>
-<p>(7) 재화를 수입하는 자는 관세와 <strong>함께</strong> 세관장에게 부가가치세를 신고·납부한다. (21)</p>
-<p class="gq o"><span class="gs">21년 76번 ②</span><b class="ox">O</b>재화를 수입하는 자(납세의무자)가 재화의 수입에 대하여 「관세법」에 따라 관세를 세관장에게 신고하고 납부하는 경우에는 재화의 수입에 대한 부가가치세를 함께 신고납부해야 한다.</p>
+<p class="nl"><span class="nn">(1)</span>공통으로 사용하는 용역의 대리납부 과세표준은 대가 × <strong>지급일이 속하는 과세기간</strong>의 면세공급가액/총공급가액이다. (25)</p>
+<p class="gq c"><span class="gs">25년 74번 </span><b class="ox">계산</b><span class="gw">[징수할 대리<wbr>납부<wbr>세액]</span> 공급받은 권리는 과세<wbr>사업과 면세<wbr>사업에 공통으로 사용되어 그 실지<wbr>귀속을 구분할 수 없다. → 당시 정답 ④ 1,596,000원</p>
+<p class="nl"><span class="nn">(2)</span>대가를 보유 외화로 지급하면 <strong>기준환율</strong>, 원화로 외화를 매입하여 지급하면 <strong>대고객외국환매도율</strong>로 환산한다. (25)</p>
+<p class="gq c"><span class="gs">25년 74번 </span><b class="ox">계산</b><span class="gw">[징수할 대리<wbr>납부<wbr>세액]</span> 그 대가 20,000달러 중 10,000달러는 보유중인 외화로 지급하였으며 10,000달러는 원화로 매입하여 지급하였다. → 당시 정답 ④ 1,596,000원</p>
+<p class="nl"><span class="nn">(3)</span>예정신고 때 내지 못한 세금계산서합계표는 <strong>확정신고</strong> 때 제출할 수 있다. (21)</p>
+<p class="gq o"><span class="gs">21년 76번 ①</span><b class="ox">O</b>예정<wbr>신고를 하는 사업자가 예정<wbr>신고와 함께 매출ㆍ매입처별 세금<wbr>계산서<wbr>합계표를 제출하지 못하는 경우 해당 예정<wbr>신고<wbr>기간이 속하는 과세<wbr>기간의 확정<wbr>신고를 할 때 함께 제출할 수 있다.</p>
+<p class="nl"><span class="nn">(4)</span>제1기 예정고지의 납부고지서는 <strong>4월 1일부터 4월 10일</strong>까지(4월 25일이 아니다) 발부한다. (21)</p>
+<p class="gq x"><span class="gs">21년 76번 ③</span><b class="ox">X</b>개인<wbr>사업자의 경우 관할<wbr>세무서장은 제1기 예정<wbr>신고<wbr>기간분 예정<wbr>고지<wbr>세액에 대해서 4월 1일부터 <strong>4월 25일</strong>까지의 기간 이내에 납부<wbr>고지서를 발부해야 한다.</p>
+<p class="nl"><span class="nn">(5)</span>과세기간 개시일에 간이과세자에서 <strong>일반과세자로 변경</strong>된 자에게는 예정고지세액을 징수하지 아니한다. (21)</p>
+<p class="gq o"><span class="gs">21년 76번 ④</span><b class="ox">O</b>간이<wbr>과세자에서 해당 과세<wbr>기간 개시일 현재 일반<wbr>과세자로 변경된 경우에는 「부가<wbr>가치세법」 제48조제3항에 의한 예정<wbr>고지<wbr>세액을 징수하지 않는다.</p>
+<p class="nl"><span class="nn">(6)</span>예정고지 대상인 개인도 <strong>조기환급</strong>을 받으려면 예정신고를 할 수 있다. (21)</p>
+<p class="gq o"><span class="gs">21년 76번 ⑤</span><b class="ox">O</b>개인<wbr>사업자의 경우 각 예정<wbr>신고<wbr>기간분에 대해 조기<wbr>환급을 받으려는 자는 예정<wbr>신고할 수 있다.</p>
+<p class="nl"><span class="nn">(7)</span>재화를 수입하는 자는 관세와 <strong>함께</strong> 세관장에게 부가가치세를 신고·납부한다. (21)</p>
+<p class="gq o"><span class="gs">21년 76번 ②</span><b class="ox">O</b>재화를 수입하는 자(납세<wbr>의무자)가 재화의 수입에 대하여 「관세법」에 따라 관세를 세관장에게 신고하고 납부하는 경우에는 재화의 수입에 대한 부가<wbr>가치세를 함께 신고<wbr>납부해야 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제48조">부가세법 제48조~제52조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">결정 및 경정</span></h2>
-<h3>1. 결정과 경정 <span class="art">법 제57조·영 제103조</span></h3>
-<p>무신고, 신고내용의 오류·누락 등의 경우에만 결정 또는 경정한다.</p>
+<h3>1. 결정과 경정 <span class="art">법 제57<span class="nb">조·</span>영 제103조</span></h3>
+<p>무신고, 신고<wbr>내용의 오<span class="nb">류·</span><wbr>누락 등의 경우에만 결정 또는 경정한다.</p>
 <p>장부 등 증명 자료를 근거로 하되 그것이 없거나 거짓임이 명백한 경우 등에는 <strong>추계</strong>할 수 있다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제57조">부가세법 제57조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">환급</span><span class="yrs">(19·21 기출)</span></h2>
-<h3>1. 환급 <span class="art">법 제59조·영 제107조</span></h3>
-<p>일반환급은 확정신고기한이 지난 후 <strong>30일</strong> 이내에 하여야 한다.</p>
-<p>다음의 경우에는 환급세액을 조기에 환급할 수 있다. 이때에는 신고기한이 지난 후 <strong>15일</strong> 이내에 환급하여야 한다.</p>
+<h3>1. 환급 <span class="art">법 제59<span class="nb">조·</span>영 제107조</span></h3>
+<p>일반<wbr>환급은 확정<wbr>신고<wbr>기한이 지난 후 <strong>30일</strong> 이내에 하여야 한다.</p>
+<p>다음의 경우에는 환급<wbr>세액을 조기에 환급할 수 있다. 이때에는 신고<wbr>기한이 지난 후 <strong>15일</strong> 이내에 환급하여야 한다.</p>
 <ol>
 <li>영세율을 적용받는 경우</li>
-<li>사업 설비(<strong>감가상각자산</strong>에 한정한다)를 신설·취득·확장 또는 증축하는 경우</li>
-<li>재무구조개선계획을 이행 중인 경우</li>
+<li>사업 설비(<strong>감가상각<wbr>자산</strong>에 한정한다)를 신<span class="nb">설·</span><wbr>취<span class="nb">득·</span><wbr>확장 또는 증축하는 경우</li>
+<li>재무<wbr>구조<wbr>개선<wbr>계획을 이행 중인 경우</li>
 </ol>
-<p>환급 규정은 <strong>간이과세자</strong>에게 적용하지 아니한다.</p>
+<p>환급 규정은 <strong>간이<wbr>과세자</strong>에게 적용하지 아니한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제59조">부가세법 제59조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">가산세</span><span class="yrs">(18·20·25 / 2차 21 기출)</span></h2>
 <h3>1. 가산세 <span class="art">법 제60조</span></h3>
@@ -1124,15 +1126,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 </thead>
 <tbody>
 <tr>
-<td>사업자등록을 기한까지 신청하지 아니한 경우(신청일의 <strong>직전일</strong>까지의 공급가액)</td>
+<td>사업자<wbr>등록을 기한까지 신청하지 아니한 경우<wbr>(신청일의 <strong>직전일</strong>까지의 공급<wbr>가액)</td>
 <td class="c"><strong>1%</strong></td>
 </tr>
 <tr>
-<td>세금계산서를 발급하지 아니한 경우</td>
+<td>세금<wbr>계산서를 발급하지 아니한 경우</td>
 <td class="c"><strong>2%</strong></td>
 </tr>
 <tr>
-<td>확정신고기한까지 늦게 발급한 경우(지연발급), 전자세금계산서 의무자가 종이로 발급한 경우, 자신의 다른 사업장 명의로 발급한 경우</td>
+<td>확정<wbr>신고<wbr>기한까지 늦게 발급한 경우<wbr>(지연<wbr>발급), 전자<wbr>세금<wbr>계산서 의무자가 종이로 발급한 경우, 자신의 다른 사업장 명의로 발급한 경우</td>
 <td class="c"><strong>1%</strong></td>
 </tr>
 <tr>
@@ -1140,15 +1142,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c"><strong>4%</strong> <span class="tag kai">개정</span></td>
 </tr>
 <tr>
-<td>실제 거래자가 아닌 자의 명의로 발급하거나 발급받은 경우(위장), 공급가액을 과다하게 기재하여 발급하거나 발급받은 경우(과다 기재분)</td>
+<td>실제 거래자가 아닌 자의 명의로 발급하거나 발급받은 경우(위장), 공급<wbr>가액을 과다하게 기재하여 발급하거나 발급받은 경우<wbr>(과다 기재분)</td>
 <td class="c"><strong>2%</strong></td>
 </tr>
 <tr>
-<td>전자세금계산서 발급명세를 확정신고기한까지 늦게 전송한 경우</td>
+<td>전자<wbr>세금<wbr>계산서 발급<wbr>명세를 확정<wbr>신고<wbr>기한까지 늦게 전송한 경우</td>
 <td class="c"><strong>0.3%</strong></td>
 </tr>
 <tr>
-<td>전자세금계산서 발급명세를 확정신고기한까지 전송하지 아니한 경우</td>
+<td>전자<wbr>세금<wbr>계산서 발급<wbr>명세를 확정<wbr>신고<wbr>기한까지 전송하지 아니한 경우</td>
 <td class="c"><strong>0.5%</strong></td>
 </tr>
 </tbody>
@@ -1157,30 +1159,30 @@ p.law a{border-bottom:none;color:var(--mute)}
 <div class="chp"><span class="cno"><i>CHAPTER</i>10</span><span class="ctt">간이과세</span></div>
 
 <h2><span class="sn"><i>SECTION</i>01</span><span class="st">간이과세의 적용 범위</span><span class="yrs">(24 / 2차 25 기출)</span></h2>
-<h3>1. 간이과세의 적용 범위 <span class="art">법 제61조·영 제109조</span></h3>
-<p><span class="tag kai">개정</span> 2024년 7월: 직전 연도의 공급대가가 <strong>1억 400만원</strong>에 미달하는 개인사업자(<strong>법인은 제외</strong>한다)는 간이과세를 적용받는다.</p>
-<p>부동산임대업·과세유흥장소는 직전 연도의 공급대가가 <strong>4천800만원</strong> 미만이어야 한다.</p>
-<p>다음의 사업자 등은 간이과세자로 보지 아니한다.</p>
+<h3>1. 간이과세의 적용 범위 <span class="art">법 제61<span class="nb">조·</span>영 제109조</span></h3>
+<p><span class="tag kai">개정</span> 2024년 7월: 직전 연도의 공급<wbr>대가가 <strong>1억 400만원</strong>에 미달하는 개인<wbr>사업자(<strong>법인은 제외</strong>한다)는 간이<wbr>과세를 적용받는다.</p>
+<p>부동산<wbr>임대<span class="nb">업·</span><wbr>과세<wbr>유흥<wbr>장소는 직전 연도의 공급<wbr>대가가 <strong>4천800만원</strong> 미만이어야 한다.</p>
+<p>다음의 사업자 등은 간이<wbr>과세자로 보지 아니한다.</p>
 <ol>
-<li>일반과세를 적용받는 <strong>다른 사업장</strong>을 보유하고 있는 사업자(신규로 개설한 사업장을 포함한다)</li>
-<li>광업 · 제조업(과자점업 등 최종소비자에게 직접 공급하는 것은 제외한다)을 경영하는 사업자</li>
-<li>도매업(재생용 재료수집 및 판매업은 제외한다) · 상품중개업 · 부동산매매업 · 전문직 사업서비스업(변호사업 · 세무사업 등)을 경영하는 사업자</li>
-<li><strong>일반과세자로부터 양수한 사업</strong>을 경영하는 사업자</li>
-<li><strong>전전년도 기준 복식부기의무자</strong>가 경영하는 사업</li>
+<li>일반<wbr>과세를 적용받는 <strong>다른 사업장</strong>을 보유하고 있는 사업자<wbr>(신규로 개설한 사업장을 포함한다)</li>
+<li>광업 · 제조업<wbr>(과자점업 등 최종<wbr>소비자에게 직접 공급하는 것은 제외한다)을 경영하는 사업자</li>
+<li>도매업<wbr>(재생용 재료<wbr>수집 및 판매업은 제외한다) · 상품<wbr>중개업 · 부동산<wbr>매매업 · 전문직 사업<wbr>서비스업<wbr>(변호사업 · 세무<wbr>사업 등)을 경영하는 사업자</li>
+<li><strong>일반<wbr>과세자로부터 양수한 사업</strong>을 경영하는 사업자</li>
+<li><strong>전전년도 기준 복식<wbr>부기<wbr>의무자</strong>가 경영하는 사업</li>
 </ol>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 결정·경정으로 공급대가가 기준금액 이상이 되면 그 <strong>결정·경정한 날이 속하는 과세기간</strong>까지 간이과세자로 본다. (24)</p>
-<p class="gq o"><span class="gs">24년 74번 ⑤</span><b class="ox">O</b>음식업을 운영하는 간이과세자에 대한 결정 또는 경정한 공급대가의 합계액이 간이과세기준금액 이상이 되는 경우 그 결정 또는 경정한 날이 속하는 과세기간까지 간이과세자로 본다.</p>
+<p class="nl"><span class="nn">(1)</span>결정·경정으로 공급대가가 기준금액 이상이 되면 그 <strong>결정·경정한 날이 속하는 과세기간</strong>까지 간이과세자로 본다. (24)</p>
+<p class="gq o"><span class="gs">24년 74번 ⑤</span><b class="ox">O</b>음식업을 운영하는 간이<wbr>과세자에 대한 결정 또는 경정한 공급<wbr>대가의 합계액이 간이<wbr>과세<wbr>기준<wbr>금액 이상이 되는 경우 그 결정 또는 경정한 날이 속하는 과세<wbr>기간까지 간이<wbr>과세자로 본다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제61조">부가세법 제61조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">간이과세와 일반과세의 적용시기</span><span class="yrs">(24 기출)</span></h2>
 <h3>1. 간이과세와 일반과세의 적용기간 <span class="art">법 제62조</span></h3>
-<p>간이과세 여부는 1년간의 공급대가가 <strong>1억 400만원</strong>에 미달하거나 그 이상이 되는 해의 <strong>다음 해의 7월 1일</strong>(1월 1일이 아니다)부터 <strong>그 다음 해의 6월 30일</strong>까지 적용한다.</p>
+<p>간이<wbr>과세 여부는 1년간의 공급<wbr>대가가 <strong>1억 400만원</strong>에 미달하거나 그 이상이 되는 해의 <strong>다음 해의 7월 1일</strong>(1월 1일이 아니다)부터 <strong>그 다음 해의 6월 30일</strong>까지 적용한다.</p>
 <p>신규로 사업을 개시한 경우에도 그 <strong>다음 해의 7월 1일</strong>부터 적용한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제62조">부가세법 제62조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">간이과세자의 과세표준과 세액의 계산</span><span class="star">★</span><span class="yrs">(18·19·25·26 / 2차 23·25 기출)</span></h2>
 <h3>1. 간이과세자의 과세표준과 세액 <span class="art">법 제63조</span></h3>
-<p>간이과세자의 과세표준은 해당 과세기간의 <strong>공급대가</strong>의 합계액으로 한다.</p>
+<p>간이<wbr>과세자의 과세<wbr>표준은 해당 과세<wbr>기간의 <strong>공급대가</strong>의 합계액으로 한다.</p>
 <div class="fx"><div>납부세액 = <strong>공급대가</strong> × 업종별 부가가치율 × <strong>10%</strong></div></div>
 <div class="tw"><table>
 <thead>
@@ -1195,7 +1197,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c"><strong>15%</strong></td>
 </tr>
 <tr>
-<td>제조업 · 농업·임업 및 어업 · 소화물 전문 운송업</td>
+<td>제조업 · 농<span class="nb">업·</span><wbr>임업 및 어업 · 소화물 전문 운송업</td>
 <td class="c"><strong>20%</strong></td>
 </tr>
 <tr>
@@ -1203,52 +1205,52 @@ p.law a{border-bottom:none;color:var(--mute)}
 <td class="c"><strong>25%</strong></td>
 </tr>
 <tr>
-<td>건설업 · 운수 및 창고업 · 정보통신업 · 그 밖의 서비스업</td>
+<td>건설업 · 운수 및 창고업 · 정보<wbr>통신업 · 그 밖의 서비스업</td>
 <td class="c"><strong>30%</strong></td>
 </tr>
 <tr>
-<td>금융·보험 관련 서비스업 · 전문·과학 및 기술서비스업 · 임대서비스업 · 부동산임대업 등</td>
+<td>금<span class="nb">융·</span><wbr>보험 관련 서비스업 · 전<span class="nb">문·</span><wbr>과학 및 기술<wbr>서비스업 · 임대<wbr>서비스업 · 부동산<wbr>임대업 등</td>
 <td class="c"><strong>40%</strong></td>
 </tr>
 </tbody>
 </table></div>
-<div class="fx"><div>세금계산서등 수취 세액공제 = 발급받은 재화와 용역의 <strong>공급대가</strong> × <strong>0.5%</strong></div></div>
-<p>공제세액 중 납부세액을 초과하는 부분은 <strong>없는 것으로 본다</strong>(환급하지 아니한다).</p>
-<h3>2. 간이과세자로 변경되는 경우의 재고품 등 매입세액 가산 <span class="art">법 제64조·영 제112조</span></h3>
-<p>재고품, 건설 중인 자산 및 감가상각자산에 대하여 다음 금액을 납부세액에 더하여야 한다.</p>
+<div class="fx"><div>세금<wbr>계산서등 수취 세액<wbr>공제 = 발급받은 재화와 용역의 <strong>공급대가</strong> × <strong>0.5%</strong></div></div>
+<p>공제<wbr>세액 중 납부<wbr>세액을 초과하는 부분은 <strong>없는 것으로 본다</strong>(환급하지 아니한다).</p>
+<h3>2. 간이과세자로 변경되는 경우의 재고품 등 매입세액 가산 <span class="art">법 제64<span class="nb">조·</span>영 제112조</span></h3>
+<p>재고품, 건설 중인 자산 및 감가상각<wbr>자산에 대하여 다음 금액을 납부<wbr>세액에 더하여야 한다.</p>
 <div class="fx"><div>재고납부세액 = 취득가액 × (1 − 체감률 × 경과된 과세기간의 수) × <strong>10/100</strong> × (1 − 0.5% × 110/10)</div></div>
-<p>체감률은 건물·구축물 <strong>5%</strong>, 그 밖의 감가상각자산 <strong>25%</strong>이고 재고품은 체감하지 아니한다.</p>
+<p>체감률은 건<span class="nb">물·</span><wbr>구축물 <strong>5%</strong>, 그 밖의 감가상각<wbr>자산 <strong>25%</strong>이고 재고품은 체감하지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 둘 이상의 업종에 공통으로 사용하던 재화를 공급하면 <strong>해당 과세기간</strong>의 업종별 공급대가로 가중평균한 부가가치율을 적용한다. (19)</p>
-<p class="gq c"><span class="gs">19년 72번 </span><b class="ox">계산</b><span class="gw">[소매업과 제조업을 겸영하는 간이과세자의 차가감납부세액]</span> 비품: 공급대가 10,000,000원(업종별 실지귀속을 구분할 수 없음) → 당시 정답 ④ 695,000원</p>
-<p>(2) 간이과세자는 <strong>의제매입세액공제</strong>를 적용받지 못한다. (25·26)</p>
-<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이과세자의 차가감 납부세액]</span> 계산서 수취분 식재료 매입가액: 29,000,000원 → 당시 정답 ② 366,000원</p>
-<p class="gq c"><span class="gs">26년 78번 </span><b class="ox">계산</b><span class="gw">[간이과세자의 차가감납부세액]</span> (3) 면세농산물 구입액 4,360,000원(계산서를 수취하였음) → 당시 정답 ⑤ 납부세액 310,000원</p>
-<p>(3) 세금계산서 발급의무가 있는 사업자로부터 세금계산서를 발급받지 아니하면 공급대가의 <strong>0.5%</strong>를 가산세로 더한다. (25)</p>
-<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이과세자의 차가감 납부세액]</span> 세금계산서 미수취분 식재료 매입가액(부가가치세 포함): 2,200,000원(세금계산서를 발급하여야 하는 사업자로부터 매입한 것임) → 당시 정답 ② 366,000원</p>
+<p class="nl"><span class="nn">(1)</span>둘 이상의 업종에 공통으로 사용하던 재화를 공급하면 <strong>해당 과세기간</strong>의 업종별 공급대가로 가중평균한 부가가치율을 적용한다. (19)</p>
+<p class="gq c"><span class="gs">19년 72번 </span><b class="ox">계산</b><span class="gw">[소매업과 제조업을 겸영하는 간이<wbr>과세자의 차가감납부<wbr>세액]</span> 비품: 공급대가 10,000,000원(업종별 실지<wbr>귀속을 구분할 수 없음) → 당시 정답 ④ 695,000원</p>
+<p class="nl"><span class="nn">(2)</span>간이과세자는 <strong>의제매입세액공제</strong>를 적용받지 못한다. (25·26)</p>
+<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이<wbr>과세자의 차가감 납부<wbr>세액]</span> 계산서 수취분 식재료 매입<wbr>가액: 29,000,000원 → 당시 정답 ② 366,000원</p>
+<p class="gq c"><span class="gs">26년 78번 </span><b class="ox">계산</b><span class="gw">[간이<wbr>과세자의 차가감납부<wbr>세액]</span> (3) 면세<wbr>농산물 구입액 4,360,000원(계산서를 수취하였음) → 당시 정답 ⑤ 납부<wbr>세액 310,000원</p>
+<p class="nl"><span class="nn">(3)</span>세금계산서 발급의무가 있는 사업자로부터 세금계산서를 발급받지 아니하면 공급대가의 <strong>0.5%</strong>를 가산세로 더한다. (25)</p>
+<p class="gq c"><span class="gs">25년 76번 </span><b class="ox">계산</b><span class="gw">[간이<wbr>과세자의 차가감 납부<wbr>세액]</span> 세금<wbr>계산서 미수취분 식재료 매입<wbr>가액<wbr>(부가<wbr>가치세 포함): 2,200,000원(세금<wbr>계산서를 발급하여야 하는 사업자로부터 매입한 것임) → 당시 정답 ② 366,000원</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제63조">부가세법 제63조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">신고납부 등</span><span class="yrs">(18·22 / 2차 25 기출)</span></h2>
 <h3>1. 예정부과와 납부 <span class="art">법 제66조</span></h3>
-<p>직전 과세기간 납부세액의 <strong>50퍼센트</strong>를 1월~6월의 납부세액으로 결정하여 <strong>7월 25일</strong>까지 징수한다. <strong>50만원</strong> 미만이면 징수하지 아니한다.</p>
+<p>직전 과세<wbr>기간 납부<wbr>세액의 <strong>50퍼센트</strong>를 1월~6월의 납부<wbr>세액으로 결정하여 <strong>7월 25일</strong>까지 징수한다. <strong>50만원</strong> 미만이면 징수하지 아니한다.</p>
 <h3>2. 간이과세자에 대한 납부의무의 면제 <span class="art">법 제69조</span></h3>
-<p>공급대가가 <strong>4천800만원</strong> 미만이면 납부의무를 면제한다.</p>
+<p>공급<wbr>대가가 <strong>4천800만원</strong> 미만이면 납부<wbr>의무를 면제한다.</p>
 <h3>3. 간이과세자의 영수증 발급 <span class="art">법 제36조</span></h3>
-<p>간이과세자도 세금계산서를 발급하여야 한다. 다만 직전 연도의 공급대가가 <strong>4천800만원</strong> 미만이거나 신규로 사업을 시작하여 최초의 과세기간 중에 있으면 <strong>영수증만</strong> 발급한다.</p>
+<p>간이<wbr>과세자도 세금<wbr>계산서를 발급하여야 한다. 다만 직전 연도의 공급<wbr>대가가 <strong>4천800만원</strong> 미만이거나 신규로 사업을 시작하여 최초의 과세<wbr>기간 중에 있으면 <strong>영수증만</strong> 발급한다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제66조">부가세법 제66조</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">간이과세의 포기 및 재적용</span><span class="yrs">(2차 25 기출)</span></h2>
 <h3>1. 간이과세의 포기 및 재적용 <span class="art">법 제70조</span></h3>
-<p>간이과세를 포기하려면 일반과세를 적용받으려는 달의 <strong>전달의 마지막 날</strong>까지 신고하여야 한다.</p>
-<p>그 달의 1일부터 <strong>3년</strong>이 되는 날이 속하는 과세기간까지는 간이과세를 적용받지 못한다.</p>
-<p><span class="tag kai">개정</span> 2024년: 직전 연도의 공급대가가 <strong>4천800만원 이상 1억 400만원 미만</strong>인 개인사업자는 <strong>3년</strong>이 되기 전이라도 간이과세를 다시 적용받을 수 있다.</p>
+<p>간이<wbr>과세를 포기하려면 일반<wbr>과세를 적용받으려는 달의 <strong>전달의 마지막 날</strong>까지 신고하여야 한다.</p>
+<p>그 달의 1일부터 <strong>3년</strong>이 되는 날이 속하는 과세<wbr>기간까지는 간이<wbr>과세를 적용받지 못한다.</p>
+<p><span class="tag kai">개정</span> 2024년: 직전 연도의 공급<wbr>대가가 <strong>4천800만원 이상 1억 400만원 미만</strong>인 개인<wbr>사업자는 <strong>3년</strong>이 되기 전이라도 간이<wbr>과세를 다시 적용받을 수 있다.</p>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제70조">부가세법 제70조</a></p>
 <h2><span class="sn"><i>SECTION</i>06</span><span class="st">간이과세제도의 문제점</span></h2>
 <h3>1. 간이과세제도의 취지</h3>
-<p>소규모 개인사업자의 납세 편의를 위한 제도이다.</p>
+<p>소규모 개인<wbr>사업자의 납세 편의를 위한 제도이다.</p>
 <h3>2. 문제점</h3>
 <ol>
-<li><strong>전단계세액공제법의 예외</strong>: 업종별 평균 부가가치율로 계산하므로 실제 부가가치와 세부담이 어긋난다.</li>
-<li><strong>과세 형평</strong>: 규모가 비슷하여도 간이과세자인지에 따라 세부담이 달라진다.</li>
+<li><strong>전단계<wbr>세액<wbr>공제법의 예외</strong>: 업종별 평균 부가<wbr>가치율로 계산하므로 실제 부가<wbr>가치와 세부담이 어긋난다.</li>
+<li><strong>과세 형평</strong>: 규모가 비슷하여도 간이<wbr>과세자인지에 따라 세부담이 달라진다.</li>
 </ol>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/부가가치세법/제61조">부가세법 제61조</a></p></section>
       </div>
@@ -1296,16 +1298,21 @@ p.law a{border-bottom:none;color:var(--mute)}
     const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
     const n = reader.clientWidth >= 690 ? 2 : 1;
     reader.classList.toggle("two", n > 1);
-    const W = flow.clientWidth;
+    flow.style.width = "";
+    const W = Math.floor(flow.getBoundingClientRect().width);
     const colW = Math.floor((W - (n - 1) * GAP) / n);
+    flow.style.width = n * colW + (n - 1) * GAP + "px";   // 소수점 폭이면 뒤쪽으로 갈수록 글이 옆으로 밀린다
     flow.style.columnWidth = colW + "px";
     flow.style.columnGap = GAP + "px";
     ncol = n; colStep = colW + GAP;
     step = n * colStep;
-    pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
+    const op = $("padc"); if (op) op.remove();
+    pages = Math.max(1, Math.ceil((flow.scrollWidth + GAP) / step - .02));
     // guard against trailing empty screen
     while (pages > 1 && (pages - 1) * step >= flow.scrollWidth) pages--;
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
+    // 홀수 쪽에서 끝나면 빈 면을 하나 붙인다. 없으면 끝까지 밀리지 않아 앞 장 내용이 다시 보인다
+    if (n > 1 && cols % 2) { const e = document.createElement("div"); e.id = "padc"; e.setAttribute("aria-hidden", "true"); e.style.cssText = "break-before:column;height:1px"; flow.append(e); }
     measure();
     go(Math.round(frac * (pages - 1)), true);
     pfDirty = true; texReset(); clearTimeout(pfTimer); if (!CURL.ok()) pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
@@ -1355,7 +1362,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     } else if (a === 1) F.textContent = "– " + pt + "-1 –";
     else if (a % 2 === 0) L.innerHTML = lt(a); else Rr.innerHTML = rt(a);
     const s = secAt(b), T = $("tab");
-    if (s) { T.textContent = (sec.dataset.short || "") + " " + s.no; T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
+    if (s) { T.textContent = [...(sec.dataset.short || ""), s.no].join("\n"); T.style.top = (14 + ((parseInt(s.no, 10) - 1) % 10) * 7) + "%"; T.hidden = false; }
     else T.hidden = true;
   }
 

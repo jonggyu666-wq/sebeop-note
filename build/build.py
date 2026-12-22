@@ -68,7 +68,58 @@ def _fx(m):
     return '<div class="fx">' + "".join(f"<div>{r}</div>" for r in rows) + "</div>"
 
 
+# 긴 합성어는 뜻 단위(종합소득|과세표준에)에서 줄을 바꿀 수 있게 표시한다. 낱말 한가운데서는 끊지 않는다
+try:
+    from kiwipiepy import Kiwi
+    _kiwi = Kiwi()
+except ImportError:
+    _kiwi = None
+    print("경고: kiwipiepy가 없어 합성어 줄바꿈 표시를 넣지 못함", file=__import__("sys").stderr)
+_wc = {}
+
+
+def _wbr_word(w):
+    if w in _wc:
+        return _wc[w]
+    cut = set()
+    if len(w) >= 4:
+        prev = None
+        for t in _kiwi.tokenize(w):
+            if prev and prev.tag in ("NNG", "NNP", "NR", "XSN") and t.tag in ("NNG", "NNP") and t.start >= 2 and len(w) - t.start >= 2 and t.start == prev.start + prev.len and t.len >= 2:
+                cut.add(t.start)
+            prev = t
+    _wc[w] = "".join(("<wbr>" if i in cut else "") + c for i, c in enumerate(w))
+    return _wc[w]
+
+
+def wbr(h):
+    if _kiwi is None:
+        return h
+
+    def block(m):
+        out = []
+        for x in re.split(r"(<[^>]+>)", m.group(0)):
+            if x and not x.startswith("<"):
+                x = re.sub(r"(?<=[가-힣])·(?=[가-힣]{2})", "·<wbr>", x)
+                x = re.sub(r"(?<=[가-힣]{2})\((?=[^)]{4})", "<wbr>(", x)
+                x = re.sub(r"[가-힣]+", lambda k: _wbr_word(k.group(0)), x)
+                x = re.sub(r"([가-힣A-Za-z0-9)])·", r'<span class="nb">\1·</span>', x)   # 줄 첫머리에 가운뎃점이 오지 않게
+            out.append(x)
+        return "".join(out)
+    h = re.sub(r"<(h[2-5])[ >].*?</\1>", lambda m: "".join(x if x.startswith("<") else re.sub(r"([가-힣)])·", r'<span class="nb">\1·</span>', x) for x in re.split(r"(<[^>]+>)", m.group(0))), h, flags=re.S)
+    h = h.replace("</strong>·", "</strong>&#8288;·")
+    h = re.sub(r"<p(?: class=\"gq[^>]*)?>.*?</p>", block, h, flags=re.S)
+    return re.sub(r"<(li|td)(?: class=\"c\")?>(?:(?!<(?:p|ol|ul|li|table)\b).)*", block, h, flags=re.S)
+
+
 def post(h):
+    h = _post(h)
+    h = re.sub(r"(당시 정답 [①-⑤]) (?=\S)", "\\1\u00a0", h)   # 정답 번호와 금액은 한 줄에
+    h = re.sub(r"<p>\((\d+)\) ", r'<p class="nl"><span class="nn">(\1)</span>', h)
+    return wbr(h)
+
+
+def _post(h):
     h = re.sub(r"<h1>.*?</h1>\s*", "", h, count=1)
     _h2.__defaults__[0][0] = 0
     h = re.sub(r"<h2>(.*?)</h2>", _h2, h)
@@ -83,6 +134,7 @@ def post(h):
         mq = re.match(r"물음: ?(.*)$", note, flags=re.S)
         n = f'<span class="gn">{note}</span>' if note and not mq else ""
         pre_q = f'<span class="gw">[{mq.group(1)}]</span> ' if mq else ""
+        t = re.sub(r"\s*→ 전원정답$", "", re.sub(r"^\* ", "", t))
         return (f'<p class="gq {cls}"><span class="gs">{yr}년 {no}번 {"" if sym == "-" else sym}</span>'
                 f'<b class="ox">{ox}</b>{pre_q}{t}{n}</p>')
     h = re.sub(r"<p>출제 (\d\d)-(\d\d) (\S+) (O|X|계산): (.*?)(?: ※ ([^<]*?))?</p>", _gq, h, flags=re.S)
