@@ -193,10 +193,19 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag.y27{color:var(--y27)}
 .fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
-blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
+blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
-blockquote .lb{display:flex;align-items:center;gap:.35em;position:absolute;top:-.8em;left:0;border-radius:3px 3px 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margin:0 0 .55em -1.03em;break-inside:avoid;break-after:avoid;border-radius:0 0 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
+#flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
+#flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
+#flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#flow .gq .gw{color:var(--mute)}
+#flow .gq .gn{display:block;font-size:.9em;color:var(--mute)}
 .tw{margin:.7em 0 .9em;break-inside:avoid}
 table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
 th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
@@ -1717,10 +1726,11 @@ p.law a{border-bottom:none;color:var(--mute)}
   const applyMode = () => {
     const h = document.documentElement;
     h.classList.remove("day","night");
-    if (st.mode) h.classList.add(st.mode);
+    h.classList.add(st.mode || (isDark() ? "night" : "day"));
   };
-  applyMode();
   const isDark = () => getComputedStyle(document.documentElement).colorScheme.indexOf("dark") >= 0;
+  applyMode();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (!st.mode) { applyMode(); $("bNight").textContent = isDark() ? "낮" : "밤"; texReset(); texWant(); } });
 
   function layout(keepFrac) {
     if (!cur) return;
@@ -1743,7 +1753,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
 
   function go(p, quiet) {
-    page = Math.max(0, Math.min(pages - 1, p));
+    release(); page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, true);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
     heads(a, b);
@@ -1951,14 +1961,14 @@ p.law a{border-bottom:none;color:var(--mute)}
       "if(s>0.){float e=max(0.,s-R*.7);sh=.42*exp(-e/(R*.55+10.));}" +
       "vec2 m=q+(3.14159*R-2.*s)*n;float dx=max(m.x-W,0.),dy=max(abs(m.y)-H,0.);if(s<=R){float o=length(vec2(dx,dy));sh=max(sh,.30*exp(-o/(R*.5+8.)));}" +
       "c*=1.-sh*lift;gl_FragColor=vec4(c,1.);}";
-    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
+    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;varying float hx;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
       "if(d>0.&&R>.5){float f=d/R;p-=d*n;if(f<3.14159){p+=n*R*sin(f);z=R*(1.-cos(f));}else{p-=n*(d-3.14159*R);z=2.*R;}}else if(d>0.){p-=2.*d*n;z=.5;}hh=z;" +
-      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
-    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;void main(){float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
+      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));hx=o.x;gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
+    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;varying float hx;void main(){if(two<.5&&hx<pr.x)discard;float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
       "if(f<1.5708){c=texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb*gut(m.x);if(two>.5)c*=1.-.1*fd;float s=sin(f);c*=1.-.34*s*s;}" +
       "else{if(two>.5)c=texture2D(B,vec2(sp-m.x,pr.y+m.y)/S).rgb*gut(m.x);else c=mix(pap,texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb,.07);" +
       "float k=-cos(f);c*=.70+.30*smoothstep(0.,1.,k);float g=(f-2.25)/.42;c+=.07*exp(-g*g)*(two>.5||pap.r>.5?1.:.6);}" +
-      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))+.10*smoothstep(W-1.6,W-.4,m.x)*step(.05,lift);gl_FragColor=vec4(c,1.);}";
+      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))*lift+.10*smoothstep(W-1.6,W-.4,m.x)*lift;gl_FragColor=vec4(c,1.);}";
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, "q"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link"); return p; };
     const NX = 72, NY = 20;
@@ -1968,7 +1978,7 @@ p.law a{border-bottom:none;color:var(--mute)}
         const cv = $("gl");
         gl = cv.getContext("webgl", {alpha:true, antialias:true, depth:true, premultipliedAlpha:true});
         if (!gl) { bad = true; return; }
-        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); });
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); held = null; cv.classList.remove("on"); });
         P1 = prog(VS1, FS1); P2 = prog(VS2, FS2);
         const loc = (p) => new Proxy({}, {get: (o, k) => k in o ? o[k] : (o[k] = gl.getUniformLocation(p, k))});
         L1 = loc(P1); L2 = loc(P2);
@@ -1980,7 +1990,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     }
     return {
       ok() { if (still || fx.curl === false || webfont()) return false; init(); return !!gl && !bad; },
-      dpr: () => Math.min(2.625, window.devicePixelRatio || 1),
+      dpr: () => Math.min(3.5, window.devicePixelRatio || 1),
       upload(cv) {
         const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
         for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
@@ -1988,8 +1998,8 @@ p.law a{border-bottom:none;color:var(--mute)}
       },
       free(t) { if (gl) gl.deleteTexture(t); },
       fail() { bad = true; },
-      size() { const cv = $("gl"), k = this.dpr(), w = Math.round(reader.clientWidth * k), h = Math.round(reader.clientHeight * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); },
-      draw(A, B, g, u) {
+      size() { const cv = $("gl"), k = this.dpr(), rb = reader.getBoundingClientRect(), w = Math.round(rb.width * k), h = Math.round(rb.height * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } cv.style.width = w / k + "px"; cv.style.height = h / k + "px"; this.S = [w / k, h / k]; gl.viewport(0, 0, w, h); },
+      draw(A, B, g, u, flat) {
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B);
         for (const [P, L, buf, mode, n] of [[P1, L1, quad, gl.TRIANGLE_STRIP, 4], [P2, L2, mesh, gl.TRIANGLES, NX * NY * 6]]) {
@@ -1998,6 +2008,7 @@ p.law a{border-bottom:none;color:var(--mute)}
           gl.uniform1f(L.sp, g.sp); gl.uniform1f(L.W, g.W); gl.uniform1f(L.two, g.two ? 1 : 0); gl.uniform1f(L.gk, HG.gk); gl.uniform1f(L.fd, HG.fd);
           gl.uniform1f(L.a, u.a); gl.uniform1f(L.th, u.th); gl.uniform1f(L.R, u.R); gl.uniform1f(L.lift, u.lift); gl.uniform3f(L.pap, ...g.pap);
           gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(mode, 0, n);
+          if (flat) break;
         }
       }
     };
@@ -2005,9 +2016,14 @@ p.law a{border-bottom:none;color:var(--mute)}
   function webfont() { if (!document.fonts) return false; for (const f of document.fonts) if (f.status === "loaded") return true; return false; }
 
   // 펼친 면을 그림으로 떠 둔다. 앞뒤 면만 미리 만든다.
+  // 넘김이 끝나면 마지막 그림을 그대로 둔다. 본문으로 바꿔 끼우면 글자 반올림 차이로 화면이 흔들려 보인다
+  let held = null;
+  function release() { if (held && !PFc) { held = null; $("gl").classList.remove("on"); } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release(); });
+  window.addEventListener("resize", release);
   const TX = new Map(); let txVer = 0, txTimer = 0; const txJobs = new Map();
   let cssText = null;
-  function texReset() { txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
+  function texReset() { release(); txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
   function texWant() {
     clearTimeout(txTimer);
     txTimer = setTimeout(async () => {
@@ -2021,18 +2037,19 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (TX.has(p)) return Promise.resolve();
     if (txJobs.has(p)) return txJobs.get(p);
     const ver = txVer, j = (async () => {
-      const W = reader.clientWidth, H = reader.clientHeight, k = CURL.dpr();
-      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H));
+      const rb = reader.getBoundingClientRect(), W = rb.width, H = rb.height, k = CURL.dpr();
+      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H, k));
       await img.decode();
       if (ver !== txVer) return;
       const cv = document.createElement("canvas"); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
-      const c = cv.getContext("2d"); c.drawImage(img, 0, 0, cv.width, cv.height);
+      const c = cv.getContext("2d"); c.drawImage(img, 0, 0);
       try { TX.set(p, CURL.upload(cv)); } catch (e) { CURL.fail(); throw e; }
     })();
     txJobs.set(p, j); const fin = () => { if (txJobs.get(p) === j) txJobs.delete(p); }; j.then(fin, fin);
     return j;
   }
-  function snap(p, W, H) {
+  function snap(p, W, H, k) {
+    k = k || 1; const PW = Math.round(W * k), PH = Math.round(H * k);
     if (cssText == null) cssText = [...document.querySelectorAll("style")].map((x) => x.textContent).join("\n").replace(/:root/g, ".snp").replace(/html\.(day|night)/g, ".snp.$1").replace(/html\[data-theme="dark"\]/g, ".snp.dk").replace(/html:not\(\[data-theme\]\)/g, ".snp.none").replace(/html,body/g, ".snp0");
     const sec = document.getElementById("c-" + cur), kids = [...sec.children];
     const c0 = p * ncol + 1, c1 = c0 + ncol - 1;
@@ -2043,9 +2060,10 @@ p.law a{border-bottom:none;color:var(--mute)}
     let i1 = i0; while (i1 < kids.length && kids[i1].getBoundingClientRect().left < lim) i1++;
     const sc = sec.cloneNode(false); sc.hidden = false; for (let i = i0; i < Math.min(kids.length, i1 + 6); i++) sc.append(kids[i].cloneNode(true));
     sc.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
+    const rb = reader.getBoundingClientRect(), fb = flow.getBoundingClientRect(), fT = fb.top - rb.top, fL = fb.left - rb.left;
     const fl = document.createElement("div"); fl.id = "flow"; fl.append(sc);
-    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (flow.offsetLeft - (c0 - col0) * colStep) + "px;top:" + flow.offsetTop + "px;width:" + flow.clientWidth + "px;height:" + flow.clientHeight + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
-    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (flow.offsetLeft - 4) + "px;width:" + (flow.clientWidth + 8) + "px;overflow:hidden");
+    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (fL - (c0 - col0) * colStep) + "px;top:" + fT + "px;width:" + fb.width + "px;height:" + fb.height + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
+    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (fL - 4) + "px;width:" + (fb.width + 8) + "px;overflow:hidden");
     fl.style.left = (4 - (c0 - col0) * colStep) + "px"; clip.append(fl);
     const rd = document.createElement("div"); rd.id = "reader"; rd.className = ncol > 1 ? "two" : ""; rd.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;background:none");
     const paper = document.createElement("div"); paper.id = "paper"; rd.append(paper);
@@ -2058,19 +2076,20 @@ p.law a{border-bottom:none;color:var(--mute)}
     rd.append(clip);
     const b = document.createElement("div"); b.setAttribute("lang", "ko"); b.className = "snp " + (isDark() ? "night" : "day");
     const bs = getComputedStyle(document.body);
-    b.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
+    b.setAttribute("style", "zoom:" + k + ";position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
     b.append(rd);
     const xs = new XMLSerializer().serializeToString(b);
-    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + W + '" height="' + H + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + PW + '" height="' + PH + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
   }
 
   function curlStart(dir) {
     const from = page, to = page + dir, lo = Math.min(from, to), hi = Math.max(from, to);
     if (!TX.has(lo) || !TX.has(hi)) return null;
     const A = TX.get(lo), B = TX.get(hi), two = ncol > 1, cv = $("gl");
-    const pr = $("paper"), box = [pr.offsetLeft, pr.offsetTop, pr.offsetWidth, pr.offsetHeight], RW = reader.clientWidth, RH = reader.clientHeight;
+    const pr = $("paper"), rb = reader.getBoundingClientRect(), qb = pr.getBoundingClientRect(), box = [qb.left - rb.left, qb.top - rb.top, qb.width, qb.height], RW = rb.width, RH = rb.height;
     const sp = two ? RW / 2 : box[0], W = two ? box[0] + box[2] - sp : box[2], dk = isDark();
-    const g = {S:[RW, RH], pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
+    CURL.size();
+    const g = {S:CURL.S, pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
     const R0 = Math.min(W * .17, 90);
     const geo = (q) => {   // q: 0 펴진 상태 → 1 다 넘어간 상태
       const e = Math.min(1, q / .12), o = Math.min(1, (1 - q) / .22), R = R0 * (.35 + .65 * e) * (o * (2 - o));
@@ -2096,10 +2115,15 @@ p.law a{border-bottom:none;color:var(--mute)}
         const f = (now) => { const k = Math.min(1, Math.max(0, (now - t0) / ms)); self.set(s + (goal - s) * ease(k)); if (k < 1) self.raf = requestAnimationFrame(f); else cb && cb(); };
         this.raf = requestAnimationFrame(f);
       },
-      end(commit) { cancelAnimationFrame(this.raf); cv.classList.remove("on"); if (PFc === this) PFc = null; if (!commit) go(from, true); else texWant(); },
+      end(commit) {
+        cancelAnimationFrame(this.raf); if (!commit) go(from, true);
+        if (PFc === this) PFc = null;
+        const T = (commit ? to : from) === lo ? A : B;
+        held = () => CURL.draw(T, T, g, {a: W, R: R0, th: 0, lift: 0}, true); held(); texWant();
+      },
       jump() { this.end(this.goal === 1); }
     };
-    CURL.size(); ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
+    held = null; ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
     return ctl;
   }
 
@@ -2137,7 +2161,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   const HG = {on:false, deg:180, now:180, gk:.1, fd:0, raf:0, dip:0};
   function hingePaint() {
     const f = Math.max(0, Math.min(1, (180 - HG.now) / 90)); HG.fd = f; HG.gk = .13 + .33 * f;
-    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3));
+    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3)); if (held) held();
   }
   window.__hinge = (deg) => {
     const t = Date.now(); HG.on = true;
@@ -2149,7 +2173,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     f();
   };
   hingePaint();
-  window.__book = {snap: (p) => snap(p, reader.clientWidth, reader.clientHeight), go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
+  window.__book = {snap: (p) => { const r = reader.getBoundingClientRect(); return snap(p, r.width, r.height, CURL.dpr()); }, go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
   if (!BK && navigator.devicePosture) { const g = () => window.__hinge(navigator.devicePosture.type === "folded" ? 100 : 180); navigator.devicePosture.addEventListener("change", g); g(); }
 
   function fxMsg() { $("xMsg").textContent = HG.on ? "지금 접힘 각도 " + Math.round(HG.deg) + "도. 반쯤 접으면 책 안쪽 그늘이 깊어집니다." : (BK ? "접힘 센서 값을 기다리는 중입니다." : "진동과 접힘 각도는 새 앱(v7)에서 됩니다."); }
@@ -2335,6 +2359,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
     sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
       if (el.matches("p.law")) return;
+      if (el.matches("p.gq")) { const c = el.cloneNode(true); c.querySelectorAll(".gs,.ox,.gn").forEach((x) => x.remove()); return add(el, (el.matches(".x") ? "틀린 지문. " : el.matches(".o") ? "맞는 지문. " : "계산 문제. ") + clean(c.textContent)); }
       if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
       if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
       if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, (n ? "섹션 " + parseInt(n.lastChild.textContent, 10) + ". " : "") + clean(el.querySelector(".st").textContent)); }
@@ -2346,7 +2371,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   function mark(i) {
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
-    curSeg = i; const s = segs[i]; if (!s) return;
+    release(); curSeg = i; const s = segs[i]; if (!s) return;
     s.el.classList.add("rdg");
     if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1, true); else go(s.pg, true); }
   }

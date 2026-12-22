@@ -193,10 +193,19 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag.y27{color:var(--y27)}
 .fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
-blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
+blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
-blockquote .lb{display:flex;align-items:center;gap:.35em;position:absolute;top:-.8em;left:0;border-radius:3px 3px 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margin:0 0 .55em -1.03em;break-inside:avoid;break-after:avoid;border-radius:0 0 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
+#flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
+#flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
+#flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#flow .gq .gw{color:var(--mute)}
+#flow .gq .gn{display:block;font-size:.9em;color:var(--mute)}
 .tw{margin:.7em 0 .9em;break-inside:avoid}
 table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
 th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
@@ -355,9 +364,14 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>송달하는 서류는 송달받아야 할 자에게 <strong>도달한 때</strong>부터 효력이 발생한다. 다만 전자송달의 경우에는 지정한 전자우편주소에 <strong>입력된 때</strong>(국세정보통신망에 저장하는 경우에는 <strong>저장된 때</strong>)에 도달한 것으로 본다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 소득세 중간예납세액, 부가가치세 예정고지세액 등의 납부고지서는 <strong>100만원 미만</strong>이면 일반우편으로 송달할 수 있다. (21·25)</p>
+<p class="gq x"><span class="gs">21년 41번 ④</span><b class="ox">X</b>납부고지서의 우편송달은 <strong>등기우편으로만</strong> 하여야 한다.</p>
+<p class="gq o"><span class="gs">25년 44번 ⑤</span><b class="ox">O</b>납부의 고지·독촉·강제징수와 관계되는 서류의 송달을 우편으로 할 때에는 등기우편으로 하여야 한다. 다만, 「소득세법」에 따른 중간예납세액이 50만원 미만에 해당하는 납부고지서는 일반우편으로 송달할 수 있다.<span class="gn">현행법으로는 X (기준이 100만원 미만으로 바뀜)</span></p>
 <p>(2) 송달받을 자가 교정시설이나 유치장에 있는 사실이 확인되면 공시송달이 아니라 그 <strong>시설의 장</strong>에게 송달한다. (25)</p>
+<p class="gq x"><span class="gs">25년 44번 ④</span><b class="ox">X</b>송달받아야 할 사람이 교정시설 또는 국가경찰관서의 유치장에 체포·구속 또는 유치(留置)된 사실이 확인된 경우에는 <strong>공시송달의 방법</strong>에 의한다.</p>
 <p>(3) 송달받을 자가 송달받기를 거부하지 아니하면 주소가 아닌 <strong>다른 장소</strong>에서 교부할 수 있다. (25)</p>
+<p class="gq o"><span class="gs">25년 44번 ①</span><b class="ox">O</b>교부송달은 해당 행정기관의 소속 공무원이 서류를 송달할 장소에서 서류를 교부하는 방법으로 하지만, 송달을 받아야 할 자가 송달받기를 거부하지 아니하면 다른 장소에서 교부할 수 있다.</p>
 <p>(4) 아파트 경비원이 우편물 수령 권한을 묵시적으로 위임받았으면 경비원에게 한 송달도 <strong>적법</strong>하다(판례). (21)</p>
+<p class="gq x"><span class="gs">21년 41번 ③</span><b class="ox">X</b>집배원이 아파트경비원에게 서류를 교부하는 방식의 송달은 <strong>적법한 송달이라고 볼 수 없다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제11조">국기법 제11조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">인격</span><span class="yrs">(20 기출)</span></h2>
@@ -389,10 +403,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>(5) 그 처분으로 납세자의 이익이 침해되었을 것</p>
 <p><strong>기출 문장</strong></p>
 <p>(1) 조세실체법에서 신의칙은 <strong>합법성을 희생</strong>해서라도 납세자의 신뢰를 보호할 필요가 있는 경우에만 적용한다(판례). (17)</p>
+<p class="gq o"><span class="gs">17년 43번 ①</span><b class="ox">O</b>조세실체법에 대한 신의성실의 원칙 적용은 합법성을 희생하여서라도 구체적 신뢰보호의 필요성이 인정되는 경우에 한하여 허용된다.</p>
 <p>(2) 세무서 직원들이 명시적으로 면세된다고 세무지도를 하여 이를 믿은 납세자에게 과세하면 신의칙에 <strong>위반</strong>된다(판례). (17)</p>
+<p class="gq o"><span class="gs">17년 43번 ②</span><b class="ox">O</b>세무서 직원들이 명시적으로 부가가치세 면제대상으로 세무지도를 하여 납세자가 이를 믿고 부가가치세를 거래징수하지 않았으나 그 이후에 과세관청이 한 부가가치세 과세처분은 신의성실의 원칙에 위반된다.</p>
 <p>(3) 인터넷 국세종합상담센터의 답변은 공적인 견해표명이 <strong>아니다</strong>(판례). (17)</p>
+<p class="gq o"><span class="gs">17년 43번 ④</span><b class="ox">O</b>납세의무자가 인터넷 국세종합상담센터의 답변에 따라 세액을 과소신고ㆍ납부한 경우 그 답변은 과세관청의 공식적인 견해표명에 해당하지 않는다.</p>
 <p>(4) 과세관청은 과거의 언동을 시정하여 <strong>장래에 향하여</strong> 처분할 수 있다(판례). (17)</p>
+<p class="gq o"><span class="gs">17년 43번 ③</span><b class="ox">O</b>신의성실의 원칙은 과세관청이 과거의 언동에 반하여 소급 처분하는 것을 금지하는 것으로 과세관청이 과거의 언동을 시정하여 장래에 향하여 처분하는 것은 허용된다.</p>
 <p>(5) 분식결산으로 세금을 많이 낸 납세자가 그 감액을 주장하여도 신의칙에 위반되지 <strong>않는다</strong>(판례). (17)</p>
+<p class="gq x"><span class="gs">17년 43번 ⑤</span><b class="ox">X</b>납세의무자가 자산을 과대계상하는 방법으로 분식결산을 하고 이에 따라 법인세를 과다신고ㆍ납부한 후 그 과다납부한 세액에 대한 감액을 주장하는 경우 납세의무자에게 신의성실의 원칙이 <strong>적용된다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제15조">국기법 제15조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제14조">제14조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">세법적용의 원칙</span><span class="yrs">(24 / 2차 19 기출)</span></h2>
@@ -505,6 +524,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 </table></div>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 법인세법에 따라 소득처분된 금액의 소득세는 소득금액변동통지를 받은 때가 아니라 그 소득이 <strong>귀속된 과세기간</strong>이 끝나는 때에 성립한다(판례). (21)</p>
+<p class="gq o"><span class="gs">21년 42번 ①</span><b class="ox">O</b><span class="gw">[2014년 매출누락으로 2021.2.2. 대표이사 甲에게 상여로 소득처분]</span> 소득처분 관련 甲의 소득세 납세의무의 성립시기는 2014년이 끝나는 때이다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제21조">국기법 제21조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">납세의무의 확정</span><span class="yrs">(23·24 기출)</span></h2>
@@ -555,9 +575,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>당초 확정된 세액을 <strong>감소</strong>시키는 경정은 그 경정으로 감소되는 세액 <strong>외의</strong> 세액에 관한 권리·의무관계에 영향을 미치지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 증액경정이 있으면 당초 신고나 결정은 증액경정처분에 <strong>흡수</strong>되므로 <strong>증액경정처분</strong>만 불복의 대상이 된다(판례). (21)</p>
+<p class="gq x"><span class="gs">21년 44번 ③</span><b class="ox">X</b><span class="gw">[당초 20억원 부과(2016.3.2.), 10억원 증액, 3억원 감액 뒤 당초 처분의 매출누락을 다툰 심판청구의 결정]</span> 과세처분 취소결정이 필요한 경우 취소 대상으로 특정하여야 할 처분은 <strong>2016.3.2.자 과세처분</strong>이다.</p>
 <p>(2) 증액경정처분을 다투면서 당초 신고나 결정의 위법사유도 <strong>함께 주장</strong>할 수 있다(판례). (21)</p>
+<p class="gq x"><span class="gs">21년 44번 ①</span><b class="ox">X</b><span class="gw">[당초 20억원 부과(2016.3.2.), 10억원 증액, 3억원 감액 뒤 당초 처분의 매출누락을 다툰 심판청구의 결정]</span> 2016.3.2.자 과세처분은 심판청구기간이 도과하여 불가쟁력이 발생하였으므로 <strong>심판청구 각하결정</strong></p>
+<p class="gq x"><span class="gs">21년 44번 ②</span><b class="ox">X</b><span class="gw">[당초 20억원 부과(2016.3.2.), 10억원 증액, 3억원 감액 뒤 당초 처분의 매출누락을 다툰 심판청구의 결정]</span> (주)A의 주장이 맞다고 하더라도 금 20억원의 세액은 “당초 확정된 세액”에 해당하므로 심판의 이익이 없어 <strong>심판청구 각하결정</strong></p>
 <p>(3) 당초 처분의 불복기간이 지났으면 증액경정처분으로 <strong>증액된 세액</strong>의 범위에서만 취소를 구할 수 있다(판례). (21)</p>
+<p class="gq o"><span class="gs">21년 44번 ④</span><b class="ox">O</b><span class="gw">[당초 20억원 부과(2016.3.2.), 10억원 증액, 3억원 감액 뒤 당초 처분의 매출누락을 다툰 심판청구의 결정]</span> (주)A의 주장이 맞다면 27억원의 부과처분 중 20억원을 넘는 부분의 부과처분 취소결정</p>
+<p class="gq x"><span class="gs">21년 44번 ⑤</span><b class="ox">X</b><span class="gw">[당초 20억원 부과(2016.3.2.), 10억원 증액, 3억원 감액 뒤 당초 처분의 매출누락을 다툰 심판청구의 결정]</span> (주)A의 주장이 맞다면 27억원의 부과처분 중 <strong>7억원을 넘는 부분</strong>의 부과처분 취소결정</p>
 <p>(4) 감액경정이 있으면 감액경정처분이 아니라 감액되고 <strong>남은 당초 처분</strong>이 불복의 대상이 된다(판례). (21)</p>
+<p class="gq o"><span class="gs">21년 44번 ④</span><b class="ox">O</b><span class="gw">[20억원 부과, 10억원 증액, 3억원 감액. 감액되고 남은 27억원 처분이 불복의 대상]</span> (주)A의 주장이 맞다면 27억원의 부과처분 중 20억원을 넘는 부분의 부과처분 취소결정</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제22조의3">국기법 제22조의3</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">납세의무의 소멸</span><span class="star">★</span><span class="yrs">(20·21·24·25·26 / 2차 19·25 기출)</span></h2>
@@ -653,13 +679,21 @@ p.law a{border-bottom:none;color:var(--mute)}
 </ol>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 제척기간 기산일의 과세표준 신고기한에 중간예납·<strong>예정신고</strong>·수정신고 기한은 포함하지 아니한다. (20)</p>
+<p class="gq x"><span class="gs">20년 43번 ②</span><b class="ox">X</b>과세표준과 세액을 신고하는 국세(신고하는 종합부동산세는 제외)의 제척기간 기산일은 해당 국세의 과세표준신고기한(<strong>예정신고기한 포함</strong>)의 다음 날로 한다.</p>
 <p>(2) 공제·면제받은 세액을 의무불이행으로 징수하는 경우 제척기간은 그 <strong>사유가 발생한 날</strong>부터 기산한다. (24)</p>
+<p class="gq o"><span class="gs">24년 42번 ③</span><b class="ox">O</b>국세의 부과제척기간의 기산일과 관련하여, 공제세액등을 의무불이행 등의 사유로 징수하는 경우 해당 사유가 발생한 날을 국세를 부과할 수 있는 날로 한다.</p>
 <p>(3) 제척기간이 끝난 뒤 이월결손금을 공제하면 결손금이 발생한 과세기간은 <strong>공제한 과세기간</strong>의 법정신고기한부터 <strong>1년</strong>까지 경정할 수 있다. (20)</p>
+<p class="gq x"><span class="gs">20년 43번 ④</span><b class="ox">X</b>원칙적인 부과제척기간이 끝난 날이 속하는 과세기간 이후의 과세기간에 「법인세법」에 따라 이월결손금을 공제하는 경우 그 결손금이 발생한 과세기간의 법인세의 부과제척기간은 이월결손금을 공제한 과세기간의 법정신고기한으로부터 <strong>2년</strong>으로 한다.</p>
 <p>(4) 부담부증여로 증여세와 함께 과세되는 양도소득세의 제척기간은 <strong>증여세와 같이</strong> 10년(무신고 등은 <strong>15년</strong>)이다. (20)</p>
+<p class="gq x"><span class="gs">20년 43번 ⑤</span><b class="ox">X</b>부담부증여에 따라 증여세와 함께 양도소득세가 과세되는 때에 납세자가 법정신고기한까지 소득세 과세표준신고서를 제출하지 아니한 경우 그 양도소득세의 부과제척기간은 <strong>7년</strong>으로 한다.</p>
 <p>(5) 부정행위로 법인세를 포탈하면 <strong>소득처분된 금액</strong>의 소득세도 귀속자의 부정행위와 관계없이 제척기간이 <strong>10년</strong>이다. (21)</p>
+<p class="gq x"><span class="gs">21년 42번 ④</span><b class="ox">X</b><span class="gw">[2014년 매출누락으로 2021.2.2. 대표이사 甲에게 상여로 소득처분]</span> 甲이 스스로 부정행위를 하지 아니하였고 2014년 과세기간 귀속 소득의 소득세 신고를 법정신고기한까지 한 경우라면, 甲에 대한 소득세 부과제척기간의 만료일은 <strong>2020.5.31.</strong> 이다.</p>
 <p>(6) 귀속자의 소득세 제척기간이 <strong>지난 뒤</strong> 한 소득금액변동통지는 위법하다(판례). (21)</p>
+<p class="gq o"><span class="gs">21년 42번 ⑤</span><b class="ox">O</b><span class="gw">[2014년 매출누락으로 2021.2.2. 대표이사 甲에게 상여로 소득처분]</span> 甲에 대한 소득세 부과제척기간이 도과하였다면 (주)A에 대한 소득금액변동통지는 위법하다.</p>
 <p>(7) 신고납부기한이 연장된 경우 징수권의 소멸시효는 <strong>연장된 기한</strong>의 다음 날부터 기산한다. (24)</p>
+<p class="gq x"><span class="gs">24년 42번 ②</span><b class="ox">X</b>국세징수권의 소멸시효와 관련하여, 법정 신고납부기한이 연장되는 경우 그 연장된 기한의 <strong>마지막 날</strong>을 국세징수권을 행사할 수 있는 때로 본다.</p>
 <p>(8) 중단된 소멸시효는 고지·독촉에 의한 납부기간, 교부청구 중의 기간, <strong>압류해제까지의 기간</strong>이 지난 때부터 새로 진행한다. (24)</p>
+<p class="gq x"><span class="gs">24년 42번 ⑤</span><b class="ox">X</b>국세징수법상 압류금지재산을 압류했다는 사유로 압류를 즉시 해제하는 경우 국세징수권의 소멸시효는 위 압류해제까지의 기간이 지난 때부터 <strong>새로 진행한다</strong>.<span class="gn">압류금지재산을 압류하여 즉시 해제하면 시효가 중단되지 않는다</span></p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제26조의2">국기법 제26조의2</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>04</span><span class="ctt">납세의무의 확장</span></div>
@@ -677,8 +711,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>법인이 분할되거나 분할합병된 후 분할법인이 존속하는 경우 분할법인, 분할신설법인, 분할합병의 상대방 법인은 <strong>분할등기일 이전</strong>에 분할법인에 부과되거나 납세의무가 성립한 국세 및 강제징수비를 연대하여 납부할 의무가 있다. 이 의무는 분할로 <strong>승계된 재산가액</strong>을 한도로 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 분할 뒤 분할법인이 <strong>소멸</strong>하는 경우에도 분할신설법인 등은 <strong>승계된 재산가액</strong>을 한도로 연대납세의무를 진다. (23)</p>
+<p class="gq o"><span class="gs">23년 43번 ⑤</span><b class="ox">O</b>법인이 분할 또는 분할합병한 후 소멸하는 경우 분할신설법인, 분할합병의 상대방 법인은 분할법인에 부과되거나 분할법인이 납부하여야 할 국세 및 강제징수비에 대하여 분할로 승계된 재산가액을 한도로 연대하여 납부할 의무가 있다.</p>
 <p>(2) 채무자회생법에 따라 신회사를 설립하면 신회사가 기존 법인의 국세를 연대하여 납부한다. <strong>한도는 없다</strong>. (23)</p>
+<p class="gq o"><span class="gs">23년 43번 ②</span><b class="ox">O</b>법인이 「채무자 회생 및 파산에 관한 법률」 제215조에 따라 신회사를 설립하는 경우 기존의 법인에 부과되거나 납세의무가 성립한 국세 및 강제징수비는 신회사가 연대하여 납부할 의무를 진다.</p>
 <p>(3) 공동사업 합산과세 시 특수관계인은 <strong>손익분배비율</strong>에 해당하는 소득금액을 한도로 주된 공동사업자와 연대한다. (23)</p>
+<p class="gq o"><span class="gs">23년 43번 ④</span><b class="ox">O</b>「소득세법」상 공동사업자는 해당 공동사업자별로 납세의무를 지나 주된 공동사업자에게 합산과세되는 경우에는 주된 공동사업자의 특수관계인은 손익분배비율에 해당하는 그의 소득금액을 한도로 주된 공동사업자와 연대하여 납세의무를 진다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제25조">국기법 제23조~제25조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">제2차 납세의무</span><span class="star">★</span><span class="yrs">(20·26 / 2차 20·23 기출)</span></h2>
@@ -729,7 +766,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>사업의 양수인이란 <strong>사업장별로</strong> 사업에 관한 모든 권리와 모든 의무를 포괄적으로 승계한 자로서 양도인과 특수관계인인 자 또는 양도인의 조세회피를 목적으로 양수한 자를 말한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 법인의 제2차 납세의무에서 출자자 재산의 부족 여부는 <strong>그 법인의 발행주식을 빼고</strong> 판단한다. (26)</p>
+<p class="gq o"><span class="gs">26년 41번 ②</span><b class="ox">O</b>법인의 과점주주의 재산(그 법인의 발행주식은 제외한다)으로 그 과점주주가 납부할 국세 및 강제징수비에 충당하여도 부족하고, 그 법인의 정관에 의하여 과점주주의 소유주식의 양도가 제한된 경우(｢국세징수법｣ 제66조 제5항에 따라 공매할 수 없는 경우는 제외한다)에는 그 법인은 그 부족한 금액에 대하여 ｢국세기본법｣ 제40조 제2항의 계산식에 따라 계산한 금액을 한도로 제2차 납세의무를 진다.</p>
 <p>(2) 둘 이상의 사업장 중 하나를 양수한 자는 <strong>양수한 사업장</strong>과 관계되는 국세에 대해서만 제2차 납세의무를 진다. (26)</p>
+<p class="gq o"><span class="gs">26년 41번 ⑤</span><b class="ox">O</b>사업양수인의 제2차 납세의무에 있어 사업의 양도인에게 둘 이상의 사업장이 있는 경우에 하나의 사업장을 양수한 자의 제2차 납세의무는 양수한 사업장과 관계되는 국세 및 강제징수비에 대해서만 진다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제39조">국기법 제38조~제41조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>05</span><span class="ctt">국세와 다른 채권과의 관계</span></div>
@@ -778,10 +817,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>국세 강제징수에 따라 재산을 압류한 경우에 다른 국세 또는 지방세의 교부청구가 있으면 <strong>압류와 관계되는 국세</strong>를 교부청구된 다른 국세 또는 지방세보다 우선하여 징수한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 국세 상호간에는 <strong>납세담보</strong>가 있는 국세, <strong>압류</strong>한 국세, 교부청구한 국세의 순서로 징수한다. (18)</p>
+<p class="gq x"><span class="gs">18년 42번 ①</span><b class="ox">X</b>국세상호간의 우선 관계는 <strong>압류에 관한 국세, 교부청구한 국세, 납세담보 있는 국세</strong> 순이다.</p>
 <p>(2) 지방세나 공과금의 <strong>체납처분비·강제징수비</strong>는 국세보다 우선한다. (18)</p>
+<p class="gq o"><span class="gs">18년 42번 ⑤</span><b class="ox">O</b>공과금의 체납처분을 할 때 그 체납처분금액 중에서 국세를 징수하는 경우 그 공과금의 체납처분비는 국세에 우선한다.</p>
 <p>(3) 세무서장은 가등기된 재산을 압류하거나 공매하면 그 사실을 <strong>가등기권리자</strong>에게 지체 없이 통지하여야 한다. (18)</p>
+<p class="gq o"><span class="gs">18년 42번 ②</span><b class="ox">O</b>세무서장은 대물변제의 예약에 의하여 권리이전 청구권의 보전을 위해 가등기된 재산을 압류할 때에는 그 사실을 가등기권리자에게 지체없이 통지하여야 한다.</p>
 <p>(4) 압류선착주의는 <strong>조세 상호간</strong>에만 적용하고 조세와 담보채권 사이의 순위는 법정기일로 정한다(판례). (21)</p>
+<p class="gq x"><span class="gs">21년 43번 ⑤</span><b class="ox">X</b>납세의무자를 채무자로 하는 국세채권(법정기일 2016.1., 압류 2016.5.) 100원, 근저당권부채권(근저당권설정일 2016.2.) 100원, 지방세채권(법정기일 2016.3., 압류 2016.3.) 100원이 있는 경우 압류재산 매각대금 150원의 배분은 <strong>국세채권 100원</strong>, 근저당권부채권 50원의 순으로 하여야 한다.<span class="gn">먼저 압류한 지방세가 국세 몫 100원을 가져간다</span></p>
 <p>(5) 저당권이 법정기일보다 앞서면 <strong>저당권, 일반 임금채권, 국세</strong>의 순서로 변제한다. (21)</p>
+<p class="gq x"><span class="gs">21년 43번 ④</span><b class="ox">X</b>납세의무자를 채무자로 하는 임금채권, 국세채권(법정기일 2016.3.), 근저당권부채권(설정일 2016.2.)이 있는 경우 <strong>국세채권은 임금채권에 우선한다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제35조">국기법 제35조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">양도담보권자의 물적납세의무</span><span class="yrs">(21 기출)</span></h2>
@@ -789,7 +833,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>납세자가 국세 및 강제징수비를 체납한 경우 그 납세자의 다른 재산에 대하여 강제징수를 하여도 징수할 금액에 <strong>미치지 못할</strong> 때에는 <strong>양도담보재산으로써</strong> 징수할 수 있다. 다만 그 국세의 <strong>법정기일 전</strong>에 담보의 목적이 된 양도담보재산에 대해서는 그러하지 아니하다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 양도담보권자에게 <strong>납부고지를 한 후</strong> 양도담보권이 실행되어 소멸하여도 양도담보재산이 <strong>존속</strong>하는 것으로 본다. (21)</p>
+<p class="gq o"><span class="gs">21년 43번 ②</span><b class="ox">O</b>「국세징수법」 제7조제1항에 따라 양도담보권자에게 납부고지가 있은 후 납세자가 양도에 의하여 실질적으로 담보된 채무를 불이행하여 해당 재산이 양도담보권자에게 확정적으로 귀속되고 양도담보권이 소멸하는 경우에는 납부고지 당시의 양도담보재산이 계속하여 양도담보재산으로서 존속하는 것으로 본다(납부지연가산세는 감안하지 아니함).</p>
 <p>(2) 양도담보가 아니라 재산을 <strong>단순히 양수</strong>한 자는 물적납세의무를 지지 아니한다. (21)</p>
+<p class="gq x"><span class="gs">21년 43번 ①</span><b class="ox">X</b>납세의무자의 재산양도일이 국세채권의 법정기일 이후인 경우 양수인은 물적납세의무를 <strong>부담한다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제42조">국기법 제42조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>06</span><span class="ctt">과세</span></div>
@@ -821,9 +867,13 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>이 경우 관할 세무서장은 신고일부터 <strong>3개월</strong> 이내에 과세표준과 세액을 결정하여 신고인에게 통지하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 종합부동산세를 <strong>부과·고지</strong>받아 납부한 자도 경정을 청구할 수 있다. (25)</p>
+<p class="gq o"><span class="gs">25년 43번 ㄹ</span><b class="ox">O</b>「종합부동산세법」에 따른 납세의무자로서 과세기준일이 속한 연도에 종합부동산세를 부과·고지받은 자는 납부고지서에 기재된 과세표준 및 세액이 세법에 따라 신고하여야 할 과세표준 및 세액을 초과할 때 경정을 청구할 수 있다.</p>
 <p>(2) 기한후신고를 한 자는 세액뿐 아니라 <strong>결손금액·환급세액·세액공제액</strong>이 미치지 못할 때에도 경정을 청구할 수 있다. (25)</p>
+<p class="gq o"><span class="gs">25년 43번 ㄴ</span><b class="ox">O</b>기한후과세표준신고서를 제출한 자로서 기한후과세표준신고서에 기재된 세액공제액이 세법에 따라 신고하여야 할 세액공제액에 미치지 못할 때 결정 또는 경정을 청구할 수 있다.</p>
 <p>(3) <strong>수정신고</strong>로 늘어난 세액도 5년 이내에 경정을 청구할 수 있다. (25)</p>
+<p class="gq o"><span class="gs">25년 43번 ㄱ</span><b class="ox">O</b>과세표준신고서를 법정신고기한까지 제출한 자는 수정신고한 국세의 과세표준 및 세액이 세법에 따라 신고하여야 할 과세표준 및 세액을 초과할 때 결정 또는 경정을 청구할 수 있다.</p>
 <p>(4) 위법소득이 <strong>몰수·추징</strong>되어 소득이 실현되지 않은 것으로 확정되면 후발적 경정청구를 할 수 있다(판례). (17)</p>
+<p class="gq x"><span class="gs">17년 51번 ⑤</span><b class="ox">X</b>위법소득에 대한 납세의무가 성립한 후에는 「형법」에 따른 몰수가 이루어진 경우라 하더라도 「국세기본법」상 후발적 경정청구의 <strong>대상이 되지 않는다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제45조의2">국기법 제45조의2</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제45조의3">제45조의3</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">가산세의 부과와 감면</span><span class="star">★</span><span class="yrs">(17·18 / 2차 18·23 기출)</span></h2>
@@ -922,9 +972,13 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>과세표준과 세액을 경정 또는 결정할 것을 <strong>미리 알고</strong> 수정신고나 기한후신고를 한 경우는 감면에서 제외한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 해당 의무가 규정된 세법의 국세를 감면하는 경우에도 <strong>가산세</strong>는 감면대상에 포함하지 아니한다. (17)</p>
+<p class="gq o"><span class="gs">17년 42번 ①</span><b class="ox">O</b>가산세는 해당 의무가 규정된 세법의 해당 국세의 세목으로 하나 해당 국세를 감면하는 경우 가산세는 감면대상에 포함되지 아니한다.</p>
 <p>(2) 과세기간을 잘못 적용하여 소득세·법인세·부가세를 납부하면 실제 납부한 날에 자진납부한 것으로 보나 <strong>부정행위</strong>로 무신고·과소신고한 경우는 제외한다. (17)</p>
+<p class="gq x"><span class="gs">17년 42번 ④</span><b class="ox">X</b>납부불성실 가산세를 부과함에 있어 납세의무자가 법인세를 부정행위로 과소신고하면서 과세기간을 잘못 적용한 경우 실제 신고납부한 날에 실제 신고납부한 금액의 범위에서 신고납부하였어야 할 과세기간에 대한 법인세를 <strong>자진납부한 것으로 본다</strong>.</p>
 <p>(3) 과세전적부심사 결과 통지가 지연된 기간의 납부지연가산세는 <strong>50%</strong>를 감면한다. (18)</p>
+<p class="gq o"><span class="gs">18년 44번 ④</span><b class="ox">O</b>과세전적부심사 결정·통지기간에 그 결과를 통지하지 아니한 경우 결정·통지가 지연됨으로써 해당 기간에 부과되는 납부불성실 가산세액의 100분의 50에 상당하는 금액을 감면한다.</p>
 <p>(4) 세법상 제출·신고·등록 의무의 기한이 지난 후 <strong>1개월 이내</strong>에 의무를 이행하면 해당 가산세의 <strong>50%</strong>를 감면한다. (18)</p>
+<p class="gq o"><span class="gs">18년 44번 ⑤</span><b class="ox">O</b>세법에 따른 제출의 기한이 지난 후 1개월 이내에 해당 세법에 따른 제출 의무를 이행하는 경우 제출 의무 위반 관련 가산세액의 100분의 50에 상당하는 금액을 감면한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제48조">국기법 제48조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>07</span><span class="ctt">국세환급금과 국세환급가산금</span></div>
@@ -965,10 +1019,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>납세자의 국세환급금과 국세환급가산금에 관한 권리는 행사할 수 있는 때부터 <strong>5년</strong>간 행사하지 아니하면 소멸시효가 완성된다. 세무서장의 환급청구 <strong>안내·통지</strong>로는 중단되지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 환급금은 체납된 국세에 우선 충당하되 납세자가 <strong>납부고지된 국세</strong>에의 충당을 동의하거나 신청하면 그 국세에 우선 충당한다. (23)</p>
+<p class="gq x"><span class="gs">23년 49번 ①</span><b class="ox">X</b>국세환급금을 충당할 경우에는 체납된 국세 및 강제징수비에 우선 충당해야 하므로 납세자가 납부고지에 따라 납부하는 국세에 충당하는 것을 신청한 경우에도 <strong>체납된 국세 및 강제징수비에 우선 충당해야 한다</strong>.</p>
 <p>(2) 원천징수의무자가 환급액을 <strong>즉시 환급</strong>해 줄 것을 요구하면 다른 원천징수세액에 충당하지 않고 즉시 환급한다. (23)</p>
+<p class="gq o"><span class="gs">23년 49번 ②</span><b class="ox">O</b>원천징수의무자가 원천징수하여 납부한 세액에서 환급받을 환급세액이 있는 경우 그 원천징수의무자가 그 환급액을 즉시 환급해 줄 것을 요구하는 경우에는 즉시 환급한다.</p>
 <p>(3) 환급금에 관한 권리의 양도 요구가 있으면 <strong>양도인 또는 양수인</strong>의 국세에 충당하고 남은 금액에 대하여 지체 없이 따른다. (23)</p>
+<p class="gq o"><span class="gs">23년 49번 ④</span><b class="ox">O</b>세무서장은 국세환급금에 관한 권리의 양도 요구가 있는 경우에 양도인 또는 양수인이 납부할 국세 및 강제징수비가 있으면 그 국세 및 강제징수비에 충당하고, 남은 금액에 대해서는 양도의 요구에 지체 없이 따라야 한다.</p>
 <p>(4) 상속세를 물납한 후 감액하면 <strong>물납재산</strong>으로 환급하고 환급가산금은 지급하지 <strong>아니한다</strong>. (23)</p>
+<p class="gq o"><span class="gs">23년 49번 ⑤</span><b class="ox">O</b>납세자가 상속세를 물납한 후 그 부과의 전부 또는 일부를 취소하거나 감액하는 경정 결정에 따라 환급하는 경우에는 해당 물납재산으로 환급하여야 한다. 이 경우 국세환급가산금은 지급하지 아니한다.</p>
 <p>(5) 실질귀속자의 기납부세액으로 공제하고 남은 금액은 명의자가 아니라 <strong>실질귀속자</strong>에게 환급한다. (22)</p>
+<p class="gq o"><span class="gs">22년 42번 ㄱ</span><b class="ox">O</b>명의대여자에 대한 과세를 취소하고 실질귀속자를 납세의무자로 하여 과세하는 경우 명의대여자 대신 실질귀속자가 납부한 것으로 확인된 금액은 실질귀속자의 기납부세액으로 먼저 공제하고 남은 금액이 있는 경우에는 실질귀속자에게 환급한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제51조">국기법 제51조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>08</span><span class="ctt">조세구제제도와 납세자의 권리</span></div>
@@ -1024,14 +1083,29 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>추가 조사가 필요하면 처분청에 <strong>재조사</strong> 결정을 할 수 있다. 처분청은 재조사 <strong>결정일로부터 60일</strong> 이내에 결정서 <strong>주문에 기재된 범위</strong>에 한정하여 조사하고 그 결과에 따라 취소·경정하거나 필요한 처분을 하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 심판청구를 한 후 심사청구를 하면 <strong>같은 날</strong> 제기한 경우에도 심사청구를 각하한다. (18·24)</p>
+<p class="gq o"><span class="gs">18년 41번 ④</span><b class="ox">O</b>심판청구를 제기한 후 심사청구를 제기한 경우에는 그 심사청구를 각하하는 결정을 한다.</p>
+<p class="gq o"><span class="gs">24년 43번 ②</span><b class="ox">O</b>동일한 처분에 대해서 심사청구와 심판청구를 같은 날 제기한 경우 심사청구를 각하하는 결정을 한다.</p>
 <p>(2) 조세심판관회의와 합동회의는 모두 구성원 <strong>3분의 2 이상</strong> 출석으로 개의하고 출석자 <strong>과반수</strong> 찬성으로 의결한다. (22·24)</p>
+<p class="gq o"><span class="gs">22년 43번 ①</span><b class="ox">O</b>조세심판관회의는 담당 조세심판관 3분의 2 이상의 출석으로 개의하고, 출석조세심판관 과반수의 찬성으로 의결한다.</p>
+<p class="gq x"><span class="gs">24년 43번 ①</span><b class="ox">X</b>조세심판관합동회의는 구성원 <strong>과반수의 출석</strong>으로 개의하고, 출석위원 과반수의 찬성으로 의결한다.</p>
 <p>(3) 심판청구금액이 <strong>5천만원</strong>(지방세 2천만원) 미만이고 법령 해석에 관한 것이 아니거나 유사한 결정 사례가 있으면 주심조세심판관이 결정할 수 있다. (18·24)</p>
+<p class="gq o"><span class="gs">18년 41번 ⑤</span><b class="ox">O</b>국세의 심판청구금액이 3천만원 미만인 것으로 청구사항이 법령의 해석에 관한 것이 아닌 경우 조세심판관회의의 심리를 거치지 아니하고 주심조세심판관이 심리하여 결정할 수 있다.<span class="gn">현행 기준금액은 5천만원 미만</span></p>
+<p class="gq o"><span class="gs">24년 43번 ④</span><b class="ox">O</b>심판청구금액이 5천만원(지방세의 경우는 2천만원) 미만인 것으로 유사한 청구에 대하여 이미 조세심판관회의의 의결에 따라 결정된 사례가 있는 것은 조세심판관회의의 심리를 거치지 아니하고 주심조세심판관이 심리하여 결정할 수 있다.</p>
 <p>(4) 조세심판관은 심판청구일 전 최근 <strong>5년</strong> 이내에 처분, 이의신청 또는 기초가 된 세무조사에 관여하였으면 제척된다. (17·18)</p>
+<p class="gq o"><span class="gs">17년 41번 ④</span><b class="ox">O</b>조세심판관이 심판청구일 전 최근 5년 이내에 불복의 대상이 되는 처분, 처분에 대한 이의신청 또는 그 기초가 되는 세무조사에 관여하였던 경우에는 심판관여로부터 제척된다.</p>
+<p class="gq o"><span class="gs">18년 41번 ②</span><b class="ox">O</b>조세심판관은 심판청구일 전 최근 5년 이내에 불복의 대상이 되는 처분의 기초가 되는 세무조사에 관여하였던 경우에는 그 심판관여로부터 제척된다.</p>
 <p>(5) 상임조세심판관의 임기는 <strong>3년</strong>이고 <strong>한 차례만</strong> 중임할 수 있다. (18·22)</p>
+<p class="gq x"><span class="gs">18년 41번 ③</span><b class="ox">X</b>조세심판관의 임기는 <strong>2년</strong>으로 하고 한 차례만 중임할 수 있다.</p>
+<p class="gq x"><span class="gs">22년 43번 ②</span><b class="ox">X</b>원장이 아닌 상임ㆍ비상임조세심판관의 임기는 3년으로 하고 <strong>중임할 수 없다</strong>.</p>
 <p>(6) 합동회의는 원장과 원장이 지정하는 <strong>12명 이상 20명 이내</strong>로 구성하고 비상임이 상임과 <strong>같은 수 이상</strong>이어야 한다. (22)</p>
+<p class="gq o"><span class="gs">22년 43번 ④</span><b class="ox">O</b>조세심판관합동회의는 조세심판원장과 상임조세심판관 모두와 상임조세심판관과 같은 수 이상으로 조세심판원장이 지정하는 비상임조세심판관으로 구성한다.<span class="gn">현행법으로는 X (원장과 원장이 지정하는 12명 이상 20명 이내로 구성)</span></p>
 <p>(7) 심판청구서는 처분을 한 <strong>세무서장</strong>이나 <strong>조세심판원장</strong>에게 제출하고 심판결정은 청구인에게 더 <strong>불리하게</strong> 할 수 없다. (26)</p>
+<p class="gq x"><span class="gs">26년 42번 ②</span><b class="ox">X</b>심판청구를 하려는 자는 불복의 사유 등이 기재된 심판청구서를 그 처분을 하였거나 하였어야 할 세무서장에게 <strong>제출하여서는 안된다</strong>.</p>
+<p class="gq o"><span class="gs">26년 42번 ④</span><b class="ox">O</b>국세청장은 심사청구에 따른 결정을 할 때 심사청구를 한 처분보다 청구인에게 불리한 결정을 하지 못한다.<span class="gn">심사청구 지문. 심판청구에도 같은 규칙이 적용된다</span></p>
 <p>(8) 국세청장은 국세심사위원회의 의결이 법령에 명백히 위반되면 <strong>한 차례에 한정</strong>하여 다시 심의하도록 요청할 수 있다. (23)</p>
+<p class="gq o"><span class="gs">23년 44번 ①</span><b class="ox">O</b>국세청장은 국세심사위원회 의결이 법령에 명백히 위반된다고 판단하는 경우 구체적인 사유를 적어 서면으로 국세심사위원회로 하여금 한 차례에 한정하여 다시 심의할 것을 요청할 수 있다.</p>
 <p>(9) 천재 등으로 청구기간을 지키지 못하면 그 사유가 소멸한 날부터 <strong>14일</strong> 이내에 청구할 수 있다. (23)</p>
+<p class="gq o"><span class="gs">23년 44번 ②</span><b class="ox">O</b>심사청구는 천재 등으로 인한 기한의 연장사유에 해당되어 정한 기간에 심사청구를 할 수 없을 때에는 그 사유가 소멸한 날부터 14일 이내에 심사청구를 할 수 있다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제55조">국기법 제55조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">납세자의 권리</span><span class="star">★</span><span class="yrs">(17·19·20·22·24·25·26 / 2차 17·21 기출)</span></h2>
@@ -1086,14 +1160,23 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>납세자가 반환을 요청한 경우에는 그 요청한 날부터 <strong>14일</strong> 이내에 장부등을 반환하여야 한다. 조사에 지장이 없으면 <strong>즉시</strong> 반환하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 같은 세목·같은 과세기간이면 먼저 한 조사와 <strong>내용이 중첩되지 않아도</strong> 금지되는 재조사에 해당한다(판례). (17)</p>
+<p class="gq x"><span class="gs">17년 44번 ②</span><b class="ox">X</b>세무공무원이 납세의무자의 2015년도분 소득세에 대한 임대료수입금액 누락에 대하여 세무조사를 마친 후 다시 2015년도분 소득세에 대한 음식점수입금액 누락에 대하여 세무조사를 하는 경우에는 세무조사의 내용이 중첩되지 않으므로 원칙적으로 「국세기본법」에서 금지하는 재조사에 <strong>해당하지 않는다</strong>.</p>
 <p>(2) 재조사가 허용되는 명백한 자료는 <strong>객관성과 합리성</strong>이 뒷받침되는 자료를 말한다(판례). (20)</p>
+<p class="gq x"><span class="gs">20년 44번 ④</span><b class="ox">X</b>재조사의 허용 사유인 '조세탈루의 혐의를 인정할 만한 명백한 자료가 있는 경우'란 조세의 탈루사실이 확인될 상당한 정도의 개연성이 있는 경우를 말하며 객관성과 합리성이 뒷받침되는 자료는 <strong>필요하지 않다</strong>.</p>
 <p>(3) 다른 세무관서가 <strong>세무조사로 취득한 자료</strong>는 과세관청 외의 기관이 제공한 자료에 해당하지 아니한다(판례). (20)</p>
+<p class="gq x"><span class="gs">20년 44번 ⑤</span><b class="ox">X</b>서울지방국세청이 실시한 세무조사에서 작성하거나 취득한 과세자료의 처리를 위해 종로세무서는 같은 세목 및 같은 과세기간에 대하여 <strong>재조사를 할 수 있다</strong>.</p>
 <p>(4) 사업장 <strong>현지확인</strong>도 실질이 질문조사이면 재조사가 금지되는 세무조사에 해당할 수 있다(판례). (20)</p>
+<p class="gq o"><span class="gs">20년 44번 ③</span><b class="ox">O</b>세무공무원의 조사행위가 국세청의 사무처리규정에 따라 실시한 사업장 현지확인이더라도 재조사가 금지되는 세무조사에 해당할 수 있다.</p>
 <p>(5) 세무조사를 중지한 기간은 조사기간과 연장기간에 산입하지 <strong>아니한다</strong>. (17)</p>
+<p class="gq x"><span class="gs">17년 44번 ④</span><b class="ox">X</b>세무공무원은 국외자료의 수집에 따라 외국 과세기관과의 협의가 필요하여 세무조사를 진행하기 어려운 경우에는 세무조사를 중지할 수 있고 이 중지기간은 세무조사기간에 <strong>산입된다</strong>.</p>
 <p>(6) 장부등의 보관기간은 납세자보호위원회의 심의를 거쳐 <strong>한 차례만 14일</strong> 이내에서 연장할 수 있다. (19)</p>
+<p class="gq o"><span class="gs">19년 42번 ④</span><b class="ox">O</b>세무공무원은 법령에 따라 일시 보관하고 있는 장부등에 대하여 납세자가 반환을 요청한 날부터 14일 이내에 반환하여야 하나, 조사목적 달성을 위해 필요한 경우에는 납세자보호위원회의 심의를 거쳐 한 차례만 14일 이내의 범위에서 보관 기간을 연장할 수 있다.</p>
 <p>(7) 불복이나 과세전적부심사의 <strong>재조사 결정</strong>에 의한 조사를 마친 경우에는 조사결과를 통지하지 아니한다. (24)</p>
+<p class="gq x"><span class="gs">24년 44번 ①</span><b class="ox">X</b>세무공무원은 과세전적부심사의 재조사 결정에 의한 조사를 마친 경우 조사결과를 납세자에게 설명하고, 이를 서면으로 <strong>통지하여야 한다</strong>.</p>
 <p>(8) 세무공무원은 <strong>부과확정</strong> 세목의 과세표준과 세액을 결정하기 위하여 세무조사를 할 수 있다. (24)</p>
+<p class="gq o"><span class="gs">24년 44번 ⑤</span><b class="ox">O</b>세무공무원은 과세관청의 조사결정에 의하여 과세표준과 세액이 확정되는 세목의 경우 과세표준과 세액을 결정하기 위하여 세무조사를 할 수 있다.</p>
 <p>(9) 국가데이터처장이 <strong>통계작성 목적</strong>으로 요구하면 과세정보를 제공할 수 있다. (25)</p>
+<p class="gq o"><span class="gs">25년 41번 ⑤</span><b class="ox">O</b>세무공무원은 국가통계작성 목적으로 그 사용 목적에 맞는 범위에서 과세정보를 요구하는 통계청장에게 국세의 부과·징수를 위하여 업무상 취득한 자료 등을 제공할 수 있다.<span class="gn">통계청장은 현재 국가데이터처장</span></p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의4">국기법 제81조의4</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">과세전적부심사</span><span class="yrs">(22·25 기출)</span></h2>
@@ -1111,6 +1194,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>청구를 받은 자는 국세심사위원회의 심사를 거쳐 청구를 받은 날부터 <strong>30일</strong> 이내에 결과를 통지하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 청구기간이 지난 과세전적부심사 청구에는 <strong>심사하지 아니한다</strong>는 결정(채택하지 아니한다가 아니다)을 한다. (25)</p>
+<p class="gq x"><span class="gs">25년 41번 ①</span><b class="ox">X</b>세무서장 등은 과세전적부심사 청구가 청구기간이 지난 후에 청구된 경우 국세심사위원회의 심사를 거쳐 청구를 <strong>채택하지 아니한다는 결정</strong>을 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세기본법/제81조의15">국기법 제81조의15</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>09</span><span class="ctt">보칙</span></div>
@@ -1153,10 +1237,11 @@ p.law a{border-bottom:none;color:var(--mute)}
   const applyMode = () => {
     const h = document.documentElement;
     h.classList.remove("day","night");
-    if (st.mode) h.classList.add(st.mode);
+    h.classList.add(st.mode || (isDark() ? "night" : "day"));
   };
-  applyMode();
   const isDark = () => getComputedStyle(document.documentElement).colorScheme.indexOf("dark") >= 0;
+  applyMode();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (!st.mode) { applyMode(); $("bNight").textContent = isDark() ? "낮" : "밤"; texReset(); texWant(); } });
 
   function layout(keepFrac) {
     if (!cur) return;
@@ -1179,7 +1264,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
 
   function go(p, quiet) {
-    page = Math.max(0, Math.min(pages - 1, p));
+    release(); page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, true);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
     heads(a, b);
@@ -1387,14 +1472,14 @@ p.law a{border-bottom:none;color:var(--mute)}
       "if(s>0.){float e=max(0.,s-R*.7);sh=.42*exp(-e/(R*.55+10.));}" +
       "vec2 m=q+(3.14159*R-2.*s)*n;float dx=max(m.x-W,0.),dy=max(abs(m.y)-H,0.);if(s<=R){float o=length(vec2(dx,dy));sh=max(sh,.30*exp(-o/(R*.5+8.)));}" +
       "c*=1.-sh*lift;gl_FragColor=vec4(c,1.);}";
-    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
+    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;varying float hx;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
       "if(d>0.&&R>.5){float f=d/R;p-=d*n;if(f<3.14159){p+=n*R*sin(f);z=R*(1.-cos(f));}else{p-=n*(d-3.14159*R);z=2.*R;}}else if(d>0.){p-=2.*d*n;z=.5;}hh=z;" +
-      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
-    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;void main(){float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
+      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));hx=o.x;gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
+    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;varying float hx;void main(){if(two<.5&&hx<pr.x)discard;float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
       "if(f<1.5708){c=texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb*gut(m.x);if(two>.5)c*=1.-.1*fd;float s=sin(f);c*=1.-.34*s*s;}" +
       "else{if(two>.5)c=texture2D(B,vec2(sp-m.x,pr.y+m.y)/S).rgb*gut(m.x);else c=mix(pap,texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb,.07);" +
       "float k=-cos(f);c*=.70+.30*smoothstep(0.,1.,k);float g=(f-2.25)/.42;c+=.07*exp(-g*g)*(two>.5||pap.r>.5?1.:.6);}" +
-      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))+.10*smoothstep(W-1.6,W-.4,m.x)*step(.05,lift);gl_FragColor=vec4(c,1.);}";
+      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))*lift+.10*smoothstep(W-1.6,W-.4,m.x)*lift;gl_FragColor=vec4(c,1.);}";
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, "q"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link"); return p; };
     const NX = 72, NY = 20;
@@ -1404,7 +1489,7 @@ p.law a{border-bottom:none;color:var(--mute)}
         const cv = $("gl");
         gl = cv.getContext("webgl", {alpha:true, antialias:true, depth:true, premultipliedAlpha:true});
         if (!gl) { bad = true; return; }
-        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); });
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); held = null; cv.classList.remove("on"); });
         P1 = prog(VS1, FS1); P2 = prog(VS2, FS2);
         const loc = (p) => new Proxy({}, {get: (o, k) => k in o ? o[k] : (o[k] = gl.getUniformLocation(p, k))});
         L1 = loc(P1); L2 = loc(P2);
@@ -1416,7 +1501,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     }
     return {
       ok() { if (still || fx.curl === false || webfont()) return false; init(); return !!gl && !bad; },
-      dpr: () => Math.min(2.625, window.devicePixelRatio || 1),
+      dpr: () => Math.min(3.5, window.devicePixelRatio || 1),
       upload(cv) {
         const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
         for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
@@ -1424,8 +1509,8 @@ p.law a{border-bottom:none;color:var(--mute)}
       },
       free(t) { if (gl) gl.deleteTexture(t); },
       fail() { bad = true; },
-      size() { const cv = $("gl"), k = this.dpr(), w = Math.round(reader.clientWidth * k), h = Math.round(reader.clientHeight * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); },
-      draw(A, B, g, u) {
+      size() { const cv = $("gl"), k = this.dpr(), rb = reader.getBoundingClientRect(), w = Math.round(rb.width * k), h = Math.round(rb.height * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } cv.style.width = w / k + "px"; cv.style.height = h / k + "px"; this.S = [w / k, h / k]; gl.viewport(0, 0, w, h); },
+      draw(A, B, g, u, flat) {
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B);
         for (const [P, L, buf, mode, n] of [[P1, L1, quad, gl.TRIANGLE_STRIP, 4], [P2, L2, mesh, gl.TRIANGLES, NX * NY * 6]]) {
@@ -1434,6 +1519,7 @@ p.law a{border-bottom:none;color:var(--mute)}
           gl.uniform1f(L.sp, g.sp); gl.uniform1f(L.W, g.W); gl.uniform1f(L.two, g.two ? 1 : 0); gl.uniform1f(L.gk, HG.gk); gl.uniform1f(L.fd, HG.fd);
           gl.uniform1f(L.a, u.a); gl.uniform1f(L.th, u.th); gl.uniform1f(L.R, u.R); gl.uniform1f(L.lift, u.lift); gl.uniform3f(L.pap, ...g.pap);
           gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(mode, 0, n);
+          if (flat) break;
         }
       }
     };
@@ -1441,9 +1527,14 @@ p.law a{border-bottom:none;color:var(--mute)}
   function webfont() { if (!document.fonts) return false; for (const f of document.fonts) if (f.status === "loaded") return true; return false; }
 
   // 펼친 면을 그림으로 떠 둔다. 앞뒤 면만 미리 만든다.
+  // 넘김이 끝나면 마지막 그림을 그대로 둔다. 본문으로 바꿔 끼우면 글자 반올림 차이로 화면이 흔들려 보인다
+  let held = null;
+  function release() { if (held && !PFc) { held = null; $("gl").classList.remove("on"); } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release(); });
+  window.addEventListener("resize", release);
   const TX = new Map(); let txVer = 0, txTimer = 0; const txJobs = new Map();
   let cssText = null;
-  function texReset() { txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
+  function texReset() { release(); txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
   function texWant() {
     clearTimeout(txTimer);
     txTimer = setTimeout(async () => {
@@ -1457,18 +1548,19 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (TX.has(p)) return Promise.resolve();
     if (txJobs.has(p)) return txJobs.get(p);
     const ver = txVer, j = (async () => {
-      const W = reader.clientWidth, H = reader.clientHeight, k = CURL.dpr();
-      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H));
+      const rb = reader.getBoundingClientRect(), W = rb.width, H = rb.height, k = CURL.dpr();
+      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H, k));
       await img.decode();
       if (ver !== txVer) return;
       const cv = document.createElement("canvas"); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
-      const c = cv.getContext("2d"); c.drawImage(img, 0, 0, cv.width, cv.height);
+      const c = cv.getContext("2d"); c.drawImage(img, 0, 0);
       try { TX.set(p, CURL.upload(cv)); } catch (e) { CURL.fail(); throw e; }
     })();
     txJobs.set(p, j); const fin = () => { if (txJobs.get(p) === j) txJobs.delete(p); }; j.then(fin, fin);
     return j;
   }
-  function snap(p, W, H) {
+  function snap(p, W, H, k) {
+    k = k || 1; const PW = Math.round(W * k), PH = Math.round(H * k);
     if (cssText == null) cssText = [...document.querySelectorAll("style")].map((x) => x.textContent).join("\n").replace(/:root/g, ".snp").replace(/html\.(day|night)/g, ".snp.$1").replace(/html\[data-theme="dark"\]/g, ".snp.dk").replace(/html:not\(\[data-theme\]\)/g, ".snp.none").replace(/html,body/g, ".snp0");
     const sec = document.getElementById("c-" + cur), kids = [...sec.children];
     const c0 = p * ncol + 1, c1 = c0 + ncol - 1;
@@ -1479,9 +1571,10 @@ p.law a{border-bottom:none;color:var(--mute)}
     let i1 = i0; while (i1 < kids.length && kids[i1].getBoundingClientRect().left < lim) i1++;
     const sc = sec.cloneNode(false); sc.hidden = false; for (let i = i0; i < Math.min(kids.length, i1 + 6); i++) sc.append(kids[i].cloneNode(true));
     sc.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
+    const rb = reader.getBoundingClientRect(), fb = flow.getBoundingClientRect(), fT = fb.top - rb.top, fL = fb.left - rb.left;
     const fl = document.createElement("div"); fl.id = "flow"; fl.append(sc);
-    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (flow.offsetLeft - (c0 - col0) * colStep) + "px;top:" + flow.offsetTop + "px;width:" + flow.clientWidth + "px;height:" + flow.clientHeight + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
-    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (flow.offsetLeft - 4) + "px;width:" + (flow.clientWidth + 8) + "px;overflow:hidden");
+    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (fL - (c0 - col0) * colStep) + "px;top:" + fT + "px;width:" + fb.width + "px;height:" + fb.height + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
+    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (fL - 4) + "px;width:" + (fb.width + 8) + "px;overflow:hidden");
     fl.style.left = (4 - (c0 - col0) * colStep) + "px"; clip.append(fl);
     const rd = document.createElement("div"); rd.id = "reader"; rd.className = ncol > 1 ? "two" : ""; rd.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;background:none");
     const paper = document.createElement("div"); paper.id = "paper"; rd.append(paper);
@@ -1494,19 +1587,20 @@ p.law a{border-bottom:none;color:var(--mute)}
     rd.append(clip);
     const b = document.createElement("div"); b.setAttribute("lang", "ko"); b.className = "snp " + (isDark() ? "night" : "day");
     const bs = getComputedStyle(document.body);
-    b.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
+    b.setAttribute("style", "zoom:" + k + ";position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
     b.append(rd);
     const xs = new XMLSerializer().serializeToString(b);
-    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + W + '" height="' + H + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + PW + '" height="' + PH + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
   }
 
   function curlStart(dir) {
     const from = page, to = page + dir, lo = Math.min(from, to), hi = Math.max(from, to);
     if (!TX.has(lo) || !TX.has(hi)) return null;
     const A = TX.get(lo), B = TX.get(hi), two = ncol > 1, cv = $("gl");
-    const pr = $("paper"), box = [pr.offsetLeft, pr.offsetTop, pr.offsetWidth, pr.offsetHeight], RW = reader.clientWidth, RH = reader.clientHeight;
+    const pr = $("paper"), rb = reader.getBoundingClientRect(), qb = pr.getBoundingClientRect(), box = [qb.left - rb.left, qb.top - rb.top, qb.width, qb.height], RW = rb.width, RH = rb.height;
     const sp = two ? RW / 2 : box[0], W = two ? box[0] + box[2] - sp : box[2], dk = isDark();
-    const g = {S:[RW, RH], pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
+    CURL.size();
+    const g = {S:CURL.S, pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
     const R0 = Math.min(W * .17, 90);
     const geo = (q) => {   // q: 0 펴진 상태 → 1 다 넘어간 상태
       const e = Math.min(1, q / .12), o = Math.min(1, (1 - q) / .22), R = R0 * (.35 + .65 * e) * (o * (2 - o));
@@ -1532,10 +1626,15 @@ p.law a{border-bottom:none;color:var(--mute)}
         const f = (now) => { const k = Math.min(1, Math.max(0, (now - t0) / ms)); self.set(s + (goal - s) * ease(k)); if (k < 1) self.raf = requestAnimationFrame(f); else cb && cb(); };
         this.raf = requestAnimationFrame(f);
       },
-      end(commit) { cancelAnimationFrame(this.raf); cv.classList.remove("on"); if (PFc === this) PFc = null; if (!commit) go(from, true); else texWant(); },
+      end(commit) {
+        cancelAnimationFrame(this.raf); if (!commit) go(from, true);
+        if (PFc === this) PFc = null;
+        const T = (commit ? to : from) === lo ? A : B;
+        held = () => CURL.draw(T, T, g, {a: W, R: R0, th: 0, lift: 0}, true); held(); texWant();
+      },
       jump() { this.end(this.goal === 1); }
     };
-    CURL.size(); ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
+    held = null; ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
     return ctl;
   }
 
@@ -1573,7 +1672,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   const HG = {on:false, deg:180, now:180, gk:.1, fd:0, raf:0, dip:0};
   function hingePaint() {
     const f = Math.max(0, Math.min(1, (180 - HG.now) / 90)); HG.fd = f; HG.gk = .13 + .33 * f;
-    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3));
+    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3)); if (held) held();
   }
   window.__hinge = (deg) => {
     const t = Date.now(); HG.on = true;
@@ -1585,7 +1684,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     f();
   };
   hingePaint();
-  window.__book = {snap: (p) => snap(p, reader.clientWidth, reader.clientHeight), go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
+  window.__book = {snap: (p) => { const r = reader.getBoundingClientRect(); return snap(p, r.width, r.height, CURL.dpr()); }, go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
   if (!BK && navigator.devicePosture) { const g = () => window.__hinge(navigator.devicePosture.type === "folded" ? 100 : 180); navigator.devicePosture.addEventListener("change", g); g(); }
 
   function fxMsg() { $("xMsg").textContent = HG.on ? "지금 접힘 각도 " + Math.round(HG.deg) + "도. 반쯤 접으면 책 안쪽 그늘이 깊어집니다." : (BK ? "접힘 센서 값을 기다리는 중입니다." : "진동과 접힘 각도는 새 앱(v7)에서 됩니다."); }
@@ -1771,6 +1870,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
     sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
       if (el.matches("p.law")) return;
+      if (el.matches("p.gq")) { const c = el.cloneNode(true); c.querySelectorAll(".gs,.ox,.gn").forEach((x) => x.remove()); return add(el, (el.matches(".x") ? "틀린 지문. " : el.matches(".o") ? "맞는 지문. " : "계산 문제. ") + clean(c.textContent)); }
       if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
       if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
       if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, (n ? "섹션 " + parseInt(n.lastChild.textContent, 10) + ". " : "") + clean(el.querySelector(".st").textContent)); }
@@ -1782,7 +1882,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   function mark(i) {
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
-    curSeg = i; const s = segs[i]; if (!s) return;
+    release(); curSeg = i; const s = segs[i]; if (!s) return;
     s.el.classList.add("rdg");
     if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1, true); else go(s.pg, true); }
   }

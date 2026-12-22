@@ -193,10 +193,19 @@ html.night{--pe:#2b2b2b;--pe2:#101010}
 .tag.y27{color:var(--y27)}
 .fx{font-size:.92em;line-height:1.6;margin:.6em 0 .8em;padding:.5em .7em;border:1px solid var(--ink2);text-align:center;break-inside:avoid;word-break:keep-all}
 .fx strong{color:var(--accent)}
-blockquote{margin:1em 0 .8em;padding:.9em .8em .6em;background:var(--case);position:relative;font-size:.95em}
+blockquote{margin:.8em 0;padding:0 .8em .6em;background:var(--case);position:relative;font-size:.95em}
 blockquote p{margin:.35em 0}
-blockquote .lb{display:flex;align-items:center;gap:.35em;position:absolute;top:-.8em;left:0;border-radius:3px 3px 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+blockquote .lb{display:flex;align-items:center;gap:.35em;width:max-content;margin:0 0 .55em -1.03em;break-inside:avoid;break-after:avoid;border-radius:0 0 3px 0;font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1;padding:.4em .7em;background:var(--accent);color:#fff}
+html.night blockquote .lb{color:#0a0a0a}html.night blockquote .lb i{border-color:#0a0a0a;box-shadow:.42em .42em 0 -.26em #0a0a0a}
+#flow p:has(+ .gq):not(.gq){break-after:avoid;break-inside:avoid}#flow blockquote.why{padding-top:.6em}
 blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;box-shadow:.42em .42em 0 -.26em #fff;margin-right:.1em}
+#flow .gq{font-family:var(--sans);font-size:.84em;line-height:1.6;text-indent:0;margin:.2em 0 .5em .9em;padding-left:.7em;border-left:2px solid var(--line);color:var(--ink2);break-inside:avoid}
+#flow .gq .gs{font-size:.9em;color:var(--mute);margin-right:.45em;white-space:nowrap}
+#flow .gq .ox{font-weight:700;font-size:.86em;padding:.08em .4em;border-radius:3px;margin-right:.45em;border:1px solid currentColor}
+#flow .gq.o .ox{color:var(--accent)}#flow .gq.x .ox{color:#fff;background:#c62828;border-color:#c62828}#flow .gq.c .ox{color:var(--mute)}
+#flow .gq.x strong{color:var(--y27);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#flow .gq .gw{color:var(--mute)}
+#flow .gq .gn{display:block;font-size:.9em;color:var(--mute)}
 .tw{margin:.7em 0 .9em;break-inside:avoid}
 table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
 th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
@@ -332,7 +341,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>체납액은 체납된 <strong>국세와 강제징수비</strong>를 말한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 지정납부기한 후에 성립·확정되는 납부지연가산세는 납세의무가 확정된 후 <strong>즉시</strong> 납부하지 아니하는 것을 체납으로 본다. (26)</p>
+<p class="gq o"><span class="gs">26년 47번 ㄴ</span><b class="ox">O</b>“체납”이란 국세를 지정납부기한까지 납부하지 아니하는 것을 말하고, 다만, 지정납부기한 후에 납세의무가 성립ㆍ확정되는 ｢국세기본법｣ 제47조의4에 따른 납부지연가산세 및 같은 법 제47조의5에 따른 원천징수 등 납부지연가산세의 경우 납세의무가 확정된 후 즉시 납부하지 아니하는 것을 말한다.</p>
 <p>(2) 체납자란 <strong>국세</strong>를 체납한 자를 말한다(국세와 강제징수비를 체납한 자가 아니다). (26)</p>
+<p class="gq x"><span class="gs">26년 47번 ㄷ</span><b class="ox">X</b>“체납자”란 <strong>국세와 강제징수비</strong>를 체납한 자를 말한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제2조">국징법 제2조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">체납액의 징수 순위</span><span class="yrs">(21·26 기출)</span></h2>
@@ -350,11 +361,19 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>이 경우 <strong>납세자</strong>에게 그 사실을 통지하여야 한다. 물적납세의무를 부담하는 자로부터 징수하는 경우에는 그 자의 주소 또는 거소를 관할하는 <strong>세무서장</strong>에게도 통지하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 납부고지서는 징수결정 <strong>즉시</strong> 발급하여야 한다. (18·26)</p>
+<p class="gq o"><span class="gs">18년 48번 ③</span><b class="ox">O</b>세무서장은 납세고지서를 납부기한이 일정한 경우에는 납기가 시작되기 5일 전에, 납부기한이 일정하지 아니한 경우에는 징수결정 즉시 발급하여야 한다.<span class="gn">현행법으로는 X: 5일 전 규정이 없어져 언제나 징수결정 즉시 발급</span></p>
+<p class="gq o"><span class="gs">26년 45번 ②</span><b class="ox">O</b>납부고지서는 징수결정 즉시 발급하여야 하지만, 납부고지를 유예한 경우 유예기간이 끝난 날의 다음 날에 발급한다.</p>
 <p>(2) 납부고지를 유예한 경우 납부고지서는 유예기간이 끝난 날의 <strong>다음 날</strong>(끝난 날이 아니다)에 발급한다. (20·26)</p>
+<p class="gq x"><span class="gs">20년 48번 ④</span><b class="ox">X</b>세법에 따라 기간을 정하여 징수유예한 경우 징수유예기간이 <strong>끝난 날에</strong> 납세고지서를 발급하여야 한다.</p>
+<p class="gq o"><span class="gs">26년 45번 ②</span><b class="ox">O</b>납부고지서는 징수결정 즉시 발급하여야 하지만, 납부고지를 유예한 경우 유예기간이 끝난 날의 다음 날에 발급한다.</p>
 <p>(3) 납부고지서에는 국세의 과세기간, 세목, 세액, <strong>산출 근거</strong>, 납부하여야 할 기한 및 납부장소를 적어야 한다. (20)</p>
+<p class="gq o"><span class="gs">20년 48번 ①</span><b class="ox">O</b>세무서장이 납세자에게 발급하는 납세고지서에는 국세의 과세기간, 세목, 세액 및 그 산출근거, 납부기한과 납부장소를 기재하여야 한다.</p>
 <p>(4) 하나의 납부고지서로 여러 종류의 가산세를 함께 부과하는 경우 가산세 <strong>종류별로</strong> 세액과 산출근거를 구분하여 적어야 한다. (21)</p>
+<p class="gq o"><span class="gs">21년 46번 ④</span><b class="ox">O</b>하나의 납부고지서로 여러 종류의 가산세를 함께 부과하는 경우에는 그 가산세 종류별로 세액과 산출근거 등을 구분하여 기재하여야 한다.</p>
 <p>(5) 제2차 납세의무자로부터 국세를 징수하려면 <strong>납부고지서</strong>(납부통지서가 아니다)를 발급하여야 한다. (21)</p>
+<p class="gq x"><span class="gs">21년 46번 ③</span><b class="ox">X</b>제2차 납세의무자로부터 국세를 징수하고자 하는 경우 <strong>납부통지서</strong>를 발급하여야 한다.</p>
 <p>(6) 양도담보권자에게 납부고지가 있은 후 피담보채권이 <strong>변제</strong>로 소멸하면 그 재산은 양도담보재산으로 존속하는 것으로 보지 아니한다. (18)</p>
+<p class="gq x"><span class="gs">18년 48번 ⑤</span><b class="ox">X</b>「국세기본법」에 따라 물적납세 의무가 있는 양도담보권자에게 납부고지가 있은 후 해당 재산의 양도에 의하여 담보된 채권이 변제에 의하여 소멸한 경우에도 그 재산은 양도담보재산으로서 <strong>존속하는 것으로 본다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제6조">국징법 제6조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제7조">제7조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">납부기한 전 징수</span><span class="star">★</span><span class="yrs">(18·20·21·24·25·26 기출)</span></h2>
@@ -371,8 +390,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>납부기한 전에 국세를 징수하려는 경우 당초의 납부기한보다 <strong>단축된 기한</strong>을 정하여 납세자에게 납부고지를 하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 법인이 해산하였더라도 신고기한 전에 <strong>성립</strong>하였을 뿐 확정되지 아니한 법인세는 납부기한 전 징수를 할 수 없다. (26)</p>
+<p class="gq x"><span class="gs">26년 45번 ③</span><b class="ox">X</b>법인이 해산한 경우에는 관할 세무서장은 납세자에게 신고기한 전이라도 이미 납세의무가 <strong>성립된</strong> 법인세를 징수할 수 있다.</p>
 <p>(2) 국세를 포탈하려는 행위가 있다고 인정되면 그 사유<strong>만으로도</strong> 납부기한 전 징수를 할 수 있다. (21)</p>
+<p class="gq x"><span class="gs">21년 46번 ⑤</span><b class="ox">X</b>국세를 포탈하려는 행위가 있다고 인정된다는 사유만으로는 납부기한 전 징수를 <strong>할 수 없다</strong>.</p>
 <p>(3) 사업에 현저한 손실이 발생하거나 부도의 우려가 있는 것은 납부기한 전 징수 사유가 아니라 납부기한 <strong>연장</strong> 사유이다. (25)</p>
+<p class="gq x"><span class="gs">25년 47번 ⑤</span><b class="ox">X</b><span class="gw">[납부기한 전이라도 이미 납세의무가 확정된 국세를 징수할 수 있는 경우]</span> 납세자가 경영하는 사업에 <strong>현저한 손실이 발생하거나 부도의 우려가 있는 경우</strong></p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제9조">국징법 제9조</a></p>
 <h2><span class="sn"><i>SECTION</i>03</span><span class="st">독촉</span><span class="yrs">(21·24 기출)</span></h2>
@@ -420,9 +442,14 @@ p.law a{border-bottom:none;color:var(--mute)}
 </ol>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 납세자의 장부 작성을 대행하는 <strong>세무사</strong>가 그 납세자의 장부를 도난당한 경우도 납부기한의 연장 사유에 해당한다. (23·26)</p>
+<p class="gq x"><span class="gs">23년 47번 ②</span><b class="ox">X</b>납세자가 도난으로 재산에 심한 손실을 입은 경우는 납부기한의 연장사유에 해당하나 「세무사법」에 따라 납세자의 장부 작성을 대행하는 세무사가 해당 납세자의 장부를 도난당한 경우는 <strong>해당하지 아니한다</strong>.</p>
+<p class="gq o"><span class="gs">26년 45번 ④</span><b class="ox">O</b>관할세무서장은 ｢세무사법｣ 제2조 제3호에 따라 납세자의 장부 작성을 대행하는 세무사가 해당 납세자의 장부를 도난당한 경우로 납세자가 국세를 납부기한까지 납부할 수 없다고 인정되는 경우 대통령령으로 정하는 바에 따라 납부기한을 연장할 수 있다.</p>
 <p>(2) 납부고지의 유예를 신청받은 경우 납부고지 예정인 국세를 납부하여야 할 기한의 <strong>만료일까지</strong> 승인 여부를 통지하여야 한다. (23)</p>
+<p class="gq o"><span class="gs">23년 47번 ③</span><b class="ox">O</b>관할 세무서장은 납부고지의 유예를 신청받은 경우 납부고지 예정인 국세의 납부하여야 할 기한의 만료일까지 납세자에게 납부고지 유예의 승인 여부를 통지하여야 한다.</p>
 <p>(3) 납부고지를 유예받은 법인이 <strong>해산</strong>하여 국세의 전액을 징수할 수 없다고 인정되면 유예를 취소하고 한꺼번에 징수할 수 있다. (23)</p>
+<p class="gq o"><span class="gs">23년 47번 ⑤</span><b class="ox">O</b>관할 세무서장은 납부고지의 유예를 한 후 해당 납세자인 법인의 해산으로 그 유예한 기한까지 유예와 관계되는 국세의 전액을 징수할 수 없다고 인정되는 경우 그 납부고지의 유예를 취소하고 유예와 관계되는 국세를 한꺼번에 징수할 수 있다.</p>
 <p>(4) 납부고지의 유예기간과 지정납부기한의 연장기간에는 국세징수권의 소멸시효가 <strong>진행되지 아니한다.</strong> (17)</p>
+<p class="gq o"><span class="gs">17년 46번 ②</span><b class="ox">O</b>징수유예기간에는 국세징수권의 소멸시효가 진행되지 아니한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제13조">국징법 제13조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제14조">제14조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제15조">제15조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제16조">제16조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제17조">제17조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법시행령/제12조">시행령 제12조</a></p>
 <h2><span class="sn"><i>SECTION</i>05</span><span class="st">납세담보</span><span class="yrs">(22·26 기출)</span></h2>
@@ -442,8 +469,11 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>납세담보를 제공받은 국세 및 강제징수비가 <strong>담보기간에 납부되지 아니하는</strong> 경우에는 그 담보로 징수한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) <strong>양도성 예금증서</strong>는 납세담보로 제공할 수 있는 유가증권에 해당한다. (22)</p>
+<p class="gq x"><span class="gs">22년 45번 ①</span><b class="ox">X</b>양도성 예금증서는 납세담보로 제공할 수 있는 유가증권에 <strong>해당하지 않는다</strong>.</p>
 <p>(2) 납세보증보험증권의 보험기간은 납세담보를 필요로 하는 기간에 <strong>30일</strong>(20일이 아니다)을 더한 기간 이상이어야 한다. (22)</p>
+<p class="gq x"><span class="gs">22년 45번 ③</span><b class="ox">X</b>납세보증보험증권은 보험기간이 납세담보를 필요로 하는 기간에 <strong>20일</strong>을 더한 기간 이상인 것으로 한정한다.</p>
 <p>(3) 납세담보를 현금화하여 징수하고 남은 금전은 공매대금의 배분방법에 따라 배분한 후 <strong>납세자</strong>에게 지급한다. (22)</p>
+<p class="gq o"><span class="gs">22년 45번 ⑤</span><b class="ox">O</b>납세담보를 현금화한 금전으로 징수해야 할 국세 및 강제징수비를 징수하고 남은 금전이 있는 경우 공매대금의 배분방법에 따라 배분한 후 납세자에게 지급한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제18조">국징법 제18조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제22조">제22조</a></p>
 <div class="chp"><span class="cno"><i>CHAPTER</i>03</span><span class="ctt">강제징수</span></div>
@@ -456,13 +486,28 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>관할 세무서장은 강제징수를 할 때 납세자가 국세의 징수를 피하기 위하여 한 재산의 처분이나 그 밖에 재산권을 목적으로 한 법률행위에 대하여 사해행위의 취소 및 원상회복을 <strong>법원에 청구</strong>할 수 있다(자력집행을 할 수 없다). <strong>사해신탁</strong>도 포함한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 재판상의 가압류 또는 가처분 재산이 강제징수 대상인 경우에도 국세징수법에 따른 강제징수를 <strong>한다.</strong> (17·22·25)</p>
+<p class="gq o"><span class="gs">17년 47번 ③</span><b class="ox">O</b>재판상의 가압류 재산이 체납처분 대상인 경우에도 「국세징수법」에 따른 체납처분을 한다.</p>
+<p class="gq o"><span class="gs">22년 47번 ①</span><b class="ox">O</b>관할 세무서장은 재판상의 가압류 또는 가처분 재산이 강제징수 대상인 경우에도 국세징수법에 따른 강제징수를 한다.</p>
+<p class="gq x"><span class="gs">25년 48번 ③</span><b class="ox">X</b>관할 세무서장은 재판상의 가압류 또는 가처분 재산이 강제징수 대상인 경우에는 「국세징수법」에 따른 강제징수를 <strong>할 수 없다</strong>.</p>
 <p>(2) 강제징수를 시작한 후 체납자인 법인이 합병으로 소멸된 경우에도 강제징수는 <strong>계속 진행</strong>하여야 한다. (22·25)</p>
+<p class="gq o"><span class="gs">22년 47번 ②</span><b class="ox">O</b>체납자의 재산에 대하여 강제징수를 시작한 후 체납자인 법인이 합병으로 소멸된 경우에도 그 재산에 대한 강제징수는 계속 진행하여야 한다.</p>
+<p class="gq x"><span class="gs">25년 48번 ④</span><b class="ox">X</b>체납자의 재산에 대하여 강제징수를 시작한 후 체납자인 법인이 합병으로 소멸된 경우에는 그 재산에 대한 강제징수는 <strong>중단하여야 한다</strong>.</p>
 <p>(3) 압류재산의 소유권을 주장하는 제3자는 그 재산의 <strong>매각 5일 전</strong>까지 소유자로 확인할 만한 증거서류를 제출하여야 한다. (20)</p>
+<p class="gq o"><span class="gs">20년 45번 ㅂ</span><b class="ox">O</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류한 재산에 대하여 제3자가 매각 5일 전까지 소유자로 확인할 만한 증거서류를 제출하고 그 소유권 주장이 상당한 이유가 있다고 인정하는 경우</p>
 <p>(4) 제3자가 압류재산의 소유권을 주장하고 반환을 청구하면 그 재산에 대한 강제징수를 <strong>정지하여야 한다.</strong> (21)</p>
+<p class="gq x"><span class="gs">21년 47번 ①</span><b class="ox">X</b>관할 세무서장은 압류한 재산에 대한 제3자의 소유권 주장 및 반환을 구하는 청구가 부당하다고 인정하는 경우 그 재산에 대한 강제징수를 <strong>정지하지 아니할 수 있다</strong>.<span class="gn">복수정답(①·②) 문항</span></p>
 <p>(5) 제3자의 소유권 주장이 <strong>정당</strong>하다고 인정되면 즉시 압류를 해제하여야 한다. (18·20)</p>
+<p class="gq o"><span class="gs">18년 46번 ㄷ</span><b class="ox">O</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류재산에 대한 「국세징수법」에 따른 제3자의 소유권 주장이 상당한 이유가 있다고 인정하는 경우</p>
+<p class="gq o"><span class="gs">20년 45번 ㅂ</span><b class="ox">O</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류한 재산에 대하여 제3자가 매각 5일 전까지 소유자로 확인할 만한 증거서류를 제출하고 그 소유권 주장이 상당한 이유가 있다고 인정하는 경우</p>
 <p>(6) 제3자가 체납자를 상대로 한 소유권 소송에서 <strong>승소 판결</strong>을 받고 그 사실을 증명하면 압류를 즉시 해제하여야 한다. (18·19·20·25)</p>
+<p class="gq o"><span class="gs">18년 46번 ㅁ</span><b class="ox">O</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 제3자가 체납자를 상대로 소유권에 관한 소송을 제기하여 승소 판결을 받고 그 사실을 증명한 경우</p>
+<p class="gq o"><span class="gs">19년 46번 ①</span><b class="ox">O</b>세무서장은 제3자가 체납자를 상대로 소유권에 관한 소송을 제기하여 승소 판결을 받고 그 사실을 증명한 경우에는 그 압류를 즉시 해제하여야 한다.</p>
+<p class="gq o"><span class="gs">20년 45번 ㄴ</span><b class="ox">O</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 제3자가 체납자를 상대로 소유권에 관한 소송을 제기하여 승소 판결을 받고 그 사실을 증명한 경우</p>
+<p class="gq o"><span class="gs">25년 48번 ②</span><b class="ox">O</b>관할 세무서장이 압류한 재산에 대한 제3자의 소유권 주장 및 반환청구가 부당하다는 뜻을 통지한 후, 그 통지를 받은 제3자가 체납자를 상대로 소유권에 관한 소송을 제기하여 승소 판결을 받고 그 사실을 증명한 경우 관할 세무서장은 압류를 즉시 해제하여야 한다.</p>
 <p>(7) 압류의 등기·등록과 압류 말소의 등기·등록에는 <strong>등록면허세</strong>를 면제한다. (19)</p>
+<p class="gq o"><span class="gs">19년 46번 ②</span><b class="ox">O</b>압류 또는 압류 해제의 등기 또는 등록에 관하여는 등록면허세를 면제한다.</p>
 <p>(8) 체납 발생일부터 1년이 지난 국세가 <strong>2억원 이상</strong>(1억원이 아니다)이면 수입물품에 대한 강제징수를 <strong>세관장</strong>에게 위탁할 수 있다. (25)</p>
+<p class="gq x"><span class="gs">25년 48번 ⑤</span><b class="ox">X</b>관할 세무서장은 체납 발생일부터 1년이 지난 국세의 합계액이 <strong>1억원</strong> 이상인 경우 체납자의 수입물품에 대한 강제징수를 세관장에게 위탁할 수 있다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제24조">국징법 제24조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제25조">제25조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제28조">제28조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">압류의 요건</span><span class="yrs">(17·19·23 기출)</span></h2>
@@ -488,7 +533,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>주로 야간에 유흥주점이나 음식점 등의 영업을 하는 장소는 해가 진 후에도 <strong>영업 중에는</strong> 수색을 시작할 수 있다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) <strong>제3자의 주거등</strong>에 체납자의 재산을 감춘 혐의가 있으면 이를 수색하고 폐쇄된 문·금고를 직접 열 수 있다. (23)</p>
+<p class="gq o"><span class="gs">23년 46번 ④</span><b class="ox">O</b>세무공무원은 제3자가 제3자의 주거에 체납자의 재산을 감춘 혐의가 있다고 인정되는 경우 제3자의 주거를 수색할 수 있고, 해당 주거의 폐쇄된 문ㆍ금고를 직접 열 수 있다.</p>
 <p>(2) 국세에 우선권을 가진 저당권자등이 권리를 행사하려면 압류 통지를 받은 날부터 <strong>10일</strong> 이내에 세무서장에게 신고하여야 한다. (24)</p>
+<p class="gq o"><span class="gs">24년 46번 ㄷ</span><b class="ox">O</b>국세에 대하여 우선권을 가진 저당권자등이 세무서장으로부터 압류통지를 받고 그 권리를 행사하려는 경우 통지를 받은 날부터 10일 이내에 그 사실을 세무서장에게 신고하여야 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제35조">국징법 제35조</a></p>
 <h2><span class="sn"><i>SECTION</i>04</span><span class="st">압류금지 재산과 급여채권의 압류 제한</span><span class="yrs">(19 기출)</span></h2>
@@ -576,9 +623,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p><strong>가상자산</strong>을 압류하려는 경우에는 체납자에게 그 이전을 <strong>문서로 요구</strong>할 수 있다. 가상자산사업자 등 제3자가 보관하고 있으면 그 제3자에게 요구하고 그 사실을 <strong>체납자에게 통지하여야 한다.</strong></p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 체납자가 국가 또는 지방자치단체의 재산을 매수한 경우 <strong>소유권 이전 전이라도</strong> 그 재산에 관한 체납자의 권리를 압류한다. (17·22·23)</p>
+<p class="gq o"><span class="gs">17년 47번 ②</span><b class="ox">O</b>세무서장은 체납자가 국유 재산을 매수한 것이 있을 때에는 소유권 이전 전이라도 그 재산에 관한 체납자의 정부에 대한 권리를 압류한다.</p>
+<p class="gq x"><span class="gs">22년 47번 ⑤</span><b class="ox">X</b>관할 세무서장은 체납자가 국가 또는 지방자치단체의 재산을 매수한 경우 소유권 이전 전에는 그 재산에 관한 체납자의 국가 또는 지방자치단체에 대한 권리를 <strong>압류할 수 없다</strong>.</p>
+<p class="gq o"><span class="gs">23년 46번 ⑤</span><b class="ox">O</b>관할 세무서장은 체납자가 국가의 재산을 매수한 경우 소유권 이전 전이라도 그 재산에 관한 체납자의 국가에 대한 권리를 압류한다.</p>
 <p>(2) 체납자가 예탁자인 경우 예탁유가증권지분 압류의 효력은 압류 통지서가 <strong>예탁결제원</strong>에 송달된 때에 발생한다. (25)</p>
+<p class="gq o"><span class="gs">25년 45번 ⑤</span><b class="ox">O</b>체납자가 「자본시장과 금융투자업에 관한 법률」에 따른 예탁자인 경우 예탁유가증권지분에 대한 압류의 효력은 그 압류 통지서가 예탁결제원에 송달된 때에 발생한다.</p>
 <p>(3) 예탁유가증권지분을 압류한 경우 그 사실을 <strong>체납자</strong>에게 통지하여야 한다. (26)</p>
+<p class="gq o"><span class="gs">26년 46번 ②</span><b class="ox">O</b>관할세무서장은 예탁유가증권지분을 압류한 경우 그 사실을 체납자에게 통지하여야 한다.</p>
 <p>(4) 질권자가 점유하는 체납자의 동산도 먼저 문서로 인도를 요구하며 질권 설정 시기가 <strong>법정기일 전</strong>이라도 요구할 수 있다. (19)</p>
+<p class="gq x"><span class="gs">19년 47번 ①</span><b class="ox">X</b>세무공무원이 질권(質權)이 설정된 재산을 압류하려는 경우에는 그 질권자에게 문서로써 해당 질물의 인도를 요구하여야 한다. 이 경우 질권의 설정 시기가 법정기일 전이면 질물의 인도를 <strong>요구할 수 없다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제45조">국징법 제45조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제47조">제47조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제48조">제48조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제51조">제51조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제52조">제52조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제53조">제53조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제54조">제54조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제55조">제55조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제56조">제56조</a></p>
 <h2><span class="sn"><i>SECTION</i>07</span><span class="st">압류의 해제</span><span class="star">★</span><span class="yrs">(18·19·20·24·26 기출)</span></h2>
@@ -616,10 +669,22 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>총 재산의 추산가액이 강제징수비를 징수하면 남을 여지가 없어 압류를 해제하려는 경우에는 <strong>국세체납정리위원회</strong>의 심의를 거쳐야 한다. 다만 교부청구나 참가압류가 있고 그 체납액을 기준으로 하면 <strong>남을 여지가 있는</strong> 경우에는 해제하지 아니한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 체납액 일부의 납부·충당, 재산가격의 현저한 초과, 다른 재산의 압류는 압류를 해제<strong>할 수 있는</strong> 사유이다. (18·19·20·24)</p>
+<p class="gq x"><span class="gs">18년 46번 ㄱ</span><b class="ox">X</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류 후 재산 가격이 변동하여 체납액 전액을 <strong>현저히 초과한 경우</strong></p>
+<p class="gq x"><span class="gs">18년 46번 ㄴ</span><b class="ox">X</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류에 관계되는 체납액의 <strong>일부가 납부되거나 충당된 경우</strong></p>
+<p class="gq x"><span class="gs">18년 46번 ㄹ</span><b class="ox">X</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 체납자가 압류할 수 있는 <strong>다른 재산을 제공하여 그 재산을 압류한 경우</strong></p>
+<p class="gq x"><span class="gs">19년 46번 ⑤</span><b class="ox">X</b>세무서장은 체납자가 압류할 수 있는 다른 재산을 제공하여 그 재산을 압류한 경우에는 압류를 <strong>즉시 해제하여야 한다</strong>.</p>
+<p class="gq x"><span class="gs">20년 45번 ㄱ</span><b class="ox">X</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류에 관계되는 체납액의 <strong>일부가 충당된 경우</strong></p>
+<p class="gq x"><span class="gs">20년 45번 ㄹ</span><b class="ox">X</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 체납자가 압류할 수 있는 <strong>다른 재산을 제공하여 그 재산을 압류한 경우</strong></p>
+<p class="gq x"><span class="gs">20년 45번 ㅁ</span><b class="ox">X</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 압류 후 재산가격이 변동하여 체납액 전액을 <strong>현저히 초과한 경우</strong></p>
+<p class="gq x"><span class="gs">24년 46번 ㄴ</span><b class="ox">X</b>압류 후 재산가격이 변동하여 체납액 전액을 현저히 초과한 경우는 압류를 <strong>즉시 해제하여야 하는</strong> 사유에 해당한다.</p>
 <p>(2) 제3자의 재산을 압류한 경우에는 압류를 <strong>즉시 해제하여야 한다</strong>(압류 사실을 체납자에게 통지하는 것이 아니다). (26)</p>
+<p class="gq x"><span class="gs">26년 46번 ⑤</span><b class="ox">X</b>관할 세무서장은 제3자의 재산을 압류한 경우 그 사실을 <strong>체납자에게 통지하여야 한다</strong>.</p>
 <p>(3) 공매를 중지하여 압류할 필요가 없게 된 경우에는 압류를 <strong>즉시 해제하여야 한다.</strong> (20)</p>
+<p class="gq o"><span class="gs">20년 45번 ㄷ</span><b class="ox">O</b><span class="gw">[압류를 즉시 해제하여야 하는 경우]</span> 공매의 중지로 압류할 필요가 없게 된 경우</p>
 <p>(4) 압류를 해제하면 그 사실을 압류 통지를 한 체납자, 제3채무자 및 저당권자등에게 <strong>통지하여야 한다.</strong> (19)</p>
+<p class="gq o"><span class="gs">19년 46번 ③</span><b class="ox">O</b>세무서장은 재산의 압류를 해제하였을 때에는 그 사실을 그 재산의 압류 통지를 한 권리자, 제3채무자 또는 제3자에게 통지하여야 한다.</p>
 <p>(5) 보관 중인 재산을 반환할 때 받을 영수증은 압류조서에 영수 사실을 적고 서명날인하게 함으로써 <strong>갈음할 수 있다.</strong> (19)</p>
+<p class="gq o"><span class="gs">19년 46번 ④</span><b class="ox">O</b>세무서장이 보관 중인 재산을 반환할 때에는 영수증을 받아야 하나, 압류조서에 영수 사실을 적고 서명날인하게 함으로써 갈음할 수 있다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제57조">국징법 제57조</a></p>
 <h2><span class="sn"><i>SECTION</i>08</span><span class="st">교부청구와 참가압류</span><span class="yrs">(17·20·21·25 기출)</span></h2>
@@ -655,8 +720,12 @@ p.law a{border-bottom:none;color:var(--mute)}
 </table></div>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 교부를 청구하는 체납액에는 지정납부기한이 <strong>연장된</strong> 국세를 포함하므로 연장한 기간에도 교부청구를 할 수 있다. (17·20)</p>
+<p class="gq o"><span class="gs">17년 46번 ④</span><b class="ox">O</b>세무서장은 징수를 유예한 기간 중 체납액에 대하여 교부청구를 할 수 있다.</p>
+<p class="gq x"><span class="gs">20년 46번 ⑤</span><b class="ox">X</b>세무서장은 고지된 국세의 징수를 유예한 기간 중에 그 유예한 국세 또는 체납액에 대하여 교부청구를 <strong>할 수 없다</strong>.</p>
 <p>(2) 교부를 청구한 체납액의 납부의무가 소멸된 경우 그 교부청구를 <strong>해제하여야 한다.</strong> (25)</p>
+<p class="gq o"><span class="gs">25년 46번 ②</span><b class="ox">O</b>관할 세무서장은 납부나 그 밖의 사유로 교부를 청구한 체납액의 납부의무가 소멸된 경우 그 교부청구를 해제하여야 한다.</p>
 <p>(3) 선행압류기관은 압류를 해제한 동산을 제3자가 보관하고 있으면 <strong>보관증</strong>을 인도함으로써 직접 인도하는 것을 갈음할 수 있다. (25)</p>
+<p class="gq o"><span class="gs">25년 46번 ⑤</span><b class="ox">O</b>참가압류를 한 후에 선행압류기관이 동산에 대한 압류를 해제한 경우로서 그 동산을 제3자가 보관하고 있는 경우 선행압류기관은 제3자가 발행한 해당 보관증을 참가압류를 한 관할 세무서장에게 인도함으로써 재산을 직접 인도하는 것에 갈음할 수 있다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제59조">국징법 제59조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제61조">제61조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제62조">제62조</a></p>
 <h2><span class="sn"><i>SECTION</i>09</span><span class="st">압류재산의 매각 통칙</span><span class="star">★</span><span class="yrs">(17·18·21·23·24 기출)</span></h2>
@@ -685,9 +754,13 @@ p.law a{border-bottom:none;color:var(--mute)}
 </ol>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 증권시장에 상장된 증권은 <strong>증권시장에서</strong> 직접 매각할 수 있다. (18)</p>
+<p class="gq o"><span class="gs">18년 47번 ①</span><b class="ox">O</b>세무서장은 압류된 재산이 「자본시장과 금융투자업에 관한 법률」에 따른 증권시장에 상장된 증권일 때에는 해당 시장에서 직접 매각할 수 있다.</p>
 <p>(2) 가상자산사업자를 통해 거래되는 가상자산은 <strong>가상자산사업자를 통하여</strong> 직접 매각할 수 있다. (24)</p>
+<p class="gq x"><span class="gs">24년 47번 ⑤</span><b class="ox">X</b>관할 세무서장은 특정 금융거래정보의 보고 및 이용 등에 관한 법률에 따른 가상자산사업자를 통해 거래되는 가상자산을 압류한 경우 가상자산사업자를 <strong>통하지 않고</strong> 직접 공매할 수 있다.</p>
 <p>(3) 여러 재산을 일괄 공매할 때 일부의 매각대금으로 체납액을 변제하기에 충분하면 <strong>체납자</strong>가 공매 대상 재산을 지정할 수 있다. (18)</p>
+<p class="gq o"><span class="gs">18년 47번 ⑤</span><b class="ox">O</b>여러 개의 재산을 일괄하여 공매하는 경우 그 가운데 일부의 매각대금으로 체납액을 변제하기에 충분하면 체납자는 그 재산 가운데 매각할 것을 지정할 수 있다.</p>
 <p>(4) 매수신청은 경쟁입찰에서는 문서로, 경매에서는 <strong>구두 등의 방법</strong>으로 한다. (24)</p>
+<p class="gq x"><span class="gs">24년 47번 ①</span><b class="ox">X</b>공매의 매수신청인은 <strong>문서로</strong> 매수신청을 해야 한다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제64조">국징법 제64조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제66조">제66조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제67조">제67조</a></p>
 <h2><span class="sn"><i>SECTION</i>10</span><span class="st">공매의 준비</span><span class="star">★</span><span class="yrs">(17·18·21·22·24 기출)</span></h2>
@@ -725,11 +798,17 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>공매참가나 매수대금 납부 등을 <strong>방해</strong>한 사실, 부당하게 가격을 낮출 목적으로 <strong>담합</strong>한 사실 또는 <strong>거짓 명의</strong>로 매수신청을 한 사실이 있는 자는 그 사실이 있은 후 <strong>2년간</strong> 공매장소 출입을 제한하거나 입찰에 참가시키지 아니할 수 있다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 공매보증은 금전, 국공채, 증권시장에 상장된 증권 또는 보험회사가 발행한 <strong>보증보험증권</strong>으로 한다. (22)</p>
+<p class="gq o"><span class="gs">22년 46번 ②</span><b class="ox">O</b>공매보증은 금전, 국공채, 증권시장에 상장된 증권, 「보험업법」에 따른 보험회사가 발행한 보증보험증권의 어느 하나에 해당하는 것으로 한다.</p>
 <p>(2) 국세보다 우선하는 제한물권 등은 매수인에게 <strong>인수</strong>하게 하거나 매수대금으로 변제하기에 충분하여야 그 재산을 공매할 수 있다. (22)</p>
+<p class="gq o"><span class="gs">22년 46번 ③</span><b class="ox">O</b>관할 세무서장은 공매재산에 압류와 관계되는 국세보다 우선하는 제한물권 등이 있는 경우 제한물권 등을 매수인에게 인수하게 하거나 매수대금으로 그 제한물권 등에 의하여 담보된 채권을 변제하는 데 충분하다고 인정된 경우가 아니면 그 재산을 공매하지 못한다.</p>
 <p>(3) 공유물의 지분을 공매하려면 체납자가 아닌 공유자에게 <strong>우선매수권</strong>이 있다는 사실을 공고하여야 한다. (18)</p>
+<p class="gq o"><span class="gs">18년 45번 ①</span><b class="ox">O</b><span class="gw">[공유재산 중 체납자 甲의 지분을 공매하는 경우]</span> 세무서장은 ‘공유자(체납자 제외)에게 우선매수권이 있다는 사실’을 공고하여야 한다.</p>
 <p>(4) 여러 공유자가 우선매수 신청을 하면 특별한 협의가 없는 한 <strong>공유지분의 비율</strong>에 따라 매수하게 한다. (18)</p>
+<p class="gq o"><span class="gs">18년 45번 ④</span><b class="ox">O</b><span class="gw">[甲·乙·丙 공유재산 중 체납자 甲의 지분을 공매하는 경우]</span> 세무서장은 乙과 丙이 우선매수하겠다는 신고를 하고 그 공유자에게 매각결정을 하였을 때에는 특별한 협의가 없으면 공유지분의 비율에 따라 공매 재산을 매수하게 한다.</p>
 <p>(5) 우선매수한 공유자가 대금을 납부하지 아니하면 <strong>최고가 매수신청인</strong>에게 다시 매각결정을 할 수 있다. (18)</p>
+<p class="gq x"><span class="gs">18년 45번 ⑤</span><b class="ox">X</b><span class="gw">[甲·乙·丙 공유재산 중 체납자 甲의 지분을 공매하는 경우]</span> 세무서장은 공매재산이 우선매수하겠다고 신고한 乙 또는 丙에게 매각결정되었지만 그 매수인이 매각대금을 납부하지 아니한 경우에는 <strong>재공매하여야 한다</strong>.</p>
 <p>(6) 세무서장이 체납자에게 공매통지를 하지 아니한 공매처분은 <strong>위법하다.</strong> (17)</p>
+<p class="gq o"><span class="gs">17년 48번 ③</span><b class="ox">O</b>세무서장이 체납자에게 공매통지를 하지 않은 공매처분은 위법하다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제71조">국징법 제71조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제72조">제72조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제73조">제73조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제75조">제75조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제79조">제79조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제80조">제80조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제81조">제81조</a></p>
 <h2><span class="sn"><i>SECTION</i>11</span><span class="st">공매의 실시</span><span class="yrs">(17·24 기출)</span></h2>
@@ -751,7 +830,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>관할 세무서장은 압류 또는 매각을 유예한 경우와 강제징수에 대한 집행정지의 결정이 있는 경우 공매를 <strong>정지</strong>하여야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 최고가 매수신청인이 다른 법령에 따른 <strong>자격</strong>을 갖추지 못하면 매각결정기일을 <strong>1회</strong>에 한정하여 <strong>10일</strong> 이내에서 연기할 수 있다. (24)</p>
+<p class="gq o"><span class="gs">24년 47번 ④</span><b class="ox">O</b>관할 세무서장은 최고가 매수신청인이 다른 법령에 따라 갖추어야 하는 자격을 갖추지 못한 경우에는 매각결정기일을 1회에 한정하여 당초 매각결정기일부터 10일 이내의 범위에서 연기할 수 있다.</p>
 <p>(2) 매각결정기일 전에 <strong>제3자</strong>가 체납액을 완납한 경우에도 압류를 해제하고 공매를 취소하여야 한다. (17)</p>
+<p class="gq o"><span class="gs">17년 48번 ⑤</span><b class="ox">O</b>공매를 집행하는 공무원은 매각결정 기일 전에 제3자가 그 체납액을 완납하면 공매를 중지하여야 한다.<span class="gn">현행법은 공매 ‘중지’ 대신 압류를 해제하고 공매를 ‘취소’하도록 정함</span></p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제82조">국징법 제82조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제83조">제83조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제84조">제84조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제86조">제86조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제87조">제87조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제88조">제88조</a></p>
 <h2><span class="sn"><i>SECTION</i>12</span><span class="st">매수대금의 납부와 권리의 이전</span><span class="yrs">(24 기출)</span></h2>
@@ -802,8 +883,10 @@ p.law a{border-bottom:none;color:var(--mute)}
 <h3>1. 한국자산관리공사의 대행 <span class="art">법 제103조</span></h3>
 <p>관할 세무서장은 전문지식이 필요하거나 직접 하기에 적당하지 아니하다고 인정되는 경우 공매, 수의계약, 매각재산의 권리이전, 금전의 배분 등의 업무를 <strong>한국자산관리공사</strong>에 대행하게 할 수 있다. 이 경우 공매등은 <strong>관할 세무서장이 한 것</strong>으로 본다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
-<p>(1) 압류한 재산이 <strong>예술품등</strong>이면 직권이나 납세자의 신청에 따라 전문매각기관에 매각 관련 사실행위를 대행하게 할 수 있다. (17·18)</p>
+<p>(1) 압류한 재산이 <strong>예술품등</strong>이면 직권이나 납세자의 신청에 따라 전문매각기관에 매각 관련 사실행위를 대행하게 할 수 있다. (17)</p>
+<p class="gq o"><span class="gs">17년 48번 ②</span><b class="ox">O</b>세무서장은 압류한 재산이 예술품인 경우에는 직권으로 전문매각기관을 선정하여 예술품의 매각을 대행하게 할 수 있다.</p>
 <p>(2) 전문매각기관과 그 임직원은 대행하는 예술품등을 직접적으로든 간접적으로든 <strong>매수하지 못한다.</strong> (18)</p>
+<p class="gq x"><span class="gs">18년 47번 ④</span><b class="ox">X</b>세무서장이 전문매각기관을 선정하여 압류한 예술품의 매각을 대행하게 하는 경우에는 해당 전문매각기관은 그 압류한 예술품의 매각을 대행하거나 <strong>직접 매수할 수 있다</strong>.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제103조">국징법 제103조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제104조">제104조</a></p>
 <h2><span class="sn"><i>SECTION</i>15</span><span class="st">압류·매각의 유예</span><span class="yrs">(19 기출)</span></h2>
@@ -841,10 +924,15 @@ p.law a{border-bottom:none;color:var(--mute)}
 <p>보증금이 1천만원 이하이거나 계약을 체결하기 전이면 임대인의 동의를 받아야 한다.</p>
 <blockquote class="case"><div class="lb"><i></i>기출 문장</div>
 <p>(1) 납세증명서는 납부고지의 유예액과 압류·매각의 유예액 등을 <strong>제외하고는</strong> 다른 체납액이 없다는 사실을 증명한다. (20)</p>
+<p class="gq x"><span class="gs">20년 47번 ①</span><b class="ox">X</b>납세증명서는 징수유예액, 체납처분유예액, 압류된 재산의 환가유예에 관련된 체납액을 <strong>포함하여</strong> 발급일 현재 납세자가 체납액이 없다는 사실을 증명한다.</p>
 <p>(2) 은행이 대출일 현재의 납세증명서를 받더라도 은행에 우선하는 국세채권의 존재를 <strong>확인할 수 없는</strong> 경우가 있다. (21)</p>
+<p class="gq o"><span class="gs">21년 45번 ①</span><b class="ox">O</b>담보대출을 하고자 하는 은행이 납세의무자로부터 대출일 현재의 납세증명서를 전달받더라도 은행에 우선하는 국세채권의 존재를 확인할 수 없는 경우가 있다.</p>
 <p>(3) 채권양도로 국가로부터 대금을 지급받는 자가 원래의 계약자가 아니면 <strong>양도인과 양수인</strong>의 납세증명서를 함께 제출하여야 한다. (20)</p>
+<p class="gq o"><span class="gs">20년 47번 ④</span><b class="ox">O</b>국가로부터 대금을 지급받는 경우로서 채권양도에 의하여 대금을 지급받는 자가 원래의 계약자 외의 자인 경우에는 해당 채권의 양도인뿐만 아니라 양수인의 납세증명서를 함께 제출하여야 한다.</p>
 <p>(4) 국세 강제징수에 따른 채권 압류로 세무서장이 대금을 지급받는 경우에는 납세증명서를 제출하지 <strong>아니할 수 있다.</strong> (20)</p>
+<p class="gq x"><span class="gs">20년 47번 ③</span><b class="ox">X</b>국세 체납처분에 따른 채권 압류로 세무서장이 국가로부터 대금을 지급받는 경우에도 납세증명서를 <strong>제출하여야 한다</strong>.</p>
 <p>(5) 미납국세의 열람 대상에는 지정납부기한이 도래하지 아니하여 <strong>아직 체납되지 아니한</strong> 국세도 포함된다. (21)</p>
+<p class="gq o"><span class="gs">21년 45번 ③</span><b class="ox">O</b>미납국세의 열람 대상에는 아직 체납상태에 이르지 아니한 국세채권도 일부 포함되어 있다.</p>
 </blockquote>
 <p class="law">근거 <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제107조">국징법 제107조</a>, <a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/국세징수법/제109조">제109조</a></p>
 <h2><span class="sn"><i>SECTION</i>02</span><span class="st">체납자에 대한 제재</span><span class="star">★</span><span class="yrs">(19·21·22·24·26 기출)</span></h2>
@@ -915,10 +1003,11 @@ p.law a{border-bottom:none;color:var(--mute)}
   const applyMode = () => {
     const h = document.documentElement;
     h.classList.remove("day","night");
-    if (st.mode) h.classList.add(st.mode);
+    h.classList.add(st.mode || (isDark() ? "night" : "day"));
   };
-  applyMode();
   const isDark = () => getComputedStyle(document.documentElement).colorScheme.indexOf("dark") >= 0;
+  applyMode();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (!st.mode) { applyMode(); $("bNight").textContent = isDark() ? "낮" : "밤"; texReset(); texWant(); } });
 
   function layout(keepFrac) {
     if (!cur) return;
@@ -941,7 +1030,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
 
   function go(p, quiet) {
-    page = Math.max(0, Math.min(pages - 1, p));
+    release(); page = Math.max(0, Math.min(pages - 1, p));
     slideTo(page * step, true);
     const a = page * ncol + 1, b = Math.min(cols, a + ncol - 1);
     heads(a, b);
@@ -1149,14 +1238,14 @@ p.law a{border-bottom:none;color:var(--mute)}
       "if(s>0.){float e=max(0.,s-R*.7);sh=.42*exp(-e/(R*.55+10.));}" +
       "vec2 m=q+(3.14159*R-2.*s)*n;float dx=max(m.x-W,0.),dy=max(abs(m.y)-H,0.);if(s<=R){float o=length(vec2(dx,dy));sh=max(sh,.30*exp(-o/(R*.5+8.)));}" +
       "c*=1.-sh*lift;gl_FragColor=vec4(c,1.);}";
-    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
+    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;varying float hx;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
       "if(d>0.&&R>.5){float f=d/R;p-=d*n;if(f<3.14159){p+=n*R*sin(f);z=R*(1.-cos(f));}else{p-=n*(d-3.14159*R);z=2.*R;}}else if(d>0.){p-=2.*d*n;z=.5;}hh=z;" +
-      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
-    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;void main(){float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
+      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));hx=o.x;gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
+    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;varying float hx;void main(){if(two<.5&&hx<pr.x)discard;float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
       "if(f<1.5708){c=texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb*gut(m.x);if(two>.5)c*=1.-.1*fd;float s=sin(f);c*=1.-.34*s*s;}" +
       "else{if(two>.5)c=texture2D(B,vec2(sp-m.x,pr.y+m.y)/S).rgb*gut(m.x);else c=mix(pap,texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb,.07);" +
       "float k=-cos(f);c*=.70+.30*smoothstep(0.,1.,k);float g=(f-2.25)/.42;c+=.07*exp(-g*g)*(two>.5||pap.r>.5?1.:.6);}" +
-      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))+.10*smoothstep(W-1.6,W-.4,m.x)*step(.05,lift);gl_FragColor=vec4(c,1.);}";
+      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))*lift+.10*smoothstep(W-1.6,W-.4,m.x)*lift;gl_FragColor=vec4(c,1.);}";
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, "q"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link"); return p; };
     const NX = 72, NY = 20;
@@ -1166,7 +1255,7 @@ p.law a{border-bottom:none;color:var(--mute)}
         const cv = $("gl");
         gl = cv.getContext("webgl", {alpha:true, antialias:true, depth:true, premultipliedAlpha:true});
         if (!gl) { bad = true; return; }
-        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); });
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); held = null; cv.classList.remove("on"); });
         P1 = prog(VS1, FS1); P2 = prog(VS2, FS2);
         const loc = (p) => new Proxy({}, {get: (o, k) => k in o ? o[k] : (o[k] = gl.getUniformLocation(p, k))});
         L1 = loc(P1); L2 = loc(P2);
@@ -1178,7 +1267,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     }
     return {
       ok() { if (still || fx.curl === false || webfont()) return false; init(); return !!gl && !bad; },
-      dpr: () => Math.min(2.625, window.devicePixelRatio || 1),
+      dpr: () => Math.min(3.5, window.devicePixelRatio || 1),
       upload(cv) {
         const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
         for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
@@ -1186,8 +1275,8 @@ p.law a{border-bottom:none;color:var(--mute)}
       },
       free(t) { if (gl) gl.deleteTexture(t); },
       fail() { bad = true; },
-      size() { const cv = $("gl"), k = this.dpr(), w = Math.round(reader.clientWidth * k), h = Math.round(reader.clientHeight * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); },
-      draw(A, B, g, u) {
+      size() { const cv = $("gl"), k = this.dpr(), rb = reader.getBoundingClientRect(), w = Math.round(rb.width * k), h = Math.round(rb.height * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } cv.style.width = w / k + "px"; cv.style.height = h / k + "px"; this.S = [w / k, h / k]; gl.viewport(0, 0, w, h); },
+      draw(A, B, g, u, flat) {
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B);
         for (const [P, L, buf, mode, n] of [[P1, L1, quad, gl.TRIANGLE_STRIP, 4], [P2, L2, mesh, gl.TRIANGLES, NX * NY * 6]]) {
@@ -1196,6 +1285,7 @@ p.law a{border-bottom:none;color:var(--mute)}
           gl.uniform1f(L.sp, g.sp); gl.uniform1f(L.W, g.W); gl.uniform1f(L.two, g.two ? 1 : 0); gl.uniform1f(L.gk, HG.gk); gl.uniform1f(L.fd, HG.fd);
           gl.uniform1f(L.a, u.a); gl.uniform1f(L.th, u.th); gl.uniform1f(L.R, u.R); gl.uniform1f(L.lift, u.lift); gl.uniform3f(L.pap, ...g.pap);
           gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(mode, 0, n);
+          if (flat) break;
         }
       }
     };
@@ -1203,9 +1293,14 @@ p.law a{border-bottom:none;color:var(--mute)}
   function webfont() { if (!document.fonts) return false; for (const f of document.fonts) if (f.status === "loaded") return true; return false; }
 
   // 펼친 면을 그림으로 떠 둔다. 앞뒤 면만 미리 만든다.
+  // 넘김이 끝나면 마지막 그림을 그대로 둔다. 본문으로 바꿔 끼우면 글자 반올림 차이로 화면이 흔들려 보인다
+  let held = null;
+  function release() { if (held && !PFc) { held = null; $("gl").classList.remove("on"); } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release(); });
+  window.addEventListener("resize", release);
   const TX = new Map(); let txVer = 0, txTimer = 0; const txJobs = new Map();
   let cssText = null;
-  function texReset() { txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
+  function texReset() { release(); txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
   function texWant() {
     clearTimeout(txTimer);
     txTimer = setTimeout(async () => {
@@ -1219,18 +1314,19 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (TX.has(p)) return Promise.resolve();
     if (txJobs.has(p)) return txJobs.get(p);
     const ver = txVer, j = (async () => {
-      const W = reader.clientWidth, H = reader.clientHeight, k = CURL.dpr();
-      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H));
+      const rb = reader.getBoundingClientRect(), W = rb.width, H = rb.height, k = CURL.dpr();
+      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H, k));
       await img.decode();
       if (ver !== txVer) return;
       const cv = document.createElement("canvas"); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
-      const c = cv.getContext("2d"); c.drawImage(img, 0, 0, cv.width, cv.height);
+      const c = cv.getContext("2d"); c.drawImage(img, 0, 0);
       try { TX.set(p, CURL.upload(cv)); } catch (e) { CURL.fail(); throw e; }
     })();
     txJobs.set(p, j); const fin = () => { if (txJobs.get(p) === j) txJobs.delete(p); }; j.then(fin, fin);
     return j;
   }
-  function snap(p, W, H) {
+  function snap(p, W, H, k) {
+    k = k || 1; const PW = Math.round(W * k), PH = Math.round(H * k);
     if (cssText == null) cssText = [...document.querySelectorAll("style")].map((x) => x.textContent).join("\n").replace(/:root/g, ".snp").replace(/html\.(day|night)/g, ".snp.$1").replace(/html\[data-theme="dark"\]/g, ".snp.dk").replace(/html:not\(\[data-theme\]\)/g, ".snp.none").replace(/html,body/g, ".snp0");
     const sec = document.getElementById("c-" + cur), kids = [...sec.children];
     const c0 = p * ncol + 1, c1 = c0 + ncol - 1;
@@ -1241,9 +1337,10 @@ p.law a{border-bottom:none;color:var(--mute)}
     let i1 = i0; while (i1 < kids.length && kids[i1].getBoundingClientRect().left < lim) i1++;
     const sc = sec.cloneNode(false); sc.hidden = false; for (let i = i0; i < Math.min(kids.length, i1 + 6); i++) sc.append(kids[i].cloneNode(true));
     sc.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
+    const rb = reader.getBoundingClientRect(), fb = flow.getBoundingClientRect(), fT = fb.top - rb.top, fL = fb.left - rb.left;
     const fl = document.createElement("div"); fl.id = "flow"; fl.append(sc);
-    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (flow.offsetLeft - (c0 - col0) * colStep) + "px;top:" + flow.offsetTop + "px;width:" + flow.clientWidth + "px;height:" + flow.clientHeight + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
-    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (flow.offsetLeft - 4) + "px;width:" + (flow.clientWidth + 8) + "px;overflow:hidden");
+    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (fL - (c0 - col0) * colStep) + "px;top:" + fT + "px;width:" + fb.width + "px;height:" + fb.height + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
+    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (fL - 4) + "px;width:" + (fb.width + 8) + "px;overflow:hidden");
     fl.style.left = (4 - (c0 - col0) * colStep) + "px"; clip.append(fl);
     const rd = document.createElement("div"); rd.id = "reader"; rd.className = ncol > 1 ? "two" : ""; rd.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;background:none");
     const paper = document.createElement("div"); paper.id = "paper"; rd.append(paper);
@@ -1256,19 +1353,20 @@ p.law a{border-bottom:none;color:var(--mute)}
     rd.append(clip);
     const b = document.createElement("div"); b.setAttribute("lang", "ko"); b.className = "snp " + (isDark() ? "night" : "day");
     const bs = getComputedStyle(document.body);
-    b.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
+    b.setAttribute("style", "zoom:" + k + ";position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
     b.append(rd);
     const xs = new XMLSerializer().serializeToString(b);
-    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + W + '" height="' + H + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + PW + '" height="' + PH + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
   }
 
   function curlStart(dir) {
     const from = page, to = page + dir, lo = Math.min(from, to), hi = Math.max(from, to);
     if (!TX.has(lo) || !TX.has(hi)) return null;
     const A = TX.get(lo), B = TX.get(hi), two = ncol > 1, cv = $("gl");
-    const pr = $("paper"), box = [pr.offsetLeft, pr.offsetTop, pr.offsetWidth, pr.offsetHeight], RW = reader.clientWidth, RH = reader.clientHeight;
+    const pr = $("paper"), rb = reader.getBoundingClientRect(), qb = pr.getBoundingClientRect(), box = [qb.left - rb.left, qb.top - rb.top, qb.width, qb.height], RW = rb.width, RH = rb.height;
     const sp = two ? RW / 2 : box[0], W = two ? box[0] + box[2] - sp : box[2], dk = isDark();
-    const g = {S:[RW, RH], pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
+    CURL.size();
+    const g = {S:CURL.S, pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
     const R0 = Math.min(W * .17, 90);
     const geo = (q) => {   // q: 0 펴진 상태 → 1 다 넘어간 상태
       const e = Math.min(1, q / .12), o = Math.min(1, (1 - q) / .22), R = R0 * (.35 + .65 * e) * (o * (2 - o));
@@ -1294,10 +1392,15 @@ p.law a{border-bottom:none;color:var(--mute)}
         const f = (now) => { const k = Math.min(1, Math.max(0, (now - t0) / ms)); self.set(s + (goal - s) * ease(k)); if (k < 1) self.raf = requestAnimationFrame(f); else cb && cb(); };
         this.raf = requestAnimationFrame(f);
       },
-      end(commit) { cancelAnimationFrame(this.raf); cv.classList.remove("on"); if (PFc === this) PFc = null; if (!commit) go(from, true); else texWant(); },
+      end(commit) {
+        cancelAnimationFrame(this.raf); if (!commit) go(from, true);
+        if (PFc === this) PFc = null;
+        const T = (commit ? to : from) === lo ? A : B;
+        held = () => CURL.draw(T, T, g, {a: W, R: R0, th: 0, lift: 0}, true); held(); texWant();
+      },
       jump() { this.end(this.goal === 1); }
     };
-    CURL.size(); ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
+    held = null; ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
     return ctl;
   }
 
@@ -1335,7 +1438,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   const HG = {on:false, deg:180, now:180, gk:.1, fd:0, raf:0, dip:0};
   function hingePaint() {
     const f = Math.max(0, Math.min(1, (180 - HG.now) / 90)); HG.fd = f; HG.gk = .13 + .33 * f;
-    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3));
+    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3)); if (held) held();
   }
   window.__hinge = (deg) => {
     const t = Date.now(); HG.on = true;
@@ -1347,7 +1450,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     f();
   };
   hingePaint();
-  window.__book = {snap: (p) => snap(p, reader.clientWidth, reader.clientHeight), go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
+  window.__book = {snap: (p) => { const r = reader.getBoundingClientRect(); return snap(p, r.width, r.height, CURL.dpr()); }, go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
   if (!BK && navigator.devicePosture) { const g = () => window.__hinge(navigator.devicePosture.type === "folded" ? 100 : 180); navigator.devicePosture.addEventListener("change", g); g(); }
 
   function fxMsg() { $("xMsg").textContent = HG.on ? "지금 접힘 각도 " + Math.round(HG.deg) + "도. 반쯤 접으면 책 안쪽 그늘이 깊어집니다." : (BK ? "접힘 센서 값을 기다리는 중입니다." : "진동과 접힘 각도는 새 앱(v7)에서 됩니다."); }
@@ -1533,6 +1636,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
     sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
       if (el.matches("p.law")) return;
+      if (el.matches("p.gq")) { const c = el.cloneNode(true); c.querySelectorAll(".gs,.ox,.gn").forEach((x) => x.remove()); return add(el, (el.matches(".x") ? "틀린 지문. " : el.matches(".o") ? "맞는 지문. " : "계산 문제. ") + clean(c.textContent)); }
       if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
       if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
       if (el.matches("h2")) { const n = el.querySelector(".sn"); return add(el, (n ? "섹션 " + parseInt(n.lastChild.textContent, 10) + ". " : "") + clean(el.querySelector(".st").textContent)); }
@@ -1544,7 +1648,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   }
   function mark(i) {
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
-    curSeg = i; const s = segs[i]; if (!s) return;
+    release(); curSeg = i; const s = segs[i]; if (!s) return;
     s.el.classList.add("rdg");
     if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1, true); else go(s.pg, true); }
   }

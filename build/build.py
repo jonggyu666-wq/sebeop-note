@@ -76,6 +76,16 @@ def post(h):
                r'\1 <span class="yrs">(\2 기출)</span>\3', h)
     h = re.sub(r"(<h[345]>)(.*?)(</h[345]>)",
                lambda m: m.group(1) + re.sub(r"\s*\[([^\]<]+)\]", r' <span class="art">\1</span>', m.group(2)) + m.group(3), h)
+    def _gq(m):
+        yr, no, sym, ox, t, note = m.groups()
+        cls = {"O": "o", "X": "x", "계산": "c"}[ox]
+        note = note or ""
+        mq = re.match(r"물음: ?(.*)$", note, flags=re.S)
+        n = f'<span class="gn">{note}</span>' if note and not mq else ""
+        pre_q = f'<span class="gw">[{mq.group(1)}]</span> ' if mq else ""
+        return (f'<p class="gq {cls}"><span class="gs">{yr}년 {no}번 {"" if sym == "-" else sym}</span>'
+                f'<b class="ox">{ox}</b>{pre_q}{t}{n}</p>')
+    h = re.sub(r"<p>출제 (\d\d)-(\d\d) (\S+) (O|X|계산): (.*?)(?: ※ ([^<]*?))?</p>", _gq, h, flags=re.S)
     h = h.replace("〔개정〕", '<span class="tag kai">개정</span>')
     h = h.replace("〔2027〕", '<span class="tag y27">2027</span>')
     h = h.replace("〔2026 개정〕", '<span class="tag kai">2026 개정</span>')
