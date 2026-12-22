@@ -81,22 +81,58 @@ body{
 .toc .cnt{grid-area:cnt;color:var(--mute);font-size:.8em;margin-top:2px}
 .howto{margin-top:22px;color:var(--mute);font-size:.85em}
 
+/* book */
+:root{--mx:26px;--cv:#2743a8;--iL:15px;--iR:15px;--iT:5px;--iB:9px;--gk:.1;--fd:0;--pe:#cfcfcf;--pe2:#f4f4f4}
+#reader.two{--mx:36px}#reader:not(.two){--iL:4px;--iR:12px}
+html.night{--pe:#2b2b2b;--pe2:#101010}
+#reader{background:var(--cv)}
+#reader::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(0,0,0,.28)),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+#paper{position:absolute;left:var(--iL);right:var(--iR);top:var(--iT);bottom:var(--iB);background:var(--paper)}
+.stk{position:absolute;top:calc(var(--iT) + 1px);bottom:calc(var(--iB) - 4px);pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+#stkL{right:calc(100% - var(--iL));width:6px;border-radius:2px 0 0 3px;background:repeating-linear-gradient(to left,var(--pe2) 0 1.4px,var(--pe) 1.4px 2px)}
+#stkR{left:calc(100% - var(--iR));width:6px;border-radius:0 2px 3px 0;background:repeating-linear-gradient(to right,var(--pe2) 0 1.4px,var(--pe) 1.4px 2px)}
+#stkB{position:absolute;left:calc(var(--iL) - 1px);right:calc(var(--iR) - 1px);bottom:calc(var(--iB) - 4px);height:4px;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--pe2) 0 1px,var(--pe) 1px 1.5px)}
+#rib{display:none;position:absolute;top:0;left:calc(50% + 5px);width:9px;height:64px;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.25),rgba(255,255,255,.12) 40%,rgba(0,0,0,.12)),var(--cv);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 6px),0 100%)}
+#reader.two #rib{display:block}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;visibility:hidden}
+#gl.on{visibility:visible}
+#fdR{position:absolute;left:50%;right:var(--iR);top:var(--iT);bottom:var(--iB);pointer-events:none;background:#000;opacity:calc(var(--fd) * .1);display:none}
+#reader.two #fdR{display:block}
+#cov{position:absolute;inset:0;z-index:7;perspective:2200px;pointer-events:none;display:none}
+#cov.on{display:block}
+#cov .bd{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transform-origin:left center;will-change:transform}
+#cov .bd>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 8px 8px 2px;overflow:hidden}
+#cov .fr{background:linear-gradient(to right,rgba(0,0,0,.35),rgba(255,255,255,.10) 3%,rgba(0,0,0,.12) 6%,transparent 9%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),var(--cv);color:#fff;font-family:"Noto Serif KR","Noto Serif CJK KR",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#cov .fr::after{content:"";position:absolute;inset:18px 18px 18px 34px;border:1.5px solid rgba(255,255,255,.55);outline:.5px solid rgba(255,255,255,.4);outline-offset:-6px}
+#cov .fr small{font-size:14px;letter-spacing:.3em;opacity:.85;margin-bottom:1.2em}
+#cov .fr b{font-size:32px;line-height:1.4;padding:0 46px 0 60px;word-break:keep-all}
+#cov .fr i{font-style:normal;font-size:12px;letter-spacing:.2em;opacity:.7;margin-top:3em}
+#cov .in{transform:rotateY(180deg);background:linear-gradient(to left,rgba(0,0,0,.25),transparent 12%),var(--paper)}
+#fxp{display:none;position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(56px + env(safe-area-inset-top));z-index:10;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:8px 14px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:15px;min-width:250px}
+.app.ui #fxp.on{display:block}
+#fxp label{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
+#fxp input{width:20px;height:20px;accent-color:var(--accent)}
+#fxp p{margin:8px 0 4px;font-size:12.5px;color:var(--mute);line-height:1.5}
+
 /* reader */
 #reader{position:absolute;inset:0;touch-action:pan-y;
-  padding:calc(40px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  padding:calc(40px + env(safe-area-inset-top)) max(var(--mx),env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(var(--mx),env(safe-area-inset-left));
   font-family:"Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Batang",serif}
 .rh,.fo{position:absolute;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;line-height:1;color:var(--ink2);white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
-.rh{top:calc(17px + env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));font-style:italic}
+.rh{top:calc(17px + env(safe-area-inset-top));left:max(var(--mx),env(safe-area-inset-left));right:max(var(--mx),env(safe-area-inset-right));font-style:italic}
 .rh b{font-style:normal;font-weight:700;letter-spacing:.02em;color:var(--ink)}
 #rhL{text-align:left}#rhR{text-align:right}
 #rhL b{margin-right:.7em}#rhR b{margin-left:.7em}
 #reader.two #rhL{right:calc(50% + 28px)}#reader.two #rhR{left:calc(50% + 28px)}
 .fo{bottom:calc(15px + env(safe-area-inset-bottom));width:8em;margin-left:-4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
 #foL{left:50%}#reader.two #foL{left:25%}
-#tab{position:absolute;right:0;top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
+#tab{position:absolute;right:var(--iR);top:22%;writing-mode:vertical-rl;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;
   padding:8px 4px;background:var(--band);color:var(--accent);border-radius:5px 0 0 5px;pointer-events:none}
-#gut{display:none;position:absolute;top:0;bottom:0;left:50%;width:56px;margin-left:-28px;pointer-events:none;
-  background:linear-gradient(to right,transparent,var(--gut) 50%,transparent)}
+#gut{display:none;position:absolute;top:var(--iT);bottom:var(--iB);left:50%;width:160px;margin-left:-80px;pointer-events:none;opacity:var(--gk);
+  background:linear-gradient(to right,rgba(0,0,0,.026),rgba(0,0,0,.065) 12.5%,rgba(0,0,0,.162) 25%,rgba(0,0,0,.403) 37.5%,rgba(0,0,0,.635) 43.75%,#000 50%,rgba(0,0,0,.635) 56.25%,rgba(0,0,0,.403) 62.5%,rgba(0,0,0,.162) 75%,rgba(0,0,0,.065) 87.5%,rgba(0,0,0,.026))}
 #reader.two #gut{display:block}
 #flow{
   height:100%;overflow:hidden;position:relative;
@@ -234,7 +270,16 @@ p.law a{border-bottom:none;color:var(--mute)}
     <button class="btn" id="bMinus" aria-label="글자 작게">가−</button>
     <button class="btn" id="bPlus" aria-label="글자 크게">가+</button>
     <button class="btn" id="bNight" aria-label="밤 모드">밤</button>
+    <button class="btn rd" id="bFx" aria-label="책 효과 설정">책</button>
   </header>
+  <div id="fxp">
+    <label>종이 넘김 효과<input type="checkbox" id="xCurl"></label>
+    <label>넘기는 소리<input type="checkbox" id="xSnd"></label>
+    <label>넘길 때 진동<input type="checkbox" id="xHap"></label>
+    <label>펼칠 때 표지 열기<input type="checkbox" id="xCov"></label>
+    <label>반쯤 접었다 펴서 넘기기<input type="checkbox" id="xFold"></label>
+    <p id="xMsg"></p>
+  </div>
   <div id="tbar">
     <button class="btn" id="tPlay">■ 멈춤</button>
     <span class="tg"><button class="btn" id="tR-">−</button><b id="tRv">속도 1.0</b><button class="btn" id="tR+">+</button><button class="btn" id="tX">1.5배</button></span>
@@ -256,7 +301,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       </div>
     </main>
     <div id="reader" hidden>
-      <div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="gut"></div><div class="fo" id="foL"></div><div id="pf" aria-hidden="true"></div>
+      <div class="stk" id="stkL"></div><div class="stk" id="stkR"></div><div id="stkB"></div><div id="paper"></div><div class="rh" id="rhL"></div><div class="rh" id="rhR"></div><div id="tab"></div><div id="rib"></div><div id="fdR"></div><div id="gut"></div><div class="fo" id="foL"></div><div id="pf" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div id="cov" aria-hidden="true"></div>
       <div id="flow">
 <section class="chap" id="c-jibang" data-slug="jibang" data-title="지방세법" data-part="10" data-short="지방" hidden><h1 class="ct"><span class="tabs"><i>국기</i><i>국징</i><i>조처</i><i>소득</i><i>법인</i><i>부가</i><i>국조</i><i>상증</i><i>개소</i><i class="on">지방</i><i>조특</i></span><span class="pt">Part <b>10</b></span><span class="cn">지방세법</span></h1><div class="chp"><span class="cno"><i>CHAPTER</i>01</span><span class="ctt">지방세기본법</span></div>
 
@@ -1750,13 +1795,13 @@ p.law a{border-bottom:none;color:var(--mute)}
   function layout(keepFrac) {
     if (!cur) return;
     const frac = keepFrac != null ? keepFrac : (pages > 1 ? page / (pages - 1) : 0);
+    const n = reader.clientWidth >= 690 ? 2 : 1;
+    reader.classList.toggle("two", n > 1);
     const W = flow.clientWidth;
-    const n = W >= 640 ? 2 : 1;
     const colW = Math.floor((W - (n - 1) * GAP) / n);
     flow.style.columnWidth = colW + "px";
     flow.style.columnGap = GAP + "px";
     ncol = n; colStep = colW + GAP;
-    reader.classList.toggle("two", n > 1);
     step = n * colStep;
     pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / step));
     // guard against trailing empty screen
@@ -1764,7 +1809,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     cols = Math.max(1, Math.round((flow.scrollWidth + GAP) / colStep));
     measure();
     go(Math.round(frac * (pages - 1)), true);
-    pfDirty = true; clearTimeout(pfTimer); pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
+    pfDirty = true; texReset(); clearTimeout(pfTimer); if (!CURL.ok()) pfTimer = setTimeout(() => { if (!PFc) pfBuild(); }, 500);
   }
 
   function go(p, quiet) {
@@ -1775,7 +1820,8 @@ p.law a{border-bottom:none;color:var(--mute)}
     $("pn").textContent = (b > a ? a + "–" + b : a) + " / " + cols;
     $("fill").style.width = (pages > 1 ? (page / (pages - 1)) * 100 : 100) + "%";
     st.frac = pages > 1 ? page / (pages - 1) : 0;
-    save();
+    $("stkL").style.width = (ncol > 1 ? 2 + 10 * st.frac : 0) + "px"; $("stkR").style.width = ((ncol > 1 ? 12 : 9) - (ncol > 1 ? 10 : 7) * st.frac) + "px";
+    save(); texWant();
   }
 
   let secCols = [], chCols = [];
@@ -1864,6 +1910,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   function pfStart(dir) {
     const to = page + dir;
     if (!cur || to < 0 || to >= pages) return null;
+    if (CURL.ok()) return curlStart(dir);
     if (pfDirty || !pf) pfBuild();
     const two = ncol > 1, from = page, RW = reader.clientWidth, half = Math.round(RW / 2);
     const {root, sh, cover, leaf, fF, fB} = pf;
@@ -1929,18 +1976,258 @@ p.law a{border-bottom:none;color:var(--mute)}
     PFc = ctl;
     return ctl;
   }
-  function flip(dir) {
+  let waitFlip = 0;
+  function flip(dir, auto) {
     if (PFc) PFc.jump();
-    if (still || document.hidden) return go(page + dir, true);
-    const c = pfStart(dir); if (!c) return;
-    c.anim(1, c.two ? 640 : 480, easeIO, () => c.end(true));
+    if (still || document.hidden || (fx.curl === false)) { if (!auto) feel(); return go(page + dir, true); }
+    const my = ++waitFlip, to = page + dir, at = page;
+    const run1 = () => {
+      if (my !== waitFlip || page !== at || PFc) return;
+      const c = pfStart(dir); if (!auto) feel();
+      if (!c) return go(to, true);
+      c.anim(1, c.curl ? (c.two ? 760 : 600) : (c.two ? 640 : 480), c.curl ? easeS : easeIO, () => c.end(true));
+    };
+    if (CURL.ok() && to >= 0 && to < pages && !(TX.has(at) && TX.has(to))) {
+      let done = false; const f = () => { if (!done) { done = true; run1(); } };
+      Promise.all([texMake(at), texMake(to)]).then(f, f); setTimeout(f, 500);
+    } else run1();
   }
   function dragT(c, dx) {
+    if (c.curl) { const d = c.dir > 0 ? -dx : dx; c.f = Math.max(0, d / reader.clientWidth); return c.dragT(Math.max(0, d)); }
     const RW = reader.clientWidth, d = c.dir > 0 ? -dx : dx;
     c.f = Math.max(0, d / RW);
     if (c.two) { const f = Math.max(0, Math.min(1, d / RW)); return Math.acos(1 - 2 * f) / Math.PI; }
     const f = Math.max(0, Math.min(1, d / RW)), A = 92 * Math.PI / 180;
     return c.dir > 0 ? Math.min(1, Math.acos(1 - f) / A) : Math.max(0, 1 - Math.acos(f) / A);
+  }
+
+  // ---------- 책 효과: 휘는 종이(WebGL), 소리, 진동, 접힘 각도
+  const COVER = {gukgi:"#1f2430", gukjing:"#1d3f94", jocheo:"#8f1d24", sodeuk:"#0b5b45", beobin:"#43277f", bugase:"#0b5478", gukjo:"#8c1d53", sangjeung:"#3a4554", gaeso:"#9a3d10", jibang:"#34500f", joteuk:"#5b2c10"};
+  document.documentElement.style.setProperty("--cv", COVER[ORDER[0]] || "#2743a8");
+  let fx = {curl:true, snd:true, hap:true, cov:true, fold:false};
+  try { fx = Object.assign(fx, JSON.parse(localStorage.getItem("sbgn-fx") || "{}")); } catch(e) {}
+  const BK = window.NoteBook || null;
+  const easeS = (k) => k * k * k * (k * (6 * k - 15) + 10);
+  let opened = false;
+  try { opened = sessionStorage.getItem("sbgn-open") === "1"; sessionStorage.setItem("sbgn-open", "1"); } catch(e) {}
+
+  const CURL = (() => {
+    let gl = null, bad = false, P1, P2, mesh, quad, L1, L2;
+    const VS1 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;varying vec2 v;void main(){v=vec2(mix(pr.x,pr.x+pr.z,q.x),mix(pr.y,pr.y+pr.w,q.y));gl_Position=vec4(v.x/S.x*2.-1.,1.-v.y/S.y*2.,.99,1.);}";
+    const COMMON = "precision highp float;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,gk,fd,two,lift,W;uniform vec3 pap;uniform sampler2D A,B;" +
+      "float gut(float x){return two>.5?1.-gk*exp(-abs(x)/22.):1.;}";
+    const FS1 = COMMON + "varying vec2 v;void main(){vec2 uv=v/S;float x=v.x-sp;vec3 c=(two>.5&&x<0.)?texture2D(A,uv).rgb:texture2D(B,uv).rgb;c*=gut(x);if(two>.5&&x>0.)c*=1.-.1*fd;" +
+      "vec2 n=vec2(cos(th),sin(th));vec2 q=vec2(x,v.y-pr.y-pr.w*.5);float s=(q.x-a)*n.x+q.y*n.y;float H=pr.w*.5;float sh=0.;" +
+      "if(s>0.){float e=max(0.,s-R*.7);sh=.42*exp(-e/(R*.55+10.));}" +
+      "vec2 m=q+(3.14159*R-2.*s)*n;float dx=max(m.x-W,0.),dy=max(abs(m.y)-H,0.);if(s<=R){float o=length(vec2(dx,dy));sh=max(sh,.30*exp(-o/(R*.5+8.)));}" +
+      "c*=1.-sh*lift;gl_FragColor=vec4(c,1.);}";
+    const VS2 = "attribute vec2 q;uniform vec2 S;uniform vec4 pr;uniform float sp,a,th,R,W;varying vec2 m;varying float d;varying float hh;void main(){float H=pr.w;m=vec2(q.x*W,q.y*H);vec2 n=vec2(cos(th),sin(th));vec2 p=vec2(m.x,m.y-H*.5);d=(p.x-a)*n.x+p.y*n.y;float z=0.;" +
+      "if(d>0.&&R>.5){float f=d/R;p-=d*n;if(f<3.14159){p+=n*R*sin(f);z=R*(1.-cos(f));}else{p-=n*(d-3.14159*R);z=2.*R;}}else if(d>0.){p-=2.*d*n;z=.5;}hh=z;" +
+      "vec2 o=vec2(sp+p.x,pr.y+H*.5+p.y),c=S*.5;o=c+(o-c)*(3200./(3200.-z));gl_Position=vec4(o.x/S.x*2.-1.,1.-o.y/S.y*2.,.5-z/2000.,1.);}";
+    const FS2 = COMMON + "varying vec2 m;varying float d;varying float hh;void main(){float f=(d<=0.)?0.:(R>.5?min(d/R,3.14159):3.14159);vec3 c;" +
+      "if(f<1.5708){c=texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb*gut(m.x);if(two>.5)c*=1.-.1*fd;float s=sin(f);c*=1.-.34*s*s;}" +
+      "else{if(two>.5)c=texture2D(B,vec2(sp-m.x,pr.y+m.y)/S).rgb*gut(m.x);else c=mix(pap,texture2D(A,vec2(sp+m.x,pr.y+m.y)/S).rgb,.07);" +
+      "float k=-cos(f);c*=.70+.30*smoothstep(0.,1.,k);float g=(f-2.25)/.42;c+=.07*exp(-g*g)*(two>.5||pap.r>.5?1.:.6);}" +
+      "if(pap.r<.5)c+=.075*smoothstep(.3,1.9,f)*smoothstep(0.,.35,hh/max(R,1.))+.10*smoothstep(W-1.6,W-.4,m.x)*step(.05,lift);gl_FragColor=vec4(c,1.);}";
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, "q"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link"); return p; };
+    const NX = 72, NY = 20;
+    function init() {
+      if (gl || bad) return;
+      try {
+        const cv = $("gl");
+        gl = cv.getContext("webgl", {alpha:true, antialias:true, depth:true, premultipliedAlpha:true});
+        if (!gl) { bad = true; return; }
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); bad = true; TX.clear(); });
+        P1 = prog(VS1, FS1); P2 = prog(VS2, FS2);
+        const loc = (p) => new Proxy({}, {get: (o, k) => k in o ? o[k] : (o[k] = gl.getUniformLocation(p, k))});
+        L1 = loc(P1); L2 = loc(P2);
+        quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0,1,0,0,1,1,1]), gl.STATIC_DRAW);
+        const v = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x0 = i / NX, x1 = (i + 1) / NX, y0 = j / NY, y1 = (j + 1) / NY; v.push(x0,y0,x1,y0,x0,y1,x1,y0,x1,y1,x0,y1); }
+        mesh = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, mesh); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.enable(gl.DEPTH_TEST);
+      } catch (e) { bad = true; gl = null; }
+    }
+    return {
+      ok() { if (still || fx.curl === false || webfont()) return false; init(); return !!gl && !bad; },
+      dpr: () => Math.min(2.625, window.devicePixelRatio || 1),
+      upload(cv) {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+        for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+        return t;
+      },
+      free(t) { if (gl) gl.deleteTexture(t); },
+      fail() { bad = true; },
+      size() { const cv = $("gl"), k = this.dpr(), w = Math.round(reader.clientWidth * k), h = Math.round(reader.clientHeight * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); },
+      draw(A, B, g, u) {
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B);
+        for (const [P, L, buf, mode, n] of [[P1, L1, quad, gl.TRIANGLE_STRIP, 4], [P2, L2, mesh, gl.TRIANGLES, NX * NY * 6]]) {
+          gl.useProgram(P); gl.uniform1i(L.A, 0); gl.uniform1i(L.B, 1);
+          gl.uniform2f(L.S, g.S[0], g.S[1]); gl.uniform4f(L.pr, ...g.pr);
+          gl.uniform1f(L.sp, g.sp); gl.uniform1f(L.W, g.W); gl.uniform1f(L.two, g.two ? 1 : 0); gl.uniform1f(L.gk, HG.gk); gl.uniform1f(L.fd, HG.fd);
+          gl.uniform1f(L.a, u.a); gl.uniform1f(L.th, u.th); gl.uniform1f(L.R, u.R); gl.uniform1f(L.lift, u.lift); gl.uniform3f(L.pap, ...g.pap);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(mode, 0, n);
+        }
+      }
+    };
+  })();
+  function webfont() { if (!document.fonts) return false; for (const f of document.fonts) if (f.status === "loaded") return true; return false; }
+
+  // 펼친 면을 그림으로 떠 둔다. 앞뒤 면만 미리 만든다.
+  const TX = new Map(); let txVer = 0, txTimer = 0; const txJobs = new Map();
+  let cssText = null;
+  function texReset() { txVer++; TX.forEach((t) => CURL.free(t)); TX.clear(); txJobs.clear(); }
+  function texWant() {
+    clearTimeout(txTimer);
+    txTimer = setTimeout(async () => {
+      if (!cur || PFc || document.hidden || !CURL.ok()) return;
+      const c = page;
+      for (const p of [...TX.keys()]) if (Math.abs(p - c) > 2) { CURL.free(TX.get(p)); TX.delete(p); }
+      for (const p of [c, c + 1, c - 1]) { if (page !== c || PFc) return; if (p >= 0 && p < pages) await texMake(p).catch(() => {}); }
+    }, 90);
+  }
+  function texMake(p) {
+    if (TX.has(p)) return Promise.resolve();
+    if (txJobs.has(p)) return txJobs.get(p);
+    const ver = txVer, j = (async () => {
+      const W = reader.clientWidth, H = reader.clientHeight, k = CURL.dpr();
+      const img = new Image(); img.decoding = "async"; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(snap(p, W, H));
+      await img.decode();
+      if (ver !== txVer) return;
+      const cv = document.createElement("canvas"); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+      const c = cv.getContext("2d"); c.drawImage(img, 0, 0, cv.width, cv.height);
+      try { TX.set(p, CURL.upload(cv)); } catch (e) { CURL.fail(); throw e; }
+    })();
+    txJobs.set(p, j); const fin = () => { if (txJobs.get(p) === j) txJobs.delete(p); }; j.then(fin, fin);
+    return j;
+  }
+  function snap(p, W, H) {
+    if (cssText == null) cssText = [...document.querySelectorAll("style")].map((x) => x.textContent).join("\n").replace(/:root/g, ".snp").replace(/html\.(day|night)/g, ".snp.$1").replace(/html\[data-theme="dark"\]/g, ".snp.dk").replace(/html:not\(\[data-theme\]\)/g, ".snp.none").replace(/html,body/g, ".snp0");
+    const sec = document.getElementById("c-" + cur), kids = [...sec.children];
+    const c0 = p * ncol + 1, c1 = c0 + ncol - 1;
+    // 장(Chapter)은 늘 새 단에서 시작하므로 거기부터 잘라 옮기면 줄바꿈이 원본과 같다
+    let i0 = 0, col0 = 1; const chs = kids.filter((x) => x.matches(".chp"));
+    chs.forEach((h, i) => { const cc = chCols[i]; if (i > 0 && cc && cc.c <= c0) { i0 = kids.indexOf(h); col0 = cc.c; } });
+    const base = flow.getBoundingClientRect().left - flow.scrollLeft, lim = base + c1 * colStep;
+    let i1 = i0; while (i1 < kids.length && kids[i1].getBoundingClientRect().left < lim) i1++;
+    const sc = sec.cloneNode(false); sc.hidden = false; for (let i = i0; i < Math.min(kids.length, i1 + 6); i++) sc.append(kids[i].cloneNode(true));
+    sc.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
+    const fl = document.createElement("div"); fl.id = "flow"; fl.append(sc);
+    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (flow.offsetLeft - (c0 - col0) * colStep) + "px;top:" + flow.offsetTop + "px;width:" + flow.clientWidth + "px;height:" + flow.clientHeight + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
+    const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (flow.offsetLeft - 4) + "px;width:" + (flow.clientWidth + 8) + "px;overflow:hidden");
+    fl.style.left = (4 - (c0 - col0) * colStep) + "px"; clip.append(fl);
+    const rd = document.createElement("div"); rd.id = "reader"; rd.className = ncol > 1 ? "two" : ""; rd.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;background:none");
+    const paper = document.createElement("div"); paper.id = "paper"; rd.append(paper);
+    const kL = $("rhL"), kR = $("rhR"), kF = $("foL"), kT = $("tab");
+    const keep = [kL.innerHTML, kR.innerHTML, kF.textContent, kT.textContent, kT.style.top, kT.hidden];
+    heads(c0, Math.min(cols, c1));
+    for (const e of [kL, kR, kF, kT]) rd.append(e.cloneNode(true));
+    kL.innerHTML = keep[0]; kR.innerHTML = keep[1]; kF.textContent = keep[2]; kT.textContent = keep[3]; kT.style.top = keep[4]; kT.hidden = keep[5];
+    if (ncol > 1) { const r = document.createElement("div"); r.id = "rib"; rd.append(r); }
+    rd.append(clip);
+    const b = document.createElement("div"); b.setAttribute("lang", "ko"); b.className = "snp " + (isDark() ? "night" : "day");
+    const bs = getComputedStyle(document.body);
+    b.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
+    b.append(rd);
+    const xs = new XMLSerializer().serializeToString(b);
+    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + W + '" height="' + H + '"><style>' + cssText.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
+  }
+
+  function curlStart(dir) {
+    const from = page, to = page + dir, lo = Math.min(from, to), hi = Math.max(from, to);
+    if (!TX.has(lo) || !TX.has(hi)) return null;
+    const A = TX.get(lo), B = TX.get(hi), two = ncol > 1, cv = $("gl");
+    const pr = $("paper"), box = [pr.offsetLeft, pr.offsetTop, pr.offsetWidth, pr.offsetHeight], RW = reader.clientWidth, RH = reader.clientHeight;
+    const sp = two ? RW / 2 : box[0], W = two ? box[0] + box[2] - sp : box[2], dk = isDark();
+    const g = {S:[RW, RH], pr:box, sp, W, two, pap: dk ? [.055,.055,.055] : [.985,.985,.985]};
+    const R0 = Math.min(W * .17, 90);
+    const geo = (q) => {   // q: 0 펴진 상태 → 1 다 넘어간 상태
+      const e = Math.min(1, q / .12), o = Math.min(1, (1 - q) / .22), R = R0 * (.35 + .65 * e) * (o * (2 - o));
+      return {a: W * (1 - q), R};
+    };
+    const edge = (q) => { const k = geo(q); return q <= 0 ? W : 2 * k.a - W + Math.PI * k.R; };
+    const ctl = {curl:true, t:0, dir, from, to, two, raf:0, goal:1, ty:.28, ts:.28, f:0,
+      set(t) {
+        this.t = t; const q = dir > 0 ? t : 1 - t, k = geo(q);
+        this.ts += (this.ty - this.ts) * .25;
+        const mx = Math.min(.42, 1.6 * k.a / box[3]) * Math.min(1, q / .1);
+        const tn = mx * Math.max(-1, Math.min(1, this.ts * 2.2));
+        CURL.draw(A, B, g, {a: k.a, R: k.R, th: Math.atan(tn), lift: Math.min(1, q / .05) * Math.min(1, (1 - q) / .1)});
+      },
+      dragT(d) {           // 손가락이 끈 만큼 종이 끝이 따라온다
+        const want = dir > 0 ? W - d * (two ? 1 : 1.5) : -W + d * (two ? 1 : 1.5);
+        let l = 0, h = 1; for (let i = 0; i < 18; i++) { const m = (l + h) / 2; if (edge(m) > want) l = m; else h = m; }
+        return dir > 0 ? l : 1 - l;
+      },
+      anim(goal, ms, ease, cb) {
+        cancelAnimationFrame(this.raf); this.goal = goal;
+        const s = this.t, t0 = performance.now(), self = this;
+        const f = (now) => { const k = Math.min(1, Math.max(0, (now - t0) / ms)); self.set(s + (goal - s) * ease(k)); if (k < 1) self.raf = requestAnimationFrame(f); else cb && cb(); };
+        this.raf = requestAnimationFrame(f);
+      },
+      end(commit) { cancelAnimationFrame(this.raf); cv.classList.remove("on"); if (PFc === this) PFc = null; if (!commit) go(from, true); else texWant(); },
+      jump() { this.end(this.goal === 1); }
+    };
+    CURL.size(); ctl.set(0); cv.classList.add("on"); PFc = ctl; go(to, true);
+    return ctl;
+  }
+
+  // 소리와 진동
+  let AC = null, nbuf = null;
+  function feel() {
+    if (fx.hap) { if (BK) BK.haptic(); }
+    if (!fx.snd || reading || (BK && BK.silent())) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+      if (!nbuf) { const n = AC.sampleRate * .6 | 0; nbuf = AC.createBuffer(1, n, AC.sampleRate); const d = nbuf.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; l = .55 * l + .45 * w; d[i] = (w - l) * (.6 + .4 * Math.sin(i / 90 + 3 * Math.sin(i / 1700))) * (Math.random() < .004 ? 2.4 : 1); } }
+      const t = AC.currentTime + .02, s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), v = .9 + Math.random() * .25;
+      s.buffer = nbuf; s.playbackRate.value = v; f.type = "bandpass"; f.Q.value = .7;
+      f.frequency.setValueAtTime(1500, t); f.frequency.linearRampToValueAtTime(4200, t + .28); f.frequency.linearRampToValueAtTime(2200, t + .5);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.10, t + .07); g.gain.linearRampToValueAtTime(.045, t + .24); g.gain.linearRampToValueAtTime(.15, t + .36); g.gain.exponentialRampToValueAtTime(.0008, t + .54);
+      s.connect(f); f.connect(g); g.connect(AC.destination); s.start(t); s.stop(t + .56);
+    } catch (e) {}
+  }
+
+  // 표지 열기: 처음 열 때와 폰을 펼칠 때
+  function openCover() {
+    if (!cur || still || fx.cov === false || document.hidden) return;
+    const C = $("cov"), two = ncol > 1, RW = reader.clientWidth, nm = hinfo().nm, h2 = hinfo().pt > 7 ? "세무사 2차 세법학" : "세무사 1차 세법학개론";
+    C.innerHTML = '<div class="bd" style="left:' + (two ? RW / 2 : 0) + "px;width:" + (two ? RW / 2 : RW) + 'px"><div class="fr"><small>' + h2 + "</small><b>" + nm + '</b><i>암기노트</i></div><div class="in"></div></div>' ;
+    const bd = C.firstChild; let lf = null;
+    if (two) { lf = document.createElement("div"); lf.style.cssText = "position:absolute;left:0;top:0;bottom:0;width:50%;background:#15161a"; C.prepend(lf); }
+    C.classList.add("on");
+    const t0 = performance.now() + 260, ms = 820;
+    const f = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / ms)), e = easeS(k); bd.style.transform = "rotateY(" + (-(two ? 180 : 100) * e) + "deg)"; if (lf) lf.style.opacity = 1 - Math.min(1, e * 1.6); if (two && e > .93) C.style.opacity = (1 - e) / .07; if (k < 1) requestAnimationFrame(f); else { C.classList.remove("on"); C.style.opacity = ""; C.textContent = ""; } };
+    requestAnimationFrame(f);
+    if (fx.hap && BK) setTimeout(() => BK.haptic(), 900);
+  }
+
+  // 접힘 각도: 180 펴짐, 90 반쯤 접힘. 값이 띄엄띄엄 와도 부드럽게 따라간다
+  const HG = {on:false, deg:180, now:180, gk:.1, fd:0, raf:0, dip:0};
+  function hingePaint() {
+    const f = Math.max(0, Math.min(1, (180 - HG.now) / 90)); HG.fd = f; HG.gk = .13 + .33 * f;
+    const r = document.documentElement.style; r.setProperty("--gk", HG.gk.toFixed(3)); r.setProperty("--fd", f.toFixed(3));
+  }
+  window.__hinge = (deg) => {
+    const t = Date.now(); HG.on = true;
+    if (deg < 150 && HG.deg >= 150) HG.dip = t;
+    if (deg >= 160 && HG.deg < 160 && HG.dip && t - HG.dip < 1500 && fx.fold && cur && ncol > 1 && !PFc) { HG.dip = 0; next(); }
+    HG.deg = deg; fxMsg();
+    cancelAnimationFrame(HG.raf);
+    const f = () => { HG.now += (HG.deg - HG.now) * .14; if (Math.abs(HG.deg - HG.now) < .4) HG.now = HG.deg; hingePaint(); if (HG.now !== HG.deg) HG.raf = requestAnimationFrame(f); };
+    f();
+  };
+  hingePaint();
+  window.__book = {snap: (p) => snap(p, reader.clientWidth, reader.clientHeight), go, n: () => pages, tex: () => [...TX.keys()], hg: HG};
+  if (!BK && navigator.devicePosture) { const g = () => window.__hinge(navigator.devicePosture.type === "folded" ? 100 : 180); navigator.devicePosture.addEventListener("change", g); g(); }
+
+  function fxMsg() { $("xMsg").textContent = HG.on ? "지금 접힘 각도 " + Math.round(HG.deg) + "도. 반쯤 접으면 책 안쪽 그늘이 깊어집니다." : (BK ? "접힘 센서 값을 기다리는 중입니다." : "진동과 접힘 각도는 새 앱(v7)에서 됩니다."); }
+  function fxUi() {
+    const M = {xCurl:"curl", xSnd:"snd", xHap:"hap", xCov:"cov", xFold:"fold"};
+    for (const id in M) { const x = $(id); x.checked = !!fx[M[id]]; x.addEventListener("change", () => { fx[M[id]] = x.checked; try { localStorage.setItem("sbgn-fx", JSON.stringify(fx)); } catch(e) {} if (id === "xCurl") { texReset(); texWant(); } if (id === "xSnd" && x.checked) feel(); if (id === "xCov" && x.checked) openCover(); }); }
+    $("bFx").addEventListener("click", () => { $("fxp").classList.toggle("on"); fxMsg(); });
+    fxMsg();
   }
 
   function next() {
@@ -1967,7 +2254,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
     pendingFrac = null;
     pages = 1; page = 0;
-    requestAnimationFrame(() => layout(f));
+    requestAnimationFrame(() => { layout(f); if (!opened) { opened = true; openCover(); } });
   }
   function showHome() {
     cur = null;
@@ -2019,7 +2306,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   $("bMinus").addEventListener("click", () => { st.fs = Math.max(12, (st.fs || defFs()) - 1); applyFs(); save(); layout(); });
   $("bNight").addEventListener("click", () => {
     st.mode = isDark() ? "day" : "night"; applyMode(); save();
-    $("bNight").textContent = isDark() ? "낮" : "밤";
+    $("bNight").textContent = isDark() ? "낮" : "밤"; texReset(); texWant();
   });
   $("bNight").textContent = isDark() ? "낮" : "밤";
 
@@ -2048,9 +2335,10 @@ p.law a{border-bottom:none;color:var(--mute)}
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       drag = true; cancelAnimationFrame(anim);
       if (PFc) PFc.jump();
-      dctl = still ? null : pfStart(dx < 0 ? 1 : -1);
+      dctl = still || fx.curl === false ? null : pfStart(dx < 0 ? 1 : -1);
     }
-    if (dctl) dctl.set(dragT(dctl, dx));
+    if (!dctl && !still && CURL.ok() && !PFc) dctl = pfStart(dx < 0 ? 1 : -1);
+    if (dctl) { if (dctl.curl) dctl.ty = (e.touches[0].clientY - reader.getBoundingClientRect().top) / reader.clientHeight - .5; dctl.set(dragT(dctl, dx)); }
   }, {passive:true});
   const endTouch = (e) => {
     if (!tracking) return; tracking = false;
@@ -2065,6 +2353,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (dctl) {
       const c = dctl; dctl = null;
       const ok = (c.f || 0) > .2 || (flick && (c.dir > 0 ? dx < 0 : dx > 0));
+      if (ok) feel();
       c.anim(ok ? 1 : 0, Math.max(150, (c.two ? 560 : 420) * Math.abs((ok ? 1 : 0) - c.t)), easeO, () => c.end(ok));
     } else if (far || flick) { if (dx < 0) next(); else prev(); }
   };
@@ -2089,7 +2378,8 @@ p.law a{border-bottom:none;color:var(--mute)}
   let rsz = 0;
   window.addEventListener("resize", () => {
     clearTimeout(rsz);
-    rsz = setTimeout(() => { if (!st.fs) applyFs(); layout(st.frac); }, 150);
+    if (PFc) PFc.jump();
+    rsz = setTimeout(() => { const was = ncol; if (!st.fs) applyFs(); layout(st.frac); if (cur && was === 1 && ncol === 2) openCover(); }, 120);
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout(st.frac));
 
@@ -2128,7 +2418,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
     curSeg = i; const s = segs[i]; if (!s) return;
     s.el.classList.add("rdg");
-    if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1); else go(s.pg, true); }
+    if (s.pg !== page) { if (s.pg === page + 1 && !PFc) flip(1, true); else go(s.pg, true); }
   }
   function applyVoice() {
     if (NB) { NB.rate(ts.rate); NB.pitch(ts.pitch); if (ts.voice) NB.voice(ts.voice); }
@@ -2224,6 +2514,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (i >= 0) { e.stopPropagation(); speakFrom(i); }
   }, true);
 
+  fxUi();
   route();
   if (!st.seen) { app.classList.add("ui"); st.seen = 1; save(); }
 }

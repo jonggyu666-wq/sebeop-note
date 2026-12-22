@@ -13,18 +13,19 @@ for s in $L; do
   echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\"><background android:drawable=\"@color/bg_$s\"/><foreground android:drawable=\"@mipmap/fg_$s\"/></adaptive-icon>" > $W/res/mipmap-anydpi-v26/ic_$s.xml
   STR="$STR<string name=\"n_$s\">${NAME[$s]}</string><color name=\"bg_$s\">${COL[$s]}</color>"
   C="A_$s"
-  ACT="$ACT<activity android:name=\".$C\" android:label=\"@string/n_$s\" android:icon=\"@mipmap/ic_$s\" android:taskAffinity=\"kr.sebeop.note.$s\" android:exported=\"true\" android:configChanges=\"orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity>"
+  ACT="$ACT<activity android:name=\".$C\" android:label=\"@string/n_$s\" android:icon=\"@mipmap/ic_$s\" android:taskAffinity=\"kr.sebeop.note.$s\" android:exported=\"true\" android:configChanges=\"orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation|uiMode\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity>"
   echo "package kr.sebeop.note; public class $C extends Base { String page(){ return \"$s\"; } }" > $W/src/kr/sebeop/note/$C.java
 done
 echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"app\">세법 암기노트</string>$STR</resources>" > $W/res/values/v.xml
 cat > $W/AndroidManifest.xml <<X
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="6" android:versionName="2026.12.22">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="kr.sebeop.note" android:versionCode="7" android:versionName="2026.12.22-7">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
 <uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="android.permission.VIBRATE"/>
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
 <application android:label="@string/app" android:icon="@mipmap/ic_gukgi" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="true">$ACT<service android:name=".PlayService" android:foregroundServiceType="mediaPlayback" android:exported="false"/></application></manifest>
@@ -59,6 +60,7 @@ cat > $W/src/kr/sebeop/note/Base.java <<'X'
 package kr.sebeop.note;
 import android.app.Activity; import android.content.Intent; import android.net.Uri; import android.os.Bundle;
 import android.webkit.WebView; import android.webkit.WebViewClient; import android.webkit.JavascriptInterface;
+import android.hardware.Sensor; import android.hardware.SensorEvent; import android.hardware.SensorEventListener; import android.hardware.SensorManager; import android.media.AudioManager; import android.os.Build; import android.os.VibrationEffect; import android.os.Vibrator; import android.view.View; import android.view.WindowManager;
 import android.speech.tts.TextToSpeech; import android.speech.tts.UtteranceProgressListener; import android.speech.tts.Voice;
 import java.util.Locale; import java.util.Set;
 import java.io.*; import java.net.HttpURLConnection; import java.net.URL; import java.util.Arrays;
@@ -130,6 +132,40 @@ public abstract class Base extends Activity {
     }
     @JavascriptInterface public void stop() { try { tts.stop(); } catch (Exception e) {} }
   }
+  SensorManager sm; Sensor hinge; float lastDeg = -1;
+  final SensorEventListener hl = new SensorEventListener() {
+    public void onAccuracyChanged(Sensor s, int a) {}
+    public void onSensorChanged(SensorEvent e) { if (e.values.length > 0 && Math.abs(e.values[0] - lastDeg) >= 1f) { lastDeg = e.values[0]; sendHinge(); } }
+  };
+  void sendHinge() { if (alive && w != null && lastDeg >= 0) w.evaluateJavascript("window.__hinge&&window.__hinge(" + lastDeg + ")", null); }
+  void full() {
+    getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+  }
+  public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) full(); }
+  protected void onResume() { super.onResume(); try { if (hinge != null) sm.registerListener(hl, hinge, SensorManager.SENSOR_DELAY_GAME); } catch (Exception e) {} }
+  protected void onPause() { try { if (sm != null) sm.unregisterListener(hl); } catch (Exception e) {} super.onPause(); }
+  void book() {
+    try {
+      WindowManager.LayoutParams lp = getWindow().getAttributes();
+      if (Build.VERSION.SDK_INT >= 30) lp.layoutInDisplayCutoutMode = 3; else if (Build.VERSION.SDK_INT >= 28) lp.layoutInDisplayCutoutMode = 1;
+      lp.preferredRefreshRate = 120f;
+      getWindow().setAttributes(lp);
+      sm = (SensorManager) getSystemService(SENSOR_SERVICE);
+      hinge = sm.getDefaultSensor(36);
+      if (hinge == null) for (Sensor s : sm.getSensorList(Sensor.TYPE_ALL)) if ("android.sensor.hinge_angle".equals(s.getStringType())) { hinge = s; break; }
+    } catch (Exception e) {}
+  }
+  class Book {
+    @JavascriptInterface public void haptic() {
+      try {
+        Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+        if (Build.VERSION.SDK_INT >= 29) v.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)); else v.vibrate(VibrationEffect.createOneShot(8, 60));
+      } catch (Exception e) {}
+    }
+    @JavascriptInterface public boolean silent() {
+      try { return ((AudioManager) getSystemService(AUDIO_SERVICE)).getRingerMode() != AudioManager.RINGER_MODE_NORMAL; } catch (Exception e) { return false; }
+    }
+  }
   File local() { return new File(getFilesDir(), page() + ".html"); }
   static byte[] read(InputStream in) throws IOException {
     ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; int n;
@@ -148,13 +184,17 @@ public abstract class Base extends Activity {
     w.getSettings().setDomStorageEnabled(true);
     w.getSettings().setAllowFileAccess(true);
     w.setWebViewClient(new WebViewClient() {
+      public void onPageFinished(WebView v, String url) { sendHinge(); }
       public boolean shouldOverrideUrlLoading(WebView v, String url) {
         if (url.startsWith("file:")) return false;
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) {}
         return true;
       }
     });
+    w.getSettings().setMediaPlaybackRequiresUserGesture(false);
     w.addJavascriptInterface(new Bridge(), "NoteTTS");
+    w.addJavascriptInterface(new Book(), "NoteBook");
+    book();
     initTts(null);
     setContentView(w);
     show();
