@@ -2480,7 +2480,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   // ---------- O/X 연습과 약점 (2026-12-24)
   const OXK = "sbgn-ox", WKK = "sbgn-weak";
   const SHN = {gukgi:"국기",gukjing:"국징",jocheo:"조처",sodeuk:"소득",beobin:"법인",bugase:"부가",gukjo:"국조",sangjeung:"상증",gaeso:"개소",jibang:"지방",joteuk:"조특"};
-  const UNLOCK_AT = new Date(2026, 11, 26).getTime();
+  const UNLOCK_AT = new Date(2026, 11, 27).getTime();
   let ox = {log:{}, unlock:0, n:20, scope:"all"}, wk = {}, weakOnly = false;
   const oxLoad = () => { try { ox = Object.assign({log:{}, unlock:0, n:20, scope:"all"}, JSON.parse(localStorage.getItem(OXK) || "{}")); } catch(e) {} try { wk = JSON.parse(localStorage.getItem(WKK) || "{}") || {}; } catch(e) { wk = {}; } };
   const oxSave = () => { try { localStorage.setItem(OXK, JSON.stringify(ox)); localStorage.setItem(WKK, JSON.stringify(wk)); } catch(e) {} };
@@ -2566,7 +2566,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       '<div class="oxo"><b>범위</b>' + [["all","전체"],["wrong","틀렸던 문장"],["weak","약점 쟁점"]].map(([k,t]) => '<button class="btn' + (ox.scope === k ? " on" : "") + '" data-sc="' + k + '">' + t + ' ' + nOf[k] + '</button>').join("") + '</div>' +
       '<div class="oxo"><b>문항 수</b>' + [10,20,40,0].map((n) => '<button class="btn' + (ox.n === n ? " on" : "") + '" data-n="' + n + '">' + (n || "전부") + '</button>').join("") + '</div>' +
       '<button class="oxgo" id="oxGo">시작</button>' +
-      (P.hidden ? '<div class="oxlk"><p>2026년 문장 ' + P.hidden + '개는 12월 25일 실전 진단을 위해 12월 26일부터 나옵니다. 노트 본문과 듣기에서도 그때까지 가려 둡니다.</p><button class="btn" id="oxUn">' + (unlockArm ? "정말 풀까요? 한 번 더 누르세요" : "진단을 끝냈으면 지금 풀기") + '</button></div>' : "");
+      (P.hidden ? '<div class="oxlk"><p>2026년 문장 ' + P.hidden + '개는 12월 26일 실전 진단을 위해 12월 27일부터 나옵니다. 노트 본문과 듣기에서도 그때까지 가려 둡니다.</p><button class="btn" id="oxUn">' + (unlockArm ? "정말 풀까요? 한 번 더 누르세요" : "진단을 끝냈으면 지금 풀기") + '</button></div>' : "");
     oxB.querySelectorAll("[data-sc]").forEach((b) => b.onclick = () => { ox.scope = b.dataset.sc; oxSave(); oxRender(); });
     oxB.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { ox.n = +b.dataset.n; oxSave(); oxRender(); });
     $("oxGo").onclick = () => {
