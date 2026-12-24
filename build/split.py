@@ -47,6 +47,8 @@ for f in [x for x in sorted((ROOT / "src").glob("*.md")) if META[x.stem][1] in S
     title, slug, sub = META[f.stem]
     tabs = "".join(f'<i class="on">{v}</i>' if k == slug else f"<i>{v}</i>" for k, v in SHORT.items())
     body = post(markdown.markdown(pre(strip(f.read_text(encoding="utf-8"))), extensions=["tables"]))
+    # 숫자 비교표는 길어서 쪽을 넘어 행 단위로 나뉘게 한다
+    body = re.sub(r'<div class="tw">(?=<table>(?:(?!</table>).)*</table></div>\s*<h3>듣기용 문장</h3>)', '<div class="tw cut">', body, flags=re.S)
     part = PART[slug]
     sec = (f'<section class="chap" id="c-{slug}" data-slug="{slug}" data-title="{html.escape(title)}" data-part="{part}" data-short="{SHORT[slug]}" hidden>'
            f'<h1 class="ct"><span class="tabs">{tabs}</span><span class="pt">Part <b>{part:02d}</b></span><span class="cn">{html.escape(title)}</span></h1>{body}</section>')

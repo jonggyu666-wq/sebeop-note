@@ -209,6 +209,7 @@ blockquote .lb i{width:.8em;height:.8em;border:2px solid #fff;border-radius:50%;
 #flow .gq .gw{color:var(--mute)}
 #flow .gq .gn{display:block;font-size:.9em;color:var(--mute)}
 .tw{margin:.7em 0 .9em;break-inside:avoid}
+.tw.cut{break-inside:auto}.tw.cut tr{break-inside:avoid}.tw.cut thead{break-after:avoid}
 table{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.5;table-layout:auto;border-bottom:1.5px solid var(--accent)}
 th,td{border-bottom:1px solid var(--line);padding:.4em .45em;text-align:left;vertical-align:top}
 td+td,th+th{border-left:1px solid var(--line)}
@@ -2006,11 +2007,18 @@ p.law a{border-bottom:none;color:var(--mute)}
     const sec = document.getElementById("c-" + cur); if (!sec) return;
     const base = flow.getBoundingClientRect().left;
     const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
+    /* 듣기용 문장이 딸린 쟁점은 표를 건너뛰고 문장만 읽는다 */
+    sec.querySelectorAll("h3").forEach((h) => {
+      if (h.textContent.trim() !== "듣기용 문장") return;
+      h.dataset.nr = 1;
+      for (let e = h.previousElementSibling; e && !e.matches("h2"); e = e.previousElementSibling) e.querySelectorAll("tr").forEach((r) => { r.dataset.nr = 1; });
+    });
     let curH = null;
     sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
       if (el.matches("h2")) curH = el;
       if (weakOnly && (!curH || !wk[secInfo(curH).key])) return;
       if (el.matches("p.law") || el.closest(".v26")) return;
+      if (el.dataset.nr) return;
       if (el.matches("p.gq")) { const c = el.cloneNode(true); c.querySelectorAll(".gs,.ox,.gn").forEach((x) => x.remove()); return add(el, (el.matches(".x") ? "틀린 지문. " : el.matches(".o") ? "맞는 지문. " : "계산 문제. ") + clean(c.textContent)); }
       if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
       if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
