@@ -267,6 +267,26 @@ p.law a{border-bottom:none;color:var(--mute)}
 .app.home .foot{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.bar,.foot{transition:none}}
 .app.home .rd{display:none}
+#oxp{position:absolute;inset:0;background:var(--bg);display:none;z-index:9;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);font-size:16px;line-height:1.6}
+#oxp.on{display:block}#oxp .in{max-width:640px;margin:0 auto}
+#oxp .oxh{display:flex;gap:6px;align-items:center;margin-bottom:14px}#oxp .oxh .sp{flex:1}#oxp .btn.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+#oxp .oxs{color:var(--mute);font-size:.88em;margin:6px 0}#oxp .oxw{color:var(--ink2);font-size:.92em;margin-top:10px}
+#oxp .oxq{font-size:1.1em;line-height:1.8;margin:12px 0 20px;word-break:keep-all;overflow-wrap:anywhere}
+#oxp .oxq strong{font-weight:inherit}#oxp .oxq strong.chg{color:var(--y27);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+#oxp .oxb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+#oxp .oxb button{min-height:68px;font:inherit;font-size:1.5em;font-weight:700;border-radius:14px;border:1.5px solid var(--rule);background:var(--box);color:var(--ink);cursor:pointer}
+#oxp .oxb button.unk{font-size:1.05em}
+#oxp .oxv{font-size:1.15em;font-weight:700;margin:4px 0}#oxp .oxv.ok{color:var(--accent)}#oxp .oxv.bad{color:var(--y27)}#oxp .oxv.unk{color:var(--ink2)}
+#oxp .oxn{background:var(--case);border-radius:8px;padding:8px 10px;font-size:.92em;margin:8px 0}
+#oxp .oxr{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#oxp .oxgo{appearance:none;border:0;border-radius:10px;background:var(--accent);color:var(--bg);font:inherit;font-weight:700;padding:12px 22px;min-height:48px;cursor:pointer}
+#oxp .oxo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0}#oxp .oxo b{width:4.5em;font-size:.92em;color:var(--ink2)}
+#oxp .oxlk{margin-top:22px;padding:12px;border:1px dashed var(--rule);border-radius:10px}#oxp .oxlk p{margin:0 0 8px;font-size:.92em;color:var(--ink2)}
+#oxp .oxbig{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0 6px}#oxp .oxbig div{font-size:.85em;color:var(--mute)}#oxp .oxbig b{display:block;font-size:2em;line-height:1.15;color:var(--ink)}
+#oxp .oxl{padding-left:1.2em}#oxp .oxl li{padding:8px 0;border-bottom:1px solid var(--rule)}#oxp .oxr2{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+#oxp textarea{width:100%;height:9em;font-size:13px;margin-top:6px}
+#flow .v26{display:none!important}
+#flow .oxhit{outline:3px solid var(--y27);outline-offset:3px}
 @media (max-width:520px){#flow table:has(tr>:nth-child(3)){font-size:.84em}#flow table:has(tr>:nth-child(3)) th{letter-spacing:0}#flow table:has(tr>:nth-child(3)) :is(td,th){padding-left:4px;padding-right:4px;overflow-wrap:anywhere}}
 #bHome{display:none}
 </style>
@@ -277,6 +297,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     <button class="btn rd" id="bHome" aria-label="처음 화면">목차</button>
     <button class="btn rd" id="bSec" aria-label="이 장의 쟁점 목록">쟁점</button>
     <div class="ttl" id="ttl">세법학개론 암기노트</div>
+    <button class="btn rd" id="bOx" aria-label="O/X 연습과 약점 쟁점">O/X</button>
     <button class="btn rd" id="bRead" aria-label="읽어 주기">읽기</button>
     <button class="btn" id="bMinus" aria-label="글자 작게">가−</button>
     <button class="btn" id="bPlus" aria-label="글자 크게">가+</button>
@@ -1697,6 +1718,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       </div>
     </div>
     <div id="sheet"><div class="in"><h3 id="sheetH">쟁점</h3><ol id="sheetL"></ol></div></div>
+    <div id="oxp"><div class="in"><div class="oxh"><b id="oxT">O/X 연습</b><span class="sp"></span><button class="btn" id="oxTabP">연습</button><button class="btn" id="oxTabW">약점</button><button class="btn" id="oxX">닫기</button></div><div id="oxBody"></div></div></div>
   </div>
   <footer class="foot">
     <button class="btn" id="bPrev" aria-label="앞쪽">‹</button>
@@ -2331,6 +2353,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   // keys
   document.addEventListener("keydown", (e) => {
     if (!cur) return;
+    if ($("oxp").classList.contains("on")) { if (e.key === "Escape") $("oxp").classList.remove("on"); return; }
     if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
     else if (e.key === "Escape") sheet.classList.remove("on");
@@ -2364,8 +2387,11 @@ p.law a{border-bottom:none;color:var(--mute)}
     const sec = document.getElementById("c-" + cur); if (!sec) return;
     const base = flow.getBoundingClientRect().left;
     const add = (el, text) => { text = (text || "").trim(); if (!text) return; const x = el.getBoundingClientRect().left - base + flow.scrollLeft; segs.push({el, text, pg: Math.max(0, Math.floor((x + 2) / step))}); };
+    let curH = null;
     sec.querySelectorAll("h1,h2,h3,h4,h5,p,li,.fx>div,tr,blockquote .lb").forEach((el) => {
-      if (el.matches("p.law")) return;
+      if (el.matches("h2")) curH = el;
+      if (weakOnly && (!curH || !wk[secInfo(curH).key])) return;
+      if (el.matches("p.law") || el.closest(".v26")) return;
       if (el.matches("p.gq")) { const c = el.cloneNode(true); c.querySelectorAll(".gs,.ox,.gn").forEach((x) => x.remove()); return add(el, (el.matches(".x") ? "틀린 지문. " : el.matches(".o") ? "맞는 지문. " : "계산 문제. ") + clean(c.textContent)); }
       if (el.matches("li p") || (el.matches("p") && el.closest("li"))) return;
       if (el.matches("h1")) return add(el, clean(el.querySelector(".cn").textContent));
@@ -2433,12 +2459,12 @@ p.law a{border-bottom:none;color:var(--mute)}
   };
   function startRead() {
     if (!NB && !WS) { app.classList.add("tts", "ui"); msg("이 앱 버전에는 읽어 주기가 없습니다. 새 설치 파일을 한 번 설치해야 합니다."); return; }
-    collect(); if (!segs.length) return;
+    collect(); if (!segs.length && !weakOnly) return;
     loadVoices();
     let i = segs.findIndex((s) => s.pg >= page); if (i < 0) i = 0;
     reading = true; app.classList.add("tts"); app.classList.remove("ui");
     $("tPlay").textContent = "■ 멈춤"; $("bRead").textContent = "멈춤";
-    requestAnimationFrame(() => { layout(st.frac); collect(); let j = segs.findIndex((s) => s.pg >= page); speakFrom(j < 0 ? 0 : j); });
+    requestAnimationFrame(() => { layout(st.frac); collect(); if (weakOnly) { if (!segs.length) { stopRead(); weakOnly = false; msg("이 책에 약점 쟁점이 없습니다."); return; } msg("약점 쟁점만 읽는 중"); speakFrom(0); return; } let j = segs.findIndex((s) => s.pg >= page); speakFrom(j < 0 ? 0 : j); });
   }
   function stopRead() {
     run++; reading = false;
@@ -2446,7 +2472,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     document.querySelectorAll("#flow .rdg").forEach((x) => x.classList.remove("rdg"));
     $("tPlay").textContent = "▶ 이어 읽기"; $("bRead").textContent = "읽기";
   }
-  function closeRead() { stopRead(); app.classList.remove("tts"); requestAnimationFrame(() => layout(st.frac)); }
+  function closeRead() { stopRead(); weakOnly = false; msg(""); app.classList.remove("tts"); requestAnimationFrame(() => layout(st.frac)); }
   const restart = () => { tsave(); label(); if (reading) { const k = Math.max(0, curSeg); speakFrom(k); } };
   $("bRead").addEventListener("click", () => { if (reading || app.classList.contains("tts")) closeRead(); else startRead(); });
   $("tPlay").addEventListener("click", () => { if (reading) stopRead(); else startRead(); });
@@ -2476,6 +2502,183 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (i >= 0) { e.stopPropagation(); speakFrom(i); }
   }, true);
 
+  // ---------- O/X 연습과 약점 (2026-12-24)
+  const OXK = "sbgn-ox", WKK = "sbgn-weak";
+  const SHN = {gukgi:"국기",gukjing:"국징",jocheo:"조처",sodeuk:"소득",beobin:"법인",bugase:"부가",gukjo:"국조",sangjeung:"상증",gaeso:"개소",jibang:"지방",joteuk:"조특"};
+  const UNLOCK_AT = new Date(2026, 11, 26).getTime();
+  let ox = {log:{}, unlock:0, n:20, scope:"all"}, wk = {}, weakOnly = false;
+  const oxLoad = () => { try { ox = Object.assign({log:{}, unlock:0, n:20, scope:"all"}, JSON.parse(localStorage.getItem(OXK) || "{}")); } catch(e) {} try { wk = JSON.parse(localStorage.getItem(WKK) || "{}") || {}; } catch(e) { wk = {}; } };
+  const oxSave = () => { try { localStorage.setItem(OXK, JSON.stringify(ox)); localStorage.setItem(WKK, JSON.stringify(wk)); } catch(e) {} };
+  oxLoad();
+  const locked26 = () => !ox.unlock && Date.now() < UNLOCK_AT;
+  // 2026년 문장은 진단 전까지 본문·듣기·제목의 기출 연도에서도 가린다
+  function veil26() {
+    const lk = locked26();
+    flow.querySelectorAll("p.gq").forEach((el) => {
+      if (/^\s*26년/.test((el.querySelector(".gs") || {}).textContent || "")) el.classList.toggle("v26", lk);
+    });
+    flow.querySelectorAll("blockquote").forEach((b) => {
+      const g = b.querySelectorAll("p.gq");
+      b.classList.toggle("v26", g.length > 0 && !b.querySelector("p.gq:not(.v26)") && !b.querySelector("p:not(.gq),li,table"));
+    });
+    flow.querySelectorAll(".yrs").forEach((y) => {
+      if (y.dataset.full == null) y.dataset.full = y.textContent;
+      const t = y.dataset.full, u = lk ? t.replace(/[·・]26(?!\d)/g, "").replace(/(^|\D)26[·・]/g, "$1") : t;
+      if (u !== y.textContent) y.textContent = u;
+      y.classList.toggle("v26", lk && /\(26 기출\)/.test(u));
+    });
+  }
+  const oxp = $("oxp"), oxB = $("oxBody");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // 쟁점 번호는 장마다 01부터 다시 시작하므로 장 번호를 붙여 구분한다
+  const secOf = new WeakMap();
+  function secInfo(h) {
+    if (!h) return {key: cur + ":--", no: "", t: "들어가며"};
+    if (!secOf.has(h)) {
+      let ch = "";
+      h.closest("section").querySelectorAll(".chp, h2").forEach((x) => {
+        if (x.matches(".chp")) { ch = String(parseInt(x.querySelector(".cno").lastChild.textContent, 10)); return; }
+        const n = x.querySelector(".sn"), sn = n ? n.lastChild.textContent.trim() : "", t = (x.querySelector(".st") || x).textContent.replace(/\s+/g, " ").trim();
+        const no = sn ? (ch ? ch + "-" : "") + sn : "";
+        secOf.set(x, {key: cur + ":" + (no || ch + "-" + t.slice(0, 14)), no, t});
+      });
+    }
+    return secOf.get(h);
+  }
+  function oxItems() {
+    const sec = document.getElementById("c-" + cur); if (!sec) return [];
+    const out = [], seen = {}; let h = null;
+    sec.querySelectorAll("h2, p.gq").forEach((el) => {
+      if (el.tagName === "H2") { h = el; return; }
+      if (el.classList.contains("c")) return;
+      const m = ((el.querySelector(".gs") || {}).textContent || "").match(/(\d\d)년\s*(\d\d)번\s*(\S*)/); if (!m) return;
+      const c = el.cloneNode(true), gw = c.querySelector(".gw"), gn = c.querySelector(".gn");
+      const note = gn ? gn.textContent.replace(/\s+/g, " ").trim() : "";
+      c.querySelectorAll(".gs,.ox,.gn,.gw").forEach((x) => x.remove());
+      const text = c.textContent.replace(/\s+/g, " ").trim();
+      const was = el.classList.contains("x") ? "X" : "O";
+      const flip = was === "O" && /^(현행법으로는 X|현행 기준금액|현행법은)/.test(note);
+      const id = cur + "|" + m[1] + "-" + m[2] + "|" + m[3] + "|" + text.slice(0, 30);
+      if (seen[id]) return; seen[id] = 1;
+      out.push({id, el, h, s: secInfo(h), yr: m[1], no: m[2], sym: m[3], q: gw ? gw.textContent.replace(/^\[|\]$/g, "").trim() : "", text, html: c.innerHTML.trim(), was, ans: flip ? "X" : was, flip, note});
+    });
+    return out;
+  }
+  let oxTab = "p", Q = [], qi = 0, res = [], picked = null, unlockArm = false;
+  function oxOpen(tab) { oxLoad(); oxTab = tab || "p"; Q = []; picked = null; unlockArm = false; oxp.classList.add("on"); app.classList.remove("ui"); sheet.classList.remove("on"); if (reading) stopRead(); oxRender(); }
+  function oxClose() { oxp.classList.remove("on"); }
+  function pool() {
+    let all = oxItems(); const lk = locked26();
+    const hidden = lk ? all.filter((it) => it.yr === "26").length : 0;
+    if (lk) all = all.filter((it) => it.yr !== "26");
+    const weak = all.filter((it) => wk[it.s.key]);
+    const wrong = all.filter((it) => { const l = ox.log[it.id]; return l && l.last !== "ok"; });
+    return {all, weak, wrong, hidden};
+  }
+  function tabs() {
+    $("oxTabP").classList.toggle("on", oxTab === "p"); $("oxTabW").classList.toggle("on", oxTab === "w");
+    $("oxT").textContent = (SHN[cur] || "") + (oxTab === "p" ? " O/X 연습" : " 약점 쟁점");
+  }
+  function oxRender() {
+    tabs();
+    if (oxTab === "w") return weakRender();
+    if (Q.length && qi < Q.length) return card();
+    if (Q.length && qi >= Q.length) return summary();
+    const P = pool(), nOf = {all: P.all.length, weak: P.weak.length, wrong: P.wrong.length};
+    const done = P.all.filter((it) => ox.log[it.id]).length;
+    oxB.innerHTML =
+      '<p class="oxs">이 책의 기출 문장 ' + P.all.length + '개 중 ' + done + '개를 풀어 봤습니다. 문장을 읽고 지금 법으로 맞으면 O, 틀리면 X, 확실하지 않으면 모름을 누르세요. 틀리거나 모름을 고른 쟁점은 약점에 저절로 쌓입니다.</p>' +
+      '<div class="oxo"><b>범위</b>' + [["all","전체"],["wrong","틀렸던 문장"],["weak","약점 쟁점"]].map(([k,t]) => '<button class="btn' + (ox.scope === k ? " on" : "") + '" data-sc="' + k + '">' + t + ' ' + nOf[k] + '</button>').join("") + '</div>' +
+      '<div class="oxo"><b>문항 수</b>' + [10,20,40,0].map((n) => '<button class="btn' + (ox.n === n ? " on" : "") + '" data-n="' + n + '">' + (n || "전부") + '</button>').join("") + '</div>' +
+      '<button class="oxgo" id="oxGo">시작</button>' +
+      (P.hidden ? '<div class="oxlk"><p>2026년 문장 ' + P.hidden + '개는 12월 25일 실전 진단을 위해 12월 26일부터 나옵니다. 노트 본문과 듣기에서도 그때까지 가려 둡니다.</p><button class="btn" id="oxUn">' + (unlockArm ? "정말 풀까요? 한 번 더 누르세요" : "진단을 끝냈으면 지금 풀기") + '</button></div>' : "");
+    oxB.querySelectorAll("[data-sc]").forEach((b) => b.onclick = () => { ox.scope = b.dataset.sc; oxSave(); oxRender(); });
+    oxB.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { ox.n = +b.dataset.n; oxSave(); oxRender(); });
+    $("oxGo").onclick = () => {
+      let a = P[ox.scope] || P.all;
+      if (!a.length) { $("oxGo").textContent = ox.scope === "all" ? "풀 문장이 없습니다" : "이 범위에 문장이 없습니다"; return; }
+      a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      Q = ox.n ? a.slice(0, ox.n) : a; qi = 0; res = []; picked = null; oxRender();
+    };
+    const un = $("oxUn"); if (un) un.onclick = () => { if (!unlockArm) { unlockArm = true; oxRender(); return; } ox.unlock = Date.now(); oxSave(); unlockArm = false; veil26(); layout(st.frac); oxRender(); };
+  }
+  function card() {
+    const it = Q[qi], r = picked;
+    let h = '<div class="oxs">' + (qi + 1) + ' / ' + Q.length + ' · ' + esc(it.s.no ? "쟁점 " + it.s.no + " " : "") + esc(it.s.t) + '</div>' +
+      (it.q ? '<div class="oxw">물음: ' + esc(it.q) + '</div>' : "") +
+      '<div class="oxq">' + (r ? (it.was === "X" ? it.html.replace(/<strong>/g, '<strong class="chg">') : esc(it.text)) : esc(it.text)) + '</div>';
+    if (!r) {
+      h += '<div class="oxb"><button data-a="O">O</button><button data-a="X">X</button><button data-a="?" class="unk">모름</button></div>';
+    } else {
+      const ok = r.v === "ok";
+      h += '<div class="oxv ' + r.v + '">' + (ok ? "맞음" : r.v === "unk" ? "모름" : "틀림") + ' · 정답 ' + it.ans + (r.v === "bad" ? (it.ans === "O" ? " (옳은 지문을 틀렸다고 봄)" : " (틀린 지문을 옳다고 봄)") : "") + '</div>' +
+        '<div class="oxs">' + it.yr + '년 ' + it.no + '번 ' + esc(it.sym === "-" ? "" : it.sym) + (it.flip ? ' · 기출 당시는 O, 지금 법으로는 X' : "") + (it.was === "X" && /<strong>/.test(it.html) ? ' · 빨간 밑줄이 바뀐 곳' : "") + '</div>' +
+        (it.note && !/^물음/.test(it.note) ? '<div class="oxn">' + esc(it.note) + '</div>' : "") +
+        '<div class="oxr"><button class="oxgo" id="oxNx">' + (qi + 1 < Q.length ? "다음" : "결과 보기") + '</button><button class="btn" id="oxSee">노트에서 보기</button></div>';
+    }
+    oxB.innerHTML = h;
+    oxB.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => answer(b.dataset.a));
+    if (r) { $("oxNx").onclick = () => { qi++; picked = null; oxRender(); oxp.scrollTop = 0; }; $("oxSee").onclick = () => see(it.el); }
+  }
+  function answer(a) {
+    const it = Q[qi]; oxLoad();
+    const v = a === "?" ? "unk" : a === it.ans ? "ok" : "bad";
+    const l = ox.log[it.id] || {n:0, ok:0};
+    l.n++; if (v === "ok") l.ok++; l.last = v; l.t = Date.now(); ox.log[it.id] = l;
+    if (v !== "ok") { const w = wk[it.s.key] || {b: cur, no: it.s.no, t: it.s.t, n: 0}; w.n++; w.at = Date.now(); wk[it.s.key] = w; }
+    oxSave(); picked = {v, a}; res.push({it, a, v}); card();
+  }
+  function summary() {
+    const ok = res.filter((x) => x.v === "ok").length, unk = res.filter((x) => x.v === "unk").length;
+    const ox1 = res.filter((x) => x.v === "bad" && x.it.ans === "O").length, xo = res.filter((x) => x.v === "bad" && x.it.ans === "X").length;
+    const bad = res.filter((x) => x.v !== "ok");
+    oxB.innerHTML = '<div class="oxbig"><div><b>' + ok + '/' + res.length + '</b>맞음</div><div><b>' + ox1 + '</b>옳은 걸 X로</div><div><b>' + xo + '</b>틀린 걸 O로</div><div><b>' + unk + '</b>모름</div></div>' +
+      (bad.length ? '<div class="oxr"><button class="oxgo" id="oxCp">틀린 것·모름 ' + bad.length + '줄 복사</button></div><textarea id="oxTa" readonly hidden></textarea>' : '<p class="oxs">모두 맞혔습니다.</p>') +
+      '<div class="oxr"><button class="btn" id="oxAg">처음 화면</button><button class="btn" id="oxWk">약점 쟁점 보기</button></div>' +
+      '<ol class="oxl">' + bad.map((x) => '<li><span class="oxs">' + (x.v === "unk" ? "모름" : "틀림") + ' · 정답 ' + x.it.ans + ' · ' + x.it.yr + '-' + x.it.no + ' · ' + esc(x.it.s.no ? "쟁점 " + x.it.s.no : x.it.s.t) + '</span><br>' + esc(x.it.text) + '</li>').join("") + '</ol>';
+    $("oxAg").onclick = () => { Q = []; oxRender(); };
+    $("oxWk").onclick = () => { oxTab = "w"; oxRender(); };
+    const cp = $("oxCp");
+    if (cp) cp.onclick = () => {
+      const d = new Date(), day = (d.getMonth() + 1) + "/" + d.getDate();
+      const txt = "세법노트 O/X " + (SHN[cur] || cur) + " " + day + ": " + res.length + "문항 맞음 " + ok + ", 옳은걸X " + ox1 + ", 틀린걸O " + xo + ", 모름 " + unk + "\n" +
+        bad.map((x) => (SHN[cur] || cur) + " [" + (x.it.s.no ? x.it.s.no + " " : "") + x.it.s.t + "] " + x.it.yr + "-" + x.it.no + (x.it.sym === "-" ? "" : x.it.sym) + " 정답" + x.it.ans + " 내답" + (x.a === "?" ? "모름" : x.a) + (x.it.q ? " (물음: " + x.it.q + ")" : "") + ": " + x.it.text).join("\n");
+      copyText(txt, cp);
+    };
+  }
+  function copyText(txt, btn) {
+    const ta = $("oxTa"); ta.value = txt;
+    const fall = () => { ta.hidden = false; ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch(e) {} btn.textContent = ok ? "복사했습니다" : "아래 글을 길게 눌러 복사하세요"; };
+    try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => { btn.textContent = "복사했습니다"; }, fall); else fall(); } catch(e) { fall(); }
+  }
+  function see(el) {
+    oxClose();
+    requestAnimationFrame(() => {
+      const base = flow.getBoundingClientRect().left, x = el.getBoundingClientRect().left - base + flow.scrollLeft;
+      const c = Math.max(0, Math.floor((x + 2) / colStep)); go(Math.floor(c / ncol), true);
+      el.classList.add("oxhit"); setTimeout(() => el.classList.remove("oxhit"), 2500);
+    });
+  }
+  function weakRender() {
+    const mine = Object.keys(wk).filter((k) => k.indexOf(cur + ":") === 0).sort((a, b) => (wk[b].n - wk[a].n) || (wk[b].at - wk[a].at));
+    const other = {}; Object.keys(wk).forEach((k) => { const b = k.split(":")[0]; if (b !== cur) other[b] = (other[b] || 0) + 1; });
+    const hs = {}; document.querySelectorAll("#c-" + cur + " h2").forEach((h) => { hs[secInfo(h).key] = h; });
+    oxB.innerHTML = (mine.length ?
+      '<p class="oxs">O/X에서 틀리거나 모름을 고른 쟁점 ' + mine.length + '개입니다. 이제 확실하면 지우세요.</p><div class="oxr"><button class="oxgo" id="wkRd">약점만 듣기</button><button class="btn" id="wkOx">약점 쟁점 O/X</button></div>' :
+      '<p class="oxs">아직 이 책에 쌓인 약점 쟁점이 없습니다. O/X 연습에서 틀리거나 모름을 고르면 여기에 쌓입니다.</p>') +
+      '<ol class="oxl">' + mine.map((k) => '<li><span>' + esc(wk[k].no ? "쟁점 " + wk[k].no + " " : "") + esc(wk[k].t) + '</span><span class="oxs"> · 틀림·모름 ' + wk[k].n + '회</span><span class="oxr2">' + (hs[k] ? '<button class="btn" data-go="' + esc(k) + '">보기</button>' : "") + '<button class="btn" data-del="' + esc(k) + '">지우기</button></span></li>').join("") + '</ol>' +
+      (Object.keys(other).length ? '<p class="oxs">다른 책 약점: ' + Object.keys(other).map((b) => (SHN[b] || b) + " " + other[b]).join(", ") + '</p>' : "");
+    oxB.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { oxLoad(); delete wk[b.dataset.del]; oxSave(); oxRender(); });
+    oxB.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => see(hs[b.dataset.go]));
+    const rd = $("wkRd"); if (rd) rd.onclick = () => { oxClose(); weakOnly = true; startRead(); };
+    const wo = $("wkOx"); if (wo) wo.onclick = () => { ox.scope = "weak"; oxSave(); oxTab = "p"; Q = []; oxRender(); };
+  }
+  $("bOx").addEventListener("click", () => oxOpen("p"));
+  $("oxTabP").addEventListener("click", () => { oxTab = "p"; oxRender(); });
+  $("oxTabW").addEventListener("click", () => { oxLoad(); oxTab = "w"; oxRender(); });
+  $("oxX").addEventListener("click", oxClose);
+
+  veil26();
   fxUi();
   route();
   if (!st.seen) { app.classList.add("ui"); st.seen = 1; save(); }
