@@ -2700,7 +2700,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   // ---------- O/X 연습과 약점 (2026-12-24)
   const OXK = "sbgn-ox", WKK = "sbgn-weak";
   const SHN = {gukgi:"국기",gukjing:"국징",jocheo:"조처",sodeuk:"소득",beobin:"법인",bugase:"부가",gukjo:"국조",sangjeung:"상증",gaeso:"개소",jibang:"지방",joteuk:"조특"};
-  const UNLOCK_AT = new Date(2026, 11, 27).getTime();
+  const UNLOCK_AT = new Date(2026, 11, 26).getTime();
   let ox = {log:{}, unlock:0, n:20, scope:"all"}, wk = {}, weakOnly = false;
   const oxLoad = () => { try { ox = Object.assign({log:{}, unlock:0, n:20, scope:"all"}, JSON.parse(localStorage.getItem(OXK) || "{}")); } catch(e) {} try { wk = JSON.parse(localStorage.getItem(WKK) || "{}") || {}; } catch(e) { wk = {}; } };
   const oxSave = () => { try { localStorage.setItem(OXK, JSON.stringify(ox)); localStorage.setItem(WKK, JSON.stringify(wk)); } catch(e) {} };
