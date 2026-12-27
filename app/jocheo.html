@@ -256,6 +256,9 @@ p.law a{border-bottom:none;color:var(--mute)}
 #sheet li a .pg{color:var(--mute);font-size:.85em;white-space:nowrap}
 
 /* footer */
+#mm{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 10px;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--ink);border-radius:12px;font-size:14px}
+#mm b{flex:1 1 auto;padding:0 6px;color:var(--ink);overflow-wrap:anywhere}
+#mm.on.fresh,.app.ui #mm.on{display:flex}.app.ui #mm.on{bottom:calc(70px + env(safe-area-inset-bottom))}.app.tts #mm.on,.app.home #mm.on{display:none}
 .foot{
   display:flex;align-items:center;gap:10px;
   padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
@@ -955,6 +958,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     <div id="sheet"><div class="in"><h3 id="sheetH">쟁점</h3><ol id="sheetL"></ol></div></div>
     <div id="oxp"><div class="in"><div class="oxh"><b id="oxT">O/X 연습</b><span class="sp"></span><button class="btn" id="oxTabP">연습</button><button class="btn" id="oxTabW">약점</button><button class="btn" id="oxX">닫기</button></div><div id="oxBody"></div></div></div>
   </div>
+  <div id="mm" role="status"><b id="mmT"></b><button class="btn" id="mmA"></button><button class="btn" id="mmB"></button></div>
   <footer class="foot">
     <button class="btn" id="bPrev" aria-label="앞쪽">‹</button>
     <div class="track"><div class="fill" id="fill"></div></div>
@@ -972,7 +976,9 @@ p.law a{border-bottom:none;color:var(--mute)}
   const sheet = $("sheet");
   let st = {slug:null, frac:0, fs:null, mode:null};
   try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+  // 암기 단원을 보는 동안에는 원래 읽던 자리(memo.back)를 그대로 저장해 둔다
+  let memo = null;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(memo ? Object.assign({}, st, {frac: memo.back}) : st)); } catch(e) {} };
 
   let cur = null, page = 0, pages = 1, step = 1, ncol = 1, colStep = 1, cols = 1, anim = 0;
   const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1472,7 +1478,7 @@ p.law a{border-bottom:none;color:var(--mute)}
     let f = pendingFrac != null ? pendingFrac : (same ? st.frac || 0 : 0);
     pendingFrac = null;
     pages = 1; page = 0;
-    requestAnimationFrame(() => { layout(f); if (!opened) { opened = true; openCover(); } });
+    requestAnimationFrame(() => { layout(f); memoOpen(); if (!opened) { opened = true; openCover(); } });
   }
   function showHome() {
     cur = null;
@@ -1935,6 +1941,54 @@ p.law a{border-bottom:none;color:var(--mute)}
   $("oxTabP").addEventListener("click", () => { oxTab = "p"; oxRender(); });
   $("oxTabW").addEventListener("click", () => { oxLoad(); oxTab = "w"; oxRender(); });
   $("oxX").addEventListener("click", oxClose);
+
+  // ---------- 암기 단원으로 열기 (2026-12-27)
+  // now.json: {"gukjo":[["2026-12-27T12:12","정상가격에 의한 과세조정"], …]} 한국 시각, 제목은 쟁점 제목 그대로. 같은 제목이 둘이면 "제목#2".
+  // 때가 된 것 중 가장 늦은 단원으로 연다. 파일을 못 받으면 전에 받은 것, 그것도 없으면 읽던 자리에서 연다.
+  const NOW_URL = "https://raw.githubusercontent.com/jonggyu666-wq/sebeop-note/now/now.json", NWK = "sbgn-now";
+  let used = false, mmTimer = 0, mmDone = "";
+  const plain = (s) => String(s).replace(/\s+/g, "");
+  function memoPick() {
+    let L = []; try { L = JSON.parse(localStorage.getItem(NWK) || "{}")[cur]; } catch(e) {}
+    if (!Array.isArray(L)) return null;
+    let best = null;
+    L.forEach((x) => {
+      if (!Array.isArray(x)) return;
+      const at = new Date(x[0] + ":00+09:00").getTime(); if (!(at <= Date.now()) || (best && at < best.at)) return;
+      const m = String(x[1]).match(/^(.*?)(?:#(\d))?$/);
+      const hit = [...document.querySelectorAll("#c-" + cur + " h2")].filter((h) => plain((h.querySelector(".st") || h).textContent) === plain(m[1]))[(+m[2] || 1) - 1];
+      if (hit) best = {at, h: hit, t: m[1], id: x[0] + x[1]};
+    });
+    return best;
+  }
+  function memoBar(t, a, fa, b, fb, keep) {
+    $("mmT").textContent = t; $("mmA").textContent = a; $("mmB").textContent = b;
+    $("mmA").onclick = fa; $("mmB").onclick = fb;
+    $("mm").classList.add("on", "fresh"); clearTimeout(mmTimer);
+    if (!keep) mmTimer = setTimeout(() => $("mm").classList.remove("fresh"), 8000);
+  }
+  const memoOff = () => { clearTimeout(mmTimer); $("mm").classList.remove("on", "fresh"); };
+  function memoGo(u) {
+    memo = {back: memo ? memo.back : st.frac || 0}; mmDone = u.id;
+    const x = u.h.getBoundingClientRect().left - flow.getBoundingClientRect().left + flow.scrollLeft;
+    go(Math.floor(Math.max(0, Math.floor((x + 2) / colStep)) / ncol), true);
+    memoBar("암기 단원 · " + u.t, "읽던 자리로", () => { const f = memo.back; memo = null; memoOff(); go(Math.round(f * (pages - 1)), true); }, "여기서 계속", () => { memo = null; memoOff(); save(); });
+  }
+  const memoBusy = () => used || reading || oxp.classList.contains("on") || sheet.classList.contains("on");
+  function memoCheck() {
+    const u = cur && memoPick(); if (!u || u.id === mmDone) return;
+    if (!memoBusy()) memoGo(u);
+    else memoBar("새 암기 단원 · " + u.t, "보러 가기", () => { if (reading) stopRead(); oxClose(); sheet.classList.remove("on"); memoGo(u); }, "닫기", () => { mmDone = u.id; memoOff(); }, true);
+  }
+  function memoLoad() {
+    fetch(NOW_URL + "?" + Math.floor(Date.now() / 6e4), {cache: "no-store"}).then((r) => r.status === 404 ? {} : r.ok ? r.json() : Promise.reject()).then((j) => {
+      try { localStorage.setItem(NWK, JSON.stringify(j)); } catch(e) {}
+      memoCheck();
+    }).catch(() => {});
+  }
+  function memoOpen() { memoCheck(); memoLoad(); }
+  ["pointerdown", "keydown"].forEach((n) => document.addEventListener(n, () => { used = true; }, true));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && cur) { used = false; memoOpen(); } });
 
   veil();
   fxUi();
