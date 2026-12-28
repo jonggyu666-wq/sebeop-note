@@ -257,6 +257,10 @@ p.law a{border-bottom:none;color:var(--mute)}
 #sheet li a .pg{color:var(--mute);font-size:.85em;white-space:nowrap}
 
 /* footer */
+#flow .mmr{border-left:4px solid var(--y27);padding-left:.6em;margin-left:0}#flow ol.mmr{padding-left:2.4em}#flow ul.mmr{padding-left:1.7em}#flow blockquote.mmr{padding-left:.8em}
+.mms,.mme{font-family:var(--sans);font-size:.78em;font-weight:700;line-height:1.3;color:var(--y27);display:flex;align-items:center;gap:.6em;margin:.7em 0;break-inside:avoid;text-indent:0;letter-spacing:0}
+.mms::after,.mme::after{content:"";flex:1;border-top:2px solid var(--y27)}
+.mms{break-after:avoid}.mme{break-before:avoid;margin-bottom:1.4em}
 #mm{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 10px;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--ink);border-radius:12px;font-size:14px}
 #mm b{flex:1 1 auto;padding:0 6px;color:var(--ink);overflow-wrap:anywhere}
 #mm.on.fresh,.app.ui #mm.on{display:flex}.app.ui #mm.on{bottom:calc(70px + env(safe-area-inset-bottom))}.app.tts #mm.on,.app.home #mm.on{display:none}
@@ -1330,7 +1334,7 @@ p.law a{border-bottom:none;color:var(--mute)}
   $("oxX").addEventListener("click", oxClose);
 
   // ---------- 암기 단원으로 열기 (2026-12-27)
-  // now.json: {"gukjo":[["2026-12-27T12:12","정상가격에 의한 과세조정"], …]} 한국 시각, 제목은 쟁점 제목 그대로. 같은 제목이 둘이면 "제목#2".
+  // now.json: {"gukjo":[["2026-12-27T12:12","정상가격에 의한 과세조정"], …]} 한국 시각, 제목은 쟁점 제목 그대로. 같은 제목이 둘이면 "제목#2". 일부만 외우면 뒤에 소제목 번호 둘을 더한다: ["…","…","2(1)","2(3)"].
   // 때가 된 것 중 가장 늦은 단원으로 연다. 파일을 못 받으면 전에 받은 것, 그것도 없으면 읽던 자리에서 연다.
   const NOW_URL = "https://raw.githubusercontent.com/jonggyu666-wq/sebeop-note/now/now.json", NWK = "sbgn-now";
   let used = false, mmTimer = 0, mmDone = "";
@@ -1344,7 +1348,7 @@ p.law a{border-bottom:none;color:var(--mute)}
       const at = new Date(x[0] + ":00+09:00").getTime(); if (!(at <= Date.now()) || (best && at < best.at)) return;
       const m = String(x[1]).match(/^(.*?)(?:#(\d))?$/);
       const hit = [...document.querySelectorAll("#c-" + cur + " h2")].filter((h) => plain((h.querySelector(".st") || h).textContent) === plain(m[1]))[(+m[2] || 1) - 1];
-      if (hit) best = {at, h: hit, t: m[1], id: x[0] + x[1]};
+      if (hit) best = {at, h: hit, t: m[1], from: x[2], to: x[3], id: JSON.stringify(x)};
     });
     return best;
   }
@@ -1355,11 +1359,44 @@ p.law a{border-bottom:none;color:var(--mute)}
     if (!keep) mmTimer = setTimeout(() => $("mm").classList.remove("fresh"), 8000);
   }
   const memoOff = () => { clearTimeout(mmTimer); $("mm").classList.remove("on", "fresh"); };
+  const colOf = (el) => Math.max(0, Math.floor((el.getBoundingClientRect().left - flow.getBoundingClientRect().left + flow.scrollLeft + 14) / colStep));
+  // 외울 범위. from·to는 "1", "2(3)"처럼 소제목 번호로 쓰고 to까지 들어간다. 없으면 단원 처음부터 기출 문장 앞까지
+  function memoRange(u) {
+    const all = [], isQ = (e) => e.matches("blockquote") && /^\s*기출 문장/.test(e.textContent);
+    for (let e = u.h.nextElementSibling; e && !e.matches("h2,.chp"); e = e.nextElementSibling) all.push(e);
+    let end = all.length; while (end > 0 && (all[end - 1].matches("p.law") || isQ(all[end - 1]))) end--;
+    const find = (s) => {
+      const m = String(s == null ? "" : s).match(/^\s*(\d+)\s*(?:\(\s*(\d+)\s*\))?\s*$/); if (!m) return null;
+      const a = all.findIndex((e) => e.matches("h3") && parseInt(e.textContent, 10) === +m[1]); if (a < 0) return null;
+      let z = all.findIndex((e, k) => k > a && e.matches("h3")); if (z < 0) z = all.length;
+      if (!m[2]) return [a, z];
+      const b = all.findIndex((e, k) => k > a && k < z && e.matches("h4") && e.textContent.trim().indexOf("(" + m[2] + ")") === 0); if (b < 0) return null;
+      const y = all.findIndex((e, k) => k > b && k < z && e.matches("h4"));
+      return [b, y < 0 ? z : y];
+    };
+    const f = find(u.from), t = find(u.to || u.from), part = !!(f && t && t[1] > f[0]);
+    return {els: all.slice(part ? f[0] : 0, part ? Math.min(t[1], end) : end).filter((e) => !isQ(e) && !e.matches("p.law")), part};
+  }
+  function memoMark(u) {
+    memoClear(); const r = memoRange(u); if (!r.els.length) return null;
+    const mk = (c, t) => { const d = document.createElement("div"); d.className = c; d.textContent = t; return d; };
+    r.els.forEach((e) => e.classList.add("mmr"));
+    r.els[0].before(mk("mms", "오늘 암기 시작")); r.els[r.els.length - 1].after(mk("mme", "오늘 암기는 여기까지"));
+    return r;
+  }
+  function memoClear() { flow.querySelectorAll(".mms,.mme").forEach((e) => e.remove()); flow.querySelectorAll(".mmr").forEach((e) => e.classList.remove("mmr")); }
+  function memoStay() {
+    // 표시를 지우면 쪽이 조금 밀리므로 지금 보던 글을 붙잡아 둔다
+    const L = page * ncol, el = [...document.getElementById("c-" + cur).children].find((e) => e.getClientRects().length && !e.matches(".mms,.mme") && colOf(e) >= L);
+    memo = null; memoClear(); memoOff(); layout(st.frac); if (el) go(Math.floor(colOf(el) / ncol), true);
+  }
   function memoGo(u) {
     memo = {back: memo ? memo.back : st.frac || 0}; mmDone = u.id;
-    const x = u.h.getBoundingClientRect().left - flow.getBoundingClientRect().left + flow.scrollLeft;
-    go(Math.floor(Math.max(0, Math.floor((x + 2) / colStep)) / ncol), true);
-    memoBar("암기 단원 · " + u.t, "읽던 자리로", () => { const f = memo.back; memo = null; memoOff(); go(Math.round(f * (pages - 1)), true); }, "여기서 계속", () => { memo = null; memoOff(); save(); });
+    const r = memoMark(u); layout(st.frac);
+    const s = flow.querySelector(".mms"), e = flow.querySelector(".mme"), a = colOf(s || u.h) + 1, b = colOf(e || u.h) + 1;
+    go(Math.floor((r && r.part ? a - 1 : colOf(u.h)) / ncol), true);
+    const ws = (x) => String(x).replace(/\s+/g, "");
+    memoBar("암기 단원 · " + u.t + (r && r.part ? " " + ws(u.from) + (u.to && ws(u.to) !== ws(u.from) ? "~" + ws(u.to) : "") : "") + " · " + (b > a ? a + "~" + b : a) + "쪽", "읽던 자리로", () => { const f = memo.back; memo = null; memoClear(); memoOff(); layout(f); }, "여기서 계속", memoStay);
   }
   const memoBusy = () => used || reading || oxp.classList.contains("on") || sheet.classList.contains("on");
   function memoCheck() {
