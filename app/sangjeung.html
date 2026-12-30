@@ -222,7 +222,7 @@ p.law a{border-bottom:none;color:var(--mute)}
 /* page flip */
 #pf{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden;perspective:2400px}
 #pf.on{visibility:visible}
-#tab{z-index:4}#reader:has(#gl.on) #tab{visibility:hidden}
+#tab{z-index:4}.tzp{position:absolute;visibility:hidden;left:0;top:0;font-size:100px;line-height:1}#reader:has(#gl.on) #tab{visibility:hidden}
 .pf-pg{position:absolute;top:0;height:100%;overflow:hidden;background:var(--paper)}
 .pf-leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;will-change:transform}
 .pf-leaf>.pf-pg{left:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -2152,24 +2152,65 @@ p.law a{border-bottom:none;color:var(--mute)}
     txJobs.set(p, j); const fin = () => { if (txJobs.get(p) === j) txJobs.delete(p); }; j.then(fin, fin);
     return j;
   }
+  // 폰의 글자 크기 설정은 본문 글자만 키우고 넘김 그림에는 먹지 않는다. 몇 배인지 재서 그림에도 똑같이 준다
+  function textZoom() {
+    const e = document.createElement("div"); e.className = "tzp"; e.textContent = "가"; reader.append(e);
+    const z = e.getBoundingClientRect().height / 100; e.remove(); return z > .3 && z < 5 ? Math.round(z * 1000) / 1000 : 1;
+  }
+  // 글자만 z배가 되고 em으로 준 여백은 그대로이므로, 글자를 키운 만큼 em 값을 나눈다
+  const zoomCss = (css, z) => z === 1 ? css : css.replace(/([\w-]+)\s*:([^;{}]*)/g, (m, n, v) => n + ":" + (n === "font-size" ? v.replace(/(\d*\.?\d+)px/g, (q, x) => x * z + "px") : v.replace(/(-?\d*\.?\d+)em\b/g, (q, x) => (x / z).toFixed(5) + "em")));
+  // 문단 가운데서 쪽이 갈릴 때 그림에서도 같은 줄에서 갈리도록 그 단의 높이를 조금 늘리거나 줄인다
+  function slack(n, cn, H, top) {
+    const g = n.getClientRects(); if (g.length < 2) return 0;
+    const lh = parseFloat(getComputedStyle(n).lineHeight) || 0, rg = document.createRange(); rg.selectNodeContents(n); const m = {}, kid = [...n.children].find((x) => x.matches(PIN)); if (kid) rg.setEndBefore(kid);
+    for (const q of rg.getClientRects()) { const c = cn(q), b = q.bottom + Math.max(0, lh - q.height) / 2 - top; if (q.width > 1) m[c] = Math.max(m[c] || 0, b); }
+    for (let c = cn(g[0]); c < cn(g[g.length - 1]); c++) { if (!m[c] || !m[c + 1]) continue; const s = H - m[c]; if (Math.abs(s) < 1.6) return 2; if (Math.abs(s - lh) < 1.6) return -2; if (s > lh) return lh / 2 - s; }
+    return 0;
+  }
+  const PIN = "li,p,tr,h3,h4,h5,ol,ul,table,blockquote,div";
+  // 본문을 다시 흘려 짜지 않고, 문단마다 지금 화면에서 잰 자리에 그대로 놓는다. 그래야 글이 밀리거나 빠지지 않는다
+  function pinned(c0, c1, colW) {
+    const sec = document.getElementById("c-" + cur), out = sec.cloneNode(false), fb = flow.getBoundingClientRect(), bx = fb.left - flow.scrollLeft; out.hidden = false;
+    const cn = (q) => Math.max(0, Math.floor((q.left - bx + 14) / colStep)) + 1, colL = (c) => (c - c0) * colStep;
+    for (const e of sec.children) {
+      const fr = [...e.getClientRects()]; if (!fr.length) continue;
+      const a = cn(fr[0]), b = cn(fr[fr.length - 1]); if (b < c0) continue; if (a > c1) break;
+      const cs = getComputedStyle(e), x = e.cloneNode(true), w = document.createElement("div");
+      // 첫 자식의 위 여백이 바깥으로 삐져나오는 만큼 위로 올린다
+      let mt = 0; for (let f = e; f; f = f.firstElementChild) {
+        const q = getComputedStyle(f); if (f !== e) { if (q.display !== "block" && q.display !== "list-item") break; const pv = f.previousSibling; if (pv && pv.textContent.trim()) break; mt = Math.max(mt, parseFloat(q.marginTop) || 0); }
+        if (q.display !== "block" && q.display !== "list-item" || parseFloat(q.paddingTop) || parseFloat(q.borderTopWidth)) break;
+      }
+      const y = fr[0].top - fb.top - mt;
+      x.style.marginTop = x.style.marginBottom = "0"; x.style.breakBefore = "auto";
+      if (a === b) {
+        x.style.marginLeft = x.style.marginRight = "0";
+        w.setAttribute("style", "position:absolute;left:" + (colL(a) + fr[0].left - bx - (a - 1) * colStep) + "px;top:" + y + "px;width:" + fr[0].width + "px");
+      } else {
+        // 쪽에 걸친 것은 제 단에서 시작하게 하고, 실제로 다음 단이 시작된 줄에서 끊는다
+        let ex = 0; for (const n of [e, ...e.querySelectorAll(PIN)]) if (!ex && !n.matches("ol,ul,table,tr,blockquote,div")) ex = slack(n, cn, fb.height, fb.top);
+        w.setAttribute("style", "position:absolute;left:" + colL(a) + "px;top:0;width:" + colW + "px;height:" + (fb.height + ex) + "px;column-width:" + colW + "px;column-gap:" + GAP + "px;column-fill:auto");
+        const sp = document.createElement("div"); sp.setAttribute("style", "height:" + Math.max(0, y) + "px"); w.append(sp);
+        const A = e.querySelectorAll(PIN), B = x.querySelectorAll(PIN); let last = a;
+        A.forEach((n, i) => { const g = n.getClientRects(); if (!g.length) return; const c = cn(g[0]); if (cn(g[g.length - 1]) > c) B[i].style.breakInside = "auto"; if (c > last) { B[i].style.breakBefore = "column"; last = c; for (let f = B[i]; f && f.matches(PIN); f = f.firstElementChild) f.style.marginTop = "0"; } if (!n.querySelector(PIN)) last = Math.max(last, cn(g[g.length - 1])); });
+        x.style.breakInside = "auto"; x.style.orphans = x.style.widows = "1"; B.forEach((n) => { n.style.orphans = n.style.widows = "1"; });
+      }
+      w.append(x); out.append(w);
+    }
+    return out;
+  }
   function snap(p, W, H, k) {
     k = k || 1; const PW = Math.round(W * k), PH = Math.round(H * k);
     if (cssText == null) cssText = [...document.querySelectorAll("style")].map((x) => x.textContent).join("\n").replace(/:root/g, ".snp").replace(/html\.(day|night)/g, ".snp.$1").replace(/html\[data-theme="dark"\]/g, ".snp.dk").replace(/html:not\(\[data-theme\]\)/g, ".snp.none").replace(/html,body/g, ".snp0");
-    const sec = document.getElementById("c-" + cur), kids = [...sec.children];
-    const c0 = p * ncol + 1, c1 = c0 + ncol - 1;
+    const z = textZoom(), c0 = p * ncol + 1, c1 = c0 + ncol - 1;
     // 이 그림은 실제 픽셀 크기로 그려지므로 화면 폭 조건은 아래에서 지금 화면 기준으로 바꿔 넣는다
-    // 장(Chapter)은 늘 새 단에서 시작하므로 거기부터 잘라 옮기면 줄바꿈이 원본과 같다
-    let i0 = 0, col0 = 1; const chs = kids.filter((x) => x.matches(".chp"));
-    chs.forEach((h, i) => { const cc = chCols[i]; if (i > 0 && cc && cc.c <= c0) { i0 = kids.indexOf(h); col0 = cc.c; } });
-    const base = flow.getBoundingClientRect().left - flow.scrollLeft, lim = base + c1 * colStep;
-    let i1 = i0; while (i1 < kids.length && kids[i1].getBoundingClientRect().left < lim) i1++;
-    const sc = sec.cloneNode(false); sc.hidden = false; for (let i = i0; i < Math.min(kids.length, i1 + 6); i++) sc.append(kids[i].cloneNode(true));
+    const sc = pinned(c0, c1, colStep - GAP);
     sc.querySelectorAll(".rdg").forEach((x) => x.classList.remove("rdg"));
     const rb = reader.getBoundingClientRect(), fb = flow.getBoundingClientRect(), fT = fb.top - rb.top, fL = fb.left - rb.left;
     const fl = document.createElement("div"); fl.id = "flow"; fl.append(sc);
-    fl.setAttribute("style", "position:absolute;overflow:visible;left:" + (fL - (c0 - col0) * colStep) + "px;top:" + fT + "px;width:" + fb.width + "px;height:" + fb.height + "px;column-width:" + flow.style.columnWidth + ";column-gap:" + GAP + "px");
+    fl.setAttribute("style", "position:absolute;overflow:visible;left:4px;top:" + fT + "px;width:" + fb.width + "px;height:" + fb.height + "px");
     const clip = document.createElement("div"); clip.setAttribute("style", "position:absolute;top:0;bottom:0;left:" + (fL - 4) + "px;width:" + (fb.width + 8) + "px;overflow:hidden");
-    fl.style.left = (4 - (c0 - col0) * colStep) + "px"; clip.append(fl);
+    clip.append(fl);
     const rd = document.createElement("div"); rd.id = "reader"; rd.className = ncol > 1 ? "two" : ""; rd.setAttribute("style", "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;background:none");
     const paper = document.createElement("div"); paper.id = "paper"; rd.append(paper);
     const kL = $("rhL"), kR = $("rhR"), kF = $("foL"), kT = $("tab");
@@ -2181,10 +2222,10 @@ p.law a{border-bottom:none;color:var(--mute)}
     rd.append(clip);
     const b = document.createElement("div"); b.setAttribute("lang", "ko"); b.className = "snp " + (isDark() ? "night" : "day");
     const bs = getComputedStyle(document.body);
-    b.setAttribute("style", "zoom:" + k + ";position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
+    b.setAttribute("style", "zoom:" + k + ";position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px;overflow:hidden;color:var(--ink);font-family:" + bs.fontFamily.replace(/"/g, "'") + ";font-size:var(--fs);line-height:var(--lh);word-break:keep-all;overflow-wrap:break-word;--fs:" + (st.fs || defFs()) * z + "px;--cv:" + (COVER[ORDER[0]] || "#2743a8"));
     b.append(rd);
     const xs = new XMLSerializer().serializeToString(b);
-    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + PW + '" height="' + PH + '"><style>' + cssText.replace(/\(max-width:520px\)/g, window.innerWidth <= 520 ? "(min-width:0)" : "(max-width:0px)").replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="' + PW + '" height="' + PH + '"><style>' + zoomCss(cssText, z).replace(/\(max-width:520px\)/g, window.innerWidth <= 520 ? "(min-width:0)" : "(max-width:0px)").replace(/&/g, "&amp;").replace(/</g, "&lt;") + '\n.snp::before,#reader::before{display:none !important}</style><foreignObject x="0" y="0" width="100%" height="100%">' + xs + "</foreignObject></svg>";
   }
 
   function curlStart(dir) {
